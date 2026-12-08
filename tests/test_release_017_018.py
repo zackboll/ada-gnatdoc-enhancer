@@ -10,6 +10,7 @@ from unittest.mock import patch
 
 with patch.object(sys, 'path', [str(Path(__file__).resolve().parents[1]/'scripts'), *sys.path]):
     audit = importlib.import_module('compare_release_017_018')
+    expressions = importlib.import_module('compare_expression_destinations')
 
 
 class ReleaseParity(unittest.TestCase):
@@ -91,3 +92,19 @@ class ReleaseParity(unittest.TestCase):
                     self.reseal()
                     with self.assertRaises(ValueError):
                         self.compare('frozen' if mode == 'frozen' else 'official', 1, highlighted=mode != 'plain')
+
+    def test_official_018_no_expression_delta_means_exact_bytes(self):
+        for schema in (0, 1, 2):
+            with self.subTest(schema=schema):
+                self.fixture(schema)
+                path = self.old/audit.MANIFEST
+                path.write_bytes(path.read_bytes().replace(audit.OLD, audit.NEW))
+                self.assertEqual(expressions.compare(self.old, self.new, schema=schema)['changed_files'], [])
+                file = 'api/source/x.ads.html' if schema else 'api/native.html'
+                target = self.new/file
+                original = target.read_bytes()
+                target.write_bytes(original + b'<!-- unrelated bytes -->')
+                self.reseal()
+                with self.assertRaisesRegex(ValueError, 'unclassified v0.1.8 publication delta'):
+                    expressions.compare(self.old, self.new, schema=schema)
+                target.write_bytes(original)

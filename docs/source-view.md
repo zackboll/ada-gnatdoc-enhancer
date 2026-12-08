@@ -11,7 +11,7 @@ network service, GitHub source URL, font download or CDN.
 | --- | --- |
 | No `[source_view]` table | Existing documentation; no source browsing |
 | Schema 1 (available in v0.1.7) | Selected complete `.ads` specifications only |
-| Schema 2 (v0.1.8 candidate) | Specifications and explicitly authorized complete `.adb` bodies |
+| Schema 2 (introduced in v0.1.8) | Specifications and explicitly authorized complete `.adb` bodies |
 
 Enabling this feature deliberately publishes the **entire original `.ads`
 file**, including comments and any **private section inside a public package
@@ -122,9 +122,10 @@ in both directions without adding text inside the source `<code>` element.
 
 ### How body destinations are established
 
-This is a conservative lexical subset of Ada 2022 RM 6.3 and 6.3.1, not a
+This is a conservative lexical subset of Ada 2022 RM 6.3, 6.3.1 and 6.8, not a
 compiler or general Ada name resolver. Review and compile the same production
-sources independently. A link requires one direct, complete same-package body
+sources independently. A link requires one direct, complete same-package
+implementation of a public native-backed declaration,
 with matching callable kind, defining name, parameter names, order, modes,
 supported subtype and result identities, and defaults. Omitted `in` and explicit
 `in` are equivalent. Named defaults, anonymous access profiles, constraints and
@@ -136,8 +137,31 @@ shadowing are not treated as name equivalence. Overloads match independently of
 the order in either file. Duplicate, unresolved or otherwise ambiguous candidates
 do not win by position.
 
-There is no operation body link for abstract, imported/intrinsic, renamed,
-instantiated, null or expression-only operations; for nested/protected/task or
+An ordinary expression function in that package body can supply the
+implementation, including parameterless functions, overloaded functions and
+multiline declarations. The link opens the defining declaration, not the first
+line of the return expression. The walker requires a nonempty, balanced
+`is (...)` payload followed directly by `;` or a bounded trailing aspect list
+and `;`. Nested calls, qualified expressions, conditional expressions and
+aggregate syntax within that boundary can be skipped; comments and quoted
+literals do not contribute delimiters. Bracket-only `is [...]` completions are
+outside the recognized form. Declaration-bearing expressions (such as Ada 2022
+`declare` expressions) are not implementation evidence. The lexical aspect
+allowlist is `Pre`, `Post`, `Global`, `Depends` and the GNAT `Refined_Post`
+aspect, each with an explicit definition. The language or compiler may require
+an aspect on the initial declaration rather than the completion; the walker
+does not check that legality rule. Class-wide, duplicate, unknown and
+calling-convention aspects are not supported. A balanced but
+unsupported candidate can still block an ambiguous match. If the enclosing
+body boundary is uncertain (for example, if the terminator is missing),
+qualification fails closed rather than searching for the next declaration.
+`implementation-expression` remains the schema-2 omission for a bounded
+expression candidate that does not pass full profile matching.
+
+A function already defined by an expression in the public specification has
+only its specification destination. Private-section expression completions
+do not authorize `.adb` destinations. There is no operation body link for
+abstract, imported/intrinsic, renamed, instantiated or null operations; for nested/protected/task or
 generic operations; or when the supported profile/scope rules cannot establish
 correspondence. `is separate` is only a stub (RM 10.1.3): neither it nor an
 unverified subunit is an implementation destination. Package-level browsing
@@ -211,3 +235,5 @@ journey. Retained fixtures do not represent a new GNATdoc/compiler execution.
 
 Absence of `[source_view]` and the schema-1 source/native contract remain
 unchanged. Source navigation is static and relative in both modes.
+See the [BODY-002 qualification record](expression-completion-qualification.md)
+for retained compiler evidence, consumer coverage, and release parity.

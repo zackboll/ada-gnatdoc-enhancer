@@ -1,6 +1,6 @@
 """Source-to-source body reconciliation (separate from native projections).
 
-RM 6.3, 6.3.1: retain defining names, modes, subtype/result identity and
+RM 6.3, 6.3.1, 6.8: retain defining names, modes, subtype/result identity and
 defaults in the supported subset. Native presentation equivalences are not
 Ada conformance rules. A potential homograph we cannot rule out blocks a link.
 """
@@ -205,10 +205,14 @@ def reconcile(pkg, declarations, specification, implementation, sources):
                     reason = 'no-conformant-direct-body'
                 else:
                     h, p = plausible[0]
-                    if h.form != 'body':
+                    if not (h.form == 'body' or (h.form == 'expression' and h.kind == 'function')):
                         reason = 'implementation-' + h.form
                     elif p != expected:
-                        reason = 'unsupported-or-nonconformant-body-profile'
+                        # Keep the released omission for a bounded expression
+                        # that fails profile conformance. Only promote verified
+                        # pairs; do not churn existing omission-only metadata.
+                        reason = ('implementation-expression' if h.form == 'expression' else
+                                  'unsupported-or-nonconformant-body-profile')
                     else:
                         line, reason = h.line, None
         result[d.section.anchor] = line, reason

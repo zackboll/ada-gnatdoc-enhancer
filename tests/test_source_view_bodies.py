@@ -1,8 +1,11 @@
 """Schema-2 authority, lexical correspondence and publication mutation controls."""
 from dataclasses import replace
 import json
+from pathlib import Path
 import re
 import shutil
+import subprocess
+import tempfile
 import unittest
 from types import SimpleNamespace
 
@@ -47,6 +50,82 @@ function Read
 function Read (Value : Float) return Float is begin return Value; end Read;
 function Read (Value : Integer) return Integer is begin return Value; end Read;'''
         self.assertEqual(self.reconcile(specs, bodies), [(n, None) for n in (9, 8, 5, 4, 3, 2)])
+
+    def test_expression_completions_and_ordinary_overload_in_reverse_order(self):
+        specs = '''type Pair is record Left, Right : Integer; end record;
+function Read return Boolean;
+function Read (Value : Integer := 1) return Integer;
+function Read (Value : Float) return Float;
+function Read (Value : Pair) return Pair;
+function Read (Value : String) return String;
+function Mark (Value : out Integer) return Character;'''
+        bodies = '''function Mark (Value : out Integer) return Character is (')');
+function Read (Value : String) return String is (Value & """; end P; function Fake");
+function Read (Value : P.Pair) return P.Pair is
+  (Left => Integer'Max ((Value.Left), Value.Right), Right => Value.Right);
+function Read (Value : Float) return Float is begin return Value; end Read;
+function Read
+  (Value : in Standard.Integer := 1) return Standard.Integer is
+  (if Value > 0 then Value else (1)) -- ); function Read return Boolean is
+  with Post => (Read'Result > 0), Global => null;
+function Read return Boolean is (True);'''
+        self.assertEqual(self.reconcile(specs, bodies), [(n, None) for n in (11, 7, 6, 4, 3, 2)])
+
+    def test_expression_profile_mismatches_have_specific_omissions(self):
+        spec = 'function F (Left, Right : Integer := 1) return Boolean;'
+        body = 'function F (Left, Right : Integer := 1) return Boolean is (Left = Right);'
+        for mutated, reason in (
+                (body.replace('Left', 'First'), 'implementation-expression'),
+                (body.replace('Left, Right', 'Right, Left'), 'implementation-expression'),
+                (body.replace(': Integer', ': out Integer'), 'implementation-expression'),
+                (body.replace(': Integer', ': Natural'), 'no-conformant-direct-body'),
+                (body.replace('return Boolean', 'return Integer'), 'no-conformant-direct-body'),
+                (body.replace(':= 1', ':= 2'), 'implementation-expression'),
+                (body.replace(':= 1', ':= Default'), 'implementation-expression'),
+                ('subtype Integer is Float;\n' + body, 'implementation-expression'),
+                (body + '\n' + body, 'ambiguous-body-candidates'),
+                (body + '\n' + body.replace(': Integer', ': Unknown'), 'ambiguous-body-candidates'),
+                ('package Hidden is\n' + body + '\nend Hidden;', 'no-conformant-direct-body'),
+                ('pragma Convention (C, F);\n' + body, 'foreign-or-unsupported-convention'),
+                (body.replace('is (Left = Right)', 'is separate'), 'implementation-separate'),
+                (body.replace('is (Left = Right)', 'renames G'), 'implementation-renaming')):
+            with self.subTest(mutated=mutated):
+                self.assertEqual(self.reconcile(spec, mutated), [(None, reason)])
+        self.assertEqual(self.reconcile(spec.replace(':= 1', ':= Default'), body),
+                         [(None, 'unsupported-or-unresolved-profile')])
+        self.assertEqual(self.reconcile(spec + ' pragma Import (Intrinsic, F);', body),
+                         [(None, 'foreign-or-unsupported-convention')])
+        self.assertEqual(self.reconcile(body, body), [(None, 'specification-expression')])
+        self.assertEqual(self.reconcile(spec + '\nprivate\n' + body, ''),
+                         [(None, 'ambiguous-specification-candidates')])
+
+    def test_expression_payload_and_aspect_omissions(self):
+        head = 'function F return Integer'
+        for tail, reason in (
+                ('is (declare X : constant Integer := 1; begin X);', 'expression-boundary'),
+                ('is (G ((X; Y)));', 'expression-boundary'),
+                ('is ();', 'expression-boundary'),
+                ('is (1) with Inline;', 'aspects'),
+                ('is (1) with Post => True, Convention => C;', 'aspects'),
+                ('is (1) with Post => True, Post => False;', 'aspects'),
+                ("is (1) with Post'Class => True;", 'aspects'),
+                ('is (1) with Post => (declare X : constant Boolean := True; begin X);', 'aspects'),
+                ('with Post => True is (1);', 'aspects')):
+            with self.subTest(tail=tail):
+                self.assertEqual(self.reconcile(head+';', head+' '+tail), [(None, 'implementation-'+reason)])
+
+    def test_malformed_expression_termination_does_not_scan_to_next_declaration(self):
+        for tail in ('is (1', 'is ((1);', 'is (1] );', 'is ("unterminated);',
+                     'is (1)', 'is (1) Other', 'is (1) with Post =>', 'is (1) with Post => ;',
+                     'is (1) with Post => True,', 'is (1) with Post => True for X\'Size use 32;'):
+            with self.subTest(tail=tail):
+                text = 'package body P is\nfunction F return Integer '+tail
+                self.assertIsNone(parse_unit(text+'\nfunction G return Integer is (2);\nend P;', body=True))
+
+    def test_reverse_line_collision_does_not_choose_a_winner(self):
+        spec = 'function F return Integer;\nfunction G return Integer;'
+        body = 'function F return Integer is (1); function G return Integer is (2);'
+        self.assertEqual(self.reconcile(spec, body), [(None, 'ambiguous-reverse-destination')]*2)
 
     def test_full_profile_names_modes_defaults_and_shadowing(self):
         spec = 'type T is new Integer;\nprocedure Poke (Value : in T := 1);'
@@ -147,6 +226,48 @@ class BodyPublication(unittest.TestCase):
         (self.root/'native.json').write_bytes(raw)
         return replace(self.fx.config, source_view=dict(schema_version=2, mode=MODE,
                        native_manifest='native.json', native_manifest_sha256=digest(raw)))
+
+    def test_expression_overloads_reciprocate_and_resealed_destinations_are_rejected(self):
+        spec_path = self.root/'src/opencv-core.ads'
+        spec_path.write_text(spec_path.read_text().replace('end OpenCV.Core;',
+            '   function Convert (Source : Float32_Value) return Float32_Value;\nend OpenCV.Core;'))
+        api = next(p for p in (self.site/'api').glob('*.html') if '<h1>OpenCV.Core</h1>' in p.read_text())
+        extra = ('<h4 id=' + 'd'*64 + '>Convert</h4><pre class=ada-code-snippet><code>'
+                 'function Convert (Source : Float32_Value) return Float32_Value\n</code></pre>')
+        api.write_text(api.read_text().replace('</body>', extra+'</body>'))
+        self.path.write_text('''package body OpenCV.Core is
+   function Convert (Source : Float32_Value) return Float32_Value is
+     (Source + 1.0);
+   function Convert (Source : Mat) return Mat is
+     (Source);
+end OpenCV.Core;''')
+        src = packages(self.config); specs, bodies, _ = inventory(self.config, src)
+        cfg = self.pin(self.data | dict(files=hashes(self.site), sources=specs, bodies=body_evidence(src, bodies)))
+        enhance(cfg, self.site); verify(cfg, self.site)
+        mp = self.site/'api/presentation.json'; pristine = mp.read_bytes()
+        data = json.loads(pristine); identity = data['source_view']
+        spec = next(f for f in identity['files'] if f['package'] == 'OpenCV.Core')
+        calls = [d for d in spec['declarations'] if d['kind'] == 'function']
+        self.assertEqual([(e['line'], e['body_line']) for e in calls], [(4, 4), (5, 2)])
+        body = identity['bodies'][0]['page']; api_name = api.relative_to(self.site).as_posix()
+        self.assertIn('href="opencv-core.ads.html#L5">View specification at line 5', (self.site/body).read_text())
+        self.assertIn('href="implementation.adb.html#L2">View body at line 2', (self.site/spec['page']).read_text())
+        for lines in ((5, 2), (2, 4)):
+            with self.subTest(lines=lines):
+                baseline = api.read_bytes()
+                replacements = dict(zip((b'4', b'2'), (str(n).encode() for n in lines)))
+                forged = re.sub(rb'(?<=implementation\.adb\.html#L)[24]',
+                                lambda m: replacements[m[0]], baseline)
+                api.write_bytes(forged)
+                for entry, n in zip(calls, lines):
+                    entry['body_line'] = n
+                data['output_sha256'][api_name] = digest(forged)
+                mp.write_text(sorted_json(data))
+                with self.assertRaisesRegex(EnhancementError, 'source-view ownership/link inventory mismatch'):
+                    verify(cfg, self.site)
+                api.write_bytes(baseline)
+        mp.write_bytes(pristine); verify(cfg, self.site)
+
 
     def test_complete_pages_exact_links_restoration_and_idempotence(self):
         pristine = hashes(self.site)
@@ -283,3 +404,31 @@ class BodyPublication(unittest.TestCase):
         mp.write_bytes(original)
         extra.unlink(); (self.site/body).unlink()
         with self.assertRaises(EnhancementError): verify(self.config, self.site)
+
+
+class CompilerExpressionControls(unittest.TestCase):
+    @unittest.skipUnless(shutil.which('gnatmake'), 'optional GNAT compiler not installed')
+    def test_expression_overload_defining_tokens(self):
+        fixture = Path(__file__).resolve().parent/'fixtures/expression-completions'
+        with tempfile.TemporaryDirectory() as temp:
+            subprocess.run(['gnatmake', '-q', '-gnat2022', '-gnatc', '-c',
+                            str(fixture/'expression_fixture.adb')], cwd=temp, check=True)
+            ali = (Path(temp)/'expression_fixture.ali').read_text()
+        spec_name, body_name = 'expression_fixture.ads', 'expression_fixture.adb'
+        deps = re.findall(r'^D (\S+)', ali, re.M)
+        self.assertEqual(deps.count(spec_name), 1)
+        self.assertEqual(deps.count(body_name), 1)
+        spec_index, body_index = deps.index(spec_name)+1, deps.index(body_name)+1
+        part = ali.split(f'\nX {spec_index} {spec_name}\n')[1].split('\nX ')[0]
+        matches = re.findall(r'^(\d+)V13\*(\w+)[^\n]*?\b'+str(body_index)+r'\|(\d+)b13\b', part, re.M)
+        self.assertEqual([(int(s), name, int(b)) for s, name, b in matches], [
+            (6, 'Read', 19), (7, 'Read', 15), (8, 'Read', 10), (9, 'Read', 7),
+            (10, 'Read', 4), (11, 'Mark', 2), (12, 'Local_Declaration', 21), (13, 'Inline_Completion', 24)])
+        spec = parse_unit((fixture/spec_name).read_text(), body=False)
+        body = parse_unit((fixture/body_name).read_text(), body=True)
+        native = [SimpleNamespace(declaration=SimpleNamespace(kind=h.kind, name=h.name, source_line=h.line),
+                                  section=SimpleNamespace(anchor=str(h.line))) for h in spec.headers]
+        self.assertEqual(list(reconcile(spec, native, spec, body, {}).values()), [
+            (19, None), (15, None), (10, None), (7, None), (4, None), (2, None),
+            (None, 'implementation-expression-boundary'), (None, 'specification-aspects'),
+            (None, 'specification-expression')])

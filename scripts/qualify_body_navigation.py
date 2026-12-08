@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Frozen merged-main parity, authentic body reconstruction and Chromium gates."""
+"""Frozen/released parity, authentic body reconstruction and Chromium gates."""
 from __future__ import annotations
 
 import argparse
@@ -25,26 +25,42 @@ from ada_gnatdoc_enhancer.util import digest, require, sorted_json
 from pin_source_view import pin
 from qualify_source_view import Quiet, SourceText, check_source_page
 from compare_release_017_018 import compare as compare_release
+from compare_expression_destinations import compare as compare_official
 from qualify_release_017_018 import check_frozen
 
 
 MANIFEST = 'api/presentation.json'
 ANCHOR = r'<a class="view-source" target="_top" href="source/[A-Za-z0-9_.\-/]+\.{}\.html#L[1-9][0-9]*">{}</a>'
 BASELINE = {'mel': 'docs/gnatdoc-enhance.toml', 'core': 'default.toml'}
+OFFICIAL_WHEEL = 'baa45c742383d4057444ba7562bce2a8af1c6ab36ac4523d13305daa8ea1393b'
 
 
-def baseline(start, root, filename, site, options):
+def baseline(start, root, filename, site, options, *, official=None):
     code = ('from pathlib import Path; from dataclasses import replace; '
-            'from ada_gnatdoc_enhancer import __version__, __file__; '
-            'from ada_gnatdoc_enhancer.util import require; '
-            f'require(__version__ == "0.1.7" and Path(__file__).resolve().is_relative_to({str(start / "src")!r}), '
-            '"wrong frozen engine"); from ada_gnatdoc_enhancer.config import load; '
+            'from ada_gnatdoc_enhancer.config import load; '
             'from ada_gnatdoc_enhancer.pipeline import enhance, verify; '
             f'c=replace(load(Path({str(root)!r}), {filename!r}), source_view={options!r}, '
             'search=True, resizable_sidebar=True); '
             f'p=Path({str(site)!r}); enhance(c,p); verify(c,p)')
-    subprocess.run([sys.executable, '-c', code], cwd=site.parent, check=True,
-                   env=os.environ | {'PYTHONPATH': str(start/'src')})
+    env = dict(os.environ)
+    if official:
+        env.pop('PYTHONPATH', None)
+        check = f'''import importlib.metadata as md, json
+from pathlib import Path
+from ada_gnatdoc_enhancer import __file__ as module, __version__
+d = md.distribution('ada-gnatdoc-enhancer')
+origin = json.loads(d.read_text('direct_url.json'))
+if (__version__ != '0.1.8' or d.version != __version__ or
+    Path(module).resolve() != Path(d.locate_file('ada_gnatdoc_enhancer/__init__.py')).resolve() or
+    origin.get('archive_info', {{}}).get('hashes', {{}}).get('sha256') != {OFFICIAL_WHEEL!r}):
+    raise ValueError('expected the independently acquired official v0.1.8 wheel')
+'''
+    else:
+        env['PYTHONPATH'] = str(start/'src')
+        check = ('from pathlib import Path\nfrom ada_gnatdoc_enhancer import __version__, __file__\n'
+                 f'if __version__ != "0.1.7" or not Path(__file__).resolve().is_relative_to({str(start/"src")!r}):\n'
+                 '    raise ValueError("wrong frozen engine")\n')
+    subprocess.run([str(official or sys.executable), '-c', check+code], cwd=site.parent, check=True, env=env)
 
 
 def compare(schema1, schema2):
@@ -93,11 +109,12 @@ def commands_overlay(fixtures, root, site, provenance):
             (dest/path).write_bytes(data)
 
 
-def prepare(repository, start, workspace):
+def prepare(repository, start, workspace, official):
     check_frozen(start)
     require(__version__ == '0.1.8', 'wrong body-navigation candidate version')
     fixtures = repository/'tests/real-fixtures'; body_fixtures = fixtures/'body-navigation'
     provenance = json.loads((body_fixtures/'provenance.json').read_bytes()); results = {}
+    completions = json.loads((body_fixtures/'expression-destinations.json').read_bytes())
     for name in ('mel', 'core', 'commands'):
         print('Qualifying schema 2:', name, flush=True)
         kind = 'mel' if name == 'commands' else name
@@ -117,8 +134,16 @@ def prepare(repository, start, workspace):
         disabled = workspace/(name+'-disabled'); shutil.copytree(pristine, disabled)
         old = workspace/(name+'-start-disabled'); shutil.copytree(pristine, old)
         enhance(config, disabled); verify(config, disabled); baseline(start, root, filename, old, {})
-        parity = {'disabled': compare_release(old, disabled, authority='frozen', schema=0)}
-        options = {}
+        parity = {}; official_parity = {}; options = {}
+
+        def compare_modes(frozen, candidate, mode, schema, destinations=None):
+            released = workspace/f'{name}-official-{mode}'
+            shutil.copytree(pristine, released)
+            baseline(start, root, filename, released, options[schema] if schema else {}, official=official)
+            parity[mode] = compare_release(frozen, released, authority='frozen', schema=schema)
+            official_parity[mode] = compare_official(released, candidate, schema=schema, destinations=destinations)
+
+        compare_modes(old, disabled, 'disabled', 0)
         for schema in (1, 2):
             filename_pin = f'source-native-{schema}.json'
             path = root/filename_pin
@@ -130,13 +155,20 @@ def prepare(repository, start, workspace):
         old1 = workspace/(name+'-start-schema1'); shutil.copytree(pristine, old1)
         baseline(start, root, filename, old1, options[1])
         settings = replace(config, source_view=options[1]); enhance(settings, schema1); verify(settings, schema1)
-        parity['schema1'] = compare_release(old1, schema1, authority='frozen', schema=1)
+        compare_modes(old1, schema1, 'schema1', 1)
         settings = replace(config, source_view=options[2])
         site = workspace/name; shutil.copytree(pristine, site)
         counts = enhance(settings, site); verify(settings, site)
         old2 = workspace/(name+'-start-schema2'); shutil.copytree(pristine, old2)
         baseline(start, root, filename, old2, options[2])
-        parity['schema2'] = compare_release(old2, site, authority='frozen', schema=2)
+        destinations = {}
+        for spec, evidence in completions[name].items():
+            for path, sha in evidence['sources'].items():
+                require(digest((root/path).read_bytes()) == sha, 'expression oracle source identity: '+path)
+            for spec_line, body_line in evidence['lines']:
+                require((spec, spec_line) not in destinations, 'duplicate expression oracle line')
+                destinations[spec, spec_line] = body_line
+        compare_modes(old2, site, 'schema2', 2, destinations)
         initial = hashes(site); enhance(settings, site)
         repeat = workspace/(name+'-repeat'); shutil.copytree(pristine, repeat); enhance(settings, repeat)
         require(hashes(site) == hashes(repeat) == initial, 'schema-2 determinism/idempotence failure')
@@ -155,7 +187,8 @@ def prepare(repository, start, workspace):
         restored = preserve_native(identities(pristine), site, config=settings, pristine=pristine)
         omissions = Counter(e.get('body_omission') for f in identity['files'] for e in f['declarations']
                             if 'body_omission' in e)
-        results[name] = dict(counts=counts, frozen_main_parity=parity,
+        results[name] = dict(counts=counts, frozen_main_to_release_parity=parity, official_018_parity=official_parity,
+                             expression_destinations=len(destinations),
                              comparison=compare(schema1, site), source_view=identity, journeys=journeys,
                              omissions=dict(omissions), native_preservation=restored,
                              deterministic=True, idempotent=True)
@@ -177,6 +210,10 @@ def oracle(name, root, data):
             ('Wait', r'function Wait\s*\(Request : Abort_Request; Timeout_Milliseconds : Natural\) return Abort_Result')]),
     }
     owner, profiles = specs[name]; identity = data['source_view']
+    expressions = {
+        'commands': [('Wait', r'function Wait \(Request : Stare_Request; Timeout_Milliseconds : Natural\) return Stare_Result')],
+        'core': [('Create', r'function Create \(Dimensions : Size; Element_Type : Mat_Type\) return Mat')],
+    }.get(name, [])
     spec = next(f for f in identity['files'] if f['package'] == owner)
     body = next(f for f in identity['bodies'] if f['package'] == owner)
     api = next(n for n, html in data['original_api_html'].items() if '<h1>'+owner+'</h1>' in html)
@@ -186,27 +223,22 @@ def oracle(name, root, data):
         require(len(found) == 1, 'independent full header oracle not unique: ' + pattern)
         return text.count('\n', 0, found[0].start(1)) + 1, found[0][1]
     out = []
-    pinned_lines = {'mel': [(775, 509)], 'commands': [(74, 46), (123, 162)]}
-    for symbol, pattern in profiles:
+    pinned_lines = {'mel': [(775, 509)], 'commands': [(74, 46), (123, 162), (83, 76)]}
+    for symbol, pattern in profiles + expressions:
+        expression = (symbol, pattern) in expressions
         spec_line, _ = locate(spec_text, pattern, r'(?:;|with\s+Pre\b)')
-        body_line, header = locate(body_text, pattern, r'is\b(?!\s*\()')
+        body_line, header = locate(body_text, pattern, r'is\s*\(' if expression else r'is\b(?!\s*\()')
         found = [e for e in spec['declarations'] if e['name'] == owner+'.'+symbol and e['line'] == spec_line]
         require(len(found) == 1 and found[0].get('body_line') == body_line and
                 found[0].get('body_source') == body['source'], 'wrong oracle implementation destination: '+symbol)
         out.append(dict(api=api, package=owner, symbol=symbol, anchor=found[0]['anchor'], spec=spec['page'],
-                        body=body['page'], spec_line=spec_line, body_line=body_line, profile=header))
+                        body=body['page'], spec_line=spec_line, body_line=body_line, profile=header,
+                        expression=expression))
     if name in pinned_lines:
         require([(j['spec_line'], j['body_line']) for j in out] == pinned_lines[name],
                 'independent source headers moved in the pinned fixture')
     else:
         require(len({j['body_line'] for j in out}) == len(out), 'overload body lines must be distinct')
-    if name in ('commands', 'core'):
-        omitted = (r'function Wait \(Request : Stare_Request; Timeout_Milliseconds : Natural\) return Stare_Result'
-                   if name == 'commands' else r'function Create \(Dimensions : Size; Element_Type : Mat_Type\) return Mat')
-        spec_line, _ = locate(spec_text, omitted, ';')
-        locate(body_text, omitted, r'is\s*\(')
-        require([e.get('body_omission') for e in spec['declarations'] if e['line'] == spec_line] ==
-                ['implementation-expression'], 'expression completion must have no direct-body link')
     return out
 
 
@@ -220,10 +252,11 @@ def browser(workspace, results):
         with sync_playwright() as p:
             options = {'executable_path': os.environ['CHROMIUM_PATH']} if os.environ.get('CHROMIUM_PATH') else {}
             chromium = p.chromium.launch(headless=True, **options)
+            version = chromium.version
             for width in (1280, 390):
                 for theme in ('light', 'dark'):
                     for js in (True, False):
-                        context = chromium.new_context(viewport=dict(width=width, height=900),
+                        context = chromium.new_context(viewport=dict(width=width, height=900), service_workers='block',
                             color_scheme=theme, java_script_enabled=js,
                             permissions=['clipboard-read', 'clipboard-write'])
                         context.on('page', lambda page: page.on('pageerror', lambda err: errors.append(str(err))))
@@ -240,7 +273,7 @@ def browser(workspace, results):
                                 page.keyboard.press('Tab'); link.focus(); expect(link).to_be_focused()
                                 require(link.evaluate('(e)=>getComputedStyle(e).outlineStyle') != 'none',
                                         'source navigation keyboard focus outline missing')
-                                page.keyboard.press('Enter'); page.wait_for_url(url)
+                                link.press('Enter'); page.wait_for_url(url)
                             for j in result['journeys']:
                                 page.goto(base+j['api'])
                                 heading = page.get_by_role('heading', name=j['package'], exact=True)
@@ -254,8 +287,20 @@ def browser(workspace, results):
                                 go(package_body, body_package)
                                 expect(page.locator(':target')).to_contain_text('package body '+j['package'])
                                 go(page.get_by_role('link', name='View specification', exact=True), spec_package)
-                                api = base+j['api']+'#'+j['anchor']; page.goto(api)
-                                native_body = page.locator('[id="'+j['anchor']+'"]').locator('xpath=following-sibling::a[2]')
+                                api = base+j['api']+'#'+j['anchor']
+                                scope = page
+                                searched = js and j['expression']
+                                if searched:
+                                    page.goto(base+'api/index.html')
+                                    page.locator('#package-search').fill(j['package']+'.'+j['symbol'])
+                                    result_link = page.locator(f'#documentation-search-results a[href$="declaration={j["anchor"]}"]')
+                                    result_link.click()
+                                    page.wait_for_url('**declaration='+j['anchor'])
+                                    api = page.url
+                                    scope = page.frame_locator('iframe[name="document-content"]')
+                                else:
+                                    page.goto(api)
+                                native_body = scope.locator('[id="'+j['anchor']+'"]').locator('xpath=following-sibling::a[2]')
                                 expect(native_body).to_have_text('View body')
                                 target = base+j['body']+'#L'+str(j['body_line'])
                                 go(native_body, target)
@@ -277,7 +322,8 @@ def browser(workspace, results):
                                 row = page.locator('nav li').filter(has=page.get_by_role('link', name=
                                     j['package']+'.'+j['symbol']+' (line '+str(j['spec_line'])+')', exact=True))
                                 go(row.get_by_role('link', name='View body at line '+str(j['body_line'])), target)
-                                journeys.append(dict(site=name, width=width, theme=theme, javascript=js, **j))
+                                journeys.append(dict(site=name, width=width, theme=theme, javascript=js,
+                                                     search=searched, **j))
                             # Check the whole body inventory in every browser configuration.
                             for record in result['source_view']['bodies']:
                                 page.goto(base+record['page'])
@@ -289,7 +335,7 @@ def browser(workspace, results):
     finally:
         server.shutdown(); server.server_close(); thread.join(timeout=2)
     require(not external and not errors, 'body navigation offline/runtime failure')
-    (workspace/'body-browser.json').write_text(sorted_json(dict(checks=checks, journeys=journeys,
+    (workspace/'body-browser.json').write_text(sorted_json(dict(chromium=version, checks=checks, journeys=journeys,
                                                                external_requests=external, runtime_errors=errors)))
 
 
@@ -297,6 +343,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repository', type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument('--starting-main', type=Path)
+    parser.add_argument('--official-python', type=Path)
     parser.add_argument('--workspace', type=Path, required=True)
     parser.add_argument('--browser', action='store_true')
     parser.add_argument('--browser-only', action='store_true')
@@ -304,8 +351,10 @@ if __name__ == '__main__':
     if args.browser_only:
         results = json.loads((args.workspace/'body-publication.json').read_bytes())
     else:
-        require(args.starting_main is not None, 'starting main required for compatibility check')
+        require(args.starting_main is not None and args.official_python is not None,
+                'frozen main and official v0.1.8 wheel interpreter required for compatibility check')
         args.workspace.mkdir(parents=True, exist_ok=False)
-        results = prepare(args.repository, args.starting_main.resolve(), args.workspace.resolve())
+        results = prepare(args.repository, args.starting_main.resolve(), args.workspace.resolve(),
+                          args.official_python.absolute())
     if args.browser or args.browser_only:
         browser(args.workspace, results)
