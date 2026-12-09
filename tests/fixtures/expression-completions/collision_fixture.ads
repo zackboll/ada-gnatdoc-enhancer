@@ -1,0 +1,13 @@
+package Collision_Fixture is pragma Abstract_State (State);
+   function Ordinary_First return Integer;
+   function Expression_Second return Integer;
+   function Expression_First return Integer;
+   function Ordinary_Second return Integer;
+   function Collision_First return Integer;
+   function Collision_Second return Integer;
+   function Local_Declaration return Integer;
+   function Unsupported_Aspect return Integer with Global => State;
+   function In_Spec return Integer is (declare X : constant Integer := 1; begin X);
+   function Read (Value : Integer) return Integer with Global => State;
+   function Read (Value : Float) return Float with Global => State;
+end Collision_Fixture;

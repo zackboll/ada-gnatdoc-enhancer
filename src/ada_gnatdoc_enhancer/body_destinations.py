@@ -1,6 +1,6 @@
 """Source-to-source body reconciliation (separate from native projections).
 
-RM 6.3, 6.3.1: retain defining names, modes, subtype/result identity and
+RM 6.3, 6.3.1, 6.8: retain defining names, modes, subtype/result identity and
 defaults in the supported subset. Native presentation equivalences are not
 Ada conformance rules. A potential homograph we cannot rule out blocks a link.
 """
@@ -179,15 +179,18 @@ def reconcile(pkg, declarations, specification, implementation, sources):
     foreign = {word for pragma in specification.pragmas + implementation.pragmas
                if pragma and pragma[0] in FOREIGN for word in pragma[1:]}
     result = {}
+    ordinary = defaultdict(list)
+    expressions = defaultdict(list)
     for d in operations:
         decl = d.declaration
+        anchor = d.section.anchor
         key = (decl.kind, decl.name.lower())
         found = spec_headers[(*key, decl.source_line)]
         line = None
         if len(found) != 1 or not found[0].public:
             reason = 'unsupported-declaration-scope'
         elif found[0].form != 'declaration':
-            reason = 'specification-' + found[0].form
+            reason = 'specification-' + found[0].publication_form
         elif key[1] in foreign:
             reason = 'foreign-or-unsupported-convention'
         else:
@@ -206,20 +209,24 @@ def reconcile(pkg, declarations, specification, implementation, sources):
                 else:
                     h, p = plausible[0]
                     if h.form != 'body':
-                        reason = 'implementation-' + h.form
+                        reason = 'implementation-' + h.publication_form
+                        if h.form == 'expression' and h.kind == 'function' and p == expected:
+                            expressions[h.line].append(anchor)
                     elif p != expected:
                         reason = 'unsupported-or-nonconformant-body-profile'
                     else:
                         line, reason = h.line, None
-        result[d.section.anchor] = line, reason
-    # Distinct native destinations cannot share a single implementation. Do
-    # not choose a winner if unsupported or inconsistent input led to a tie.
-    reverse = defaultdict(list)
-    for anchor, (line, _) in result.items():
-        if line is not None:
-            reverse[line].append(anchor)
-    for anchors in reverse.values():
+                        ordinary[line].append(anchor)
+        result[anchor] = line, reason
+    # Establish the released ordinary reverse mapping first. Even a line
+    # omitted for ordinary ambiguity stays reserved against new links.
+    for anchors in ordinary.values():
         if len(anchors) > 1:
             for anchor in anchors:
                 result[anchor] = None, 'ambiguous-reverse-destination'
+    # Only independently unique expression additions may replace an omission.
+    # Collisions never rewrite the released omission or displace an ordinary link.
+    for line, anchors in expressions.items():
+        if line not in ordinary and len(anchors) == 1:
+            result[anchors[0]] = line, None
     return result

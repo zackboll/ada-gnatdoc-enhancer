@@ -12,6 +12,13 @@ from .profiles import identifier
 from .source_lexer import tokenize
 
 CONTRACT_ASPECTS = frozenset(('pre', 'post', 'global', 'depends'))
+EXPRESSION_ASPECTS = CONTRACT_ASPECTS | {'refined_post'}
+# Declaration/statement syntax is not evidence of an ordinary expression.
+# In particular, a balanced Ada 2022 declare expression can be skipped, but
+# must not supply an implementation destination in this subset.
+EXPRESSION_SCOPE = frozenset('''; : := declare begin end function procedure package
+    generic pragma task protected separate renames type subtype entry use return
+    private overriding abort accept delay exit goto requeue select terminate while'''.split())
 
 
 class Unsupported(ValueError):
@@ -26,6 +33,13 @@ class Header:
     profile: tuple[str, ...]
     form: str
     public: bool
+    # A bounded expression that v0.1.8 inventoried as an expression. Its
+    # stricter internal form is not a new publication omission reason.
+    released_expression: bool = False
+
+    @property
+    def publication_form(self):
+        return 'expression' if self.released_expression else self.form
 
 
 @dataclass
@@ -115,6 +129,48 @@ class Walker:
                 self.need(self.word in end)
                 return supported
 
+    def expression_completion(self):
+        """RM 6.8: one bounded parenthesized payload, optional aspects, then ;.
+
+        Check tokens at *all* depths. Literal tokens never equal delimiters
+        or scope words. Do not scan for a semicolon past the closing pair.
+        Unsupported but delimited payloads remain candidates for ambiguity.
+        """
+        end = self.pairs[self.at]
+        expression_ok = self.expression_payload(self.at + 1, end)
+        self.at = end + 1
+        aspects_ok = True
+        if self.take('with'):
+            names = set()
+            while True:
+                name = self.name()
+                aspects_ok &= name in EXPRESSION_ASPECTS and name not in names
+                names.add(name)
+                if self.take("'class"):
+                    aspects_ok = False
+                if self.take('=>'):
+                    start = self.at
+                    self.scan({';', ','}, forbidden=EXPRESSION_SCOPE | {'is', 'with', 'for'})
+                    self.need(start < self.at)
+                    aspects_ok &= self.expression_payload(start, self.at)
+                else:
+                    # A bare aspect is not evidence of a contract definition.
+                    aspects_ok = False
+                if not self.take(','):
+                    break
+        self.expect(';')
+        if not expression_ok:
+            return 'expression-boundary'
+        return 'expression' if aspects_ok else 'aspects'
+
+    def expression_payload(self, start, end):
+        # Lexical shape only, not expression parsing or type checking. Empty
+        # parentheses cannot be a call or aggregate; [] can be an aggregate.
+        return start < end and all(
+            self.words[i] not in EXPRESSION_SCOPE and
+            not (self.words[i] == '(' and self.pairs[i] == i + 1)
+            for i in range(start, end))
+
     def context(self):
         contexts = set()
         while True:
@@ -198,7 +254,9 @@ class Walker:
             self.scan({'is', 'renames', ';', 'with', 'when'},
                       forbidden={'begin', 'end', 'declare'})
             profile = tuple(self.words[head:self.at])
-            unsupported_aspects = self.take('with') and not self.aspects()
+            leading_aspects = self.take('with')
+            unsupported_aspects = leading_aspects and not self.aspects()
+            released_expression = False
             if kind == 'entry' and self.take('when'):
                 self.scan({'is'}, forbidden={';', 'begin', 'end', 'declare'})
                 body = True
@@ -209,6 +267,12 @@ class Walker:
                 if form in ('body', 'scope'):
                     self.region(name, form == 'body', executable=kind in (
                         'function', 'procedure', 'task', 'entry'))
+                elif form == 'expression':
+                    self.need(kind == 'function')
+                    form = self.expression_completion()
+                    released_expression = not generic and not unsupported_aspects
+                    # Only trailing aspects belong to RM 6.8 syntax.
+                    unsupported_aspects |= leading_aspects
                 else:
                     self.statement()
             elif self.take('renames'):
@@ -219,7 +283,7 @@ class Walker:
                 if kind in ('function', 'procedure'):
                     unit.headers.append(Header(kind, name, self.lines[start], profile,
                                                'generic' if generic else 'aspects' if unsupported_aspects else form,
-                                               public))
+                                                public, released_expression))
                 self.bind(unit, name, kind)
             return
         self.need(not generic and start == head)
