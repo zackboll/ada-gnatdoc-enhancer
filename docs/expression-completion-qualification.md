@@ -3,7 +3,9 @@
 The authority is the official v0.1.8 release, main `1245720eb962f8a68a74dae13ab15ce370ef74f5`,
 tree `c86e6c015251ce01ab51180b157f81ac98a59df6`. The released wheel SHA-256 is
 `baa45c742383d4057444ba7562bce2a8af1c6ab36ac4523d13305daa8ea1393b`.
-The schema and release version are unchanged.
+The feature task did not change the schema or version. The results and commands
+below describe BODY-002/R1 at its reviewed tree, not the release candidate. For
+the versioned replay, see [GNATDOC-REL-021](release-0.1.9-qualification.md).
 
 ## Retained evidence
 

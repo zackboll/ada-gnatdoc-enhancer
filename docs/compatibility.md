@@ -2,10 +2,11 @@
 
 ## Current preparation boundary
 
-See [v0.1.8 qualification](release-0.1.8-qualification.md) and the
+See [v0.1.9 qualification](release-0.1.9-qualification.md) and the
 [release compatibility matrix](release-compatibility.md). Source browsing stays
 off by default. Schema 1 supports specifications; schema 2 is an explicit opt-in
-to complete, source-authorized implementation bodies. Source/native verification
+to complete, source-authorized implementation bodies, now with verified links
+to supported expression completions. Source/native verification
 is unchanged, and consumer adoption is separate from this preparation.
 
 ## Historical v0.1.6 preparation boundary

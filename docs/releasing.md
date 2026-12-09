@@ -1,6 +1,33 @@
 # Auditable release preparation and later publication
 
-## GNATDOC-REL-018: v0.1.8 preparation only (current)
+## GNATDOC-REL-021: v0.1.9 preparation only (current)
+
+Refresh `main` and verify PR #40's reviewed tree and all nine jobs of the exact
+merged-main run. Independently acquire all four v0.1.8 assets, verify their
+digests and annotated tag, and check that no v0.1.9 tag or release exists.
+Follow the [v0.1.9 qualification record](release-0.1.9-qualification.md) for
+pinned inputs, the version audit, exact compatibility contracts, and replay.
+Keep the independently installed release wheel separate from the frozen
+feature-complete source tree, even though both identify as 0.1.8.
+
+Use a clean immutable Git export for the wheel and sdist; validate and rebuild
+the sdist independently. Run strict archive, installed-content and normal and
+optimized nine-environment qualification. Repeat retained and disposable
+consumer checks, historical compatibility, mandatory compiler and real
+Chromium campaigns. Investigate and retain failed attempts. Record external
+evidence with `scripts/record_candidate_provenance.py --qualification`; make only
+the canonical wheel, sdist, provenance and `SHA256SUMS` candidate public assets.
+
+Open one non-draft PR against refreshed main and request independent technical
+review. Require all nine exact-head jobs and verify retained artifact digests.
+Report `MAIN_CI_PENDING`, `HOSTED_CI_PENDING`, `LOCAL_QUALIFICATION_BLOCKED`, or
+`CHANGES_REQUIRED` for outstanding gates. `READY_FOR_INDEPENDENT_REVIEW` requires
+every mandatory gate; it is not publication authorization. No approval on your
+own behalf, auto-merge, merge, tag, release, registry upload or site change.
+Keep `publication_authorized: false`. Rebuild and requalify final assets from
+approved merged main in a separate task.
+
+## Historical GNATDOC-REL-018: v0.1.8 preparation (subsequently published)
 
 Start with merged PRs #37 and #38 at `502bcae9c0194642394347ba7347c28c0af4b90a`.
 Require all nine jobs in [exact-main run 45068563086](https://github.com/zackboll/ada-gnatdoc-enhancer/actions/runs/45068563086).
