@@ -137,7 +137,8 @@ shadowing are not treated as name equivalence. Overloads match independently of
 the order in either file. Duplicate, unresolved or otherwise ambiguous candidates
 do not win by position.
 
-An ordinary expression function in that package body can supply the
+Starting in v0.1.9, an ordinary expression function directly owned by that
+package body can supply the
 implementation, including parameterless functions, overloaded functions and
 multiline declarations. The link opens the defining declaration, not the first
 line of the return expression. The walker requires a nonempty, balanced
@@ -245,4 +246,5 @@ journey. Retained fixtures do not represent a new GNATdoc/compiler execution.
 Absence of `[source_view]` and the schema-1 source/native contract remain
 unchanged. Source navigation is static and relative in both modes.
 See the [BODY-002 qualification record](expression-completion-qualification.md)
-for retained compiler evidence, consumer coverage, and release parity.
+for retained compiler evidence and input-specific consumer coverage, and the
+[v0.1.9 qualification record](release-0.1.9-qualification.md) for release parity.

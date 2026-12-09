@@ -1,6 +1,16 @@
 # Consumer compatibility and adoption boundary
 
-## v0.1.7 → v0.1.8 (GNATDOC-REL-018; preparation only)
+## Official v0.1.8 → v0.1.9 candidate
+
+With browsing disabled or schema 1, only the exact serialized `enhancer_version`
+may change. With schema 2, the only additional differences are independently
+qualified expression links, reciprocal operation rows, the corresponding
+omission-to-destination transitions, and affected output hashes and counts.
+No ordinary link, unrelated omission reason, source page or other output may
+be lost or altered. Against frozen feature-complete main, **all three modes**
+are version-only. See [the two authorities and replay](release-0.1.9-qualification.md).
+
+## Historical v0.1.7 → v0.1.8 (GNATDOC-REL-018)
 
 The independently downloaded official v0.1.7 wheel is the authority for
 released behavior. With browsing off, every publication file must match except

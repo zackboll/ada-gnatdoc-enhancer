@@ -14,10 +14,11 @@ from ada_gnatdoc_enhancer.pipeline import enhance, verify
 from ada_gnatdoc_enhancer.qualification import hashes
 from ada_gnatdoc_enhancer.source_view import source_navigation
 from ada_gnatdoc_enhancer.util import digest, sorted_json
-from compare_expression_destinations import compare
+from compare_release_018_019 import compare, NEW
 from compare_release_016_017 import require
 from pin_source_view import pin
 from qualify_body_navigation import MANIFEST, baseline
+from release_019_authorities import check_frozen
 
 
 FIXTURE = Path(__file__).resolve().parents[1]/'tests/fixtures/expression-completions'
@@ -82,7 +83,7 @@ def pristine(workspace):
     return api.parent
 
 
-def mutations(old, candidate, destinations, workspace):
+def mutations(old, frozen, candidate, destinations, workspace):
     """Replay resealed forgeries without ever changing the compiler line map."""
     target = workspace/'mutated'
     manifest = candidate/MANIFEST
@@ -98,7 +99,8 @@ def mutations(old, candidate, destinations, workspace):
                 'View body</a>').encode()
 
     for case in ('remove_ordinary', 'change_omission', 'fabricate_expression', 'wrong_existing_line',
-                 'swap_overloads', 'source_text', 'add_source_page', 'remove_source_page', 'manifest_only'):
+                 'swap_overloads', 'source_text', 'add_source_page', 'remove_source_page', 'manifest_only',
+                 'wrong_candidate_version', 'noncanonical_manifest'):
         shutil.copytree(candidate, target)
         altered = json.loads(manifest.read_bytes())
         calls = {e['line']: e for e in altered['source_view']['files'][0]['declarations']}
@@ -130,7 +132,7 @@ def mutations(old, candidate, destinations, workspace):
             shutil.copyfile(target/body['page'], target/'api/source/unauthorized.adb.html')
         elif case == 'remove_source_page':
             (target/body['page']).unlink()
-        else:
+        elif case == 'manifest_only':
             altered['counts']['body_operation_links'] += 1
         if case in ('remove_ordinary', 'fabricate_expression', 'wrong_existing_line', 'swap_overloads'):
             # Make the forged representations agree, then reseal all hashes.
@@ -144,20 +146,31 @@ def mutations(old, candidate, destinations, workspace):
                 page.write_bytes(value)
         (target/NATIVE).write_bytes(new_native)
         altered['output_sha256'] = {k: v for k, v in hashes(target).items() if k != MANIFEST}
-        (target/MANIFEST).write_text(sorted_json(altered))
-        try:
-            compare(old, target, schema=2, destinations=destinations)
-        except ValueError as error:
-            message = 'publication file inventory changed' if case in ('add_source_page', 'remove_source_page') else 'unclassified v0.1.8 publication delta'
-            require(str(error).startswith(message), f'{case}: rejected for wrong reason: {error}')
-            rejected[case] = str(error)
-        else:
-            raise ValueError('oracle accepted a resealed mutation: '+case)
+        raw = sorted_json(altered).encode()
+        if case == 'wrong_candidate_version':
+            raw = raw.replace(NEW, NEW.replace(b'0.1.9', b'0.1.8'))
+        elif case == 'noncanonical_manifest':
+            raw = raw.replace(NEW, NEW.replace(b': ', b':'))
+        (target/MANIFEST).write_bytes(raw)
+        message = {'add_source_page': 'publication file inventory changed',
+                   'remove_source_page': 'publication file inventory changed',
+                   'wrong_candidate_version': 'unexpected baseline/candidate version'}.get(
+                       case, 'unclassified v0.1.9 publication delta')
+        rejected[case] = {}
+        for authority, engine, oracle in (('official', old, destinations), ('frozen', frozen, None)):
+            try:
+                compare(engine, target, authority=authority, schema=2, destinations=oracle)
+            except ValueError as error:
+                require(str(error).startswith(message), f'{case}: rejected for wrong reason: {error}')
+                rejected[case][authority] = str(error)
+            else:
+                raise ValueError('oracle accepted a resealed mutation: '+case)
         shutil.rmtree(target)
     return rejected
 
 
-def qualify(workspace, official):
+def qualify(workspace, official, frozen_main):
+    check_frozen(frozen_main)
     workspace.mkdir(parents=True, exist_ok=False)
     results = {}
     for variant in ('omissions', 'additions'):
@@ -196,12 +209,16 @@ type_links = true
                     mode='public-specifications'+('-and-bodies' if schema == 2 else ''))
             settings = replace(config, source_view=options)
             old, new = work/f'official-{schema}', work/f'candidate-{schema}'
-            for site in (old, new):
+            frozen = work/f'frozen-{schema}'
+            for site in (old, new, frozen):
                 shutil.copytree(native, site)
             baseline(None, work, filename, old, options, official=official)
+            baseline(frozen_main, work, filename, frozen, options)
             enhance(settings, new); verify(settings, new)
-            modes[str(schema)] = compare(old, new, schema=schema,
-                                         destinations=destinations if schema == 2 else None)
+            modes[str(schema)] = dict(
+                official=compare(old, new, authority='official', schema=schema,
+                                 destinations=destinations if schema == 2 else None),
+                frozen=compare(frozen, new, authority='frozen', schema=schema))
         identity = json.loads((new/MANIFEST).read_bytes())['source_view']
         calls = {e['line']: e.get('body_line', e.get('body_omission'))
                  for e in identity['files'][0]['declarations'] if e['kind'] == 'function'}
@@ -215,14 +232,16 @@ type_links = true
         require(first == hashes(new) == hashes(repeat), 'synthetic idempotence/rebuild mismatch')
         results[variant] = dict(gnat=gnat, modes=modes, callables=calls, idempotent=True, rebuild_identical=True)
         if destinations:
-            results[variant]['rejected_mutations'] = mutations(old, new, destinations, work)
-        print(variant, 'schema 0/1/2 changed files:', [len(m['changed_files']) for m in modes.values()], flush=True)
+            results[variant]['rejected_mutations'] = mutations(old, frozen, new, destinations, work)
+        print(variant, 'schema 0/1/2 changed files by authority:',
+              {a: [len(m[a]['changed_files']) for m in modes.values()] for a in ('official', 'frozen')}, flush=True)
     (workspace/'expression-compatibility.json').write_text(sorted_json(results))
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--official-python', type=Path, required=True)
+    parser.add_argument('--frozen-main', type=Path, required=True)
     parser.add_argument('--workspace', type=Path, required=True)
     args = parser.parse_args()
-    qualify(args.workspace.resolve(), args.official_python.absolute())
+    qualify(args.workspace.resolve(), args.official_python.absolute(), args.frozen_main.resolve())

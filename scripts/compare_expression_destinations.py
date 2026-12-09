@@ -16,12 +16,23 @@ def compare(baseline, candidate, *, schema, destinations=None):
     compared, including the package correspondence and all source code markup.
     """
     old, new = files(baseline), files(candidate)
-    wanted = dict(old)
     require(old.keys() == new.keys(), 'publication file inventory changed')
     a, b = (manifest(p[MANIFEST], '0.1.8') for p in (old, new))
     for data in (a, b):
         require(data.get('source_view', {}).get('schema_version', 0) == schema,
                 'unexpected source-view schema')
+    wanted = project(old, a, schema=schema, destinations=destinations)
+    differences = sorted(n for n in old if new[n] != wanted[n])
+    require(not differences, 'unclassified v0.1.8 publication delta: '+repr(differences))
+    return dict(baseline='official-v0.1.8', files=len(old),
+                changed_files=sorted(n for n in old if old[n] != new[n]),
+                baseline_sha256={n: sha(v) for n, v in old.items()},
+                candidate_sha256={n: sha(v) for n, v in new.items()})
+
+
+def project(old, a, *, schema, destinations):
+    """Build expected bytes from released data and independent lines only."""
+    wanted = dict(old)
     destinations = dict(destinations or {})
     changed = set()
     if destinations:
@@ -78,9 +89,4 @@ def compare(baseline, candidate, *, schema, destinations=None):
         a['counts']['body_operation_links'] += count
         a['counts']['body_operation_omissions'] -= count
         wanted[MANIFEST] = (json.dumps(a, sort_keys=True, ensure_ascii=False, indent=2)+'\n').encode()
-    differences = sorted(n for n in old if new[n] != wanted[n])
-    require(not differences, 'unclassified v0.1.8 publication delta: '+repr(differences))
-    return dict(baseline='official-v0.1.8', files=len(old),
-                changed_files=sorted(n for n in old if old[n] != new[n]),
-                baseline_sha256={n: sha(v) for n, v in old.items()},
-                candidate_sha256={n: sha(v) for n, v in new.items()})
+    return wanted

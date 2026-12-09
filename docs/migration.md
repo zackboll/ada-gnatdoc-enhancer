@@ -19,7 +19,17 @@ No consumer migrations, source-policy changes, deployment or publication are
 performed by release preparation. Shared-package release is not consumer approval.
 See [release compatibility](release-compatibility.md).
 
-## Upgrade from 0.1.7 to the 0.1.8 candidate
+## Upgrade from official 0.1.8 to the 0.1.9 candidate
+
+Regenerate from pristine GNATdoc 26.0.0 output; never carry over the old
+version-bound presentation manifest. Verify distribution, module, CLI, and
+manifest identity `0.1.9`. With browsing disabled or schema 1, only the version
+field may change. Existing schema-2 sites may gain independently verified
+expression-function destinations and reciprocal links, without changing source
+visibility or the schema-2 pin format. Do not enable browsing during an upgrade
+unless publication of the complete selected files was explicitly reviewed.
+
+## Historical upgrade from 0.1.7 to 0.1.8
 
 Regenerate from pristine GNATdoc 26.0.0 output and verify that the distribution,
 module, CLI, and regenerated presentation manifest identities all equal `0.1.8`.

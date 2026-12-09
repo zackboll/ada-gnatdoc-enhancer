@@ -1,0 +1,71 @@
+"""Explicit identities and isolated imports for the GNATDOC-REL-021 engines."""
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+from compare_release_016_017 import require
+
+
+FROZEN = '01ba8f4f529535f68169980325af707303ffa5e0'
+TREE = '5cb9ba9e563194343907f4084d86f99d185ac9ae'
+OFFICIAL_WHEEL = 'baa45c742383d4057444ba7562bce2a8af1c6ab36ac4523d13305daa8ea1393b'
+OFFICIAL_CHECK = f'''
+import importlib.metadata as md, json
+from pathlib import Path
+from ada_gnatdoc_enhancer import __file__ as module, __version__
+d = md.distribution('ada-gnatdoc-enhancer')
+origin = json.loads(d.read_text('direct_url.json'))
+if (__version__ != '0.1.8' or d.version != __version__ or 'dir_info' in origin or
+    Path(module).resolve() != Path(d.locate_file('ada_gnatdoc_enhancer/__init__.py')).resolve() or
+    origin.get('archive_info', {{}}).get('hashes', {{}}).get('sha256') != {OFFICIAL_WHEEL!r}):
+    raise ValueError('expected the independently acquired official v0.1.8 wheel')
+'''
+
+
+def git(root, *args):
+    return subprocess.check_output(['git', '-C', str(root), *args])
+
+
+def check_frozen(path):
+    require(git(path, 'rev-parse', 'HEAD', 'HEAD^{tree}').decode().splitlines() == [FROZEN, TREE],
+            'wrong frozen feature-complete main commit/tree')
+    require(not git(path, 'status', '--porcelain', '--untracked-files=all'), 'dirty frozen feature-complete main')
+
+
+def check_runtime(frozen, candidate):
+    """Check the complete tracked runtime tree and exact project version line."""
+    package = 'src/ada_gnatdoc_enhancer'
+    paths = lambda root: git(root, 'ls-files', '-z', '--', package, 'pyproject.toml').split(b'\0')[:-1]
+    names = paths(frozen)
+    require(names == paths(candidate), 'runtime package inventory changed')
+    for raw in names:
+        name = raw.decode()
+        before = (frozen/name).read_bytes()
+        markers = {'pyproject.toml': b'\nversion = "0.1.8"\n',
+                   package+'/__init__.py': b'\n__version__ = "0.1.8"\n'}
+        if name in markers:
+            marker = markers[name]
+            require(before.count(marker) == 1, 'missing exact frozen version line: '+name)
+            before = before.replace(marker, marker.replace(b'0.1.8', b'0.1.9'), 1)
+        require(before == (candidate/name).read_bytes(), 'unclassified runtime package delta: '+name)
+
+
+def frozen_check(path):
+    root = str((path/'src').resolve())
+    return f'''
+from pathlib import Path
+from ada_gnatdoc_enhancer import __version__, __file__
+if __version__ != '0.1.8' or Path(__file__).resolve() != Path({root!r})/'ada_gnatdoc_enhancer/__init__.py':
+    raise ValueError('wrong frozen feature-complete engine')
+'''
+
+
+def render(code, cwd, *, official=None, frozen=None):
+    require((official is None) != (frozen is None), 'select exactly one release authority')
+    env = {**os.environ, 'PYTHONNOUSERSITE': '1', 'PYTHONDONTWRITEBYTECODE': '1'}
+    env.pop('PYTHONPATH', None)
+    if frozen is not None:
+        env['PYTHONPATH'] = str(frozen/'src')
+    check = OFFICIAL_CHECK if official is not None else frozen_check(frozen)
+    subprocess.run([str(official or sys.executable), '-s', '-c', check+code], cwd=cwd, env=env, check=True)

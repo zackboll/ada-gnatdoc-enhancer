@@ -2,7 +2,7 @@
 """Complete retained GNATdoc 26 MEL/Core source publications and Chromium gates.
 
 No consumer changes or fresh compiler/GNATdoc acquisition. --baseline-python
-must use the independently hash-checked official v0.1.7 wheel.
+must use the independently hash-checked official v0.1.8 wheel.
 """
 from __future__ import annotations
 
@@ -73,11 +73,11 @@ def compare_source_outputs(old, candidate, highlighted):
 
 
 def prepare(repository, workspace, baseline_python):
-    from compare_release_017_018 import compare
-    from qualify_release_017_018 import OFFICIAL_CHECK
+    from compare_release_018_019 import compare
+    from release_019_authorities import OFFICIAL_CHECK
 
     inventory = {}
-    require(__version__ == '0.1.8', 'wrong candidate source-view version')
+    require(__version__ == '0.1.9', 'wrong candidate source-view version')
     for name, filename in (('mel', 'docs/gnatdoc-enhance.toml'), ('core', 'default.toml')):
         print('Qualifying '+name, flush=True)
         fixture = repository/'tests/real-fixtures'/('search-' + name)
@@ -126,8 +126,7 @@ def prepare(repository, workspace, baseline_python):
                                cwd=workspace, env=env, check=True)
                 enhance(replace(config, highlight=highlight), candidate)
                 verify(replace(config, highlight=highlight), candidate)
-                compatibility[label] = compare(old, candidate, authority='official', schema=1,
-                                                highlighted=highlight)
+                compatibility[label] = compare(old, candidate, authority='official', schema=1)
         site = workspace/name; shutil.copytree(fixture/'pristine', site)
         stats = enhance(config, site); verify(config, site)
         original = hashes(site); enhance(config, site)
@@ -456,7 +455,7 @@ if __name__ == '__main__':
     parser.add_argument('--repository', type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument('--workspace', type=Path, required=True)
     parser.add_argument('--baseline-python', type=Path,
-                        help='interpreter with the independently verified official v0.1.7 wheel')
+                        help='interpreter with the independently verified official v0.1.8 wheel')
     parser.add_argument('--browser', action='store_true')
     parser.add_argument('--browser-only', action='store_true')
     args = parser.parse_args()

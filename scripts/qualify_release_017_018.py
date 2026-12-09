@@ -56,6 +56,20 @@ def run(repository, workspace, variant, frozen_source=None):
     # Reuse the retained profile definitions but not their historical comparator.
     profiles.compare = lambda old, new: compare(old, new, authority='official', schema=0)
     reports = profiles.run(repository, workspace, variant)
+    run_extra_profiles(repository, workspace, variant, reports)
+    if variant == 'candidate':
+        for name, result in reports.items():
+            outputs = [n for n in ('site', 'enabled', 'none', 'symbol')
+                       if (workspace/variant/name/n).is_dir()]
+            result['comparison'] = {n: {
+                authority: compare(workspace/other/name/n,
+                                   workspace/variant/name/n, authority=authority, schema=0)
+                for other, authority in (('baseline', 'official'), ('frozen', 'frozen'))} for n in outputs}
+    (workspace/(variant+'.json')).write_text(sorted_json(reports))
+    return reports
+
+
+def run_extra_profiles(repository, workspace, variant, reports):
     for name, fixture, config_name, native, options in (
             ('mel-search', 'real-fixtures/search-mel', 'docs/gnatdoc-enhance.toml', 'pristine', {}),
             ('core-resize', 'real-fixtures/search-core', 'default.toml', 'pristine',
@@ -72,16 +86,6 @@ def run(repository, workspace, variant, frozen_source=None):
         first = hashes(site); enhance(config, site)
         require(first == hashes(site), 'publication is not idempotent: '+name)
         reports[name] = dict(counts=counts, output_sha256=first)
-    if variant == 'candidate':
-        for name, result in reports.items():
-            outputs = [n for n in ('site', 'enabled', 'none', 'symbol')
-                       if (workspace/variant/name/n).is_dir()]
-            result['comparison'] = {n: {
-                authority: compare(workspace/other/name/n,
-                                   workspace/variant/name/n, authority=authority, schema=0)
-                for other, authority in (('baseline', 'official'), ('frozen', 'frozen'))} for n in outputs}
-    (workspace/(variant+'.json')).write_text(sorted_json(reports))
-    return reports
 
 
 if __name__ == '__main__':

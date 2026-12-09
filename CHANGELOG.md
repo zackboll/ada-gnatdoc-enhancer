@@ -1,6 +1,37 @@
 # Changelog
 
-## 0.1.8 — release preparation (GNATDOC-REL-018; not published)
+## 0.1.9 — release preparation (GNATDOC-REL-021; not published)
+
+* Link native-backed public declarations to verified, directly owned expression
+  function completions in the corresponding package body. This includes supported
+  multiline and overloaded functions when the full callable profile and ownership
+  can be matched. Matching is conservative and lexical, not Ada name resolution.
+* Ordinary-body destinations take priority. A line reserved by an ordinary
+  match stays reserved even when ordinary matches on it are ambiguous. Multiple
+  expression candidates on an unreserved line are all omitted. Neither source
+  order nor unsupported syntax selects a winner.
+* Keep released omission metadata stable, including `implementation-expression`
+  and `specification-expression` for unpromoted bounded expressions. Reject
+  uncertain source boundaries rather than guessing a destination.
+* The existing explicit schema-2 opt-in is required. Source visibility,
+  configuration, and source-view schema are unchanged; browsing remains disabled
+  by default. GNAT supplies independent qualification evidence, not an installed
+  runtime dependency.
+
+Measured on disposable MEL Bridge revision
+`e108396b95d3d8515618fd34087cb31632f47a70`; these results are specific to that
+input, not a coverage guarantee for other Ada projects:
+
+| Metric | v0.1.8 | v0.1.9 feature candidate |
+| --- | ---: | ---: |
+| Public callables | 1,108 | 1,108 |
+| Verified direct destinations | 403 | 994 |
+| Verified overload destinations | 83 | 246 |
+| Intentional omissions | 705 | 114 |
+
+See [release qualification](docs/release-0.1.9-qualification.md).
+
+## 0.1.8 — published 2026-11-22 (GNATDOC-REL-018 preparation history)
 
 * Highlight Ada keywords, comments, strings, character literals, numbers,
   attributes, and operators in static source pages using the existing light and

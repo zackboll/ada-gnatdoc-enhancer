@@ -25,42 +25,31 @@ from ada_gnatdoc_enhancer.util import digest, require, sorted_json
 from pin_source_view import pin
 from qualify_source_view import Quiet, SourceText, check_source_page
 from compare_release_017_018 import compare as compare_release
-from compare_expression_destinations import compare as compare_official
-from qualify_release_017_018 import check_frozen
+from compare_release_018_019 import compare as compare_candidate
+from qualify_release_017_018 import check_frozen as check_historical_frozen
+from release_019_authorities import check_frozen, check_runtime, render
 
 
 MANIFEST = 'api/presentation.json'
 ANCHOR = r'<a class="view-source" target="_top" href="source/[A-Za-z0-9_.\-/]+\.{}\.html#L[1-9][0-9]*">{}</a>'
 BASELINE = {'mel': 'docs/gnatdoc-enhance.toml', 'core': 'default.toml'}
-OFFICIAL_WHEEL = 'baa45c742383d4057444ba7562bce2a8af1c6ab36ac4523d13305daa8ea1393b'
 
 
-def baseline(start, root, filename, site, options, *, official=None):
+def baseline(start, root, filename, site, options, *, official=None, historical=False):
     code = ('from pathlib import Path; from dataclasses import replace; '
             'from ada_gnatdoc_enhancer.config import load; '
             'from ada_gnatdoc_enhancer.pipeline import enhance, verify; '
             f'c=replace(load(Path({str(root)!r}), {filename!r}), source_view={options!r}, '
             'search=True, resizable_sidebar=True); '
             f'p=Path({str(site)!r}); enhance(c,p); verify(c,p)')
-    env = dict(os.environ)
-    if official:
-        env.pop('PYTHONPATH', None)
-        check = f'''import importlib.metadata as md, json
-from pathlib import Path
-from ada_gnatdoc_enhancer import __file__ as module, __version__
-d = md.distribution('ada-gnatdoc-enhancer')
-origin = json.loads(d.read_text('direct_url.json'))
-if (__version__ != '0.1.8' or d.version != __version__ or
-    Path(module).resolve() != Path(d.locate_file('ada_gnatdoc_enhancer/__init__.py')).resolve() or
-    origin.get('archive_info', {{}}).get('hashes', {{}}).get('sha256') != {OFFICIAL_WHEEL!r}):
-    raise ValueError('expected the independently acquired official v0.1.8 wheel')
-'''
-    else:
-        env['PYTHONPATH'] = str(start/'src')
+    if historical:
         check = ('from pathlib import Path\nfrom ada_gnatdoc_enhancer import __version__, __file__\n'
-                 f'if __version__ != "0.1.7" or not Path(__file__).resolve().is_relative_to({str(start/"src")!r}):\n'
-                 '    raise ValueError("wrong frozen engine")\n')
-    subprocess.run([str(official or sys.executable), '-c', check+code], cwd=site.parent, check=True, env=env)
+                 f'if __version__ != "0.1.7" or Path(__file__).resolve() != Path({str(start/"src/ada_gnatdoc_enhancer/__init__.py")!r}):\n'
+                 '    raise ValueError("wrong historical frozen engine")\n')
+        subprocess.run([sys.executable, '-s', '-c', check+code], cwd=site.parent, check=True,
+                       env={**os.environ, 'PYTHONPATH': str(start/'src'), 'PYTHONDONTWRITEBYTECODE': '1'})
+    else:
+        render('\n'+code, site.parent, official=official, frozen=start if official is None else None)
 
 
 def compare(schema1, schema2):
@@ -109,9 +98,11 @@ def commands_overlay(fixtures, root, site, provenance):
             (dest/path).write_bytes(data)
 
 
-def prepare(repository, start, workspace, official):
+def prepare(repository, start, historical, workspace, official):
     check_frozen(start)
-    require(__version__ == '0.1.8', 'wrong body-navigation candidate version')
+    check_historical_frozen(historical)
+    check_runtime(start, repository)
+    require(__version__ == '0.1.9', 'wrong body-navigation candidate version')
     fixtures = repository/'tests/real-fixtures'; body_fixtures = fixtures/'body-navigation'
     provenance = json.loads((body_fixtures/'provenance.json').read_bytes()); results = {}
     completions = json.loads((body_fixtures/'expression-destinations.json').read_bytes())
@@ -134,14 +125,20 @@ def prepare(repository, start, workspace, official):
         disabled = workspace/(name+'-disabled'); shutil.copytree(pristine, disabled)
         old = workspace/(name+'-start-disabled'); shutil.copytree(pristine, old)
         enhance(config, disabled); verify(config, disabled); baseline(start, root, filename, old, {})
-        parity = {}; official_parity = {}; options = {}
+        parity = {}; official_parity = {}; frozen_parity = {}; options = {}
 
         def compare_modes(frozen, candidate, mode, schema, destinations=None):
             released = workspace/f'{name}-official-{mode}'
             shutil.copytree(pristine, released)
-            baseline(start, root, filename, released, options[schema] if schema else {}, official=official)
-            parity[mode] = compare_release(frozen, released, authority='frozen', schema=schema)
-            official_parity[mode] = compare_official(released, candidate, schema=schema, destinations=destinations)
+            selected = options[schema] if schema else {}
+            legacy = workspace/f'{name}-historical-{mode}'
+            shutil.copytree(pristine, legacy)
+            baseline(historical, root, filename, legacy, selected, historical=True)
+            baseline(None, root, filename, released, selected, official=official)
+            parity[mode] = compare_release(legacy, released, authority='frozen', schema=schema)
+            official_parity[mode] = compare_candidate(released, candidate, authority='official',
+                                                       schema=schema, destinations=destinations)
+            frozen_parity[mode] = compare_candidate(frozen, candidate, authority='frozen', schema=schema)
 
         compare_modes(old, disabled, 'disabled', 0)
         for schema in (1, 2):
@@ -174,6 +171,10 @@ def prepare(repository, start, workspace, official):
         require(hashes(site) == hashes(repeat) == initial, 'schema-2 determinism/idempotence failure')
         require(before.items() <= hashes(root).items(), 'original source changed')
         data = json.loads((site/MANIFEST).read_bytes()); identity = data['source_view']
+        totals = {'mel': (350, 578, 928), 'commands': (359, 580, 939), 'core': (200, 40, 240)}
+        released_links = json.loads((workspace/f'{name}-official-schema2'/MANIFEST).read_bytes())['counts']['body_operation_links']
+        require((released_links, len(destinations), counts['body_operation_links']) == totals[name],
+                'retained expression/ordinary destination totals changed: '+name)
         require({n: digest(v.encode()) for n, v in data['original_api_html'].items()} ==
                 {n: h for n, h in hashes(pristine).items() if n.endswith('.html')},
                 'native HTML not preserved byte-for-byte')
@@ -187,7 +188,9 @@ def prepare(repository, start, workspace, official):
         restored = preserve_native(identities(pristine), site, config=settings, pristine=pristine)
         omissions = Counter(e.get('body_omission') for f in identity['files'] for e in f['declarations']
                             if 'body_omission' in e)
-        results[name] = dict(counts=counts, frozen_main_to_release_parity=parity, official_018_parity=official_parity,
+        results[name] = dict(counts=counts, historical_frozen_017_to_official_018=parity,
+                             official_018_parity=official_parity, frozen_feature_main_parity=frozen_parity,
+                             ordinary_destinations=released_links,
                              expression_destinations=len(destinations),
                              comparison=compare(schema1, site), source_view=identity, journeys=journeys,
                              omissions=dict(omissions), native_preservation=restored,
@@ -343,6 +346,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repository', type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument('--starting-main', type=Path)
+    parser.add_argument('--historical-main', type=Path)
     parser.add_argument('--official-python', type=Path)
     parser.add_argument('--workspace', type=Path, required=True)
     parser.add_argument('--browser', action='store_true')
@@ -351,10 +355,10 @@ if __name__ == '__main__':
     if args.browser_only:
         results = json.loads((args.workspace/'body-publication.json').read_bytes())
     else:
-        require(args.starting_main is not None and args.official_python is not None,
-                'frozen main and official v0.1.8 wheel interpreter required for compatibility check')
+        require(all((args.starting_main, args.historical_main, args.official_python)),
+                'both frozen main trees and official v0.1.8 wheel interpreter are required')
         args.workspace.mkdir(parents=True, exist_ok=False)
-        results = prepare(args.repository, args.starting_main.resolve(), args.workspace.resolve(),
+        results = prepare(args.repository, args.starting_main.resolve(), args.historical_main.resolve(), args.workspace.resolve(),
                           args.official_python.absolute())
     if args.browser or args.browser_only:
         browser(args.workspace, results)
