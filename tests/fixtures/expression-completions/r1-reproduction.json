@@ -1,0 +1,255 @@
+{
+  "authority": {
+    "commit": "1245720eb962f8a68a74dae13ab15ce370ef74f5",
+    "wheel_sha256": "baa45c742383d4057444ba7562bce2a8af1c6ab36ac4523d13305daa8ea1393b"
+  },
+  "reviewed": {
+    "commit": "de8444f3ce607272f1759af36857420f8c832be0",
+    "tree": "6b78ed3f8295a92a42de2d27e09237cf07352b48"
+  },
+  "cases": {
+    "classwide_nonprimitive": {
+      "body": "package body P is\nfunction F return Integer is (1) with Post'Class => True;\nend P;\n",
+      "legality": "invalid",
+      "spec": "package P is\nfunction F return Integer;\nend P;\n",
+      "official": {
+        "f": [
+          null,
+          "implementation-expression"
+        ]
+      },
+      "reviewed": {
+        "f": [
+          null,
+          "implementation-aspects"
+        ]
+      },
+      "corrected": {
+        "f": [
+          null,
+          "implementation-expression"
+        ]
+      }
+    },
+    "declare_expression": {
+      "body": "package body P is\nfunction F return Integer is (declare X : constant Integer := 1; begin X);\nend P;\n",
+      "legality": "valid",
+      "spec": "package P is\nfunction F return Integer;\nend P;\n",
+      "official": {
+        "f": [
+          null,
+          "implementation-expression"
+        ]
+      },
+      "reviewed": {
+        "f": [
+          null,
+          "implementation-expression-boundary"
+        ]
+      },
+      "corrected": {
+        "f": [
+          null,
+          "implementation-expression"
+        ]
+      }
+    },
+    "duplicate_aspect": {
+      "body": "package body P is\nfunction F return Integer is (1) with Post => True, Post => False;\nend P;\n",
+      "legality": "invalid",
+      "spec": "package P is\nfunction F return Integer;\nend P;\n",
+      "official": {
+        "f": [
+          null,
+          "implementation-expression"
+        ]
+      },
+      "reviewed": {
+        "f": [
+          null,
+          "implementation-aspects"
+        ]
+      },
+      "corrected": {
+        "f": [
+          null,
+          "implementation-expression"
+        ]
+      }
+    },
+    "expression_collision": {
+      "body": "package body P is\nfunction F return Integer is (1); function G return Integer is (2);\nend P;\n",
+      "legality": "valid",
+      "spec": "package P is\nfunction F return Integer;\nfunction G return Integer;\nend P;\n",
+      "official": {
+        "f": [
+          null,
+          "implementation-expression"
+        ],
+        "g": [
+          null,
+          "implementation-expression"
+        ]
+      },
+      "reviewed": {
+        "f": [
+          null,
+          "ambiguous-reverse-destination"
+        ],
+        "g": [
+          null,
+          "ambiguous-reverse-destination"
+        ]
+      },
+      "corrected": {
+        "f": [
+          null,
+          "implementation-expression"
+        ],
+        "g": [
+          null,
+          "implementation-expression"
+        ]
+      }
+    },
+    "mixed": {
+      "body": "package body P is\nfunction F return Integer is begin return 1; end F; function G return Integer is (2);\nend P;\n",
+      "legality": "valid",
+      "spec": "package P is\nfunction F return Integer;\nfunction G return Integer;\nend P;\n",
+      "official": {
+        "f": [
+          2,
+          null
+        ],
+        "g": [
+          null,
+          "implementation-expression"
+        ]
+      },
+      "reviewed": {
+        "f": [
+          null,
+          "ambiguous-reverse-destination"
+        ],
+        "g": [
+          null,
+          "ambiguous-reverse-destination"
+        ]
+      },
+      "corrected": {
+        "f": [
+          2,
+          null
+        ],
+        "g": [
+          null,
+          "implementation-expression"
+        ]
+      }
+    },
+    "mixed_reversed": {
+      "body": "package body P is\nfunction G return Integer is (2); function F return Integer is begin return 1; end F;\nend P;\n",
+      "legality": "valid",
+      "spec": "package P is\nfunction G return Integer;\nfunction F return Integer;\nend P;\n",
+      "official": {
+        "f": [
+          2,
+          null
+        ],
+        "g": [
+          null,
+          "implementation-expression"
+        ]
+      },
+      "reviewed": {
+        "f": [
+          null,
+          "ambiguous-reverse-destination"
+        ],
+        "g": [
+          null,
+          "ambiguous-reverse-destination"
+        ]
+      },
+      "corrected": {
+        "f": [
+          2,
+          null
+        ],
+        "g": [
+          null,
+          "implementation-expression"
+        ]
+      }
+    },
+    "specification_declare_expression": {
+      "body": "package body P is\n\nend P;\n",
+      "legality": "valid",
+      "spec": "package P is\nfunction F return Integer is (declare X : constant Integer := 1; begin X);\nend P;\n",
+      "official": {
+        "f": [
+          null,
+          "specification-expression"
+        ]
+      },
+      "reviewed": {
+        "f": [
+          null,
+          "specification-expression-boundary"
+        ]
+      },
+      "corrected": {
+        "f": [
+          null,
+          "specification-expression"
+        ]
+      }
+    },
+    "specification_inline_expression": {
+      "body": "package body P is\n\nend P;\n",
+      "legality": "valid",
+      "spec": "package P is\nfunction F return Integer is (1) with Inline;\nend P;\n",
+      "official": {
+        "f": [
+          null,
+          "specification-expression"
+        ]
+      },
+      "reviewed": {
+        "f": [
+          null,
+          "specification-aspects"
+        ]
+      },
+      "corrected": {
+        "f": [
+          null,
+          "specification-expression"
+        ]
+      }
+    },
+    "trailing_inline": {
+      "body": "package body P is\nfunction F return Integer is (1) with Inline;\nend P;\n",
+      "legality": "invalid",
+      "spec": "package P is\nfunction F return Integer;\nend P;\n",
+      "official": {
+        "f": [
+          null,
+          "implementation-expression"
+        ]
+      },
+      "reviewed": {
+        "f": [
+          null,
+          "implementation-aspects"
+        ]
+      },
+      "corrected": {
+        "f": [
+          null,
+          "implementation-expression"
+        ]
+      }
+    }
+  }
+}

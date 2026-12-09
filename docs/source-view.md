@@ -155,8 +155,17 @@ calling-convention aspects are not supported. A balanced but
 unsupported candidate can still block an ambiguous match. If the enclosing
 body boundary is uncertain (for example, if the terminator is missing),
 qualification fails closed rather than searching for the next declaration.
-`implementation-expression` remains the schema-2 omission for a bounded
-expression candidate that does not pass full profile matching.
+Schema 2 establishes the released ordinary-body destinations before promoting
+any expression completion. A physical line reserved by ordinary matches stays
+reserved even if multiple ordinary matches make it ambiguous. Prospective
+expression destinations that share a line with one another or with a reserved
+ordinary line do not link. There are no column anchors or order-based winners.
+
+An unpromoted bounded expression retains its released `implementation-expression`
+omission (including profile mismatches, unsupported syntax or trailing aspects,
+and reverse-line collisions). A bounded specification-defined expression keeps
+`specification-expression`. Internal parser classifications are not new
+serialized reasons; unrelated omission reasons are unchanged.
 
 A function already defined by an expression in the public specification has
 only its specification destination. Private-section expression completions

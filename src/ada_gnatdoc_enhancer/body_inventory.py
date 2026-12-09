@@ -33,6 +33,13 @@ class Header:
     profile: tuple[str, ...]
     form: str
     public: bool
+    # A bounded expression that v0.1.8 inventoried as an expression. Its
+    # stricter internal form is not a new publication omission reason.
+    released_expression: bool = False
+
+    @property
+    def publication_form(self):
+        return 'expression' if self.released_expression else self.form
 
 
 @dataclass
@@ -249,6 +256,7 @@ class Walker:
             profile = tuple(self.words[head:self.at])
             leading_aspects = self.take('with')
             unsupported_aspects = leading_aspects and not self.aspects()
+            released_expression = False
             if kind == 'entry' and self.take('when'):
                 self.scan({'is'}, forbidden={';', 'begin', 'end', 'declare'})
                 body = True
@@ -262,6 +270,7 @@ class Walker:
                 elif form == 'expression':
                     self.need(kind == 'function')
                     form = self.expression_completion()
+                    released_expression = not generic and not unsupported_aspects
                     # Only trailing aspects belong to RM 6.8 syntax.
                     unsupported_aspects |= leading_aspects
                 else:
@@ -274,7 +283,7 @@ class Walker:
                 if kind in ('function', 'procedure'):
                     unit.headers.append(Header(kind, name, self.lines[start], profile,
                                                'generic' if generic else 'aspects' if unsupported_aspects else form,
-                                               public))
+                                                public, released_expression))
                 self.bind(unit, name, kind)
             return
         self.need(not generic and start == head)

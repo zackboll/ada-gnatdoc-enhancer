@@ -196,6 +196,10 @@ jobs:
           sudo apt-get install -y gnat
           gnatmake --version
           PYTHONPATH=tests python -m unittest -v test_source_view_bodies.CompilerExpressionControls
+      - name: Official-wheel expression collision and omission publication parity
+        run: |
+          python scripts/qualify_expression_compatibility.py --workspace "$RUNNER_TEMP/expression-compatibility" --official-python "$RUNNER_TEMP/body-baseline-env/bin/python"
+          python -O scripts/qualify_expression_compatibility.py --workspace "$RUNNER_TEMP/expression-compatibility-optimized" --official-python "$RUNNER_TEMP/body-baseline-env/bin/python"
       - name: Source-view security and optimized mutation checks
         run: |
           python -m unittest discover -s tests -p 'test_source_view*.py' -v
@@ -219,6 +223,8 @@ jobs:
             ${{ runner.temp }}/source-view/*.png
             ${{ runner.temp }}/body-navigation/body-publication.json
             ${{ runner.temp }}/body-navigation/body-browser.json
+            ${{ runner.temp }}/expression-compatibility/expression-compatibility.json
+            ${{ runner.temp }}/expression-compatibility-optimized/expression-compatibility.json
           retention-days: 30
   examples-browser:
     runs-on: ubuntu-24.04

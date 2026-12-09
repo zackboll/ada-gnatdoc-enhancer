@@ -87,3 +87,41 @@ release to the candidate. It verifies exact schema-2 idempotence and independent
 rebuilds, and retains complete publication hashes, browser journeys and
 offline runtime evidence in JSON. The existing specification-only campaign
 continues to use the official v0.1.7 authority.
+
+## R1 compatibility correction
+
+The [independent review](https://github.com/zackboll/ada-gnatdoc-enhancer/pull/40#issuecomment-7534945831)
+identified two non-additive changes at `de8444f3ce607272f1759af36857420f8c832be0`:
+an expression on the same line as an ordinary completion could remove its
+ordinary destination, and internal parser forms could change serialized
+omissions without adding destinations. The replay and coordinates are recorded
+in [the synthetic fixture](../tests/fixtures/expression-completions/README.md).
+
+Ordinary reconciliation now retains the released ambiguity outcomes, and its
+reverse mapping reserves all ordinary candidate lines that passed correspondence,
+including lines omitted for reverse ambiguity. Only unique expression additions
+on other lines can replace an omission. The parser still distinguishes bounded
+but unsupported expressions and aspect lists internally. It records their
+released form separately: a deterministic omission remains
+`implementation-expression` or `specification-expression` where v0.1.8 used
+those values. Other omission reasons and unknown-boundary failures are unchanged.
+
+Run the compiler-backed full-publication controls in both modes:
+
+```sh
+python scripts/qualify_expression_compatibility.py --official-python /path/to/v018/bin/python --workspace /fresh/r1-normal
+python -O scripts/qualify_expression_compatibility.py --official-python /path/to/v018/bin/python --workspace /fresh/r1-optimized
+```
+
+In the omission-only variant all 10 disabled, 12 schema-1, and 13 schema-2
+files compare byte-for-byte with the release. The mixed variant preserves the
+two ordinary links and adds only the two `Read` overload destinations; its
+schema-2 projection changes exactly four files (native package page, both
+source pages' navigation rows, and presentation manifest). Both variants test
+exact idempotence and independent rebuilds. The unchanged oracle rejects nine
+resealed mutations, including removed ordinary links, altered omissions,
+invented destinations, existing-but-wrong lines, swapped overloads, changed
+source text, added/removed source pages, and manifest-only churn. Hosted
+source-view qualification runs both controls and retains their complete JSON
+reports. The measurements above for the authentic publications describe the
+original qualification; corrected exact-head gate status is tracked on PR #40.

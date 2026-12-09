@@ -1,13 +1,17 @@
 """Schema-2 authority, lexical correspondence and publication mutation controls."""
 from dataclasses import replace
+import importlib
+from itertools import product
 import json
 from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from types import SimpleNamespace
+from unittest.mock import patch
 
 from ada_gnatdoc_enhancer.body_destinations import reconcile
 from ada_gnatdoc_enhancer.body_inventory import parse_unit
@@ -24,7 +28,7 @@ from test_source_view import Text
 
 
 class Correspondence(unittest.TestCase):
-    def reconcile(self, specs, implementations, *, prefix='', body_prefix=''):
+    def reconcile(self, specs, implementations, *, prefix='', body_prefix='', reverse_native=False):
         spec = parse_unit(prefix + 'package P is\n' + specs + '\nend P;', body=False)
         body = parse_unit(body_prefix + 'package body P is\n' + implementations + '\nend P;', body=True)
         self.assertIsNotNone(spec)
@@ -32,7 +36,8 @@ class Correspondence(unittest.TestCase):
         native = [SimpleNamespace(declaration=SimpleNamespace(kind=h.kind, name=h.name, source_line=h.line),
                                   section=SimpleNamespace(anchor=str(i)))
                   for i, h in enumerate(spec.headers) if h.public]
-        return list(reconcile(spec, native, spec, body, {}).values())
+        result = reconcile(spec, native[::-1] if reverse_native else native, spec, body, {})
+        return [result[d.section.anchor] for d in native]
 
     def test_overloads_and_multiline_profiles_reverse_order(self):
         specs = '''function Read (Value : Integer) return Integer;
@@ -101,7 +106,7 @@ function Read return Boolean is (True);'''
 
     def test_expression_payload_and_aspect_omissions(self):
         head = 'function F return Integer'
-        for tail, reason in (
+        for tail, form in (
                 ('is (declare X : constant Integer := 1; begin X);', 'expression-boundary'),
                 ('is (G ((X; Y)));', 'expression-boundary'),
                 ('is ();', 'expression-boundary'),
@@ -112,7 +117,16 @@ function Read return Boolean is (True);'''
                 ('is (1) with Post => (declare X : constant Boolean := True; begin X);', 'aspects'),
                 ('with Post => True is (1);', 'aspects')):
             with self.subTest(tail=tail):
-                self.assertEqual(self.reconcile(head+';', head+' '+tail), [(None, 'implementation-'+reason)])
+                source = head+' '+tail
+                parsed = parse_unit('package body P is\n'+source+'\nend P;', body=True)
+                self.assertEqual(parsed.headers[0].form, form)
+                self.assertEqual(self.reconcile(head+';', source), [(None, 'implementation-expression')])
+                self.assertEqual(self.reconcile(source, ''), [(None, 'specification-expression')])
+        # Leading aspects unsupported by the released walker still have their
+        # own reasons. Do not normalize all aspect-related omissions.
+        leading = head + ' with Inline is (1);'
+        self.assertEqual(self.reconcile(head+';', leading), [(None, 'implementation-aspects')])
+        self.assertEqual(self.reconcile(leading, ''), [(None, 'specification-aspects')])
 
     def test_malformed_expression_termination_does_not_scan_to_next_declaration(self):
         for tail in ('is (1', 'is ((1);', 'is (1] );', 'is ("unterminated);',
@@ -122,10 +136,48 @@ function Read return Boolean is (True);'''
                 text = 'package body P is\nfunction F return Integer '+tail
                 self.assertIsNone(parse_unit(text+'\nfunction G return Integer is (2);\nend P;', body=True))
 
-    def test_reverse_line_collision_does_not_choose_a_winner(self):
-        spec = 'function F return Integer;\nfunction G return Integer;'
-        body = 'function F return Integer is (1); function G return Integer is (2);'
-        self.assertEqual(self.reconcile(spec, body), [(None, 'ambiguous-reverse-destination')]*2)
+    def test_reverse_line_collision_matrix(self):
+        ordinary = 'ambiguous-reverse-destination'
+        expression = 'implementation-expression'
+        for layout, forms, omissions in (
+                ('separate', 'OE', [None, None]),
+                ('same', 'OE', [None, expression]),
+                ('same', 'OO', [ordinary, ordinary]),
+                ('same', 'EE', [expression, expression]),
+                ('same', 'OEOE', [ordinary, expression, ordinary, expression])):
+            for reverse_specs, reverse_bodies, reverse_native in product((False, True), repeat=3):
+                with self.subTest(layout=layout, forms=forms, spec=reverse_specs,
+                                  body=reverse_bodies, native=reverse_native):
+                    names = list('FGHI'[:len(forms)])
+                    specs = names[::-1] if reverse_specs else names
+                    bodies = names[::-1] if reverse_bodies else names
+                    heads = {n: f'function {n} return Integer' for n in names}
+                    tails = {n: f'is begin return 1; end {n};' if f == 'O' else 'is (2);'
+                             for n, f in zip(names, forms)}
+                    reasons = dict(zip(names, omissions))
+                    actual = self.reconcile('\n'.join(heads[n]+';' for n in specs),
+                        (' ' if layout == 'same' else '\n').join(heads[n]+' '+tails[n] for n in bodies),
+                        reverse_native=reverse_native)
+                    self.assertEqual(actual, [(None, reasons[n]) if reasons[n] else
+                                     (2 if layout == 'same' else 2+bodies.index(n), None) for n in specs])
+
+    def test_expression_overload_ambiguity_retains_released_reasons_in_both_orders(self):
+        integer = 'function F (Value : Integer) return Integer'
+        floating = 'function F (Value : Float) return Float'
+        for reverse_specs, reverse_bodies, reverse_native in product((False, True), repeat=3):
+            specs = [integer, floating][::(-1 if reverse_specs else 1)]
+            for variant, reason in (
+                    (integer+' is (Value);', None),
+                    (integer+' is (Value);\n'+integer.replace(': Integer', ': Unknown')+
+                     ' is (declare X : constant Integer := 1; begin X);', 'ambiguous-body-candidates'),
+                    (integer.replace(': Integer', ': Unknown')+' is (1);', 'implementation-expression')):
+                bodies = [variant, floating+' is (Value);'][::(-1 if reverse_bodies else 1)]
+                lines = [2, 2+len(bodies[0].splitlines())]
+                expected = {integer: (None, reason) if reason else (lines[reverse_bodies], None),
+                            floating: (lines[not reverse_bodies], None)}
+                with self.subTest(spec=reverse_specs, body=reverse_bodies, native=reverse_native, reason=reason):
+                    self.assertEqual(self.reconcile(';\n'.join(specs)+';', '\n'.join(bodies),
+                        reverse_native=reverse_native), [expected[s] for s in specs])
 
     def test_full_profile_names_modes_defaults_and_shadowing(self):
         spec = 'type T is new Integer;\nprocedure Poke (Value : in T := 1);'
@@ -408,6 +460,18 @@ end OpenCV.Core;''')
 
 class CompilerExpressionControls(unittest.TestCase):
     @unittest.skipUnless(shutil.which('gnatmake'), 'optional GNAT compiler not installed')
+    def test_collision_fixture_defining_tokens(self):
+        with patch.object(sys, 'path', [str(Path(__file__).resolve().parents[1]/'scripts'), *sys.path]):
+            control = importlib.import_module('qualify_expression_compatibility')
+        for variant in ('additions', 'omissions'):
+            with self.subTest(variant=variant), tempfile.TemporaryDirectory() as temp:
+                work = Path(temp); sources = work/'src'; sources.mkdir()
+                shutil.copyfile(control.FIXTURE/control.SPEC, sources/control.SPEC)
+                folder = control.FIXTURE if variant == 'additions' else control.FIXTURE/'omissions'
+                shutil.copyfile(folder/control.BODY, sources/control.BODY)
+                control.compile_fixture(sources, work)
+
+    @unittest.skipUnless(shutil.which('gnatmake'), 'optional GNAT compiler not installed')
     def test_expression_overload_defining_tokens(self):
         fixture = Path(__file__).resolve().parent/'fixtures/expression-completions'
         with tempfile.TemporaryDirectory() as temp:
@@ -430,5 +494,5 @@ class CompilerExpressionControls(unittest.TestCase):
                                   section=SimpleNamespace(anchor=str(h.line))) for h in spec.headers]
         self.assertEqual(list(reconcile(spec, native, spec, body, {}).values()), [
             (19, None), (15, None), (10, None), (7, None), (4, None), (2, None),
-            (None, 'implementation-expression-boundary'), (None, 'specification-aspects'),
+            (None, 'implementation-expression'), (None, 'specification-aspects'),
             (None, 'specification-expression')])
