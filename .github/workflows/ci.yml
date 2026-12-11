@@ -42,6 +42,8 @@ jobs:
           python -m unittest discover -s research/gnatdoc032/tests -v
           python -O -m unittest discover -s research/gnatdoc032/tests -v
           python -m unittest discover -s research/gnatdoc031/tests -v
+          python -m unittest discover -s research/gnatdoc-body-003/tests -v
+          python -O -m unittest discover -s research/gnatdoc-body-003/tests -v
       - name: Source-verified declaration profiles (authentic excerpts and synthetic mutations)
         run: |
           python -m unittest discover -s tests -p test_declaration_profiles.py -v
@@ -203,6 +205,7 @@ jobs:
           gnatmake --version
           PYTHONPATH=tests python -m unittest -v test_source_view_bodies.CompilerExpressionControls
           PYTHONPATH=tests python -O -m unittest -v test_source_view_bodies.CompilerExpressionControls
+          (cd research/gnatdoc-body-003 && python fixtures.py --compiler && python -O fixtures.py --compiler)
       - name: Official-wheel expression collision and omission publication parity
         run: |
           args=(--official-python "$RUNNER_TEMP/body-baseline-env/bin/python" --frozen-main "$RUNNER_TEMP/source-feature-main")

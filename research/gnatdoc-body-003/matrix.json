@@ -1,0 +1,822 @@
+{
+ "schema": 1,
+ "classes": [
+  {
+   "root_cause": "C1",
+   "title": "Selected type mark abbreviated through an enclosing library unit",
+   "callables": 27,
+   "released_omissions": {
+    "unsupported-or-unresolved-profile": 27
+   },
+   "forms": {
+    "expression-function": 27
+   },
+   "minimal_rule_sets": [
+    [
+     "E1"
+    ]
+   ],
+   "representative": {
+    "package": "AMS.MEL.IR.C2.Metadata",
+    "name": "Command_ID",
+    "specification": "ada/src/ams-mel-ir-c2-metadata.ads",
+    "line": 256,
+    "declaration": "function Command_ID (Value : Command_Status) return C2.Command_ID;",
+    "compiler": {
+     "body": "ada/src/ams-mel-ir-c2-metadata.adb",
+     "line": 361,
+     "column": 13,
+     "form": "expression-function"
+    },
+    "internal_reason": [
+     "result: selected-owner-not-withed:c2(longest-with=None)"
+    ]
+   },
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "root_cause": "C1+C2",
+   "title": "Package-renaming prefix whose library target is itself abbreviated",
+   "callables": 13,
+   "released_omissions": {
+    "unsupported-or-unresolved-profile": 9,
+    "unsupported-or-nonconformant-body-profile": 4
+   },
+   "forms": {
+    "ordinary-body": 12,
+    "expression-function": 1
+   },
+   "minimal_rule_sets": [
+    [
+     "E1",
+     "E2"
+    ]
+   ],
+   "representative": {
+    "package": "AMS.MEL.IR.C2.Common",
+    "name": "Submit_Comms_Test",
+    "specification": "ada/src/ams-mel-ir-c2-common.ads",
+    "line": 29,
+    "declaration": "function Submit_Comms_Test (Channel : Control_Channel; Channel_ID : IR.Channel.Comms_Channel_ID; Command_ID : C2.Command_ID; Request_ID : IR.Channel.Comms_Request_ID) return Comms_Request;",
+    "compiler": {
+     "body": "ada/src/ams-mel-ir-c2-common.adb",
+     "line": 48,
+     "column": 13,
+     "form": "ordinary-body"
+    },
+    "internal_reason": [
+     "formal channel_id: selected-owner-not-withed:ir.channel(longest-with=None)",
+     "formal command_id: selected-owner-not-withed:c2(longest-with=None)",
+     "formal request_id: selected-owner-not-withed:ir.channel(longest-with=None)"
+    ]
+   },
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "root_cause": "C1+C8",
+   "title": "Abbreviated mark and generic-instance member in one profile",
+   "callables": 2,
+   "released_omissions": {
+    "unsupported-or-unresolved-profile": 2
+   },
+   "forms": {
+    "ordinary-body": 1,
+    "expression-function": 1
+   },
+   "minimal_rule_sets": [
+    [
+     "E1",
+     "E8"
+    ]
+   ],
+   "representative": {
+    "package": "AMS.MEL.Status",
+    "name": "Create_BIT_Type",
+    "specification": "ada/src/ams-mel-status.ads",
+    "line": 440,
+    "declaration": "function Create_BIT_Type (ID : IR.UCI_ID; Interface_Value : BIT_Control_Interface; Duration : Long_Long_Integer; Names : String; Components : UCI_ID_Vectors.Vector) return BIT_Type;",
+    "compiler": {
+     "body": "ada/src/ams-mel-status.adb",
+     "line": 120,
+     "column": 13,
+     "form": "ordinary-body"
+    },
+    "internal_reason": [
+     "formal id: selected-owner-not-withed:ir(longest-with=None)",
+     "formal components: selected-root-locally-bound:uci_id_vectors@ams.mel.status(package)"
+    ]
+   },
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "root_cause": "C10",
+   "title": "Specification renaming-as-declaration",
+   "callables": 1,
+   "released_omissions": {
+    "specification-renaming": 1
+   },
+   "forms": {},
+   "minimal_rule_sets": [],
+   "representative": {
+    "package": "AMS.MEL.RF.C2",
+    "name": "Add_Job_Intervals",
+    "specification": "ada/src/ams-mel-rf-c2.ads",
+    "line": 1517,
+    "declaration": "procedure Add_Job_Intervals (Object : in out Job; Intervals : RX_Job_Interval_List) renames Add_RX_Job_Intervals;",
+    "compiler": null,
+    "internal_reason": [
+     "specification is a subprogram renaming-as-declaration (RM 8.5.4); no completion exists"
+    ]
+   },
+   "disposition": "retain-omission: renaming-as-declaration has no implementation body"
+  },
+  {
+   "root_cause": "C2",
+   "title": "Selected type mark through a local package renaming",
+   "callables": 5,
+   "released_omissions": {
+    "unsupported-or-unresolved-profile": 5
+   },
+   "forms": {
+    "expression-function": 5
+   },
+   "minimal_rule_sets": [
+    [
+     "E2"
+    ]
+   ],
+   "representative": {
+    "package": "AMS.MEL.IR.Health_Status.Metadata",
+    "name": "MFA_Status_Value",
+    "specification": "ada/src/ams-mel-ir-health_status-metadata.ads",
+    "line": 210,
+    "declaration": "function MFA_Status_Value (Event : Metadata_Event) return Status.MFA_Status with Pre => Kind (Event) = MFA_Status_Event;",
+    "compiler": {
+     "body": "ada/src/ams-mel-ir-health_status-metadata.adb",
+     "line": 564,
+     "column": 13,
+     "form": "expression-function"
+    },
+    "internal_reason": [
+     "result: selected-root-locally-bound:status@ams.mel.ir.health_status.metadata(package)"
+    ]
+   },
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "root_cause": "C3",
+   "title": "Class-wide subtype mark (T'Class)",
+   "callables": 25,
+   "released_omissions": {
+    "unsupported-or-unresolved-profile": 25
+   },
+   "forms": {
+    "ordinary-body": 25
+   },
+   "minimal_rule_sets": [
+    [
+     "E5"
+    ]
+   ],
+   "representative": {
+    "package": "AMS.MEL.RF.C2.Data_Pipes",
+    "name": "Snapshot",
+    "specification": "ada/src/ams-mel-rf-c2-data_pipes.ads",
+    "line": 33,
+    "declaration": "function Snapshot (Object : Virtual_Aperture'Class) return Connection_Snapshot;",
+    "compiler": {
+     "body": "ada/src/ams-mel-rf-c2-data_pipes.adb",
+     "line": 87,
+     "column": 13,
+     "form": "ordinary-body"
+    },
+    "internal_reason": [
+     "unsupported profile syntax: virtual_aperture 'class"
+    ]
+   },
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "root_cause": "C3+C7",
+   "title": "Class-wide mark and name default in one profile",
+   "callables": 1,
+   "released_omissions": {
+    "unsupported-or-unresolved-profile": 1
+   },
+   "forms": {
+    "ordinary-body": 1
+   },
+   "minimal_rule_sets": [
+    [
+     "E4",
+     "E5"
+    ]
+   ],
+   "representative": {
+    "package": "AMS.MEL.RF.C2.Element_Groups",
+    "name": "Snapshot_Element_Groups",
+    "specification": "ada/src/ams-mel-rf-c2-element_groups.ads",
+    "line": 36,
+    "declaration": "function Snapshot_Element_Groups (Object : Virtual_Aperture'Class; Include_Data_Pipes : Boolean := False) return Element_Group_List;",
+    "compiler": {
+     "body": "ada/src/ams-mel-rf-c2-element_groups.adb",
+     "line": 111,
+     "column": 13,
+     "form": "ordinary-body"
+    },
+    "internal_reason": [
+     "unsupported profile syntax: virtual_aperture 'class"
+    ]
+   },
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "root_cause": "C4",
+   "title": "Bare type mark made directly visible by a USE package clause",
+   "callables": 14,
+   "released_omissions": {
+    "implementation-expression": 10,
+    "unsupported-or-nonconformant-body-profile": 4
+   },
+   "forms": {
+    "expression-function": 10,
+    "ordinary-body": 4
+   },
+   "minimal_rule_sets": [
+    [
+     "E9"
+    ]
+   ],
+   "representative": {
+    "package": "AMS.MEL.IR.Scheduling.Commands",
+    "name": "Status",
+    "specification": "ada/src/ams-mel-ir-scheduling-commands.ads",
+    "line": 141,
+    "declaration": "function Status (Result : Track_Result) return AMS.MEL.IR.Channel.Outcome;",
+    "compiler": {
+     "body": "ada/src/ams-mel-ir-scheduling-commands.adb",
+     "line": 93,
+     "column": 13,
+     "form": "expression-function"
+    },
+    "internal_reason": [
+     "body line 93: result: bare-unknown-or-use-visible:outcome"
+    ]
+   },
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "root_cause": "C5",
+   "title": "Anonymous access-to-subprogram formal",
+   "callables": 9,
+   "released_omissions": {
+    "unsupported-or-unresolved-profile": 9
+   },
+   "forms": {
+    "ordinary-body": 9
+   },
+   "minimal_rule_sets": [
+    [
+     "E6"
+    ]
+   ],
+   "representative": {
+    "package": "AMS.MEL.IR.Image",
+    "name": "With_Pixels",
+    "specification": "ada/src/ams-mel-ir-image.ads",
+    "line": 382,
+    "declaration": "procedure With_Pixels (Frame : Frame_Lease; Process : not null access procedure (Pixels : AMS.MEL.IR.Pixel_Array)) with Pre => Is_Open (Frame);",
+    "compiler": {
+     "body": "ada/src/ams-mel-ir-image.adb",
+     "line": 744,
+     "column": 14,
+     "form": "ordinary-body"
+    },
+    "internal_reason": [
+     "unsupported profile syntax: not null access procedure ( pixels : ams . mel . ir . pixel_array )"
+    ]
+   },
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "root_cause": "C6",
+   "title": "String or real literal default",
+   "callables": 6,
+   "released_omissions": {
+    "unsupported-or-unresolved-profile": 6
+   },
+   "forms": {
+    "ordinary-body": 6
+   },
+   "minimal_rule_sets": [
+    [
+     "E3"
+    ]
+   ],
+   "representative": {
+    "package": "AMS.MEL.IR.C2",
+    "name": "Submit_Config_Set",
+    "specification": "ada/src/ams-mel-ir-c2.ads",
+    "line": 302,
+    "declaration": "function Submit_Config_Set (Channel : Control_Channel; ID : Command_ID := 0; System_Time_NS : System_Time_Nanoseconds := 0; Config : String := \"\") return Return_Request;",
+    "compiler": {
+     "body": "ada/src/ams-mel-ir-c2.adb",
+     "line": 306,
+     "column": 13,
+     "form": "ordinary-body"
+    },
+    "internal_reason": [
+     "formal config: unsupported default \"\" (string-literal)"
+    ]
+   },
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "root_cause": "C6+C7",
+   "title": "Literal and name defaults in one profile",
+   "callables": 1,
+   "released_omissions": {
+    "unsupported-or-unresolved-profile": 1
+   },
+   "forms": {
+    "ordinary-body": 1
+   },
+   "minimal_rule_sets": [
+    [
+     "E3",
+     "E4"
+    ]
+   ],
+   "representative": {
+    "package": "AMS.MEL.RF.C2",
+    "name": "Create_RX_Job_Interval",
+    "specification": "ada/src/ams-mel-rf-c2.ads",
+    "line": 1430,
+    "declaration": "function Create_RX_Job_Interval (Interval_ID : Interfaces.Unsigned_32; Sequence_Duration_Femtoseconds : Interfaces.Integer_64; Job_Details_ID : Interfaces.Unsigned_32 := 0; Interval_Start_Femtoseconds : Interfaces.Integer_64 := Continue_From_Previous_Femtoseconds; Interval_Starting_Gap_Femtoseconds : Interfaces.Integer_64 := 0; Sequence_Repeat_Count : Interfaces.Unsigned_64 := 1; Calibration_Duration_Femtoseconds : Interfaces.Integer_64 := 0; Interval_Ending_Gap_Femtoseconds : Interfaces.Integer_64 := 0; Phase_Coherence_With_Prior : Boolean := False; Iterations_Per_Signal : Interfaces.Unsigned_64 := 0; Max_Data_Rate_BPS : Long_Float := 0.0; Max_Sample_Rate_Hz : Long_Float := 0.0) return RX_Job_Interval_Config;",
+    "compiler": {
+     "body": "ada/src/ams-mel-rf-c2.adb",
+     "line": 663,
+     "column": 13,
+     "form": "ordinary-body"
+    },
+    "internal_reason": [
+     "formal interval_start_femtoseconds: unsupported default continue_from_previous_femtoseconds (name)",
+     "formal phase_coherence_with_prior: unsupported default false (boolean-name)",
+     "formal max_data_rate_bps: unsupported default 0.0 (real-literal)",
+     "formal max_sample_rate_hz: unsupported default 0.0 (real-literal)"
+    ]
+   },
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "root_cause": "C7",
+   "title": "Default naming a constant, enumeration literal or Standard Boolean literal",
+   "callables": 4,
+   "released_omissions": {
+    "unsupported-or-unresolved-profile": 4
+   },
+   "forms": {
+    "ordinary-body": 4
+   },
+   "minimal_rule_sets": [
+    [
+     "E4"
+    ]
+   ],
+   "representative": {
+    "package": "AMS.MEL.IR.C2",
+    "name": "Submit_Mode",
+    "specification": "ada/src/ams-mel-ir-c2.ads",
+    "line": 217,
+    "declaration": "function Submit_Mode (Channel : Control_Channel; ID : Command_ID; State : MFA_State; Mode : MFA_Mode; Scan_Parameters : AMS.MEL.IR.C2.Scan_Parameters := Default_Scan_Parameters) return Mode_Request;",
+    "compiler": {
+     "body": "ada/src/ams-mel-ir-c2.adb",
+     "line": 153,
+     "column": 13,
+     "form": "ordinary-body"
+    },
+    "internal_reason": [
+     "formal scan_parameters: unsupported default default_scan_parameters (name)"
+    ]
+   },
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "root_cause": "C8",
+   "title": "Member of a specification-owned generic package instance",
+   "callables": 4,
+   "released_omissions": {
+    "unsupported-or-unresolved-profile": 4
+   },
+   "forms": {
+    "ordinary-body": 2,
+    "expression-function": 2
+   },
+   "minimal_rule_sets": [
+    [
+     "E8"
+    ]
+   ],
+   "representative": {
+    "package": "AMS.MEL.IR.C2",
+    "name": "Submit_BIT_Clear_Faults",
+    "specification": "ada/src/ams-mel-ir-c2.ads",
+    "line": 285,
+    "declaration": "function Submit_BIT_Clear_Faults (Channel : Control_Channel; Fault_Codes : Fault_Code_Vectors.Vector; ID : Command_ID := 0) return Return_Request with Pre => not Fault_Codes.Is_Empty;",
+    "compiler": {
+     "body": "ada/src/ams-mel-ir-c2.adb",
+     "line": 263,
+     "column": 13,
+     "form": "ordinary-body"
+    },
+    "internal_reason": [
+     "formal fault_codes: selected-root-locally-bound:fault_code_vectors@ams.mel.ir.c2(package)"
+    ]
+   },
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "root_cause": "C9",
+   "title": "Body-only helper overload with an explicitly aliased formal blocks a unique match",
+   "callables": 2,
+   "released_omissions": {
+    "ambiguous-body-candidates": 2
+   },
+   "forms": {
+    "ordinary-body": 2
+   },
+   "minimal_rule_sets": [
+    [
+     "E2",
+     "E7"
+    ],
+    [
+     "E7",
+     "E10"
+    ]
+   ],
+   "representative": {
+    "package": "AMS.MEL.IR.Image",
+    "name": "Close",
+    "specification": "ada/src/ams-mel-ir-image.ads",
+    "line": 363,
+    "declaration": "procedure Close (Frame : in out Frame_Lease);",
+    "compiler": {
+     "body": "ada/src/ams-mel-ir-image.adb",
+     "line": 698,
+     "column": 14,
+     "form": "ordinary-body"
+    },
+    "internal_reason": [
+     "body candidate line 142 unparsed (formal ?: unsupported-subtype-indication:aliased in out c . frame_snapshot_handle; unsupported profile syntax); an unparsed candidate overlaps every profile"
+    ]
+   },
+   "disposition": "recoverable-lexically"
+  }
+ ],
+ "rules": {
+  "E1": {
+   "name": "enclosing-abbreviation",
+   "construct": "Selected name abbreviating an enclosing library unit (RM 8.3, 10.1.6)",
+   "restriction": "Selected owner must be named in full by a specification WITH",
+   "complexity": "medium",
+   "risk": "medium: must count every possible library unit and any local declaration; requires E2 to stay additive",
+   "fixture": "lib.pos:status@12",
+   "alone": 27,
+   "unique": 42,
+   "fixture_compiler": {
+    "body": [
+     [
+      15,
+      13
+     ]
+    ],
+    "column": 13,
+    "kind": "function"
+   },
+   "fixture_released": [
+    null,
+    "unsupported-or-unresolved-profile"
+   ],
+   "fixture_prototype": 15
+  },
+  "E2": {
+   "name": "package-renaming",
+   "construct": "Package renaming declaration as prefix (RM 8.5.3)",
+   "restriction": "Locally bound root treated as possible shadowing",
+   "complexity": "medium",
+   "risk": "medium: rebinds many body headers; identity canonicalized to the library unit",
+   "fixture": "lib.pos:last_report@14",
+   "alone": 5,
+   "unique": 18,
+   "fixture_compiler": {
+    "body": [
+     [
+      18,
+      13
+     ]
+    ],
+    "column": 13,
+    "kind": "function"
+   },
+   "fixture_released": [
+    null,
+    "unsupported-or-nonconformant-body-profile"
+   ],
+   "fixture_prototype": 18
+  },
+  "E3": {
+   "name": "literal-defaults",
+   "construct": "String/real literal default_expression (RM 6.3.1(22))",
+   "restriction": "Only integer literal defaults",
+   "complexity": "low",
+   "risk": "low: identical spelling only",
+   "fixture": "lib.pos:open@16",
+   "alone": 6,
+   "unique": 7,
+   "fixture_compiler": {
+    "body": [
+     [
+      23,
+      14
+     ]
+    ],
+    "column": 14,
+    "kind": "procedure"
+   },
+   "fixture_released": [
+    null,
+    "unsupported-or-unresolved-profile"
+   ],
+   "fixture_prototype": 23
+  },
+  "E4": {
+   "name": "name-defaults",
+   "construct": "Default denoting a constant or enumeration literal (RM 6.3.1(21), 8.4(10))",
+   "restriction": "Names never admitted as defaults",
+   "complexity": "low",
+   "risk": "low: own declarations or Standard only; any homograph in view rejects",
+   "fixture": "lib.pos:configure@18",
+   "alone": 4,
+   "unique": 6,
+   "fixture_compiler": {
+    "body": [
+     [
+      28,
+      14
+     ]
+    ],
+    "column": 14,
+    "kind": "procedure"
+   },
+   "fixture_released": [
+    null,
+    "unsupported-or-unresolved-profile"
+   ],
+   "fixture_prototype": 28
+  },
+  "E5": {
+   "name": "class-wide",
+   "construct": "T'Class subtype mark (RM 3.9)",
+   "restriction": "Not a type_mark",
+   "complexity": "low",
+   "risk": "low",
+   "fixture": "lib.pos:describe@21",
+   "alone": 25,
+   "unique": 26,
+   "fixture_compiler": {
+    "body": [
+     [
+      34,
+      13
+     ]
+    ],
+    "column": 13,
+    "kind": "function"
+   },
+   "fixture_released": [
+    null,
+    "unsupported-or-unresolved-profile"
+   ],
+   "fixture_prototype": 34
+  },
+  "E6": {
+   "name": "access-subprogram",
+   "construct": "Anonymous access-to-subprogram parameter (RM 3.10, 6.3.1(18.4))",
+   "restriction": "Profile grammar rejects",
+   "complexity": "low",
+   "risk": "low: compares null exclusion, protected, kind, nested names/modes/subtypes",
+   "fixture": "lib.pos:visit@23",
+   "alone": 9,
+   "unique": 9,
+   "fixture_compiler": {
+    "body": [
+     [
+      36,
+      14
+     ]
+    ],
+    "column": 14,
+    "kind": "procedure"
+   },
+   "fixture_released": [
+    null,
+    "unsupported-or-unresolved-profile"
+   ],
+   "fixture_prototype": 36
+  },
+  "E7": {
+   "name": "aliased",
+   "construct": "Explicitly aliased parameter (RM 6.1, 6.3.1(16.2))",
+   "restriction": "Profile grammar rejects; unparsed candidate overlaps all",
+   "complexity": "low",
+   "risk": "low",
+   "fixture": "lib.pos:close@29",
+   "alone": 0,
+   "unique": 2,
+   "fixture_compiler": {
+    "body": [
+     [
+      45,
+      14
+     ]
+    ],
+    "column": 14,
+    "kind": "procedure"
+   },
+   "fixture_released": [
+    null,
+    "ambiguous-body-candidates"
+   ],
+   "fixture_prototype": 45
+  },
+  "E8": {
+   "name": "local-instance",
+   "construct": "Member of a specification-owned generic instance (RM 12.3)",
+   "restriction": "Instance root bound as non-type package",
+   "complexity": "low",
+   "risk": "low: visible-part instances of the same specification only",
+   "fixture": "lib.pos:count@25",
+   "alone": 4,
+   "unique": 6,
+   "fixture_compiler": {
+    "body": [
+     [
+      41,
+      13
+     ]
+    ],
+    "column": 13,
+    "kind": "function"
+   },
+   "fixture_released": [
+    null,
+    "unsupported-or-unresolved-profile"
+   ],
+   "fixture_prototype": 41
+  },
+  "E9": {
+   "name": "use-visibility",
+   "construct": "USE package clause visibility (RM 8.4)",
+   "restriction": "USE visibility never inferred",
+   "complexity": "high",
+   "risk": "high: requires complete enumeration of used packages; separate review required",
+   "fixture": "lib.pos:check@27",
+   "alone": 14,
+   "unique": 14,
+   "fixture_compiler": {
+    "body": [
+     [
+      43,
+      13
+     ]
+    ],
+    "column": 13,
+    "kind": "function"
+   },
+   "fixture_released": [
+    null,
+    "implementation-expression"
+   ],
+   "fixture_prototype": 43
+  },
+  "E10": {
+   "name": "conformance-exclusion",
+   "construct": "Full conformance: names and modes (RM 6.3.1(16.2, 18.1))",
+   "restriction": "Parsed candidates with different names/modes still overlap",
+   "complexity": "low",
+   "risk": "low",
+   "fixture": "lib.pos:close@30",
+   "alone": 0,
+   "unique": 0,
+   "fixture_compiler": {
+    "body": [
+     [
+      50,
+      14
+     ]
+    ],
+    "column": 14,
+    "kind": "procedure"
+   },
+   "fixture_released": [
+    null,
+    "ambiguous-body-candidates"
+   ],
+   "fixture_prototype": 50
+  }
+ },
+ "tiers": {
+  "T1": {
+   "rules": [
+    "E6",
+    "E5",
+    "E3",
+    "E4"
+   ],
+   "added": 46,
+   "direct": 1040,
+   "coverage": 93.86,
+   "omissions": {
+    "ambiguous-body-candidates": 2,
+    "implementation-expression": 10,
+    "specification-renaming": 1,
+    "unsupported-or-nonconformant-body-profile": 8,
+    "unsupported-or-unresolved-profile": 47
+   }
+  },
+  "T2": {
+   "rules": [
+    "E6",
+    "E5",
+    "E1",
+    "E3",
+    "E8",
+    "E4",
+    "E2"
+   ],
+   "added": 97,
+   "direct": 1091,
+   "coverage": 98.47,
+   "omissions": {
+    "ambiguous-body-candidates": 2,
+    "implementation-expression": 10,
+    "specification-renaming": 1,
+    "unsupported-or-nonconformant-body-profile": 4
+   }
+  },
+  "T3": {
+   "rules": [
+    "E6",
+    "E7",
+    "E5",
+    "E10",
+    "E1",
+    "E3",
+    "E8",
+    "E4",
+    "E2"
+   ],
+   "added": 99,
+   "direct": 1093,
+   "coverage": 98.65,
+   "omissions": {
+    "implementation-expression": 10,
+    "specification-renaming": 1,
+    "unsupported-or-nonconformant-body-profile": 4
+   }
+  },
+  "T4": {
+   "rules": [
+    "E6",
+    "E7",
+    "E5",
+    "E10",
+    "E1",
+    "E3",
+    "E8",
+    "E4",
+    "E2",
+    "E9"
+   ],
+   "added": 113,
+   "direct": 1107,
+   "coverage": 99.91,
+   "omissions": {
+    "specification-renaming": 1
+   }
+  }
+ },
+ "recommended_body_004": [
+  "E5",
+  "E6",
+  "E3",
+  "E4",
+  "E1+E2+E8",
+  "E7",
+  "E10"
+ ],
+ "separate_review": [
+  "E9"
+ ]
+}
