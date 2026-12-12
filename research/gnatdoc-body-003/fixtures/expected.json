@@ -1,0 +1,382 @@
+{
+ "callables": {
+  "lib.hide:same@4": {
+   "extensions": {},
+   "gnat": {
+    "body": [
+     [
+      5,
+      13
+     ]
+    ],
+    "column": 13,
+    "kind": "function"
+   },
+   "released": [
+    null,
+    "implementation-expression"
+   ]
+  },
+  "lib.neg:hold@17": {
+   "extensions": {},
+   "gnat": {
+    "body": [
+     [
+      24,
+      14
+     ]
+    ],
+    "column": 14,
+    "kind": "procedure"
+   },
+   "released": [
+    null,
+    "unsupported-or-unresolved-profile"
+   ]
+  },
+  "lib.neg:pick@8": {
+   "extensions": {
+    "all": 7,
+    "use-visibility": 7
+   },
+   "gnat": {
+    "body": [
+     [
+      7,
+      13
+     ]
+    ],
+    "column": 13,
+    "kind": "function"
+   },
+   "released": [
+    null,
+    "ambiguous-body-candidates"
+   ]
+  },
+  "lib.neg:pick@9": {
+   "extensions": {
+    "all": 5,
+    "use-visibility": 5
+   },
+   "gnat": {
+    "body": [
+     [
+      5,
+      13
+     ]
+    ],
+    "column": 13,
+    "kind": "function"
+   },
+   "released": [
+    null,
+    "implementation-expression"
+   ]
+  },
+  "lib.neg:probe@11": {
+   "extensions": {},
+   "gnat": {
+    "body": [
+     [
+      13,
+      13
+     ]
+    ],
+    "column": 13,
+    "kind": "function"
+   },
+   "released": [
+    null,
+    "unsupported-or-unresolved-profile"
+   ]
+  },
+  "lib.neg:report_mode@13": {
+   "extensions": {},
+   "gnat": {
+    "body": [
+     [
+      15,
+      14
+     ]
+    ],
+    "column": 14,
+    "kind": "procedure"
+   },
+   "released": [
+    null,
+    "unsupported-or-unresolved-profile"
+   ]
+  },
+  "lib.neg:scale@15": {
+   "extensions": {},
+   "gnat": {
+    "body": [
+     [
+      20,
+      14
+     ]
+    ],
+    "column": 14,
+    "kind": "procedure"
+   },
+   "released": [
+    null,
+    "unsupported-or-unresolved-profile"
+   ]
+  },
+  "lib.opaque:next@4": {
+   "extensions": {},
+   "gnat": {
+    "body": [
+     [
+      6,
+      13
+     ]
+    ],
+    "column": 13,
+    "kind": "function"
+   },
+   "released": [
+    null,
+    "implementation-expression"
+   ]
+  },
+  "lib.pos:check@27": {
+   "extensions": {
+    "all": 43,
+    "use-visibility": 43
+   },
+   "gnat": {
+    "body": [
+     [
+      43,
+      13
+     ]
+    ],
+    "column": 13,
+    "kind": "function"
+   },
+   "released": [
+    null,
+    "implementation-expression"
+   ]
+  },
+  "lib.pos:close@29": {
+   "extensions": {
+    "all": 45
+   },
+   "gnat": {
+    "body": [
+     [
+      45,
+      14
+     ]
+    ],
+    "column": 14,
+    "kind": "procedure"
+   },
+   "released": [
+    null,
+    "ambiguous-body-candidates"
+   ]
+  },
+  "lib.pos:close@30": {
+   "extensions": {
+    "all": 50
+   },
+   "gnat": {
+    "body": [
+     [
+      50,
+      14
+     ]
+    ],
+    "column": 14,
+    "kind": "procedure"
+   },
+   "released": [
+    null,
+    "ambiguous-body-candidates"
+   ]
+  },
+  "lib.pos:configure@18": {
+   "extensions": {
+    "all": 28,
+    "name-defaults": 28
+   },
+   "gnat": {
+    "body": [
+     [
+      28,
+      14
+     ]
+    ],
+    "column": 14,
+    "kind": "procedure"
+   },
+   "released": [
+    null,
+    "unsupported-or-unresolved-profile"
+   ]
+  },
+  "lib.pos:count@25": {
+   "extensions": {
+    "all": 41,
+    "local-instance": 41
+   },
+   "gnat": {
+    "body": [
+     [
+      41,
+      13
+     ]
+    ],
+    "column": 13,
+    "kind": "function"
+   },
+   "released": [
+    null,
+    "unsupported-or-unresolved-profile"
+   ]
+  },
+  "lib.pos:describe@21": {
+   "extensions": {
+    "all": 34
+   },
+   "gnat": {
+    "body": [
+     [
+      34,
+      13
+     ]
+    ],
+    "column": 13,
+    "kind": "function"
+   },
+   "released": [
+    null,
+    "unsupported-or-unresolved-profile"
+   ]
+  },
+  "lib.pos:last_report@14": {
+   "extensions": {
+    "all": 18,
+    "package-renaming": 18
+   },
+   "gnat": {
+    "body": [
+     [
+      18,
+      13
+     ]
+    ],
+    "column": 13,
+    "kind": "function"
+   },
+   "released": [
+    null,
+    "unsupported-or-nonconformant-body-profile"
+   ]
+  },
+  "lib.pos:open@16": {
+   "extensions": {
+    "all": 23,
+    "literal-defaults": 23
+   },
+   "gnat": {
+    "body": [
+     [
+      23,
+      14
+     ]
+    ],
+    "column": 14,
+    "kind": "procedure"
+   },
+   "released": [
+    null,
+    "unsupported-or-unresolved-profile"
+   ]
+  },
+  "lib.pos:status@12": {
+   "extensions": {
+    "all": 15,
+    "enclosing-abbreviation": 15
+   },
+   "gnat": {
+    "body": [
+     [
+      15,
+      13
+     ]
+    ],
+    "column": 13,
+    "kind": "function"
+   },
+   "released": [
+    null,
+    "unsupported-or-unresolved-profile"
+   ]
+  },
+  "lib.pos:visit@23": {
+   "extensions": {
+    "access-subprogram": 36,
+    "all": 36
+   },
+   "gnat": {
+    "body": [
+     [
+      36,
+      14
+     ]
+    ],
+    "column": 14,
+    "kind": "procedure"
+   },
+   "released": [
+    null,
+    "unsupported-or-unresolved-profile"
+   ]
+  },
+  "lib.swap:pick@6": {
+   "extensions": {
+    "all": 8
+   },
+   "gnat": {
+    "body": [
+     [
+      8,
+      13
+     ]
+    ],
+    "column": 13,
+    "kind": "function"
+   },
+   "released": [
+    null,
+    "unsupported-or-unresolved-profile"
+   ]
+  },
+  "lib.swap:pick@7": {
+   "extensions": {
+    "all": 5
+   },
+   "gnat": {
+    "body": [
+     [
+      5,
+      13
+     ]
+    ],
+    "column": 13,
+    "kind": "function"
+   },
+   "released": [
+    null,
+    "unsupported-or-unresolved-profile"
+   ]
+  }
+ },
+ "note": "Generated by fixtures.py --write; GNAT 16.1.0 -gnat2022 -gnatc."
+}

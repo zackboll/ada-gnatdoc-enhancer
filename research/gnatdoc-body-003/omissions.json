@@ -1,0 +1,3668 @@
+{
+ "schema": 1,
+ "authority": {
+  "release": "v0.1.9",
+  "commit": "39198ef71aa15b1b237c26742cd2bcf98d1ba008",
+  "tree": "706f983f337fbb53949f264e2bad897f836d0610",
+  "wheel_sha256": "62089381b58853a2737c53ad7c3207bc7b6e0e2ff4f006167faa357250e9d811"
+ },
+ "input": {
+  "repository": "zackboll/ams-gra-mel-bridge",
+  "commit": "e108396b95d3d8515618fd34087cb31632f47a70",
+  "tree": "6c2f9dcff1ee1cbb22827cc8644b9854ac7cb027",
+  "compiler": "GNAT 16.1.0 -gnat2022 -gnatc",
+  "gnatdoc": "GNATdoc 26.0.0 (20260415)",
+  "note": "Consumer sources are not copied; paths and SHA-256 identify the exact inputs."
+ },
+ "source_sha256": {
+  "ada/src/ams-mel-ir-c2-common.adb": "0296080144a7fc162f601855f841048f86b3255cc7786098d588bd09d6e6755d",
+  "ada/src/ams-mel-ir-c2-common.ads": "bd8177f8da2d5ebc8cd3b870c0dc536cf78732144ffa1dcee89a17ca85c43891",
+  "ada/src/ams-mel-ir-c2-metadata.adb": "94b12c9f1c7914faa95319ff90085628ac7d39df35904710fc8a555e9b53713b",
+  "ada/src/ams-mel-ir-c2-metadata.ads": "70cb76e916634bac0519a21f771207cb4e74b35fd3320ffc16db29eba6687c55",
+  "ada/src/ams-mel-ir-c2.adb": "ddc23453fc909e39a2b224c93a7036847e65ca2bba4d6a12fbbb50507df482f2",
+  "ada/src/ams-mel-ir-c2.ads": "8134cf20fe3974fc48489c71cd8ffe447dbaeba29f692a7c1485a2dbe7424026",
+  "ada/src/ams-mel-ir-channel.adb": "6ea8f8e0456feccf5bd2e760cd016d418a56b0699918c4a57bf9ebbcac385517",
+  "ada/src/ams-mel-ir-channel.ads": "7bd4c6cb2d37f4a0e28b245dc973fd792396b6ea63df5dc631fa151cb296ac3b",
+  "ada/src/ams-mel-ir-discovery.adb": "44aa59f5b058c54d6e47dd783b49681fa1cfe1feaf8019f70dbb8fd1c9f0ac85",
+  "ada/src/ams-mel-ir-discovery.ads": "1f13b34e252491e4b932a76059a7d1d11ce312c344f11a662de34d35f35a59ab",
+  "ada/src/ams-mel-ir-health_status-metadata.adb": "dfbc5defd764489d92e5cb999f1a676100ed961233a87d7950086964a5a8f996",
+  "ada/src/ams-mel-ir-health_status-metadata.ads": "a629089e24b6350b9763cbacd6cf851e9e87b76d118fe774b8b6ee65614c913d",
+  "ada/src/ams-mel-ir-health_status.adb": "d114a876d51b9912c0e129ba1141ac8dfd8585e6b0cc43c50613b7083a74682b",
+  "ada/src/ams-mel-ir-health_status.ads": "5fb3a8d7d08c2330b5b770241c1f724d551958ec8484c57f4736702e23f75b61",
+  "ada/src/ams-mel-ir-image.adb": "de01a0f297803d9269bcc338bb568244dba952dc9c86a31dc0715535506ce784",
+  "ada/src/ams-mel-ir-image.ads": "5c42b4bc4a6c2fa1a6895dde9f2517d0f9fa60892636fb75df1cdd11ce87804d",
+  "ada/src/ams-mel-ir-instrumentation.adb": "892db54f14e65ed4fe8639f58d7a4c8f1ec65537a3726d17ab24adeb5d70865e",
+  "ada/src/ams-mel-ir-instrumentation.ads": "3a7ddc0f747b05fb0cbd05e86a70c81f2ece97f35c57553145433ed2c1f6bb73",
+  "ada/src/ams-mel-ir-scheduling-commands.adb": "d3281523c3cce5bac5e7c3e2101f9f27983ee915d7c3a6bc22a443fb5bd258ea",
+  "ada/src/ams-mel-ir-scheduling-commands.ads": "d25c5ab80188751e24f802f6bbb6cf0eeecc83fc5bc630e252c3f5177c51e333",
+  "ada/src/ams-mel-ir-scheduling.adb": "66332bd0a8f32d22f1f8b4a9e8d69c33121fe1e72327abb5f4a381c8e20729d6",
+  "ada/src/ams-mel-ir-scheduling.ads": "b424c9c5fa8f16ff5fba1815c28f1761274b7147bb39856f9228725ddaa74626",
+  "ada/src/ams-mel-ir-stacked_image.adb": "6c2f0805ccfe4fdbb457397e8478c80c051dd14c228fee73d2a791c1a98b6ef2",
+  "ada/src/ams-mel-ir-stacked_image.ads": "9d090b9b9496a6bc488eb9d37cb45446adf4ea87cdafdfb51c69e8daff1a6e14",
+  "ada/src/ams-mel-ir-track.adb": "be5ba8477967aeb6e2b8950b68120913427459da83c2220314884c75680bcb4c",
+  "ada/src/ams-mel-ir-track.ads": "0a02dbfc84a51ac6fd1de72cfb71a1ba74cb364e9cacb568ca9027254831a856",
+  "ada/src/ams-mel-rf-c2-data_pipes.adb": "02ef8022b3ee24e93d5524c79859440731baea7dc64998ab3d4a9fef4bf41caa",
+  "ada/src/ams-mel-rf-c2-data_pipes.ads": "124fb9c92666b398c4ab556ddd97e8690d255abd6ec30af48a7953f66e0949b4",
+  "ada/src/ams-mel-rf-c2-element_groups.adb": "e54092cd5c1acbb77bac4457e8c54653be4376c758048a240019f36c53748e2f",
+  "ada/src/ams-mel-rf-c2-element_groups.ads": "6ae6054f4e8b2e2f70fd6951028f1d1e7f842d741681e0caf99921c29b056d7a",
+  "ada/src/ams-mel-rf-c2-local_functions.adb": "2bfba1cb65eb4032e75863d6d1ea1e7ae83f0d375ec92849554578655bc5622e",
+  "ada/src/ams-mel-rf-c2-local_functions.ads": "45fa3ce1f740186db786ffb8d87bbbca0dc7a4d393715431b13d39c225b44333",
+  "ada/src/ams-mel-rf-c2-transmit_power.adb": "87bc44479d40ad6795c525c9d29952949a76cb8352385bd17cf6ac3492066587",
+  "ada/src/ams-mel-rf-c2-transmit_power.ads": "a4b008408e62fca841a9c045b7ae85636d161bb25215ce16c4447d4ba1f551e6",
+  "ada/src/ams-mel-rf-c2-virtual_aperture_notifications.adb": "6695a385e30a0aa5d9b3b838e53322809718643422aeec7be0e7fe7a5f690a49",
+  "ada/src/ams-mel-rf-c2-virtual_aperture_notifications.ads": "0287d6c2332220a609ce87b64c716954f55261587e47e5d227cff29ee3c3408a",
+  "ada/src/ams-mel-rf-c2-virtual_aperture_queries.adb": "e404d1448559835fbb13039adfc599f9246720892d8f78ebee1af4245e7e1548",
+  "ada/src/ams-mel-rf-c2-virtual_aperture_queries.ads": "fffd0d8f6db47e6f8746d3dedc2770b08ce6fa2b358f1107ccb7c636646c3a12",
+  "ada/src/ams-mel-rf-c2.adb": "482ae6812786a5175a5fab4c6ea3e5b09929751c5262af3d85181882d90af909",
+  "ada/src/ams-mel-rf-c2.ads": "509c94edb5f7d3a95d057a8c2064b77c0379a15115d436d282592ee37ba232aa",
+  "ada/src/ams-mel-rf-product_rx.adb": "7fd413cb5022d21de32d557e8dcad012f522e22fd6d59b7c199fd548272d3dde",
+  "ada/src/ams-mel-rf-product_rx.ads": "dfa6d851e81e7619d824ca5c87e1c9e473dfd0f5f58b4dbc63a0f47ec823d578",
+  "ada/src/ams-mel-status.adb": "9df708f84c149acb3b01f3decb6501564795108fd6a97d7d31fa1e5a213efbe1",
+  "ada/src/ams-mel-status.ads": "309b6e11b9979a86661ea65807c534b156da3f42e84e451dfbb3226540127f06",
+  "ada/src/ams-mel.adb": "5f3abf3e9ee264da4da5898ad7500ea1e550d5a7ce76563243463f1f287fe7db",
+  "ada/src/ams-mel.ads": "8356a8d10aa905993f849affe0e01d23b4343a4f81b1f8d0704ba0366a9fc426"
+ },
+ "counts": {
+  "omissions": 114,
+  "released": {
+   "unsupported-or-unresolved-profile": 93,
+   "ambiguous-body-candidates": 2,
+   "unsupported-or-nonconformant-body-profile": 8,
+   "implementation-expression": 10,
+   "specification-renaming": 1
+  },
+  "root_causes": {
+   "C1": 27,
+   "C1+C2": 13,
+   "C1+C8": 2,
+   "C10": 1,
+   "C2": 5,
+   "C3": 25,
+   "C3+C7": 1,
+   "C4": 14,
+   "C5": 9,
+   "C6": 6,
+   "C6+C7": 1,
+   "C7": 4,
+   "C8": 4,
+   "C9": 2
+  },
+  "forms": {
+   "ordinary-body": 67,
+   "expression-function": 46
+  }
+ },
+ "omissions": [
+  {
+   "package": "AMS.MEL.IR.C2.Common",
+   "kind": "function",
+   "name": "Submit_Comms_Test",
+   "anchor": "f372af58a38bf558307d6c71438d428ebfb0b850efb70d6e7b6e7d377b941135",
+   "declaration": "function Submit_Comms_Test (Channel : Control_Channel; Channel_ID : IR.Channel.Comms_Channel_ID; Command_ID : C2.Command_ID; Request_ID : IR.Channel.Comms_Request_ID) return Comms_Request;",
+   "specification": "ada/src/ams-mel-ir-c2-common.ads",
+   "line": 29,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "formal channel_id: selected-owner-not-withed:ir.channel(longest-with=None)",
+    "formal command_id: selected-owner-not-withed:c2(longest-with=None)",
+    "formal request_id: selected-owner-not-withed:ir.channel(longest-with=None)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-c2-common.adb",
+    "line": 48,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 48,
+   "root_cause": "C1+C2",
+   "root_cause_title": "Package-renaming prefix whose library target is itself abbreviated",
+   "required_extensions": [
+    [
+     "E1",
+     "E2"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.C2.Common",
+   "kind": "function",
+   "name": "Report",
+   "anchor": "75585a5f5de672d0d9e707cb52084935ca6fb161a43b27cc7acef3c463f256b6",
+   "declaration": "function Report (Result : Comms_Result) return IR.Channel.Comms_Test_Report with Pre => Status (Result) = Success;",
+   "specification": "ada/src/ams-mel-ir-c2-common.ads",
+   "line": 51,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "result: selected-owner-not-withed:ir.channel(longest-with=None)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-c2-common.adb",
+    "line": 138,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 138,
+   "root_cause": "C1+C2",
+   "root_cause_title": "Package-renaming prefix whose library target is itself abbreviated",
+   "required_extensions": [
+    [
+     "E1",
+     "E2"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.C2.Common",
+   "kind": "function",
+   "name": "Capabilities",
+   "anchor": "e0915e8a835551ac4591ec12818605420d80571e76011e5301fa9ca99ef052aa",
+   "declaration": "function Capabilities (Channel : Control_Channel) return IR.Channel.Channel_Capability;",
+   "specification": "ada/src/ams-mel-ir-c2-common.ads",
+   "line": 85,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "result: selected-owner-not-withed:ir.channel(longest-with=None)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-c2-common.adb",
+    "line": 164,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 164,
+   "root_cause": "C1+C2",
+   "root_cause_title": "Package-renaming prefix whose library target is itself abbreviated",
+   "required_extensions": [
+    [
+     "E1",
+     "E2"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.C2.Metadata",
+   "kind": "function",
+   "name": "Command_ID",
+   "anchor": "dce5f4a3edf4bd23dca3e4e82adaaafcf3d4479ab04c74e3bda43275eb176fb5",
+   "declaration": "function Command_ID (Value : Command_Status) return C2.Command_ID;",
+   "specification": "ada/src/ams-mel-ir-c2-metadata.ads",
+   "line": 256,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "result: selected-owner-not-withed:c2(longest-with=None)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-c2-metadata.adb",
+    "line": 361,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 361,
+   "root_cause": "C1",
+   "root_cause_title": "Selected type mark abbreviated through an enclosing library unit",
+   "required_extensions": [
+    [
+     "E1"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.C2.Metadata",
+   "kind": "function",
+   "name": "Comms_Test",
+   "anchor": "c6dde3b398cd53805fcb06bd959c2e78cbc8f21a1d2b93b79447e6bd5d963e55",
+   "declaration": "function Comms_Test (Event : Metadata_Event) return IR.Channel.Comms_Test_Report with Pre => Kind (Event) = Channel_Comms_Test_Event;",
+   "specification": "ada/src/ams-mel-ir-c2-metadata.ads",
+   "line": 543,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "result: selected-owner-not-withed:ir.channel(longest-with=None)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-c2-metadata.adb",
+    "line": 447,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 447,
+   "root_cause": "C1",
+   "root_cause_title": "Selected type mark abbreviated through an enclosing library unit",
+   "required_extensions": [
+    [
+     "E1"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.C2",
+   "kind": "function",
+   "name": "Submit_Mode",
+   "anchor": "d6f29a6bf28d4ee3772a1895c2eaed970346cc1292a16aadb24bf2a13ded27bf",
+   "declaration": "function Submit_Mode (Channel : Control_Channel; ID : Command_ID; State : MFA_State; Mode : MFA_Mode; Scan_Parameters : AMS.MEL.IR.C2.Scan_Parameters := Default_Scan_Parameters) return Mode_Request;",
+   "specification": "ada/src/ams-mel-ir-c2.ads",
+   "line": 217,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "formal scan_parameters: unsupported default default_scan_parameters (name)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-c2.adb",
+    "line": 153,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 153,
+   "root_cause": "C7",
+   "root_cause_title": "Default naming a constant, enumeration literal or Standard Boolean literal",
+   "required_extensions": [
+    [
+     "E4"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.C2",
+   "kind": "function",
+   "name": "Submit_BIT_Clear_Faults",
+   "anchor": "ecfbdd9a0b82007cb4800a634313a5b3a6c5b828351aa7d5a893f76d12696e82",
+   "declaration": "function Submit_BIT_Clear_Faults (Channel : Control_Channel; Fault_Codes : Fault_Code_Vectors.Vector; ID : Command_ID := 0) return Return_Request with Pre => not Fault_Codes.Is_Empty;",
+   "specification": "ada/src/ams-mel-ir-c2.ads",
+   "line": 285,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "formal fault_codes: selected-root-locally-bound:fault_code_vectors@ams.mel.ir.c2(package)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-c2.adb",
+    "line": 263,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 263,
+   "root_cause": "C8",
+   "root_cause_title": "Member of a specification-owned generic package instance",
+   "required_extensions": [
+    [
+     "E8"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.C2",
+   "kind": "function",
+   "name": "Submit_Config_Set",
+   "anchor": "80188e2a5df2aa7bd0ec1c54cd84e8f24f81f562c300ad7360449c710a777a14",
+   "declaration": "function Submit_Config_Set (Channel : Control_Channel; ID : Command_ID := 0; System_Time_NS : System_Time_Nanoseconds := 0; Config : String := \"\") return Return_Request;",
+   "specification": "ada/src/ams-mel-ir-c2.ads",
+   "line": 302,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "formal config: unsupported default \"\" (string-literal)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-c2.adb",
+    "line": 306,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 306,
+   "root_cause": "C6",
+   "root_cause_title": "String or real literal default",
+   "required_extensions": [
+    [
+     "E3"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.Channel",
+   "kind": "function",
+   "name": "Create_Capability",
+   "anchor": "f1dd72f41abb625cd532f91499dec7cb23ff643806d01a12e6e7975be136da96",
+   "declaration": "function Create_Capability (Channel_ID : UCI_ID; Height, Width, Bit_Depth, Row_Pitch, Buffer_Size, Image_Size, Number_Of_Bands : Interfaces.Unsigned_32; Format : Pixel_Format; Sensor_Types : Sensor_Type_Vectors.Vector; Platform_ID : UCI_ID; Sensor_Location : Component_Location; Channel_Types : Channel_Type_Vectors.Vector; Task_Schedule_Depth : Interfaces.Unsigned_32; ODC_Available, NUC_Available : Boolean; Metadata : Metadata_Vectors.Vector; Image_Bands : Image_Band_Vectors.Vector; Nav_Frames : Coordinate_Vectors.Vector) return Channel_Capability;",
+   "specification": "ada/src/ams-mel-ir-channel.ads",
+   "line": 217,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "formal sensor_types: selected-root-locally-bound:sensor_type_vectors@ams.mel.ir.channel(package)",
+    "formal channel_types: selected-root-locally-bound:channel_type_vectors@ams.mel.ir.channel(package)",
+    "formal metadata: selected-root-locally-bound:metadata_vectors@ams.mel.ir.channel(package)",
+    "formal image_bands: selected-root-locally-bound:image_band_vectors@ams.mel.ir.channel(package)",
+    "formal nav_frames: selected-root-locally-bound:coordinate_vectors@ams.mel.ir.channel(package)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-channel.adb",
+    "line": 376,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 376,
+   "root_cause": "C8",
+   "root_cause_title": "Member of a specification-owned generic package instance",
+   "required_extensions": [
+    [
+     "E8"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.Discovery",
+   "kind": "function",
+   "name": "Capabilities",
+   "anchor": "afe5e22415b8eaea25e1423502c0af9271ab7acc28ce282d9189e9bdec366270",
+   "declaration": "function Capabilities (Session : AMS.MEL.Session) return Capability_Vectors.Vector;",
+   "specification": "ada/src/ams-mel-ir-discovery.ads",
+   "line": 17,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "result: selected-root-locally-bound:capability_vectors@ams.mel.ir.discovery(package)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-discovery.adb",
+    "line": 14,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 14,
+   "root_cause": "C8",
+   "root_cause_title": "Member of a specification-owned generic package instance",
+   "required_extensions": [
+    [
+     "E8"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.Health_Status.Metadata",
+   "kind": "function",
+   "name": "MFA_Status_Value",
+   "anchor": "506798c8f124685d8063d0b8bb39305a63829d4ded7198607ee228de4930e43d",
+   "declaration": "function MFA_Status_Value (Event : Metadata_Event) return Status.MFA_Status with Pre => Kind (Event) = MFA_Status_Event;",
+   "specification": "ada/src/ams-mel-ir-health_status-metadata.ads",
+   "line": 210,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "result: selected-root-locally-bound:status@ams.mel.ir.health_status.metadata(package)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-health_status-metadata.adb",
+    "line": 564,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 564,
+   "root_cause": "C2",
+   "root_cause_title": "Selected type mark through a local package renaming",
+   "required_extensions": [
+    [
+     "E2"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.Health_Status.Metadata",
+   "kind": "function",
+   "name": "BIT_Status_Value",
+   "anchor": "ebe8d18713b1d6c9942d2e0a5114dcac3983617411d29e86746c8c3216c5671b",
+   "declaration": "function BIT_Status_Value (Event : Metadata_Event) return Status.BIT_Status with Pre => Kind (Event) = BIT_Status_Event;",
+   "specification": "ada/src/ams-mel-ir-health_status-metadata.ads",
+   "line": 219,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "result: selected-root-locally-bound:status@ams.mel.ir.health_status.metadata(package)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-health_status-metadata.adb",
+    "line": 566,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 566,
+   "root_cause": "C2",
+   "root_cause_title": "Selected type mark through a local package renaming",
+   "required_extensions": [
+    [
+     "E2"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.Health_Status.Metadata",
+   "kind": "function",
+   "name": "Discrete_Status_Value",
+   "anchor": "9c05950842513604b01637d05d3cf1f056bb57e8b4087e1f1ab9cb7235df7b5e",
+   "declaration": "function Discrete_Status_Value (Event : Metadata_Event) return Status.Discrete_Status with Pre => Kind (Event) = Discrete_Status_Event;",
+   "specification": "ada/src/ams-mel-ir-health_status-metadata.ads",
+   "line": 237,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "result: selected-root-locally-bound:status@ams.mel.ir.health_status.metadata(package)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-health_status-metadata.adb",
+    "line": 570,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 570,
+   "root_cause": "C2",
+   "root_cause_title": "Selected type mark through a local package renaming",
+   "required_extensions": [
+    [
+     "E2"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.Health_Status.Metadata",
+   "kind": "function",
+   "name": "Security_Audit_Value",
+   "anchor": "edcf9580c3b1dd674c3e6497aedc06ef50930bbf04caab08f42cb392056c1165",
+   "declaration": "function Security_Audit_Value (Event : Metadata_Event) return Status.Security_Audit_Record with Pre => Kind (Event) = Security_Audit_Event;",
+   "specification": "ada/src/ams-mel-ir-health_status-metadata.ads",
+   "line": 246,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "result: selected-root-locally-bound:status@ams.mel.ir.health_status.metadata(package)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-health_status-metadata.adb",
+    "line": 572,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 572,
+   "root_cause": "C2",
+   "root_cause_title": "Selected type mark through a local package renaming",
+   "required_extensions": [
+    [
+     "E2"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.Health_Status.Metadata",
+   "kind": "function",
+   "name": "MFA_Status_Detailed_Value",
+   "anchor": "c920794fe59afdcc2d9be3a5e05413315f3f0a2e732423a645bc9fae200165a8",
+   "declaration": "function MFA_Status_Detailed_Value (Event : Metadata_Event) return Status.MFA_Status_Detailed with Pre => Kind (Event) = MFA_Status_Detailed_Event;",
+   "specification": "ada/src/ams-mel-ir-health_status-metadata.ads",
+   "line": 255,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "result: selected-root-locally-bound:status@ams.mel.ir.health_status.metadata(package)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-health_status-metadata.adb",
+    "line": 574,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 574,
+   "root_cause": "C2",
+   "root_cause_title": "Selected type mark through a local package renaming",
+   "required_extensions": [
+    [
+     "E2"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.Health_Status",
+   "kind": "function",
+   "name": "Capabilities",
+   "anchor": "c05ddff844d44151e00fd8e2b46ce178c85e5a91cf182c03b83621f65395385b",
+   "declaration": "function Capabilities (Channel : Health_Channel) return IR.Channel.Channel_Capability;",
+   "specification": "ada/src/ams-mel-ir-health_status.ads",
+   "line": 53,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "result: selected-owner-not-withed:ir.channel(longest-with=None)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-health_status.adb",
+    "line": 145,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 145,
+   "root_cause": "C1+C2",
+   "root_cause_title": "Package-renaming prefix whose library target is itself abbreviated",
+   "required_extensions": [
+    [
+     "E1",
+     "E2"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.Health_Status",
+   "kind": "function",
+   "name": "As_Channel",
+   "anchor": "1d42283d6d19f70f6e7eeb692af61fc092e5c72bc57931b626f3755cc5ed4b87",
+   "declaration": "function As_Channel (Channel : Health_Channel) return IR.Channel.View;",
+   "specification": "ada/src/ams-mel-ir-health_status.ads",
+   "line": 60,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "result: selected-owner-not-withed:ir.channel(longest-with=None)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-health_status.adb",
+    "line": 119,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 119,
+   "root_cause": "C1+C2",
+   "root_cause_title": "Package-renaming prefix whose library target is itself abbreviated",
+   "required_extensions": [
+    [
+     "E1",
+     "E2"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.Image",
+   "kind": "procedure",
+   "name": "Close",
+   "anchor": "f95e791b41838d158f7ec312af6fb6e4e16592154cf32009c03cc5a396644ed8",
+   "declaration": "procedure Close (Frame : in out Frame_Lease);",
+   "specification": "ada/src/ams-mel-ir-image.ads",
+   "line": 363,
+   "defining_column": 14,
+   "released_omission": "ambiguous-body-candidates",
+   "internal_reason": [
+    "body candidate line 142 unparsed (formal ?: unsupported-subtype-indication:aliased in out c . frame_snapshot_handle; unsupported profile syntax); an unparsed candidate overlaps every profile"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-image.adb",
+    "line": 698,
+    "column": 14,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 698,
+   "root_cause": "C9",
+   "root_cause_title": "Body-only helper overload with an explicitly aliased formal blocks a unique match",
+   "required_extensions": [
+    [
+     "E2",
+     "E7"
+    ],
+    [
+     "E7",
+     "E10"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.Image",
+   "kind": "procedure",
+   "name": "With_Pixels",
+   "anchor": "03591d062ff01cb5f9c3ffbcf9a380e77231667ad26320738bc611c536ebac07",
+   "declaration": "procedure With_Pixels (Frame : Frame_Lease; Process : not null access procedure (Pixels : AMS.MEL.IR.Pixel_Array)) with Pre => Is_Open (Frame);",
+   "specification": "ada/src/ams-mel-ir-image.ads",
+   "line": 382,
+   "defining_column": 14,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "unsupported profile syntax: not null access procedure ( pixels : ams . mel . ir . pixel_array )"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-image.adb",
+    "line": 744,
+    "column": 14,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 744,
+   "root_cause": "C5",
+   "root_cause_title": "Anonymous access-to-subprogram formal",
+   "required_extensions": [
+    [
+     "E6"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.Image",
+   "kind": "procedure",
+   "name": "Close",
+   "anchor": "e82ba1b4affb29a13bbc1abebb5fa43242d7dcca0b2b7b9da2b4a4c4340b3b39",
+   "declaration": "procedure Close (Request : in out Navigation_Request);",
+   "specification": "ada/src/ams-mel-ir-image.ads",
+   "line": 825,
+   "defining_column": 14,
+   "released_omission": "ambiguous-body-candidates",
+   "internal_reason": [
+    "body candidate line 142 unparsed (formal ?: unsupported-subtype-indication:aliased in out c . frame_snapshot_handle; unsupported profile syntax); an unparsed candidate overlaps every profile"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-image.adb",
+    "line": 637,
+    "column": 14,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 637,
+   "root_cause": "C9",
+   "root_cause_title": "Body-only helper overload with an explicitly aliased formal blocks a unique match",
+   "required_extensions": [
+    [
+     "E2",
+     "E7"
+    ],
+    [
+     "E7",
+     "E10"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.Instrumentation",
+   "kind": "function",
+   "name": "Capabilities",
+   "anchor": "6f557c3299e47dd850a5ca60f1d1e419f8af9265ba56cbd3576e6537ecab1b38",
+   "declaration": "function Capabilities (Channel : Instrumentation_Channel) return IR.Channel.Channel_Capability;",
+   "specification": "ada/src/ams-mel-ir-instrumentation.ads",
+   "line": 53,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "result: selected-owner-not-withed:ir.channel(longest-with=None)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-instrumentation.adb",
+    "line": 115,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 115,
+   "root_cause": "C1+C2",
+   "root_cause_title": "Package-renaming prefix whose library target is itself abbreviated",
+   "required_extensions": [
+    [
+     "E1",
+     "E2"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.Instrumentation",
+   "kind": "function",
+   "name": "As_Channel",
+   "anchor": "9850689fb3f2fb128465fab5ccbbf5f7e9a5443d106205b734d9b726ee6b54a6",
+   "declaration": "function As_Channel (Channel : Instrumentation_Channel) return IR.Channel.View;",
+   "specification": "ada/src/ams-mel-ir-instrumentation.ads",
+   "line": 59,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "result: selected-owner-not-withed:ir.channel(longest-with=None)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-instrumentation.adb",
+    "line": 87,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 87,
+   "root_cause": "C1+C2",
+   "root_cause_title": "Package-renaming prefix whose library target is itself abbreviated",
+   "required_extensions": [
+    [
+     "E1",
+     "E2"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.Scheduling.Commands",
+   "kind": "function",
+   "name": "Status",
+   "anchor": "b1f64d95e9c6194c70f54118ba82cf5883168d26ae06a687ebb4f1845505e5de",
+   "declaration": "function Status (Result : Track_Result) return AMS.MEL.IR.Channel.Outcome;",
+   "specification": "ada/src/ams-mel-ir-scheduling-commands.ads",
+   "line": 141,
+   "defining_column": 13,
+   "released_omission": "implementation-expression",
+   "internal_reason": [
+    "body line 93: result: bare-unknown-or-use-visible:outcome"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-scheduling-commands.adb",
+    "line": 93,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 93,
+   "root_cause": "C4",
+   "root_cause_title": "Bare type mark made directly visible by a USE package clause",
+   "required_extensions": [
+    [
+     "E9"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.Scheduling.Commands",
+   "kind": "function",
+   "name": "Value",
+   "anchor": "a7e5b8f5e5772fd278df0d3589a37a186290a4e4d7a14c12e40912d5ee8e1a8c",
+   "declaration": "function Value (Result : Track_Result) return AMS.MEL.IR.Channel.Command_Return;",
+   "specification": "ada/src/ams-mel-ir-scheduling-commands.ads",
+   "line": 145,
+   "defining_column": 13,
+   "released_omission": "implementation-expression",
+   "internal_reason": [
+    "body line 96: result: bare-unknown-or-use-visible:command_return"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-scheduling-commands.adb",
+    "line": 96,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 96,
+   "root_cause": "C4",
+   "root_cause_title": "Bare type mark made directly visible by a USE package clause",
+   "required_extensions": [
+    [
+     "E9"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.Scheduling.Commands",
+   "kind": "function",
+   "name": "Rejection_Code",
+   "anchor": "d6ddf7bc28d6623786f31d949e67c311e79431b8f377fc8b6fc5c62026a0a584",
+   "declaration": "function Rejection_Code (Result : Track_Result) return AMS.MEL.IR.Channel.Error_Code;",
+   "specification": "ada/src/ams-mel-ir-scheduling-commands.ads",
+   "line": 150,
+   "defining_column": 13,
+   "released_omission": "implementation-expression",
+   "internal_reason": [
+    "body line 99: result: bare-unknown-or-use-visible:error_code"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-scheduling-commands.adb",
+    "line": 99,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 99,
+   "root_cause": "C4",
+   "root_cause_title": "Bare type mark made directly visible by a USE package clause",
+   "required_extensions": [
+    [
+     "E9"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.Scheduling.Commands",
+   "kind": "function",
+   "name": "Status",
+   "anchor": "7435cdcc01515da145820b6f3e3289b0a083fab9b38a2d8681c2b378f5e4b848",
+   "declaration": "function Status (Result : Scan_Result) return AMS.MEL.IR.Channel.Outcome;",
+   "specification": "ada/src/ams-mel-ir-scheduling-commands.ads",
+   "line": 188,
+   "defining_column": 13,
+   "released_omission": "implementation-expression",
+   "internal_reason": [
+    "body line 139: result: bare-unknown-or-use-visible:outcome"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-scheduling-commands.adb",
+    "line": 139,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 139,
+   "root_cause": "C4",
+   "root_cause_title": "Bare type mark made directly visible by a USE package clause",
+   "required_extensions": [
+    [
+     "E9"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.Scheduling.Commands",
+   "kind": "function",
+   "name": "Value",
+   "anchor": "a99e4ecc693bd87f0afad488a7f6875ebc95b8b358ba3437685b075cd69f9b47",
+   "declaration": "function Value (Result : Scan_Result) return AMS.MEL.IR.Channel.Command_Return;",
+   "specification": "ada/src/ams-mel-ir-scheduling-commands.ads",
+   "line": 192,
+   "defining_column": 13,
+   "released_omission": "implementation-expression",
+   "internal_reason": [
+    "body line 142: result: bare-unknown-or-use-visible:command_return"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-scheduling-commands.adb",
+    "line": 142,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 142,
+   "root_cause": "C4",
+   "root_cause_title": "Bare type mark made directly visible by a USE package clause",
+   "required_extensions": [
+    [
+     "E9"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.Scheduling.Commands",
+   "kind": "function",
+   "name": "Rejection_Code",
+   "anchor": "fdc4a51691e803b12294aac85aa13fadd061957bb74c5f0424011ca55f834974",
+   "declaration": "function Rejection_Code (Result : Scan_Result) return AMS.MEL.IR.Channel.Error_Code;",
+   "specification": "ada/src/ams-mel-ir-scheduling-commands.ads",
+   "line": 197,
+   "defining_column": 13,
+   "released_omission": "implementation-expression",
+   "internal_reason": [
+    "body line 145: result: bare-unknown-or-use-visible:error_code"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-scheduling-commands.adb",
+    "line": 145,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 145,
+   "root_cause": "C4",
+   "root_cause_title": "Bare type mark made directly visible by a USE package clause",
+   "required_extensions": [
+    [
+     "E9"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.Scheduling.Commands",
+   "kind": "function",
+   "name": "Status",
+   "anchor": "0d4a827da7584a8838ae4f31642b25a08d289a0eae85b25a8ada9a5c7e7ed8d3",
+   "declaration": "function Status (Result : Stare_Result) return AMS.MEL.IR.Channel.Outcome;",
+   "specification": "ada/src/ams-mel-ir-scheduling-commands.ads",
+   "line": 235,
+   "defining_column": 13,
+   "released_omission": "implementation-expression",
+   "internal_reason": [
+    "body line 189: result: bare-unknown-or-use-visible:outcome"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-scheduling-commands.adb",
+    "line": 189,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 189,
+   "root_cause": "C4",
+   "root_cause_title": "Bare type mark made directly visible by a USE package clause",
+   "required_extensions": [
+    [
+     "E9"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.Scheduling.Commands",
+   "kind": "function",
+   "name": "Value",
+   "anchor": "b93cf810478a0a7a7e8e8b57c50c28d11973328586a589fceced4f8de975d2cb",
+   "declaration": "function Value (Result : Stare_Result) return AMS.MEL.IR.Channel.Command_Return;",
+   "specification": "ada/src/ams-mel-ir-scheduling-commands.ads",
+   "line": 239,
+   "defining_column": 13,
+   "released_omission": "implementation-expression",
+   "internal_reason": [
+    "body line 192: result: bare-unknown-or-use-visible:command_return"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-scheduling-commands.adb",
+    "line": 192,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 192,
+   "root_cause": "C4",
+   "root_cause_title": "Bare type mark made directly visible by a USE package clause",
+   "required_extensions": [
+    [
+     "E9"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.Scheduling.Commands",
+   "kind": "function",
+   "name": "Rejection_Code",
+   "anchor": "ee14ccc9381b82f4636550ef2dc058819a4618d7909776e1a1b32f8f54eec058",
+   "declaration": "function Rejection_Code (Result : Stare_Result) return AMS.MEL.IR.Channel.Error_Code;",
+   "specification": "ada/src/ams-mel-ir-scheduling-commands.ads",
+   "line": 244,
+   "defining_column": 13,
+   "released_omission": "implementation-expression",
+   "internal_reason": [
+    "body line 195: result: bare-unknown-or-use-visible:error_code"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-scheduling-commands.adb",
+    "line": 195,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 195,
+   "root_cause": "C4",
+   "root_cause_title": "Bare type mark made directly visible by a USE package clause",
+   "required_extensions": [
+    [
+     "E9"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.Scheduling.Commands",
+   "kind": "function",
+   "name": "Status",
+   "anchor": "aa8fb4ab82798448b85cd29bc48a7a33c93d6e20004ae30477c2fe4d3177e7ce",
+   "declaration": "function Status (Result : Abort_Result) return AMS.MEL.IR.Channel.Outcome;",
+   "specification": "ada/src/ams-mel-ir-scheduling-commands.ads",
+   "line": 276,
+   "defining_column": 13,
+   "released_omission": "implementation-expression",
+   "internal_reason": [
+    "body line 227: result: bare-unknown-or-use-visible:outcome"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-scheduling-commands.adb",
+    "line": 227,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 227,
+   "root_cause": "C4",
+   "root_cause_title": "Bare type mark made directly visible by a USE package clause",
+   "required_extensions": [
+    [
+     "E9"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.Scheduling.Commands",
+   "kind": "function",
+   "name": "Value",
+   "anchor": "156778bbc9599f5bfcd6e3148881acade07d99875be2eed9326d6f8d66ed092d",
+   "declaration": "function Value (Result : Abort_Result) return AMS.MEL.IR.Channel.Command_Return;",
+   "specification": "ada/src/ams-mel-ir-scheduling-commands.ads",
+   "line": 280,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-nonconformant-body-profile",
+   "internal_reason": [
+    "body line 229: result: bare-unknown-or-use-visible:command_return"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-scheduling-commands.adb",
+    "line": 229,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 229,
+   "root_cause": "C4",
+   "root_cause_title": "Bare type mark made directly visible by a USE package clause",
+   "required_extensions": [
+    [
+     "E9"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.Scheduling.Commands",
+   "kind": "function",
+   "name": "Rejection_Code",
+   "anchor": "ee0eccce3519b5611140e39f5ed91d7d89a4c4726138be273fa1e15708bf13e0",
+   "declaration": "function Rejection_Code (Result : Abort_Result) return AMS.MEL.IR.Channel.Error_Code;",
+   "specification": "ada/src/ams-mel-ir-scheduling-commands.ads",
+   "line": 285,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-nonconformant-body-profile",
+   "internal_reason": [
+    "body line 236: result: bare-unknown-or-use-visible:error_code"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-scheduling-commands.adb",
+    "line": 236,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 236,
+   "root_cause": "C4",
+   "root_cause_title": "Bare type mark made directly visible by a USE package clause",
+   "required_extensions": [
+    [
+     "E9"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.Scheduling.Commands",
+   "kind": "function",
+   "name": "Status",
+   "anchor": "e97be77ef4a8cce748a3020ef757eba92568c7a06d6a8b286c111f66ce1bf552",
+   "declaration": "function Status (Result : Track_List_Result) return AMS.MEL.IR.Channel.Outcome;",
+   "specification": "ada/src/ams-mel-ir-scheduling-commands.ads",
+   "line": 385,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-nonconformant-body-profile",
+   "internal_reason": [
+    "body line 408: result: bare-unknown-or-use-visible:outcome"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-scheduling-commands.adb",
+    "line": 408,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 408,
+   "root_cause": "C4",
+   "root_cause_title": "Bare type mark made directly visible by a USE package clause",
+   "required_extensions": [
+    [
+     "E9"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.Scheduling.Commands",
+   "kind": "function",
+   "name": "Rejection_Code",
+   "anchor": "fc101e4cead84b81aad7ee5a5a3dd9a11f2ec0453f82a34622f011fd8a23f30a",
+   "declaration": "function Rejection_Code (Result : Track_List_Result) return AMS.MEL.IR.Channel.Error_Code;",
+   "specification": "ada/src/ams-mel-ir-scheduling-commands.ads",
+   "line": 393,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-nonconformant-body-profile",
+   "internal_reason": [
+    "body line 424: result: bare-unknown-or-use-visible:error_code"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-scheduling-commands.adb",
+    "line": 424,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 424,
+   "root_cause": "C4",
+   "root_cause_title": "Bare type mark made directly visible by a USE package clause",
+   "required_extensions": [
+    [
+     "E9"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.Scheduling",
+   "kind": "function",
+   "name": "Capabilities",
+   "anchor": "724924c596fa25dd1b4c2542bbbf23895d30246d2fe5bc6ab980185dd881f05f",
+   "declaration": "function Capabilities (Channel : Scheduling_Channel) return AMS.MEL.IR.Channel.Channel_Capability;",
+   "specification": "ada/src/ams-mel-ir-scheduling.ads",
+   "line": 66,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-nonconformant-body-profile",
+   "internal_reason": [
+    "body line 100: result: body-shadow:v(package)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-scheduling.adb",
+    "line": 100,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 100,
+   "root_cause": "C1+C2",
+   "root_cause_title": "Package-renaming prefix whose library target is itself abbreviated",
+   "required_extensions": [
+    [
+     "E1",
+     "E2"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.Scheduling",
+   "kind": "function",
+   "name": "As_Channel",
+   "anchor": "2a726195013673e90a03ab231941b51a16261dc166daa358867adb8a3cce2d47",
+   "declaration": "function As_Channel (Channel : Scheduling_Channel) return AMS.MEL.IR.Channel.View;",
+   "specification": "ada/src/ams-mel-ir-scheduling.ads",
+   "line": 74,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-nonconformant-body-profile",
+   "internal_reason": [
+    "body line 143: result: body-shadow:v(package)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-scheduling.adb",
+    "line": 143,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 143,
+   "root_cause": "C1+C2",
+   "root_cause_title": "Package-renaming prefix whose library target is itself abbreviated",
+   "required_extensions": [
+    [
+     "E1",
+     "E2"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.Stacked_Image",
+   "kind": "function",
+   "name": "Capabilities",
+   "anchor": "ee2bf90d0d29d09d90b2407f705f7e5d71fb7611a67d1f5bb81983f8478b8a29",
+   "declaration": "function Capabilities (Channel : Stacked_Channel) return AMS.MEL.IR.Channel.Channel_Capability;",
+   "specification": "ada/src/ams-mel-ir-stacked_image.ads",
+   "line": 54,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-nonconformant-body-profile",
+   "internal_reason": [
+    "body line 100: result: body-shadow:v(package)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-stacked_image.adb",
+    "line": 100,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 100,
+   "root_cause": "C1+C2",
+   "root_cause_title": "Package-renaming prefix whose library target is itself abbreviated",
+   "required_extensions": [
+    [
+     "E1",
+     "E2"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.Stacked_Image",
+   "kind": "function",
+   "name": "As_Channel",
+   "anchor": "1aaae6f1049a1afbfc2c6ef1d82e4811fe074950e074d1fdebadfe53f7ca52df",
+   "declaration": "function As_Channel (Channel : Stacked_Channel) return AMS.MEL.IR.Channel.View;",
+   "specification": "ada/src/ams-mel-ir-stacked_image.ads",
+   "line": 60,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-nonconformant-body-profile",
+   "internal_reason": [
+    "body line 143: result: body-shadow:v(package)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-stacked_image.adb",
+    "line": 143,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 143,
+   "root_cause": "C1+C2",
+   "root_cause_title": "Package-renaming prefix whose library target is itself abbreviated",
+   "required_extensions": [
+    [
+     "E1",
+     "E2"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.Track",
+   "kind": "function",
+   "name": "Capabilities",
+   "anchor": "f27375c0625a3ab558cb6581e38cb25b27bf5b9e815637ec784a5a6531f3aff7",
+   "declaration": "function Capabilities (Channel : Track_Channel) return IR.Channel.Channel_Capability;",
+   "specification": "ada/src/ams-mel-ir-track.ads",
+   "line": 73,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "result: selected-owner-not-withed:ir.channel(longest-with=None)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-track.adb",
+    "line": 109,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 109,
+   "root_cause": "C1+C2",
+   "root_cause_title": "Package-renaming prefix whose library target is itself abbreviated",
+   "required_extensions": [
+    [
+     "E1",
+     "E2"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.IR.Track",
+   "kind": "function",
+   "name": "As_Channel",
+   "anchor": "0218ec28b933fdea2949b1c8696d3ba19ecbbd68be93d60b36c4752abec1a4d6",
+   "declaration": "function As_Channel (Channel : Track_Channel) return IR.Channel.View;",
+   "specification": "ada/src/ams-mel-ir-track.ads",
+   "line": 79,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "result: selected-owner-not-withed:ir.channel(longest-with=None)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-ir-track.adb",
+    "line": 83,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 83,
+   "root_cause": "C1+C2",
+   "root_cause_title": "Package-renaming prefix whose library target is itself abbreviated",
+   "required_extensions": [
+    [
+     "E1",
+     "E2"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.C2.Data_Pipes",
+   "kind": "function",
+   "name": "Snapshot",
+   "anchor": "11be0ce78bd92f18c5cf9791a6006a52958144de7cc5bf77c859a47974861d65",
+   "declaration": "function Snapshot (Object : Virtual_Aperture'Class) return Connection_Snapshot;",
+   "specification": "ada/src/ams-mel-rf-c2-data_pipes.ads",
+   "line": 33,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "unsupported profile syntax: virtual_aperture 'class"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-c2-data_pipes.adb",
+    "line": 87,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 87,
+   "root_cause": "C3",
+   "root_cause_title": "Class-wide subtype mark (T'Class)",
+   "required_extensions": [
+    [
+     "E5"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.C2.Data_Pipes",
+   "kind": "function",
+   "name": "Associate_Endpoint",
+   "anchor": "fdd053b21070a102c4daffb221877afa690980a25e4b0e6c1b01e662e723a950",
+   "declaration": "function Associate_Endpoint (Object : in out Virtual_Aperture'Class; Element_Group_Label, Data_Pipe_Label : String; Endpoint_ID : Interfaces.Unsigned_64) return Boolean;",
+   "specification": "ada/src/ams-mel-rf-c2-data_pipes.ads",
+   "line": 114,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "unsupported profile syntax: virtual_aperture 'class"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-c2-data_pipes.adb",
+    "line": 219,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 219,
+   "root_cause": "C3",
+   "root_cause_title": "Class-wide subtype mark (T'Class)",
+   "required_extensions": [
+    [
+     "E5"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.C2.Data_Pipes",
+   "kind": "function",
+   "name": "Associate_Endpoints",
+   "anchor": "31fbb8955111f9d4032a93fd84002cb1a83c69de9e55eccbe7508e1122f263ac",
+   "declaration": "function Associate_Endpoints (Object : in out Virtual_Aperture'Class; Element_Group_Label, Data_Pipe_Label : String; Endpoint_IDs : Endpoint_ID_Array) return Boolean;",
+   "specification": "ada/src/ams-mel-rf-c2-data_pipes.ads",
+   "line": 137,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "unsupported profile syntax: virtual_aperture 'class"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-c2-data_pipes.adb",
+    "line": 242,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 242,
+   "root_cause": "C3",
+   "root_cause_title": "Class-wide subtype mark (T'Class)",
+   "required_extensions": [
+    [
+     "E5"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.C2.Element_Groups",
+   "kind": "function",
+   "name": "Snapshot_Element_Groups",
+   "anchor": "d0bc9b781e9673b211d0318199736d19cef52337e49faec2d59168685b20c63e",
+   "declaration": "function Snapshot_Element_Groups (Object : Virtual_Aperture'Class; Include_Data_Pipes : Boolean := False) return Element_Group_List;",
+   "specification": "ada/src/ams-mel-rf-c2-element_groups.ads",
+   "line": 36,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "unsupported profile syntax: virtual_aperture 'class"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-c2-element_groups.adb",
+    "line": 111,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 111,
+   "root_cause": "C3+C7",
+   "root_cause_title": "Class-wide mark and name default in one profile",
+   "required_extensions": [
+    [
+     "E4",
+     "E5"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.C2.Local_Functions",
+   "kind": "function",
+   "name": "Snapshot_Local_Functions",
+   "anchor": "0720df6e84174c1db22fc5faa0908e78ffa3a6829aae59661ce96882513c746d",
+   "declaration": "function Snapshot_Local_Functions (Object : Virtual_Aperture'Class) return Local_Function_List;",
+   "specification": "ada/src/ams-mel-rf-c2-local_functions.ads",
+   "line": 31,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "unsupported profile syntax: virtual_aperture 'class"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-c2-local_functions.adb",
+    "line": 73,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 73,
+   "root_cause": "C3",
+   "root_cause_title": "Class-wide subtype mark (T'Class)",
+   "required_extensions": [
+    [
+     "E5"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.C2.Local_Functions",
+   "kind": "function",
+   "name": "Snapshot_Local_Function_Status",
+   "anchor": "88e234203efa5e9a952c1f0e19209db74f828ae26bc84baea7e4fc1ff964c90c",
+   "declaration": "function Snapshot_Local_Function_Status (Object : Virtual_Aperture'Class; VA_Instance_ID : Interfaces.Unsigned_32; Local_Function_Type_ID : Interfaces.Unsigned_32) return Status_List;",
+   "specification": "ada/src/ams-mel-rf-c2-local_functions.ads",
+   "line": 62,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "unsupported profile syntax: virtual_aperture 'class"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-c2-local_functions.adb",
+    "line": 108,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 108,
+   "root_cause": "C3",
+   "root_cause_title": "Class-wide subtype mark (T'Class)",
+   "required_extensions": [
+    [
+     "E5"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.C2.Local_Functions",
+   "kind": "function",
+   "name": "Status_At",
+   "anchor": "b4eedf02bbd91cda72f9cb622dcb1d7b1445306de4bbb74b73334d3f2ac07a74",
+   "declaration": "function Status_At (Value : Status_List; Index : Positive) return Virtual_Aperture_Queries.Status_Kind;",
+   "specification": "ada/src/ams-mel-rf-c2-local_functions.ads",
+   "line": 84,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "result: selected-owner-not-withed:virtual_aperture_queries(longest-with=None)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-c2-local_functions.adb",
+    "line": 164,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 164,
+   "root_cause": "C1",
+   "root_cause_title": "Selected type mark abbreviated through an enclosing library unit",
+   "required_extensions": [
+    [
+     "E1"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.C2.Transmit_Power",
+   "kind": "function",
+   "name": "Radiated_Power_DBW",
+   "anchor": "99a82bd7c4726bc4a2c5bc66cdf169a3fd49715624dc0d0ec0f417a54aac9d69",
+   "declaration": "function Radiated_Power_DBW (Object : Virtual_Aperture'Class; Element_Group : Element_Group_ID; Power_Mode_ID : Interfaces.Unsigned_32; Attenuation_DB : Long_Float; Weight_Type : Weight_Type_ID; Center_Frequency_Hz : Long_Float; Line_Of_Sight : UV_Line_Of_Sight; VA_Instance_ID : Interfaces.Unsigned_32 := 0) return Long_Float;",
+   "specification": "ada/src/ams-mel-rf-c2-transmit_power.ads",
+   "line": 38,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "unsupported profile syntax: virtual_aperture 'class"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-c2-transmit_power.adb",
+    "line": 46,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 46,
+   "root_cause": "C3",
+   "root_cause_title": "Class-wide subtype mark (T'Class)",
+   "required_extensions": [
+    [
+     "E5"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.C2.Transmit_Power",
+   "kind": "function",
+   "name": "Peak_Radiated_Power_DBW",
+   "anchor": "9d6643eb384e858c0befcdf0810c73cb4b5cdf3f6aae2bb44df7cf61a536db6c",
+   "declaration": "function Peak_Radiated_Power_DBW (Object : Virtual_Aperture'Class; Element_Group : Element_Group_ID; Power_Mode_ID : Interfaces.Unsigned_32; Attenuation_DB : Long_Float; Center_Frequency_Hz : Long_Float; VA_Instance_ID : Interfaces.Unsigned_32 := 0) return Long_Float;",
+   "specification": "ada/src/ams-mel-rf-c2-transmit_power.ads",
+   "line": 68,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "unsupported profile syntax: virtual_aperture 'class"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-c2-transmit_power.adb",
+    "line": 78,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 78,
+   "root_cause": "C3",
+   "root_cause_title": "Class-wide subtype mark (T'Class)",
+   "required_extensions": [
+    [
+     "E5"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.C2.Transmit_Power",
+   "kind": "function",
+   "name": "Aperture_Gain_DB",
+   "anchor": "bb68d9c6a0abe2fef190f836599ee53e5d14f80a5adcdf38d96b4c97f853085e",
+   "declaration": "function Aperture_Gain_DB (Object : Virtual_Aperture'Class; Element_Group : Element_Group_ID; Power_Mode_ID : Interfaces.Unsigned_32; Weight_Type : Weight_Type_ID; Center_Frequency_Hz : Long_Float; Line_Of_Sight : UV_Line_Of_Sight; VA_Instance_ID : Interfaces.Unsigned_32 := 0) return Long_Float;",
+   "specification": "ada/src/ams-mel-rf-c2-transmit_power.ads",
+   "line": 93,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "unsupported profile syntax: virtual_aperture 'class"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-c2-transmit_power.adb",
+    "line": 105,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 105,
+   "root_cause": "C3",
+   "root_cause_title": "Class-wide subtype mark (T'Class)",
+   "required_extensions": [
+    [
+     "E5"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.C2.Transmit_Power",
+   "kind": "function",
+   "name": "Max_Attenuation_DB",
+   "anchor": "09603015ff38712e62e91b37005f58d86c278dd91816cd755c3d0f448f6cd2a4",
+   "declaration": "function Max_Attenuation_DB (Object : Virtual_Aperture'Class; Element_Group : Element_Group_ID; Power_Mode_ID : Interfaces.Unsigned_32; VA_Instance_ID : Interfaces.Unsigned_32 := 0) return Long_Float;",
+   "specification": "ada/src/ams-mel-rf-c2-transmit_power.ads",
+   "line": 121,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "unsupported profile syntax: virtual_aperture 'class"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-c2-transmit_power.adb",
+    "line": 135,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 135,
+   "root_cause": "C3",
+   "root_cause_title": "Class-wide subtype mark (T'Class)",
+   "required_extensions": [
+    [
+     "E5"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.C2.Virtual_Aperture_Notifications",
+   "kind": "function",
+   "name": "Open",
+   "anchor": "cf09c9fc855877ffd368c57855feb68c6bcd7259154a60e483e7df105b761c98",
+   "declaration": "function Open (VA : in out Virtual_Aperture'Class) return Subscription;",
+   "specification": "ada/src/ams-mel-rf-c2-virtual_aperture_notifications.ads",
+   "line": 22,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "unsupported profile syntax: virtual_aperture 'class"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-c2-virtual_aperture_notifications.adb",
+    "line": 31,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 31,
+   "root_cause": "C3",
+   "root_cause_title": "Class-wide subtype mark (T'Class)",
+   "required_extensions": [
+    [
+     "E5"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.C2.Virtual_Aperture_Notifications",
+   "kind": "procedure",
+   "name": "Unsubscribe",
+   "anchor": "e1aed798619253539db11e34bf701313cd6392654aa4ba35311efcfb0f59286b",
+   "declaration": "procedure Unsubscribe (VA : in out Virtual_Aperture'Class; Object : in out Subscription);",
+   "specification": "ada/src/ams-mel-rf-c2-virtual_aperture_notifications.ads",
+   "line": 74,
+   "defining_column": 14,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "unsupported profile syntax: virtual_aperture 'class"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-c2-virtual_aperture_notifications.adb",
+    "line": 73,
+    "column": 14,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 73,
+   "root_cause": "C3",
+   "root_cause_title": "Class-wide subtype mark (T'Class)",
+   "required_extensions": [
+    [
+     "E5"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.C2.Virtual_Aperture_Queries",
+   "kind": "function",
+   "name": "Query_ID",
+   "anchor": "0a39ac2c1f450980ab7cfc2e42ea9c28ce9406b95885af802418821f2c883da1",
+   "declaration": "function Query_ID (Object : Virtual_Aperture'Class) return Interfaces.Unsigned_32;",
+   "specification": "ada/src/ams-mel-rf-c2-virtual_aperture_queries.ads",
+   "line": 23,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "unsupported profile syntax: virtual_aperture 'class"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-c2-virtual_aperture_queries.adb",
+    "line": 78,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 78,
+   "root_cause": "C3",
+   "root_cause_title": "Class-wide subtype mark (T'Class)",
+   "required_extensions": [
+    [
+     "E5"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.C2.Virtual_Aperture_Queries",
+   "kind": "function",
+   "name": "Cached_Waveform_Supported",
+   "anchor": "ebbfdf1b2f75981dadf68bfd6e608b9f303d7dd57f54b0befccd985ec443b989",
+   "declaration": "function Cached_Waveform_Supported (Object : Virtual_Aperture'Class) return Boolean;",
+   "specification": "ada/src/ams-mel-rf-c2-virtual_aperture_queries.ads",
+   "line": 32,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "unsupported profile syntax: virtual_aperture 'class"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-c2-virtual_aperture_queries.adb",
+    "line": 85,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 85,
+   "root_cause": "C3",
+   "root_cause_title": "Class-wide subtype mark (T'Class)",
+   "required_extensions": [
+    [
+     "E5"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.C2.Virtual_Aperture_Queries",
+   "kind": "function",
+   "name": "Dynamic_Weights_Supported",
+   "anchor": "343971247789d1ad9832b0db18bde390a585796ce7fafe4b7ab116ac27ddd43e",
+   "declaration": "function Dynamic_Weights_Supported (Object : Virtual_Aperture'Class) return Boolean;",
+   "specification": "ada/src/ams-mel-rf-c2-virtual_aperture_queries.ads",
+   "line": 41,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "unsupported profile syntax: virtual_aperture 'class"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-c2-virtual_aperture_queries.adb",
+    "line": 96,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 96,
+   "root_cause": "C3",
+   "root_cause_title": "Class-wide subtype mark (T'Class)",
+   "required_extensions": [
+    [
+     "E5"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.C2.Virtual_Aperture_Queries",
+   "kind": "function",
+   "name": "Query_Status",
+   "anchor": "a1a6892e7b1cef1e06b1a2ce4849ea7ce70f807d993b84362ed728215fdf04fb",
+   "declaration": "function Query_Status (Object : Virtual_Aperture'Class) return Status_Kind;",
+   "specification": "ada/src/ams-mel-rf-c2-virtual_aperture_queries.ads",
+   "line": 50,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "unsupported profile syntax: virtual_aperture 'class"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-c2-virtual_aperture_queries.adb",
+    "line": 107,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 107,
+   "root_cause": "C3",
+   "root_cause_title": "Class-wide subtype mark (T'Class)",
+   "required_extensions": [
+    [
+     "E5"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.C2.Virtual_Aperture_Queries",
+   "kind": "function",
+   "name": "Query_Instance_Status",
+   "anchor": "71c0491b7841b0ce99a37330b4a11cf62b0a5b2c02982b1f6da4497e8b23e3be",
+   "declaration": "function Query_Instance_Status (Object : Virtual_Aperture'Class; Instance_ID : Interfaces.Unsigned_32) return Status_Kind;",
+   "specification": "ada/src/ams-mel-rf-c2-virtual_aperture_queries.ads",
+   "line": 58,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "unsupported profile syntax: virtual_aperture 'class"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-c2-virtual_aperture_queries.adb",
+    "line": 114,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 114,
+   "root_cause": "C3",
+   "root_cause_title": "Class-wide subtype mark (T'Class)",
+   "required_extensions": [
+    [
+     "E5"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.C2.Virtual_Aperture_Queries",
+   "kind": "function",
+   "name": "Snapshot_All_Instances",
+   "anchor": "94cbd934a13da5521058fbd78c903c7dfcdc0dc0b1523d9c20c66d1c2ad8834b",
+   "declaration": "function Snapshot_All_Instances (Object : Virtual_Aperture'Class) return Instance_ID_List;",
+   "specification": "ada/src/ams-mel-rf-c2-virtual_aperture_queries.ads",
+   "line": 76,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "unsupported profile syntax: virtual_aperture 'class"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-c2-virtual_aperture_queries.adb",
+    "line": 155,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 155,
+   "root_cause": "C3",
+   "root_cause_title": "Class-wide subtype mark (T'Class)",
+   "required_extensions": [
+    [
+     "E5"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.C2.Virtual_Aperture_Queries",
+   "kind": "function",
+   "name": "Snapshot_Instances",
+   "anchor": "3052515a07aa697824c45a5eb3269ece5c4616e8eefcf1904136ac0986486ef4",
+   "declaration": "function Snapshot_Instances (Object : Virtual_Aperture'Class; Face_ID : Interfaces.Unsigned_32) return Instance_ID_List;",
+   "specification": "ada/src/ams-mel-rf-c2-virtual_aperture_queries.ads",
+   "line": 83,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "unsupported profile syntax: virtual_aperture 'class"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-c2-virtual_aperture_queries.adb",
+    "line": 164,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 164,
+   "root_cause": "C3",
+   "root_cause_title": "Class-wide subtype mark (T'Class)",
+   "required_extensions": [
+    [
+     "E5"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.C2.Virtual_Aperture_Queries",
+   "kind": "function",
+   "name": "Snapshot_Instance_Status_Report",
+   "anchor": "afc1db33f23213fcd355ad5f03e0126f996a852d7503879176eeb5ce61c40b6f",
+   "declaration": "function Snapshot_Instance_Status_Report (Object : Virtual_Aperture'Class; Instance_ID : Interfaces.Unsigned_32) return Instance_Status_Report;",
+   "specification": "ada/src/ams-mel-rf-c2-virtual_aperture_queries.ads",
+   "line": 140,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "unsupported profile syntax: virtual_aperture 'class"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-c2-virtual_aperture_queries.adb",
+    "line": 176,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 176,
+   "root_cause": "C3",
+   "root_cause_title": "Class-wide subtype mark (T'Class)",
+   "required_extensions": [
+    [
+     "E5"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.C2",
+   "kind": "function",
+   "name": "Submit_Virtual_Aperture",
+   "anchor": "b9aef85cfc093f27ef96de28c88cf0ba52335c053b5f4f2c6c4339bd3c903bc2",
+   "declaration": "function Submit_Virtual_Aperture (Parent : C2_MEL'Class; Config : Virtual_Aperture_Config) return Virtual_Aperture_Request;",
+   "specification": "ada/src/ams-mel-rf-c2.ads",
+   "line": 80,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "unsupported profile syntax: c2_mel 'class"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-c2.adb",
+    "line": 1680,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 1680,
+   "root_cause": "C3",
+   "root_cause_title": "Class-wide subtype mark (T'Class)",
+   "required_extensions": [
+    [
+     "E5"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.C2",
+   "kind": "function",
+   "name": "Claim",
+   "anchor": "177cf1b733ab0cd217eb91bc549b9bb022ad76e0d70e2bbc375c97ab60c09f05",
+   "declaration": "function Claim (Request : Virtual_Aperture_Request'Class) return Virtual_Aperture;",
+   "specification": "ada/src/ams-mel-rf-c2.ads",
+   "line": 165,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "unsupported profile syntax: virtual_aperture_request 'class"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-c2.adb",
+    "line": 1833,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 1833,
+   "root_cause": "C3",
+   "root_cause_title": "Class-wide subtype mark (T'Class)",
+   "required_extensions": [
+    [
+     "E5"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.C2",
+   "kind": "function",
+   "name": "Create_TX_Element_Group",
+   "anchor": "0a52cb622d3dc9e0b2826cfd1211e1854ca3716c75f44a0dbcaf41254178a6e0",
+   "declaration": "function Create_TX_Element_Group (Label : String; TX_Power_Level : Interfaces.Unsigned_32; Desired_Duty_Factor : Long_Float := 1.0) return TX_Element_Group_Config;",
+   "specification": "ada/src/ams-mel-rf-c2.ads",
+   "line": 214,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "formal desired_duty_factor: unsupported default 1.0 (real-literal)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-c2.adb",
+    "line": 1916,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 1916,
+   "root_cause": "C6",
+   "root_cause_title": "String or real literal default",
+   "required_extensions": [
+    [
+     "E3"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.C2",
+   "kind": "function",
+   "name": "Create_RX_Element_Group",
+   "anchor": "fa4916e4776feb0014dd2d6a1151ea697b1fa309415c81bbc3f39cde6f3170f7",
+   "declaration": "function Create_RX_Element_Group (Label : String; Desired_Duty_Factor : Long_Float := 1.0; Data_Pipe_Label : String := \"default\") return RX_Element_Group_Config;",
+   "specification": "ada/src/ams-mel-rf-c2.ads",
+   "line": 232,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "formal desired_duty_factor: unsupported default 1.0 (real-literal)",
+    "formal data_pipe_label: unsupported default \"default\" (string-literal)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-c2.adb",
+    "line": 1942,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 1942,
+   "root_cause": "C6",
+   "root_cause_title": "String or real literal default",
+   "required_extensions": [
+    [
+     "E3"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.C2",
+   "kind": "function",
+   "name": "Create_Job_Config",
+   "anchor": "5d0a64c9ff797c2c53cb4786402f8a271db1ce0e1baf36ae7337c8105f319029",
+   "declaration": "function Create_Job_Config (Request_ID, Priority : Interfaces.Unsigned_32; Group : RX_Element_Group_Config; Precedence_Within_Priority : Interfaces.Unsigned_32 := 0; Interruptable : Boolean := False) return Job_Config;",
+   "specification": "ada/src/ams-mel-rf-c2.ads",
+   "line": 432,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "formal interruptable: unsupported default false (boolean-name)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-c2.adb",
+    "line": 2240,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 2240,
+   "root_cause": "C7",
+   "root_cause_title": "Default naming a constant, enumeration literal or Standard Boolean literal",
+   "required_extensions": [
+    [
+     "E4"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.C2",
+   "kind": "function",
+   "name": "Create_Job_Config",
+   "anchor": "5643aeb2df9d21ffe5d2740c297780773a42ed36ed9e7a4a7c03957ced99ff70",
+   "declaration": "function Create_Job_Config (Request_ID, Priority : Interfaces.Unsigned_32; Group : TX_Element_Group_Config; Precedence_Within_Priority : Interfaces.Unsigned_32 := 0; Interruptable : Boolean := False) return Job_Config;",
+   "specification": "ada/src/ams-mel-rf-c2.ads",
+   "line": 450,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "formal interruptable: unsupported default false (boolean-name)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-c2.adb",
+    "line": 2262,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 2262,
+   "root_cause": "C7",
+   "root_cause_title": "Default naming a constant, enumeration literal or Standard Boolean literal",
+   "required_extensions": [
+    [
+     "E4"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.C2",
+   "kind": "function",
+   "name": "Submit_Job",
+   "anchor": "958b9ca53aea22ee241e7183692fe489e6db7e244a4b8786e1caa4d1fbd5d0fd",
+   "declaration": "function Submit_Job (VA : Virtual_Aperture'Class; Config : Job_Config) return Job_Request;",
+   "specification": "ada/src/ams-mel-rf-c2.ads",
+   "line": 512,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "unsupported profile syntax: virtual_aperture 'class"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-c2.adb",
+    "line": 2286,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 2286,
+   "root_cause": "C3",
+   "root_cause_title": "Class-wide subtype mark (T'Class)",
+   "required_extensions": [
+    [
+     "E5"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.C2",
+   "kind": "function",
+   "name": "Claim",
+   "anchor": "116b55aa6e0aa54467d746ad8901c2af45af12e3d77fe3c0e1f5277761c19ffb",
+   "declaration": "function Claim (Request : Job_Request'Class) return Job;",
+   "specification": "ada/src/ams-mel-rf-c2.ads",
+   "line": 564,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "unsupported profile syntax: job_request 'class"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-c2.adb",
+    "line": 2570,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 2570,
+   "root_cause": "C3",
+   "root_cause_title": "Class-wide subtype mark (T'Class)",
+   "required_extensions": [
+    [
+     "E5"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.C2",
+   "kind": "function",
+   "name": "Waveform_Stream",
+   "anchor": "c3dc879c64b8a31262d06fd03a4ecbe595b8937eb61b59c224b69020ecc943c9",
+   "declaration": "function Waveform_Stream (Endpoint_ID, Start_Address, Num_Bytes : Interfaces.Unsigned_64; Sample_Format : Stream_Sample_Format := Stream_Complex_Cartesian; Item_Format : Stream_Item_Format := Stream_Fixed_Point_Signed; Repeat_Mode : Stream_Repeat_Mode := Stream_Repeat_From_Top) return Modulation_Config;",
+   "specification": "ada/src/ams-mel-rf-c2.ads",
+   "line": 725,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "formal sample_format: unsupported default stream_complex_cartesian (name)",
+    "formal item_format: unsupported default stream_fixed_point_signed (name)",
+    "formal repeat_mode: unsupported default stream_repeat_from_top (name)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-c2.adb",
+    "line": 335,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 335,
+   "root_cause": "C7",
+   "root_cause_title": "Default naming a constant, enumeration literal or Standard Boolean literal",
+   "required_extensions": [
+    [
+     "E4"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.C2",
+   "kind": "function",
+   "name": "Create_TX_Transmit_Event",
+   "anchor": "eaad519ad14463237612adb97ecfec9a8c266e3e21c779eda5782694013b34ee",
+   "declaration": "function Create_TX_Transmit_Event (Event_ID : Interfaces.Unsigned_32; Element_Group_Label : String; Start_Femtoseconds, Duration_Femtoseconds : Interfaces.Integer_64; Center_Frequency_Hz : Long_Float; TX_Attenuation_DB : Long_Float := 0.0; Rise_Duration_Femtoseconds : Interfaces.Integer_64 := 0; Fall_Duration_Femtoseconds : Interfaces.Integer_64 := 0) return TX_Transmit_Event_Config;",
+   "specification": "ada/src/ams-mel-rf-c2.ads",
+   "line": 1046,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "formal tx_attenuation_db: unsupported default 0.0 (real-literal)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-c2.adb",
+    "line": 282,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 282,
+   "root_cause": "C6",
+   "root_cause_title": "String or real literal default",
+   "required_extensions": [
+    [
+     "E3"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.C2",
+   "kind": "function",
+   "name": "Create_RX_Job_Interval",
+   "anchor": "4a775755475d1eba22e5ff3a1a2477e4efe9a1045ed8c400650b08404aa95d2b",
+   "declaration": "function Create_RX_Job_Interval (Interval_ID : Interfaces.Unsigned_32; Sequence_Duration_Femtoseconds : Interfaces.Integer_64; Job_Details_ID : Interfaces.Unsigned_32 := 0; Interval_Start_Femtoseconds : Interfaces.Integer_64 := Continue_From_Previous_Femtoseconds; Interval_Starting_Gap_Femtoseconds : Interfaces.Integer_64 := 0; Sequence_Repeat_Count : Interfaces.Unsigned_64 := 1; Calibration_Duration_Femtoseconds : Interfaces.Integer_64 := 0; Interval_Ending_Gap_Femtoseconds : Interfaces.Integer_64 := 0; Phase_Coherence_With_Prior : Boolean := False; Iterations_Per_Signal : Interfaces.Unsigned_64 := 0; Max_Data_Rate_BPS : Long_Float := 0.0; Max_Sample_Rate_Hz : Long_Float := 0.0) return RX_Job_Interval_Config;",
+   "specification": "ada/src/ams-mel-rf-c2.ads",
+   "line": 1430,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "formal interval_start_femtoseconds: unsupported default continue_from_previous_femtoseconds (name)",
+    "formal phase_coherence_with_prior: unsupported default false (boolean-name)",
+    "formal max_data_rate_bps: unsupported default 0.0 (real-literal)",
+    "formal max_sample_rate_hz: unsupported default 0.0 (real-literal)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-c2.adb",
+    "line": 663,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 663,
+   "root_cause": "C6+C7",
+   "root_cause_title": "Literal and name defaults in one profile",
+   "required_extensions": [
+    [
+     "E3",
+     "E4"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.C2",
+   "kind": "procedure",
+   "name": "Add_Job_Intervals",
+   "anchor": "d7b837564e2f584656d3feabae350fd2ebfe358264570a6a780686f9f579b11c",
+   "declaration": "procedure Add_Job_Intervals (Object : in out Job; Intervals : RX_Job_Interval_List) renames Add_RX_Job_Intervals;",
+   "specification": "ada/src/ams-mel-rf-c2.ads",
+   "line": 1517,
+   "defining_column": 14,
+   "released_omission": "specification-renaming",
+   "internal_reason": [
+    "specification is a subprogram renaming-as-declaration (RM 8.5.4); no completion exists"
+   ],
+   "compiler": null,
+   "valid_ada": true,
+   "lexical_correspondence": false,
+   "prototype_destination": null,
+   "root_cause": "C10",
+   "root_cause_title": "Specification renaming-as-declaration",
+   "required_extensions": [],
+   "disposition": "retain-omission: renaming-as-declaration has no implementation body"
+  },
+  {
+   "package": "AMS.MEL.RF.Product_Rx",
+   "kind": "function",
+   "name": "Claim",
+   "anchor": "b05b93f7dde683eb368d930e6a26d3cd37b515d0f1fd20add80237dbcfea655b",
+   "declaration": "function Claim (Request : Create_Request'Class) return Endpoint;",
+   "specification": "ada/src/ams-mel-rf-product_rx.ads",
+   "line": 267,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "unsupported profile syntax: create_request 'class"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-product_rx.adb",
+    "line": 237,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 237,
+   "root_cause": "C3",
+   "root_cause_title": "Class-wide subtype mark (T'Class)",
+   "required_extensions": [
+    [
+     "E5"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.Product_Rx",
+   "kind": "function",
+   "name": "Receive",
+   "anchor": "5d9007fefa4696b498049bd9912af3808662cf8040f4ea7a7fbf5627913a8ab1",
+   "declaration": "function Receive (Object : Endpoint'Class; Timeout_Milliseconds : Natural := 0) return Event;",
+   "specification": "ada/src/ams-mel-rf-product_rx.ads",
+   "line": 493,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "unsupported profile syntax: endpoint 'class"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-product_rx.adb",
+    "line": 404,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 404,
+   "root_cause": "C3",
+   "root_cause_title": "Class-wide subtype mark (T'Class)",
+   "required_extensions": [
+    [
+     "E5"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.Product_Rx",
+   "kind": "procedure",
+   "name": "With_Samples",
+   "anchor": "80e664d03be6826bc0623ae92290ccf7e697b87b6642fd3966a5e5ecb616e5e3",
+   "declaration": "procedure With_Samples (Value : Event; Process : not null access procedure (Samples : Complex_I16_Array));",
+   "specification": "ada/src/ams-mel-rf-product_rx.ads",
+   "line": 538,
+   "defining_column": 14,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "unsupported profile syntax: not null access procedure ( samples : complex_i16_array )"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-product_rx.adb",
+    "line": 781,
+    "column": 14,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 781,
+   "root_cause": "C5",
+   "root_cause_title": "Anonymous access-to-subprogram formal",
+   "required_extensions": [
+    [
+     "E6"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.Product_Rx",
+   "kind": "procedure",
+   "name": "With_Samples_I8",
+   "anchor": "171eea031496827a1cd9946569a212583395db82ae3f4567d23879e8b76d2e81",
+   "declaration": "procedure With_Samples_I8 (Value : Event; Process : not null access procedure (Samples : Complex_I8_Array));",
+   "specification": "ada/src/ams-mel-rf-product_rx.ads",
+   "line": 563,
+   "defining_column": 14,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "unsupported profile syntax: not null access procedure ( samples : complex_i8_array )"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-product_rx.adb",
+    "line": 817,
+    "column": 14,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 817,
+   "root_cause": "C5",
+   "root_cause_title": "Anonymous access-to-subprogram formal",
+   "required_extensions": [
+    [
+     "E6"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.Product_Rx",
+   "kind": "procedure",
+   "name": "With_Direct_Samples_I8",
+   "anchor": "6161ef0a8bd3858fd816050071ff20c9a749318632c94e88d71f078849c0d079",
+   "declaration": "procedure With_Direct_Samples_I8 (Value : Event; Process : not null access procedure (Samples : Direct_I8_Array));",
+   "specification": "ada/src/ams-mel-rf-product_rx.ads",
+   "line": 587,
+   "defining_column": 14,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "unsupported profile syntax: not null access procedure ( samples : direct_i8_array )"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-product_rx.adb",
+    "line": 853,
+    "column": 14,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 853,
+   "root_cause": "C5",
+   "root_cause_title": "Anonymous access-to-subprogram formal",
+   "required_extensions": [
+    [
+     "E6"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.Product_Rx",
+   "kind": "procedure",
+   "name": "With_Direct_Samples_I16",
+   "anchor": "86c1313568e7f9d8d2258234ef720db010a3a801db9f49a8c56cd1aac9ad2eb9",
+   "declaration": "procedure With_Direct_Samples_I16 (Value : Event; Process : not null access procedure (Samples : Direct_I16_Array));",
+   "specification": "ada/src/ams-mel-rf-product_rx.ads",
+   "line": 608,
+   "defining_column": 14,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "unsupported profile syntax: not null access procedure ( samples : direct_i16_array )"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-product_rx.adb",
+    "line": 889,
+    "column": 14,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 889,
+   "root_cause": "C5",
+   "root_cause_title": "Anonymous access-to-subprogram formal",
+   "required_extensions": [
+    [
+     "E6"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.Product_Rx",
+   "kind": "procedure",
+   "name": "With_VITA_Small_Packet",
+   "anchor": "9c8dae95da60ab4e2fa51ba9e4a1c6ada56d4880b0815f75b56f0dd40890d85f",
+   "declaration": "procedure With_VITA_Small_Packet (Value : Event; Index : Positive; Process : not null access procedure (Bytes : Packet_Byte_Array));",
+   "specification": "ada/src/ams-mel-rf-product_rx.ads",
+   "line": 656,
+   "defining_column": 14,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "unsupported profile syntax: not null access procedure ( bytes : packet_byte_array )"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-product_rx.adb",
+    "line": 973,
+    "column": 14,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 973,
+   "root_cause": "C5",
+   "root_cause_title": "Anonymous access-to-subprogram formal",
+   "required_extensions": [
+    [
+     "E6"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.Product_Rx",
+   "kind": "procedure",
+   "name": "With_VITA_Medium_Packet",
+   "anchor": "05691f776cb10bea40b9a7c85c17f62af59ee7cd43fff8310aac86efbb2ff273",
+   "declaration": "procedure With_VITA_Medium_Packet (Value : Event; Index : Positive; Process : not null access procedure (Bytes : Packet_Byte_Array));",
+   "specification": "ada/src/ams-mel-rf-product_rx.ads",
+   "line": 695,
+   "defining_column": 14,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "unsupported profile syntax: not null access procedure ( bytes : packet_byte_array )"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-product_rx.adb",
+    "line": 1042,
+    "column": 14,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 1042,
+   "root_cause": "C5",
+   "root_cause_title": "Anonymous access-to-subprogram formal",
+   "required_extensions": [
+    [
+     "E6"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.Product_Rx",
+   "kind": "procedure",
+   "name": "With_VITA_Large_Packet",
+   "anchor": "682033c75348e6fe093093b57e965c9bfad3df1b12e71568c92d87de1bfc8409",
+   "declaration": "procedure With_VITA_Large_Packet (Value : Event; Index : Positive; Process : not null access procedure (Bytes : Packet_Byte_Array));",
+   "specification": "ada/src/ams-mel-rf-product_rx.ads",
+   "line": 734,
+   "defining_column": 14,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "unsupported profile syntax: not null access procedure ( bytes : packet_byte_array )"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-product_rx.adb",
+    "line": 1111,
+    "column": 14,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 1111,
+   "root_cause": "C5",
+   "root_cause_title": "Anonymous access-to-subprogram formal",
+   "required_extensions": [
+    [
+     "E6"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.RF.Product_Rx",
+   "kind": "procedure",
+   "name": "With_VITA_Extra_Large_Packet",
+   "anchor": "b35bcf4a854a1f16517650fcf574e6814254240b5b3db5789415322d309f5071",
+   "declaration": "procedure With_VITA_Extra_Large_Packet (Value : Event; Index : Positive; Process : not null access procedure (Bytes : Packet_Byte_Array));",
+   "specification": "ada/src/ams-mel-rf-product_rx.ads",
+   "line": 774,
+   "defining_column": 14,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "unsupported profile syntax: not null access procedure ( bytes : packet_byte_array )"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-rf-product_rx.adb",
+    "line": 1184,
+    "column": 14,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 1184,
+   "root_cause": "C5",
+   "root_cause_title": "Anonymous access-to-subprogram formal",
+   "required_extensions": [
+    [
+     "E6"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.Status",
+   "kind": "function",
+   "name": "BIT_ID",
+   "anchor": "354a2e18fe561d84ffb0537b8e9eece24cbf5ab659acfdf4754afbfb1c4a4f1f",
+   "declaration": "function BIT_ID (Value : BIT_Type) return IR.UCI_ID;",
+   "specification": "ada/src/ams-mel-status.ads",
+   "line": 157,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "result: selected-owner-not-withed:ir(longest-with=None)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-status.adb",
+    "line": 42,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 42,
+   "root_cause": "C1",
+   "root_cause_title": "Selected type mark abbreviated through an enclosing library unit",
+   "required_extensions": [
+    [
+     "E1"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.Status",
+   "kind": "function",
+   "name": "Subsystem_Component_At",
+   "anchor": "0fb3d6bfcc50a36359a6e48609d8d9b8396f9b2c332a214b33d94fe7cc483790",
+   "declaration": "function Subsystem_Component_At (Value : BIT_Type; Index : Positive) return IR.UCI_ID;",
+   "specification": "ada/src/ams-mel-status.ads",
+   "line": 190,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "result: selected-owner-not-withed:ir(longest-with=None)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-status.adb",
+    "line": 54,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 54,
+   "root_cause": "C1",
+   "root_cause_title": "Selected type mark abbreviated through an enclosing library unit",
+   "required_extensions": [
+    [
+     "E1"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.Status",
+   "kind": "function",
+   "name": "BIT_ID",
+   "anchor": "108aedf65b412617e9ed11aab185798db110b082ce51a73ac1d64c7fcfb19ffc",
+   "declaration": "function BIT_ID (Value : Active_BIT) return IR.UCI_ID;",
+   "specification": "ada/src/ams-mel-status.ads",
+   "line": 197,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "result: selected-owner-not-withed:ir(longest-with=None)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-status.adb",
+    "line": 56,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 56,
+   "root_cause": "C1",
+   "root_cause_title": "Selected type mark abbreviated through an enclosing library unit",
+   "required_extensions": [
+    [
+     "E1"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.Status",
+   "kind": "function",
+   "name": "BIT_ID",
+   "anchor": "a3474069977e522f528edc90c92e1249f198c030f65b166c19bdfaddb5e05638",
+   "declaration": "function BIT_ID (Value : Completed_BIT) return IR.UCI_ID;",
+   "specification": "ada/src/ams-mel-status.ads",
+   "line": 231,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "result: selected-owner-not-withed:ir(longest-with=None)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-status.adb",
+    "line": 68,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 68,
+   "root_cause": "C1",
+   "root_cause_title": "Selected type mark abbreviated through an enclosing library unit",
+   "required_extensions": [
+    [
+     "E1"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.Status",
+   "kind": "function",
+   "name": "Diagnostic_Test_At",
+   "anchor": "72dd12e42bc6fccb3d1833b6f5004e1d23a296bbc9c83bde535f4097963f7538",
+   "declaration": "function Diagnostic_Test_At (Value : Fault_Ambiguity_Group; Index : Positive) return IR.UCI_ID;",
+   "specification": "ada/src/ams-mel-status.ads",
+   "line": 289,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "result: selected-owner-not-withed:ir(longest-with=None)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-status.adb",
+    "line": 90,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 90,
+   "root_cause": "C1",
+   "root_cause_title": "Selected type mark abbreviated through an enclosing library unit",
+   "required_extensions": [
+    [
+     "E1"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.Status",
+   "kind": "function",
+   "name": "Component_At",
+   "anchor": "325ea36e6710595973773d7e4ed0239c4f2262bacb4bf3424a783415964f9bf5",
+   "declaration": "function Component_At (Value : Fault_Ambiguity_Group; Index : Positive) return IR.UCI_ID;",
+   "specification": "ada/src/ams-mel-status.ads",
+   "line": 302,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "result: selected-owner-not-withed:ir(longest-with=None)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-status.adb",
+    "line": 94,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 94,
+   "root_cause": "C1",
+   "root_cause_title": "Selected type mark abbreviated through an enclosing library unit",
+   "required_extensions": [
+    [
+     "E1"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.Status",
+   "kind": "function",
+   "name": "Fault_ID",
+   "anchor": "54ef883c963399bd458747a93ba1aeea41fdb65acba5a23100c9cf5772297233",
+   "declaration": "function Fault_ID (Value : Fault) return IR.UCI_ID;",
+   "specification": "ada/src/ams-mel-status.ads",
+   "line": 309,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "result: selected-owner-not-withed:ir(longest-with=None)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-status.adb",
+    "line": 96,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 96,
+   "root_cause": "C1",
+   "root_cause_title": "Selected type mark abbreviated through an enclosing library unit",
+   "required_extensions": [
+    [
+     "E1"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.Status",
+   "kind": "function",
+   "name": "Component_At",
+   "anchor": "1fc2f09ea5c8f29f52248d6b0456fb257238addcdf0d88f6eeafaf0d569d77ed",
+   "declaration": "function Component_At (Value : Fault; Index : Positive) return IR.UCI_ID;",
+   "specification": "ada/src/ams-mel-status.ads",
+   "line": 358,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "result: selected-owner-not-withed:ir(longest-with=None)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-status.adb",
+    "line": 114,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 114,
+   "root_cause": "C1",
+   "root_cause_title": "Selected type mark abbreviated through an enclosing library unit",
+   "required_extensions": [
+    [
+     "E1"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.Status",
+   "kind": "function",
+   "name": "Create_BIT_Type",
+   "anchor": "4b11f328c1d0afaf1d8f413685e672687fe08a1e97e1aad203251a1a083fa989",
+   "declaration": "function Create_BIT_Type (ID : IR.UCI_ID; Interface_Value : BIT_Control_Interface; Duration : Long_Long_Integer; Names : String; Components : UCI_ID_Vectors.Vector) return BIT_Type;",
+   "specification": "ada/src/ams-mel-status.ads",
+   "line": 440,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "formal id: selected-owner-not-withed:ir(longest-with=None)",
+    "formal components: selected-root-locally-bound:uci_id_vectors@ams.mel.status(package)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-status.adb",
+    "line": 120,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 120,
+   "root_cause": "C1+C8",
+   "root_cause_title": "Abbreviated mark and generic-instance member in one profile",
+   "required_extensions": [
+    [
+     "E1",
+     "E8"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.Status",
+   "kind": "function",
+   "name": "Create_Active_BIT",
+   "anchor": "d88a84629791a2f9a6b1bfb6582dcf1dbd3ac371c26591e9d4ceb11d0b027d03",
+   "declaration": "function Create_Active_BIT (ID : IR.UCI_ID; Completion : Long_Long_Integer; Percent : Long_Float) return Active_BIT;",
+   "specification": "ada/src/ams-mel-status.ads",
+   "line": 463,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "formal id: selected-owner-not-withed:ir(longest-with=None)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-status.adb",
+    "line": 143,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 143,
+   "root_cause": "C1",
+   "root_cause_title": "Selected type mark abbreviated through an enclosing library unit",
+   "required_extensions": [
+    [
+     "E1"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.Status",
+   "kind": "function",
+   "name": "Create_Completed_BIT",
+   "anchor": "80189752deaeae2726dc2474123a8901694c44eee833ecee3aae5b21ad754e96",
+   "declaration": "function Create_Completed_BIT (ID : IR.UCI_ID; Time : Long_Long_Integer; Value : BIT_Result; Reason : String; Items : Completed_BIT_Item_List) return Completed_BIT;",
+   "specification": "ada/src/ams-mel-status.ads",
+   "line": 482,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "formal id: selected-owner-not-withed:ir(longest-with=None)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-status.adb",
+    "line": 149,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 149,
+   "root_cause": "C1",
+   "root_cause_title": "Selected type mark abbreviated through an enclosing library unit",
+   "required_extensions": [
+    [
+     "E1"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.Status",
+   "kind": "function",
+   "name": "Create_Ambiguity_Group",
+   "anchor": "09aa6e27bf1237e6bb7aa44dddf0288d84db72d85218b08159f8a79a72a4113f",
+   "declaration": "function Create_Ambiguity_Group (Tests, Components : UCI_ID_Vectors.Vector) return Fault_Ambiguity_Group;",
+   "specification": "ada/src/ams-mel-status.ads",
+   "line": 505,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "formal tests: selected-root-locally-bound:uci_id_vectors@ams.mel.status(package)",
+    "formal components: selected-root-locally-bound:uci_id_vectors@ams.mel.status(package)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-status.adb",
+    "line": 161,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 161,
+   "root_cause": "C8",
+   "root_cause_title": "Member of a specification-owned generic package instance",
+   "required_extensions": [
+    [
+     "E8"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.Status",
+   "kind": "function",
+   "name": "Create_Fault",
+   "anchor": "08e388d8437df44e76e3782a9e9c44256a2db37247a8523c69a42aa6583f5f55",
+   "declaration": "function Create_Fault (ID : IR.UCI_ID; Severity_Value : Fault_Severity; State_Value : Fault_State; Time : Long_Long_Integer; Code, Description : String; Data : Fault_Data_List; Components : UCI_ID_Vectors.Vector; Groups : Fault_Ambiguity_Group_List) return Fault;",
+   "specification": "ada/src/ams-mel-status.ads",
+   "line": 513,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "formal id: selected-owner-not-withed:ir(longest-with=None)",
+    "formal components: selected-root-locally-bound:uci_id_vectors@ams.mel.status(package)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-status.adb",
+    "line": 164,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 164,
+   "root_cause": "C1+C8",
+   "root_cause_title": "Abbreviated mark and generic-instance member in one profile",
+   "required_extensions": [
+    [
+     "E1",
+     "E8"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.Status",
+   "kind": "function",
+   "name": "Create_Installation_Details",
+   "anchor": "2afb408dbf9410abc9ba8555a46fa5331a93869c103a956f5aee5e3be9abb80a",
+   "declaration": "function Create_Installation_Details (Location : IR.Component_Location; Orientation, Boresight : Euler) return Installation_Details;",
+   "specification": "ada/src/ams-mel-status.ads",
+   "line": 652,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "formal location: selected-owner-not-withed:ir(longest-with=None)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-status.adb",
+    "line": 204,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 204,
+   "root_cause": "C1",
+   "root_cause_title": "Selected type mark abbreviated through an enclosing library unit",
+   "required_extensions": [
+    [
+     "E1"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.Status",
+   "kind": "function",
+   "name": "Location",
+   "anchor": "e7a8ff550afcb3f62bcccd4b51ee104dc54677697ba7f20338b7eae2d84c01a7",
+   "declaration": "function Location (Value : Installation_Details) return IR.Component_Location;",
+   "specification": "ada/src/ams-mel-status.ads",
+   "line": 661,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "result: selected-owner-not-withed:ir(longest-with=None)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-status.adb",
+    "line": 207,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 207,
+   "root_cause": "C1",
+   "root_cause_title": "Selected type mark abbreviated through an enclosing library unit",
+   "required_extensions": [
+    [
+     "E1"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.Status",
+   "kind": "function",
+   "name": "Create_MFA_Component",
+   "anchor": "9c6fe4423c10d1158901edc1c695664e4ec0d91c1fbd7e2bb56c10979752c6ff",
+   "declaration": "function Create_MFA_Component (ID : IR.UCI_ID; State : Component_State; Temperature_C : Long_Float; Temperature_State_Value : Temperature_State; Installation_Location_ID : Foreign_Key; Details : Installation_Details) return MFA_Component;",
+   "specification": "ada/src/ams-mel-status.ads",
+   "line": 680,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "formal id: selected-owner-not-withed:ir(longest-with=None)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-status.adb",
+    "line": 213,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 213,
+   "root_cause": "C1",
+   "root_cause_title": "Selected type mark abbreviated through an enclosing library unit",
+   "required_extensions": [
+    [
+     "E1"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.Status",
+   "kind": "function",
+   "name": "Component_ID",
+   "anchor": "b4076efa3f26f23a80e7091ff68aa2f4abcb557776123e50137f7d95190f99b8",
+   "declaration": "function Component_ID (Value : MFA_Component) return IR.UCI_ID;",
+   "specification": "ada/src/ams-mel-status.ads",
+   "line": 698,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "result: selected-owner-not-withed:ir(longest-with=None)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-status.adb",
+    "line": 221,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 221,
+   "root_cause": "C1",
+   "root_cause_title": "Selected type mark abbreviated through an enclosing library unit",
+   "required_extensions": [
+    [
+     "E1"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.Status",
+   "kind": "function",
+   "name": "Create_Security_Artifact",
+   "anchor": "4bb8acd79534cff6973cd45188065bf4f6ee74f509d8353eeccb2bbe3e013822",
+   "declaration": "function Create_Security_Artifact (Component_ID, Associated_ID : IR.UCI_ID) return Security_Artifact;",
+   "specification": "ada/src/ams-mel-status.ads",
+   "line": 917,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "formal component_id: selected-owner-not-withed:ir(longest-with=None)",
+    "formal associated_id: selected-owner-not-withed:ir(longest-with=None)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-status.adb",
+    "line": 287,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 287,
+   "root_cause": "C1",
+   "root_cause_title": "Selected type mark abbreviated through an enclosing library unit",
+   "required_extensions": [
+    [
+     "E1"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.Status",
+   "kind": "function",
+   "name": "Component_ID",
+   "anchor": "934d64e81af0d6129f7565a2fc6dc0ad9161ce6d061eebc06a22aa25489d2863",
+   "declaration": "function Component_ID (Value : Security_Artifact) return IR.UCI_ID;",
+   "specification": "ada/src/ams-mel-status.ads",
+   "line": 924,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "result: selected-owner-not-withed:ir(longest-with=None)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-status.adb",
+    "line": 290,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 290,
+   "root_cause": "C1",
+   "root_cause_title": "Selected type mark abbreviated through an enclosing library unit",
+   "required_extensions": [
+    [
+     "E1"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.Status",
+   "kind": "function",
+   "name": "Associated_ID",
+   "anchor": "c6ae0b96089d8674be261a39e0800edc81f7734c8faa66f0afd387119c270bea",
+   "declaration": "function Associated_ID (Value : Security_Artifact) return IR.UCI_ID;",
+   "specification": "ada/src/ams-mel-status.ads",
+   "line": 929,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "result: selected-owner-not-withed:ir(longest-with=None)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-status.adb",
+    "line": 292,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 292,
+   "root_cause": "C1",
+   "root_cause_title": "Selected type mark abbreviated through an enclosing library unit",
+   "required_extensions": [
+    [
+     "E1"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.Status",
+   "kind": "function",
+   "name": "Create_Security_Event",
+   "anchor": "ee0e968515ab19913a84193334b2cff2d87e465a4a3f6ee43d59d06766c05d7f",
+   "declaration": "function Create_Security_Event (Kind : Security_Event_Kind; Category : Natural; Details : String; Subsystem_ID, Service_ID, MDF_ID : IR.UCI_ID) return Security_Event;",
+   "specification": "ada/src/ams-mel-status.ads",
+   "line": 949,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "formal subsystem_id: selected-owner-not-withed:ir(longest-with=None)",
+    "formal service_id: selected-owner-not-withed:ir(longest-with=None)",
+    "formal mdf_id: selected-owner-not-withed:ir(longest-with=None)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-status.adb",
+    "line": 294,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 294,
+   "root_cause": "C1",
+   "root_cause_title": "Selected type mark abbreviated through an enclosing library unit",
+   "required_extensions": [
+    [
+     "E1"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.Status",
+   "kind": "function",
+   "name": "Subsystem_ID",
+   "anchor": "6e47fcf9c605f46215d6e2045e08a6f53360f50e75630d1406c3b41c02d42ddf",
+   "declaration": "function Subsystem_ID (Value : Security_Event) return IR.UCI_ID;",
+   "specification": "ada/src/ams-mel-status.ads",
+   "line": 995,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "result: selected-owner-not-withed:ir(longest-with=None)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-status.adb",
+    "line": 306,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 306,
+   "root_cause": "C1",
+   "root_cause_title": "Selected type mark abbreviated through an enclosing library unit",
+   "required_extensions": [
+    [
+     "E1"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.Status",
+   "kind": "function",
+   "name": "Service_ID",
+   "anchor": "6c81fb65aa85c0d38361e338533bfe7a272fe4d39c1efe9e4c15ee933ca3ab2f",
+   "declaration": "function Service_ID (Value : Security_Event) return IR.UCI_ID;",
+   "specification": "ada/src/ams-mel-status.ads",
+   "line": 1001,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "result: selected-owner-not-withed:ir(longest-with=None)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-status.adb",
+    "line": 308,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 308,
+   "root_cause": "C1",
+   "root_cause_title": "Selected type mark abbreviated through an enclosing library unit",
+   "required_extensions": [
+    [
+     "E1"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.Status",
+   "kind": "function",
+   "name": "MDF_ID",
+   "anchor": "8efd7f632087a4c45cc869cf3d719be917f97b89bb5c569b60f150b7242bf0fd",
+   "declaration": "function MDF_ID (Value : Security_Event) return IR.UCI_ID;",
+   "specification": "ada/src/ams-mel-status.ads",
+   "line": 1006,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "result: selected-owner-not-withed:ir(longest-with=None)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-status.adb",
+    "line": 310,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 310,
+   "root_cause": "C1",
+   "root_cause_title": "Selected type mark abbreviated through an enclosing library unit",
+   "required_extensions": [
+    [
+     "E1"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.Status",
+   "kind": "function",
+   "name": "Create_Security_Audit_Record",
+   "anchor": "2305c7d8de8842988f390444229f6c99c9bbe27a1c8b7e32afa266e31831491e",
+   "declaration": "function Create_Security_Audit_Record (Event_ID : IR.UCI_ID; Timestamp_NS : Long_Long_Integer; Subsystem_ID : IR.UCI_ID; Artifacts : Security_Artifact_List; Event : Security_Event; Outcome : Security_Outcome; Severity : Security_Severity) return Security_Audit_Record;",
+   "specification": "ada/src/ams-mel-status.ads",
+   "line": 1016,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "formal event_id: selected-owner-not-withed:ir(longest-with=None)",
+    "formal subsystem_id: selected-owner-not-withed:ir(longest-with=None)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-status.adb",
+    "line": 312,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 312,
+   "root_cause": "C1",
+   "root_cause_title": "Selected type mark abbreviated through an enclosing library unit",
+   "required_extensions": [
+    [
+     "E1"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.Status",
+   "kind": "function",
+   "name": "Event_ID",
+   "anchor": "722a8725f1db055ee6ae21ad7f73eb92e0a5032023f3fa788de06aa03e923a70",
+   "declaration": "function Event_ID (Value : Security_Audit_Record) return IR.UCI_ID;",
+   "specification": "ada/src/ams-mel-status.ads",
+   "line": 1038,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "result: selected-owner-not-withed:ir(longest-with=None)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-status.adb",
+    "line": 321,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 321,
+   "root_cause": "C1",
+   "root_cause_title": "Selected type mark abbreviated through an enclosing library unit",
+   "required_extensions": [
+    [
+     "E1"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL.Status",
+   "kind": "function",
+   "name": "Subsystem_ID",
+   "anchor": "0ae522f198da35f2878997802a94c86df5169f926045ee67682fabec14e8ea10",
+   "declaration": "function Subsystem_ID (Value : Security_Audit_Record) return IR.UCI_ID;",
+   "specification": "ada/src/ams-mel-status.ads",
+   "line": 1049,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "result: selected-owner-not-withed:ir(longest-with=None)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel-status.adb",
+    "line": 325,
+    "column": 13,
+    "form": "expression-function"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 325,
+   "root_cause": "C1",
+   "root_cause_title": "Selected type mark abbreviated through an enclosing library unit",
+   "required_extensions": [
+    [
+     "E1"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL",
+   "kind": "function",
+   "name": "Open",
+   "anchor": "a3a2d0eefabb06852e9dc70c6fc024df2f25a4a879e4b80d04bfe6df0f5d22c0",
+   "declaration": "function Open (Library_Path : String; Instance : String; Aperture_Config_ID : String := \"\") return Session;",
+   "specification": "ada/src/ams-mel.ads",
+   "line": 87,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "formal aperture_config_id: unsupported default \"\" (string-literal)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel.adb",
+    "line": 96,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 96,
+   "root_cause": "C6",
+   "root_cause_title": "String or real literal default",
+   "required_extensions": [
+    [
+     "E3"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  },
+  {
+   "package": "AMS.MEL",
+   "kind": "function",
+   "name": "Open_With_Options",
+   "anchor": "8c940e0a524806c414c655dda115e2f204288f79a435e6fecaf77e49b2f739d9",
+   "declaration": "function Open_With_Options (Library_Path : String; Instance : String; Options : Session_Options; Aperture_Config_ID : String := \"\") return Session;",
+   "specification": "ada/src/ams-mel.ads",
+   "line": 104,
+   "defining_column": 13,
+   "released_omission": "unsupported-or-unresolved-profile",
+   "internal_reason": [
+    "formal aperture_config_id: unsupported default \"\" (string-literal)"
+   ],
+   "compiler": {
+    "body": "ada/src/ams-mel.adb",
+    "line": 103,
+    "column": 13,
+    "form": "ordinary-body"
+   },
+   "valid_ada": true,
+   "lexical_correspondence": true,
+   "prototype_destination": 103,
+   "root_cause": "C6",
+   "root_cause_title": "String or real literal default",
+   "required_extensions": [
+    [
+     "E3"
+    ]
+   ],
+   "disposition": "recoverable-lexically"
+  }
+ ]
+}
