@@ -128,14 +128,35 @@ sources independently. A link requires one direct, complete same-package
 implementation of a public native-backed declaration,
 with matching callable kind, defining name, parameter names, order, modes,
 supported subtype and result identities, and defaults. Omitted `in` and explicit
-`in` are equivalent. Named defaults, anonymous access profiles, constraints and
-other unproven conformance rules are not guessed. Only integer literal defaults
-with matching spelling and resolved subtype are supported. Known Standard and
+`in` are equivalent. Known Standard and
 directly owned type marks can be matched in selected and bare notation when
 their binding is established. Unresolved aliases, use visibility and possible
 shadowing are not treated as name equivalence. Overloads match independently of
 the order in either file. Duplicate, unresolved or otherwise ambiguous candidates
 do not win by position.
+
+The body-only BODY-004A pass supports these additional forms:
+
+* String and simple decimal real literal defaults with identical token spelling
+  and a separately resolved contextual subtype on each side. Integer defaults
+  retain their prior behavior. Based literals, exponents, signed literals,
+  concatenation, calls, qualifications and aggregates are not supported defaults.
+* Bare named defaults: Standard `True`/`False` for `Standard.Boolean`, a unique
+  initialized typed constant directly owned by the public specification, or a
+  unique literal of the formal's directly owned public enumeration type. Unknown,
+  deferred, selected, hidden and ambiguous names are not evidence. `use` never
+  supplies a default-name identity.
+* `T'Class` when the underlying mark binds independently. A specific subtype
+  and its class-wide subtype are distinct. Other attributes and constraints are
+  not matched.
+* `[not null] access [protected] procedure/function` parameters. Nested formal
+  names, order, modes and subtype identities, and the function result identity
+  must all agree. Access-to-object, nested anonymous access and nested defaults
+  are outside this subset.
+
+This pass does not change native declaration admission or source visibility.
+It can only replace a released unsupported-profile omission with a unique link;
+all released links and ordinary line reservations take priority.
 
 Starting in v0.1.9, an ordinary expression function directly owned by that
 package body can supply the

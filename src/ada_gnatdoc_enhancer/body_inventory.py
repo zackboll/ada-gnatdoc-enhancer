@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from .profiles import identifier
+from .profiles import enumeration, identifier, type_mark
 from .source_lexer import tokenize
 
 CONTRACT_ASPECTS = frozenset(('pre', 'post', 'global', 'depends'))
@@ -36,10 +36,22 @@ class Header:
     # A bounded expression that v0.1.8 inventoried as an expression. Its
     # stricter internal form is not a new publication omission reason.
     released_expression: bool = False
+    position: int = 0
 
     @property
     def publication_form(self):
         return 'expression' if self.released_expression else self.form
+
+
+@dataclass(frozen=True)
+class Binding:
+    """Direct declarations only; positions are token ordinals within a unit."""
+
+    kind: str
+    position: int
+    public: bool
+    mark: tuple[str, ...] = ()  # typed constant, or declaring enumeration type
+    partial_type: bool = False
 
 
 @dataclass
@@ -53,11 +65,17 @@ class Unit:
     bindings: dict[str, set[str]] = field(default_factory=dict)
     public_types: dict[str, int] = field(default_factory=dict)
     pragmas: list[tuple[str, ...]] = field(default_factory=list)
+    # Supplemental facts are not used by released correspondence or native
+    # admission. Keep multiplicity and include private declarations as blockers.
+    direct: dict[str, list[Binding]] = field(default_factory=dict)
+    with_names: set[str] = field(default_factory=set)
+    public_withs: set[str] = field(default_factory=set)
 
 
 class Walker:
     def __init__(self, text):
         self.words = []; self.lines = []; self.pairs = {}
+        self.with_names = set(); self.public_withs = set()
         line = 1; stack = []; self.balanced = True
         for token in tokenize(text):
             if token.kind not in ('space', 'comment'):
@@ -178,14 +196,17 @@ class Walker:
                 self.statement(); continue
             start = self.at
             limited = self.take('limited')
-            self.take('private')
+            private = self.take('private')
             if not self.take('with'):
                 self.at = start
                 return contexts
             while True:
                 name = self.name()
+                self.with_names.add(name)
                 if not limited:
                     contexts.add(name)
+                    if not private:
+                        self.public_withs.add(name)
                 if not self.take(','):
                     break
             self.expect(';')
@@ -203,7 +224,8 @@ class Walker:
             self.scan({'is'}, forbidden={';', 'begin', 'end', 'declare'})
         self.expect('is')
         self.need(self.word not in ('new', 'separate'))
-        unit = Unit(name, line, body, contexts)
+        unit = Unit(name, line, body, contexts, with_names=self.with_names,
+                    public_withs=self.public_withs)
         self.region(name, body, unit=unit)
         self.need(not self.word)
         return unit
@@ -283,8 +305,8 @@ class Walker:
                 if kind in ('function', 'procedure'):
                     unit.headers.append(Header(kind, name, self.lines[start], profile,
                                                'generic' if generic else 'aspects' if unsupported_aspects else form,
-                                                public, released_expression))
-                self.bind(unit, name, kind)
+                                                 public, released_expression, start))
+                self.bind(unit, name, kind, start, public)
             return
         self.need(not generic and start == head)
         if kind in ('use', 'pragma', 'for'):
@@ -301,8 +323,8 @@ class Walker:
         if kind in ('type', 'subtype'):
             self.at += 1
             name = self.name()
+            tail = self.at
             if unit is not None:
-                self.bind(unit, name, kind)
                 if public:
                     unit.public_types.setdefault(name, self.lines[start])
             self.scan({';', 'record'}, forbidden={'begin', 'end', 'declare'})
@@ -313,22 +335,59 @@ class Walker:
                     self.record()
                 self.scan({';'}, forbidden={'begin', 'end', 'declare'})
             self.expect(';')
+            if unit is not None:
+                words = tuple(self.words[tail:self.at-1])
+                partial = kind == 'type' and ('is' not in words or words[-1:] == ('private',))
+                self.bind(unit, name, kind, start, public, partial_type=partial)
+                # Aspect-bearing enumerations still introduce literal names.
+                # The checked closing parenthesis bounds the literal list;
+                # representation clauses and record components do not leak.
+                enum = ()
+                if self.words[tail:tail+2] == ['is', '(']:
+                    end = self.pairs[tail+1] + 1
+                    if self.words[end] in (';', 'with'):
+                        enum = enumeration(tuple(self.words[start:end]) + (';',)) or ()
+                for literal in enum:
+                    if identifier(literal):
+                        self.fact(unit, literal, Binding('literal', start, public, (name,)))
             return
         # Object/number/exception declarations: require the defining-name list
         # and colon, rather than skipping arbitrary unknown scope openers.
+        names = []
         while True:
             self.need(identifier(self.word))
-            if unit is not None:
-                self.bind(unit, self.word, 'object')
+            names.append(self.word)
             self.at += 1
             if not self.take(','):
                 break
         self.expect(':')
+        tail = self.at
         self.statement()
+        if unit is not None:
+            # A full typed constant declaration (not a number, deferred
+            # constant, import, or renaming). Its initializer is not evaluated.
+            mark = ()
+            if self.words[tail] == 'constant':
+                stops = []
+                i = tail + 1
+                while i < self.at - 1:
+                    if self.words[i] in (':=', 'renames', 'with'):
+                        stops.append(i)
+                    i = self.pairs.get(i, i) + 1
+                if len(stops) == 1 and self.words[stops[0]] == ':=' and stops[0] < self.at - 2:
+                    parts = tuple(self.words[tail+1:stops[0]])
+                    if type_mark(parts):
+                        mark = parts
+            for name in names:
+                self.bind(unit, name, 'object', start, public, mark=mark)
 
     @staticmethod
-    def bind(unit, name, kind):
+    def fact(unit, name, binding):
+        unit.direct.setdefault(name, []).append(binding)
+
+    def bind(self, unit, name, kind, position, public, **details):
         unit.bindings.setdefault(name, set()).add(kind)
+        self.fact(unit, name, Binding(kind, position, public, **details))
 
     def record(self, *, representation=False):
         self.expect('record')

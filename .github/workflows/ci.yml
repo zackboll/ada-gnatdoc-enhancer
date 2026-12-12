@@ -16,6 +16,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
@@ -42,8 +43,10 @@ jobs:
           python -m unittest discover -s research/gnatdoc032/tests -v
           python -O -m unittest discover -s research/gnatdoc032/tests -v
           python -m unittest discover -s research/gnatdoc031/tests -v
-          python -m unittest discover -s research/gnatdoc-body-003/tests -v
-          python -O -m unittest discover -s research/gnatdoc-body-003/tests -v
+          mkdir "$RUNNER_TEMP/research-019"
+          git archive 39198ef71aa15b1b237c26742cd2bcf98d1ba008 src | tar -xf - -C "$RUNNER_TEMP/research-019"
+          PYTHONPATH="$RUNNER_TEMP/research-019/src" python -m unittest discover -s research/gnatdoc-body-003/tests -v
+          PYTHONPATH="$RUNNER_TEMP/research-019/src" python -O -m unittest discover -s research/gnatdoc-body-003/tests -v
       - name: Source-verified declaration profiles (authentic excerpts and synthetic mutations)
         run: |
           python -m unittest discover -s tests -p test_declaration_profiles.py -v
@@ -198,6 +201,11 @@ jobs:
           echo "baa45c742383d4057444ba7562bce2a8af1c6ab36ac4523d13305daa8ea1393b  $RUNNER_TEMP/body-baseline/ada_gnatdoc_enhancer-0.1.8-py3-none-any.whl" | sha256sum --check
           python -m venv "$RUNNER_TEMP/body-baseline-env"
           "$RUNNER_TEMP/body-baseline-env/bin/python" -m pip install "$RUNNER_TEMP"/body-baseline/*.whl markdown-it-py==3.0.0 mdurl==0.1.2
+          git worktree add --detach "$RUNNER_TEMP/body-release-019" 39198ef71aa15b1b237c26742cd2bcf98d1ba008
+          gh release download v0.1.9 --repo zackboll/ada-gnatdoc-enhancer --pattern '*.whl' --dir "$RUNNER_TEMP/body-019"
+          echo "62089381b58853a2737c53ad7c3207bc7b6e0e2ff4f006167faa357250e9d811  $RUNNER_TEMP/body-019/ada_gnatdoc_enhancer-0.1.9-py3-none-any.whl" | sha256sum --check
+          python -m venv "$RUNNER_TEMP/body-019-env"
+          "$RUNNER_TEMP/body-019-env/bin/python" -m pip install "$RUNNER_TEMP"/body-019/*.whl markdown-it-py==3.0.0 mdurl==0.1.2
       - name: Compile expression controls and verify overload cross-references
         run: |
           sudo apt-get update
@@ -205,7 +213,13 @@ jobs:
           gnatmake --version
           PYTHONPATH=tests python -m unittest -v test_source_view_bodies.CompilerExpressionControls
           PYTHONPATH=tests python -O -m unittest -v test_source_view_bodies.CompilerExpressionControls
-          (cd research/gnatdoc-body-003 && python fixtures.py --compiler && python -O fixtures.py --compiler)
+          (cd research/gnatdoc-body-003 && "$RUNNER_TEMP/body-019-env/bin/python" fixtures.py --compiler && "$RUNNER_TEMP/body-019-env/bin/python" -O fixtures.py --compiler)
+      - name: BODY-004A exact release projection, compiler evidence and mutation controls
+        run: |
+          args=(--official-python "$RUNNER_TEMP/body-019-env/bin/python")
+          python scripts/qualify_body_profile_conformance.py "${args[@]}" --workspace "$RUNNER_TEMP/body-profile-conformance" --browser
+          python -O scripts/qualify_body_profile_conformance.py "${args[@]}" --workspace "$RUNNER_TEMP/body-profile-conformance-optimized"
+          python scripts/qualify_body_profile_retained.py "${args[@]}" --workspace "$RUNNER_TEMP/body-profile-retained"
       - name: Official-wheel expression collision and omission publication parity
         run: |
           args=(--official-python "$RUNNER_TEMP/body-baseline-env/bin/python" --frozen-main "$RUNNER_TEMP/source-feature-main")
@@ -222,7 +236,7 @@ jobs:
           python scripts/qualify_source_view.py --workspace "$RUNNER_TEMP/source-view" --baseline-python "$RUNNER_TEMP/body-baseline-env/bin/python" --browser
       - name: Frozen main and official v0.1.8 parity in every source mode, and body navigation in Chromium
         run: |
-          python scripts/qualify_body_navigation.py --workspace "$RUNNER_TEMP/body-navigation" --starting-main "$RUNNER_TEMP/source-feature-main" --historical-main "$RUNNER_TEMP/source-starting-main" --official-python "$RUNNER_TEMP/body-baseline-env/bin/python" --browser
+          PYTHONPATH="$RUNNER_TEMP/body-release-019/src" python scripts/qualify_body_navigation.py --repository "$RUNNER_TEMP/body-release-019" --workspace "$RUNNER_TEMP/body-navigation" --starting-main "$RUNNER_TEMP/source-feature-main" --historical-main "$RUNNER_TEMP/source-starting-main" --official-python "$RUNNER_TEMP/body-baseline-env/bin/python" --browser
       - name: Retain complete publication fingerprints and browser evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -237,6 +251,12 @@ jobs:
             ${{ runner.temp }}/body-navigation/body-browser.json
             ${{ runner.temp }}/expression-compatibility/expression-compatibility.json
             ${{ runner.temp }}/expression-compatibility-optimized/expression-compatibility.json
+            ${{ runner.temp }}/body-profile-conformance/body-profile-conformance.json
+            ${{ runner.temp }}/body-profile-conformance/body-browser.json
+            ${{ runner.temp }}/body-profile-conformance/compiler/compiler.json
+            ${{ runner.temp }}/body-profile-conformance/compiler/*.ali
+            ${{ runner.temp }}/body-profile-conformance-optimized/body-profile-conformance.json
+            ${{ runner.temp }}/body-profile-retained/body-profile-retained.json
           retention-days: 30
   examples-browser:
     runs-on: ubuntu-24.04
@@ -271,12 +291,13 @@ jobs:
           cd "$RUNNER_TEMP"
           git -C "$GITHUB_WORKSPACE" worktree add --detach "$RUNNER_TEMP/examples-frozen" 502bcae9c0194642394347ba7347c28c0af4b90a
           git -C "$GITHUB_WORKSPACE" worktree add --detach "$RUNNER_TEMP/examples-feature-main" 01ba8f4f529535f68169980325af707303ffa5e0
+          git -C "$GITHUB_WORKSPACE" worktree add --detach "$RUNNER_TEMP/examples-release-019" 39198ef71aa15b1b237c26742cd2bcf98d1ba008
           script="$GITHUB_WORKSPACE/scripts/qualify_release_017_018.py"
           args=(--repository "$GITHUB_WORKSPACE" --workspace "$RUNNER_TEMP/historical-example-sites")
           env -u PYTHONPATH "$RUNNER_TEMP/official-env/bin/python" "$script" "${args[@]}" --variant baseline
           PYTHONPATH="$RUNNER_TEMP/examples-frozen/src" python "$script" "${args[@]}" --variant frozen --frozen-source "$RUNNER_TEMP/examples-frozen"
           PYTHONPATH="$RUNNER_TEMP/examples-feature-main/src" python "$script" "${args[@]}" --variant candidate
-          python "$GITHUB_WORKSPACE/scripts/qualify_release_018_019.py" --repository "$GITHUB_WORKSPACE" --workspace "$RUNNER_TEMP/example-sites" --frozen-main "$RUNNER_TEMP/examples-feature-main" --official-python "$RUNNER_TEMP/official-018-env/bin/python"
+          PYTHONPATH="$RUNNER_TEMP/examples-release-019/src" python "$GITHUB_WORKSPACE/scripts/qualify_release_018_019.py" --repository "$RUNNER_TEMP/examples-release-019" --workspace "$RUNNER_TEMP/example-sites" --frozen-main "$RUNNER_TEMP/examples-feature-main" --official-python "$RUNNER_TEMP/official-018-env/bin/python"
       - name: Chromium static examples, clipboard, focus and legacy presentation
         run: python scripts/check_examples_browser.py --workspace "$RUNNER_TEMP/example-sites" --output "$RUNNER_TEMP/example-evidence"
       - name: Compiler-verified production Core homepage and mixed-guide controls

@@ -7,9 +7,9 @@ Ada conformance rules. A potential homograph we cannot rule out blocks a link.
 from __future__ import annotations
 
 from collections import defaultdict
-from dataclasses import dataclass
 import re
 
+from .body_profiles import AccessProfile, ClassWide, Profile, Scope
 from .profiles import callable_profile, closing, type_mark
 
 
@@ -19,19 +19,6 @@ short_short_integer long_integer long_long_integer float short_float long_float
 long_long_float duration'''.split())
 FOREIGN = frozenset(('import', 'interface', 'convention', 'import_function', 'import_procedure',
                      'interface_name'))
-
-
-@dataclass(frozen=True)
-class Profile:
-    # None for a mark means resolution failed, not a wildcard match.
-    formals: tuple[tuple[str, str, str | None, tuple[str, ...]], ...]
-    result: str | None
-
-    @property
-    def resolved(self):
-        return self.result is not None and all(
-            subtype is not None and (not default or default[0] != '?')
-            for _, _, subtype, default in self.formals)
 
 
 def profile(items, resolve):
@@ -135,6 +122,21 @@ def resolver(spec, body, ancestors, line, *, implementation):
     return resolve
 
 
+def subtype_overlap(left, right):
+    if left is None or right is None:
+        return True
+    if isinstance(left, AccessProfile) and isinstance(right, AccessProfile):
+        # Nested names, modes, null exclusion and protected designation are
+        # full-conformance checks, not grounds to discard a possible homograph.
+        return (left.kind == right.kind and len(left.formals) == len(right.formals) and
+                all(subtype_overlap(a[2], b[2]) for a, b in zip(left.formals, right.formals)) and
+                subtype_overlap(left.result, right.result))
+    if isinstance(left, AccessProfile) or isinstance(right, AccessProfile):
+        # A named subtype mark might itself denote an access type.
+        return True
+    return left == right
+
+
 def may_overlap(left, right):
     if left is None or right is None:
         return True
@@ -145,30 +147,56 @@ def may_overlap(left, right):
     # marks do not make a candidate disjoint.
     pairs = [(a[2], b[2]) for a, b in zip(left.formals, right.formals)]
     pairs.append((left.result, right.result))
-    return all(a is None or b is None or a == b for a, b in pairs)
+    return all(subtype_overlap(a, b) for a, b in pairs)
 
 
 def reconcile(pkg, declarations, specification, implementation, sources):
     """Return one (body line or omission reason) per native-backed callable."""
+    _, _, final = reconciliation(pkg, declarations, specification, implementation, sources)
+    return final
+
+
+def reconciliation(pkg, declarations, specification, implementation, sources):
+    """Expose released, raw extended, and additive results for qualification."""
     operations = [d for d in declarations if d.declaration.kind in ('function', 'procedure')]
     if implementation is None or specification is None:
         reason = 'no-qualified-package-body' if implementation is None else 'unsupported-specification-scope'
-        return {d.section.anchor: (None, reason) for d in operations}
+        omitted = {d.section.anchor: (None, reason) for d in operations}
+        return omitted, omitted, omitted
     ancestors = []
     parts = pkg.name.lower().split('.')
     for i in range(len(parts)-1, 0, -1):
         ancestors.append(sources.get('.'.join(parts[:i])))
-    spec_headers = defaultdict(list)
-    spec_names = defaultdict(list)
-    for header in specification.headers:
-        spec_headers[header.kind, header.name, header.line].append(header)
 
     def bind(header, *, body):
         return profile(header.profile, resolver(specification, implementation, ancestors,
                                                 header.line, implementation=body))
 
-    for h in specification.headers:
-        spec_names[h.kind, h.name].append((h, bind(h, body=False)))
+    released, reserved = match(operations, specification, implementation, bind)
+
+    def extended(header, *, body):
+        base = bind(header, body=body)
+        if base is not None and base.resolved:
+            return base
+        resolve = resolver(specification, implementation, ancestors, header.line, implementation=body)
+        return Scope(specification, implementation, ancestors, sources, header, body, resolve).profile()
+
+    raw, _ = match(operations, specification, implementation, extended)
+    occupied = reserved | {line for line, _ in released.values() if line is not None}
+    final = dict(released)
+    for anchor, (line, reason) in raw.items():
+        if (line is not None and line not in occupied and
+                released[anchor] == (None, 'unsupported-or-unresolved-profile')):
+            final[anchor] = line, reason
+    return released, raw, final
+
+
+def match(operations, specification, implementation, bind):
+    spec_headers = defaultdict(list)
+    spec_names = defaultdict(list)
+    for header in specification.headers:
+        spec_headers[header.kind, header.name, header.line].append(header)
+        spec_names[header.kind, header.name].append((header, bind(header, body=False)))
 
     bodies = defaultdict(list)
     for h in implementation.headers:
@@ -229,4 +257,4 @@ def reconcile(pkg, declarations, specification, implementation, sources):
     for line, anchors in expressions.items():
         if line not in ordinary and len(anchors) == 1:
             result[anchors[0]] = line, None
-    return result
+    return result, set(ordinary)
