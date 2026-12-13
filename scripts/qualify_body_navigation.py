@@ -245,12 +245,12 @@ def oracle(name, root, data):
     return out
 
 
-def browser(workspace, results):
+def browser(workspace, results, *, strict_http=False):
     from playwright.sync_api import expect, sync_playwright
     server = ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=str(workspace)))
     thread = threading.Thread(target=server.serve_forever, daemon=True); thread.start()
     origin = f'http://127.0.0.1:{server.server_port}/'
-    checks, journeys, external, errors = [], [], [], []
+    checks, journeys, external, errors, http_errors = [], [], [], [], []
     try:
         with sync_playwright() as p:
             options = {'executable_path': os.environ['CHROMIUM_PATH']} if os.environ.get('CHROMIUM_PATH') else {}
@@ -263,6 +263,9 @@ def browser(workspace, results):
                             color_scheme=theme, java_script_enabled=js,
                             permissions=['clipboard-read', 'clipboard-write'])
                         context.on('page', lambda page: page.on('pageerror', lambda err: errors.append(str(err))))
+                        if strict_http:
+                            context.on('response', lambda response: http_errors.append((response.status, response.url))
+                                       if response.status >= 400 else None)
                         def offline(route):
                             if route.request.url.startswith(origin):
                                 route.continue_()
@@ -357,9 +360,10 @@ def browser(workspace, results):
             chromium.close()
     finally:
         server.shutdown(); server.server_close(); thread.join(timeout=2)
-    require(not external and not errors, 'body navigation offline/runtime failure')
     (workspace/'body-browser.json').write_text(sorted_json(dict(chromium=version, checks=checks, journeys=journeys,
-                                                               external_requests=external, runtime_errors=errors)))
+                                                               external_requests=external, runtime_errors=errors,
+                                                               **({'http_errors': http_errors} if strict_http else {}))))
+    require(not external and not errors and not http_errors, 'body navigation offline/runtime failure')
 
 
 if __name__ == '__main__':

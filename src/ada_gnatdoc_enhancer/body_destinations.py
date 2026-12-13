@@ -7,8 +7,11 @@ Ada conformance rules. A potential homograph we cannot rule out blocks a link.
 from __future__ import annotations
 
 from collections import defaultdict
+from dataclasses import dataclass
+from functools import cache
 import re
 
+from .body_package_resolution import PackageScope
 from .body_profiles import AccessProfile, ClassWide, Profile, Scope
 from .profiles import callable_profile, closing, type_mark
 
@@ -150,48 +153,98 @@ def may_overlap(left, right):
     return all(subtype_overlap(a, b) for a, b in pairs)
 
 
+PACKAGE_RULES = frozenset({'E1', 'E2', 'E8'})
+
+
+@dataclass(frozen=True)
+class Reconciliation:
+    released: dict
+    frozen_raw: dict
+    frozen: dict
+    raw: dict
+    final: dict
+
+
 def reconcile(pkg, declarations, specification, implementation, sources):
     """Return one (body line or omission reason) per native-backed callable."""
-    _, _, final = reconciliation(pkg, declarations, specification, implementation, sources)
-    return final
+    return package_reconciliation(pkg, declarations, specification, implementation, sources).final
 
 
 def reconciliation(pkg, declarations, specification, implementation, sources):
-    """Expose released, raw extended, and additive results for qualification."""
+    """Expose the frozen BODY-004A stages for historical qualification."""
+    result = package_reconciliation(pkg, declarations, specification, implementation, sources, rules=())
+    return result.released, result.frozen_raw, result.frozen
+
+
+def additive(prior, raw, occupied, reasons, witnessed=None):
+    final = dict(prior)
+    for anchor, (line, reason) in raw.items():
+        if (line is not None and line not in occupied and prior[anchor][1] in reasons and
+                (witnessed is None or anchor in witnessed)):
+            final[anchor] = line, reason
+    return final
+
+
+def package_reconciliation(pkg, declarations, specification, implementation, sources, *, rules=PACKAGE_RULES):
+    """Keep both prior authorities and ordinary reservations ahead of new links."""
+    rules = frozenset(rules)
+    if rules - PACKAGE_RULES:
+        raise ValueError('unknown package resolution rule')
     operations = [d for d in declarations if d.declaration.kind in ('function', 'procedure')]
-    if implementation is None or specification is None:
+    if implementation is None or specification is None or specification.generic:
         reason = 'no-qualified-package-body' if implementation is None else 'unsupported-specification-scope'
         omitted = {d.section.anchor: (None, reason) for d in operations}
-        return omitted, omitted, omitted
+        return Reconciliation(omitted, omitted, omitted, omitted, omitted)
+    historical_sources = {key: None if unit is not None and unit.generic else unit
+                          for key, unit in sources.items()}
     ancestors = []
     parts = pkg.name.lower().split('.')
     for i in range(len(parts)-1, 0, -1):
-        ancestors.append(sources.get('.'.join(parts[:i])))
+        ancestors.append(historical_sources.get('.'.join(parts[:i])))
 
+    @cache
     def bind(header, *, body):
         return profile(header.profile, resolver(specification, implementation, ancestors,
                                                 header.line, implementation=body))
 
     released, reserved = match(operations, specification, implementation, bind)
 
+    @cache
     def extended(header, *, body):
         base = bind(header, body=body)
         if base is not None and base.resolved:
             return base
         resolve = resolver(specification, implementation, ancestors, header.line, implementation=body)
-        return Scope(specification, implementation, ancestors, sources, header, body, resolve).profile()
+        return Scope(specification, implementation, ancestors, historical_sources, header, body, resolve).profile()
 
-    raw, _ = match(operations, specification, implementation, extended)
+    frozen_raw, frozen_reserved = match(operations, specification, implementation, extended)
     occupied = reserved | {line for line, _ in released.values() if line is not None}
-    final = dict(released)
-    for anchor, (line, reason) in raw.items():
-        if (line is not None and line not in occupied and
-                released[anchor] == (None, 'unsupported-or-unresolved-profile')):
-            final[anchor] = line, reason
-    return released, raw, final
+    frozen = additive(released, frozen_raw, occupied, {'unsupported-or-unresolved-profile'})
+    if not rules:
+        return Reconciliation(released, frozen_raw, frozen, frozen_raw, frozen)
+
+    evidence = {}
+
+    def package_bind(header, *, body):
+        key = id(header), body
+        if key not in evidence:
+            resolve = resolver(specification, implementation, ancestors, header.line, implementation=body)
+            scope = PackageScope(specification, implementation, ancestors, sources, header, body, resolve,
+                                 standard=STANDARD, rules=rules)
+            evidence[key] = scope.profile(), scope.used_rule
+        return evidence[key][0]
+
+    paired = {}
+    raw, _ = match(operations, specification, implementation, package_bind, paired=paired)
+    witnessed = {anchor for anchor, (spec_header, body_header) in paired.items()
+                 if evidence[id(spec_header), False][1] or evidence[id(body_header), True][1]}
+    occupied |= frozen_reserved | {line for line, _ in frozen.values() if line is not None}
+    final = additive(frozen, raw, occupied, {'unsupported-or-unresolved-profile',
+                                           'unsupported-or-nonconformant-body-profile'}, witnessed)
+    return Reconciliation(released, frozen_raw, frozen, raw, final)
 
 
-def match(operations, specification, implementation, bind):
+def match(operations, specification, implementation, bind, *, paired=None):
     spec_headers = defaultdict(list)
     spec_names = defaultdict(list)
     for header in specification.headers:
@@ -240,11 +293,15 @@ def match(operations, specification, implementation, bind):
                         reason = 'implementation-' + h.publication_form
                         if h.form == 'expression' and h.kind == 'function' and p == expected:
                             expressions[h.line].append(anchor)
+                            if paired is not None:
+                                paired[anchor] = found[0], h
                     elif p != expected:
                         reason = 'unsupported-or-nonconformant-body-profile'
                     else:
                         line, reason = h.line, None
                         ordinary[line].append(anchor)
+                        if paired is not None:
+                            paired[anchor] = found[0], h
         result[anchor] = line, reason
     # Establish the released ordinary reverse mapping first. Even a line
     # omitted for ordinary ambiguity stays reserved against new links.
