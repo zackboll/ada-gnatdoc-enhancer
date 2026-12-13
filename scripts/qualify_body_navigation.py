@@ -273,9 +273,21 @@ def browser(workspace, results):
                         for name, result in results.items():
                             base = origin+name+'/'
                             def go(link, url):
-                                page.keyboard.press('Tab'); link.focus(); expect(link).to_be_focused()
+                                # Start from the link and move focus using real
+                                # keyboard input. In an iframe, focusing an
+                                # element alone does not update input modality.
+                                focused = False
+                                link.focus()
+                                for _ in range(2):
+                                    page.keyboard.press('Tab')
+                                    page.keyboard.press('Shift+Tab')
+                                    if link.evaluate('(e)=>e === e.ownerDocument.activeElement && e.matches(\':focus-visible\')'):
+                                        focused = True
+                                        break
+                                    link.focus()
+                                require(focused, 'source link not keyboard-focus-visible: '+url)
                                 require(link.evaluate('(e)=>getComputedStyle(e).outlineStyle') != 'none',
-                                        'source navigation keyboard focus outline missing')
+                                        'source navigation keyboard focus outline missing: '+url)
                                 link.press('Enter'); page.wait_for_url(url)
                             for j in result['journeys']:
                                 page.goto(base+j['api'])
@@ -303,7 +315,15 @@ def browser(workspace, results):
                                     scope = page.frame_locator('iframe[name="document-content"]')
                                 else:
                                     page.goto(api)
-                                native_body = scope.locator('[id="'+j['anchor']+'"]').locator('xpath=following-sibling::a[2]')
+                                if searched:
+                                    expect(scope.locator(':target')).to_have_attribute('id', j['anchor'])
+                                else:
+                                    expect(page.locator(':target')).to_have_attribute('id', j['anchor'])
+                                defining = scope.locator('[id="'+j['anchor']+'"]')
+                                expect(defining).to_have_text(j['symbol'])
+                                # Establish the right fragment (and iframe focus) before navigating.
+                                expect(defining).to_be_visible()
+                                native_body = defining.locator('xpath=following-sibling::a[2]')
                                 expect(native_body).to_have_text('View body')
                                 target = base+j['body']+'#L'+str(j['body_line'])
                                 go(native_body, target)

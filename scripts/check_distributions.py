@@ -152,7 +152,17 @@ def audit(source, wheel, sdist, rebuilt):
     required = ['pyproject.toml', 'README.md', 'LICENSE', 'MANIFEST.in',
                 'CHANGELOG.md', 'CONTRIBUTING.md', 'Makefile', '.gitattributes', '.gitignore',
                 'docs/evidence/gnatdoc003/provenance.json',
-                'docs/evidence/gnatdoc004/provenance.json']
+                'docs/evidence/gnatdoc004/provenance.json',
+                'docs/body-profile-conformance-004a.md', 'scripts/body_profile_compiler.py',
+                'research/gnatdoc-body-003/omissions.json',
+                'scripts/compare_body_profile_conformance.py', 'scripts/prepare_body_profile_mel.py',
+                'scripts/qualify_body_profile_compiler.py', 'scripts/qualify_body_profile_conformance.py',
+                'scripts/qualify_body_profile_mel.py', 'scripts/qualify_body_profile_retained.py',
+                'tests/test_body_profile_conformance.py',
+                'tests/fixtures/body-profile-conformance/profile_conformance.ads',
+                'tests/fixtures/body-profile-conformance/profile_conformance.adb',
+                'tests/fixtures/body-profile-conformance/profile_shadow.ads',
+                'tests/real-fixtures/body-navigation/profile-004a-destinations.json']
     for directory in ('tests', 'scripts', 'examples'):
         required.extend(p.relative_to(source).as_posix() for p in (source/directory).rglob('*')
                         if p.is_file() and '__pycache__' not in p.parts and p.suffix != '.pyc')

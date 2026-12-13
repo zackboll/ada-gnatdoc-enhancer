@@ -32,6 +32,12 @@ def compare(baseline, candidate, *, schema, destinations=None):
 
 def project(old, a, *, schema, destinations):
     """Build expected bytes from released data and independent lines only."""
+    return project_additions(old, a, schema=schema, destinations=destinations,
+                             omission='implementation-expression', kinds=('function',))
+
+
+def project_additions(old, a, *, schema, destinations, omission, kinds):
+    """Shared byte projection; each campaign fixes its own allowed transition."""
     wanted = dict(old)
     destinations = dict(destinations or {})
     changed = set()
@@ -47,12 +53,13 @@ def project(old, a, *, schema, destinations):
             affected = False
             for entry in spec['declarations']:
                 key = spec['source'], entry['line']
-                if entry['kind'] != 'function' or key not in destinations:
+                if entry['kind'] not in kinds or key not in destinations:
                     continue
                 body = bodies[spec['package']]
                 line = destinations.pop(key)
-                require(entry.pop('body_omission', None) == 'implementation-expression' and
-                        0 < line <= body['lines'], 'not an omitted bounded expression candidate')
+                require(entry.pop('body_omission', None) == omission and
+                        0 < line <= body['lines'], 'not an omitted bounded expression candidate' if
+                        omission == 'implementation-expression' else 'not an omitted unsupported profile')
                 entry.update(body_source=body['source'], body_line=line)
                 name = native[spec['package']]
                 text = wanted[name]
