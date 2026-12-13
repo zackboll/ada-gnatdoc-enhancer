@@ -285,8 +285,12 @@ jobs:
           python-version: "3.13"
       - name: Install enhancer and optional browser qualification tool
         run: |
-          python -m pip install -e '.[guides]' playwright==1.64.0
+          python -m pip install -e '.[guides]' playwright==1.64.0 Pillow==11.1.0
           python -m playwright install --with-deps chromium
+      - name: Capture evidence and readiness regressions (normal and optimized)
+        run: |
+          GNATDOC_CAPTURE_BROWSER_TESTS=1 python -m unittest discover -s tests -p test_browser_capture.py -v
+          GNATDOC_CAPTURE_BROWSER_TESTS=1 python -O -m unittest discover -s tests -p test_browser_capture.py -v
       - name: Acquire independently pinned official baseline (not a publication)
         env:
           GH_TOKEN: ${{ github.token }}
@@ -302,6 +306,7 @@ jobs:
           python -m venv "$RUNNER_TEMP/official-018-env"
           "$RUNNER_TEMP/official-018-env/bin/python" -m pip install "$RUNNER_TEMP/official-018/"*.whl markdown-it-py==3.0.0 mdurl==0.1.2
       - name: Official byte parity and opt-in source/native qualification
+        id: frozen-example-inputs
         run: |
           cd "$RUNNER_TEMP"
           git -C "$GITHUB_WORKSPACE" worktree add --detach "$RUNNER_TEMP/examples-frozen" 502bcae9c0194642394347ba7347c28c0af4b90a
@@ -315,9 +320,14 @@ jobs:
           PYTHONPATH="$RUNNER_TEMP/examples-release-019/src" python "$GITHUB_WORKSPACE/scripts/qualify_release_018_019.py" --repository "$RUNNER_TEMP/examples-release-019" --workspace "$RUNNER_TEMP/example-sites" --frozen-main "$RUNNER_TEMP/examples-feature-main" --official-python "$RUNNER_TEMP/official-018-env/bin/python"
       - name: Chromium static examples, clipboard, focus and legacy presentation
         run: python scripts/check_examples_browser.py --workspace "$RUNNER_TEMP/example-sites" --output "$RUNNER_TEMP/example-evidence"
+      - name: Predetermined independent captures and rendered visual negative controls
+        if: ${{ !cancelled() && steps.frozen-example-inputs.outcome == 'success' }}
+        run: python -O scripts/check_browser_reproducibility.py --workspace "$RUNNER_TEMP/example-sites" --output "$RUNNER_TEMP/capture-evidence" --mode qualification
       - name: Compiler-verified production Core homepage and mixed-guide controls
+        if: ${{ !cancelled() && steps.frozen-example-inputs.outcome == 'success' }}
         run: python scripts/check_verified_examples_browser.py --workspace "$RUNNER_TEMP/verified-example-evidence"
       - name: Complete source-backed MEL portal in Chromium (no production fallback)
+        if: ${{ !cancelled() && steps.frozen-example-inputs.outcome == 'success' }}
         run: python scripts/check_source_blocks_browser.py --workspace "$RUNNER_TEMP/source-block-browser"
       - name: Retain structured comparisons and representative screenshots
         if: always()
@@ -326,6 +336,8 @@ jobs:
           name: ada-example-qualification
           path: |
             ${{ runner.temp }}/example-evidence/
+            ${{ runner.temp }}/capture-evidence/*.json
+            ${{ runner.temp }}/capture-evidence/*.png
             ${{ runner.temp }}/example-sites/*.json
             ${{ runner.temp }}/historical-example-sites/*.json
             ${{ runner.temp }}/verified-example-evidence/results.json
