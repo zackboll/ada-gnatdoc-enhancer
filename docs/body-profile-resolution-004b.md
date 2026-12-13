@@ -111,6 +111,9 @@ describe these pinned inputs, not a general Ada coverage guarantee.
 `scripts/qualify_body_package_retained.py` compiles clean Git exports at the
 retained MEL, Scheduling Commands, and OpenCV.Core fixture revisions and
 checks every published prior destination against GNAT. The Core exponent
-default remains intentionally unsupported. `scripts/check_body_package_browser.py`
+default remains intentionally unsupported. The Core fixture combines the
+GNATDOC-019 specification revision (`c5545eee`) and the BODY-002 body revision
+(`cbdea359`); the replay verifies both trees and the actual compiled bytes.
+`scripts/check_body_package_browser.py`
 uses the complete MEL byte comparison and independent destination ledger to
 exercise the candidate without trusting candidate navigation to select lines.

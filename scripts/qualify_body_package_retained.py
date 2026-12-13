@@ -25,23 +25,34 @@ from qualify_body_profile_retained import COUNTS, FIXTURE
 
 
 FROZEN = {'mel': 974, 'commands': 985, 'core': 272}
+CORE_SPEC_TREE = '6f571e75cde84cac8217b26ad7cba55ae2523cb4'
 
 
-def compile_sources(repo, record, work, corpus):
+def compile_sources(repo, record, work, corpus, *, core_specs=None):
     git = lambda *args: subprocess.check_output(['git', '-C', str(repo), *args])
     commit = record['commit']
     require(git('rev-parse', commit+'^{tree}').decode().strip() == record['tree'], 'retained Git tree mismatch')
     source, obj = work/'compiled-source', work/'ali'
     source.mkdir(); obj.mkdir()
     directory = 'src' if corpus == 'core' else 'ada/src'
-    raw = git('archive', commit, directory)
-    with tarfile.open(fileobj=io.BytesIO(raw)) as archive:
-        for entry in archive:
-            path = Path(entry.name)
-            if entry.isfile() and path.suffix in ('.ads', '.adb'):
-                out = source/path
-                out.parent.mkdir(parents=True, exist_ok=True)
-                out.write_bytes(archive.extractfile(entry).read())
+    def extract(revision, suffixes):
+        raw = git('archive', revision, directory)
+        with tarfile.open(fileobj=io.BytesIO(raw)) as archive:
+            for entry in archive:
+                path = Path(entry.name)
+                if entry.isfile() and path.suffix in suffixes:
+                    out = source/path
+                    out.parent.mkdir(parents=True, exist_ok=True)
+                    out.write_bytes(archive.extractfile(entry).read())
+
+    extract(commit, {'.ads', '.adb'})
+    if corpus == 'core':
+        # The retained publication really is a composite: GNATDOC-019 supplies
+        # the public specs, BODY-002 supplies the older exact opencv-core.adb.
+        # Reproduce that input rather than normalizing comments or line numbers.
+        require(core_specs and git('rev-parse', core_specs+'^{tree}').decode().strip() == CORE_SPEC_TREE,
+                'Core specification acquisition tree mismatch')
+        extract(core_specs, {'.ads'})
     paths = sorted(source.rglob('*.ad?'))
     require(len({p.name for p in paths}) == len(paths), 'duplicate compilation source basename')
     roots = [source/directory]
@@ -126,7 +137,8 @@ def run(official, frozen, mel_repo, core_repo, work, names):
     for name in names:
         w = work/name; kind = 'core' if name == 'core' else 'mel'
         fixture = FIXTURE.parent/('search-'+kind)
-        for path, sha in json.loads((fixture/'provenance.json').read_bytes())['files'].items():
+        fixture_provenance = json.loads((fixture/'provenance.json').read_bytes())
+        for path, sha in fixture_provenance['files'].items():
             require(digest((fixture/path).read_bytes()) == sha, 'retained fixture hash mismatch')
         root = w/'authority'; shutil.copytree(fixture/'authority', root)
         native = w/'native'; shutil.copytree(fixture/'pristine', native)
@@ -136,7 +148,9 @@ def run(official, frozen, mel_repo, core_repo, work, names):
             (root/path).write_bytes(raw)
         if name == 'commands':
             commands_overlay(FIXTURE, root, native, provenance[name])
-        obj, sources = compile_sources(core_repo if kind == 'core' else mel_repo, provenance[name], w, name)
+        core_specs = fixture_provenance.get('source_revision') if kind == 'core' else None
+        obj, sources = compile_sources(core_repo if kind == 'core' else mel_repo, provenance[name], w, name,
+                                       core_specs=core_specs)
         for path in (root/('public' if kind == 'core' else 'ada/src')).glob('*.ad?'):
             require(path.name in sources and sources[path.name].read_bytes() == path.read_bytes(),
                     'compiled source differs from retained publication source: '+path.name)
@@ -169,7 +183,8 @@ def run(official, frozen, mel_repo, core_repo, work, names):
                 repeat = w/'rebuilt'; shutil.copytree(native, repeat)
                 enhance(settings, c); verify(settings, c); enhance(settings, repeat); verify(settings, repeat)
                 require(initial == hashes(c) == hashes(repeat), 'retained rebuild or idempotence differs')
-        report[name] = dict(compiled_tree=provenance[name]['tree'], compiled_source_sha256={p.relative_to(w/'compiled-source').as_posix():
+        report[name] = dict(compiled_tree=provenance[name]['tree'], specification_overlay=CORE_SPEC_TREE if core_specs else None,
+                compiled_source_sha256={p.relative_to(w/'compiled-source').as_posix():
                 digest(p.read_bytes()) for p in sources.values()}, preserved=preserved, additional=len(new),
                 direct=preserved+len(new), comparisons=measurements, ledger=new)
         print(name, preserved, '+', len(new), '= ', preserved+len(new), flush=True)
