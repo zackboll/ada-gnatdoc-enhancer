@@ -1,39 +1,30 @@
 #!/usr/bin/env python3
 """Chromium localhost-only qualification of generated, pinned consumer examples.
 
-Requires qualify_examples.py baseline/candidate outputs. Playwright is a test
-tool only, never an enhancer dependency. Screenshots/results are retained.
+Requires the frozen release-qualification outputs. Playwright and Pillow are
+test tools only, never enhancer dependencies. Screenshots/results are retained.
 """
 from __future__ import annotations
 
 import argparse
-import functools
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-import json
-import os
 from pathlib import Path
-import threading
 from urllib.parse import urljoin, urlsplit
 
-
-class Quiet(SimpleHTTPRequestHandler):
-    def log_message(self, *args):
-        pass
+from browser_capture import (CAPTURE_BACKEND, capture, compare, environment, launch_options, new_context,
+                             require, serve, write_json)
+from check_browser_reproducibility import PAGES, frozen_inputs
 
 
 def run(workspace, output):
     from playwright.sync_api import sync_playwright
-    output.mkdir(parents=True, exist_ok=True)
+
+    inputs = frozen_inputs(workspace)
+    output.mkdir(parents=True, exist_ok=False)
+    write_json(output/'input-manifests.json', inputs)
     results = dict(cases=[], legacy_comparisons=[], runtime_errors=[], unexpected_requests=[])
-    server = ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=str(workspace)))
-    thread = threading.Thread(target=server.serve_forever, daemon=True); thread.start()
-    base = f'http://127.0.0.1:{server.server_port}'
     try:
-        with sync_playwright() as playwright:
-            options = dict(headless=True)
-            if os.environ.get('CHROMIUM_PATH'):
-                options['executable_path'] = os.environ['CHROMIUM_PATH']
-            browser = playwright.chromium.launch(**options)
+        with serve(workspace) as base, sync_playwright() as playwright:
+            browser = playwright.chromium.launch(**launch_options('default'))
             try:
                 for width in (1280, 390):
                     for theme in ('light', 'dark'):
@@ -53,35 +44,39 @@ def run(workspace, output):
                                                    ('literals', 'guides/sparse-and-persistence-guide.html')):
                                 url = base + '/candidate/core-search/enabled/' + relative
                                 baseline = context.new_page()
-                                assert baseline.goto(base + '/baseline/core-search/site/' + relative).status == 200
+                                require(baseline.goto(base + '/baseline/core-search/site/' + relative).status == 200,
+                                        f'baseline navigation failed: {relative}')
                                 expected = baseline.locator('pre').all_text_contents(); baseline.close()
-                                assert page.goto(url).status == 200
-                                assert page.locator('pre').all_text_contents() == expected
-                                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (width, relative)
+                                require(page.goto(url).status == 200, f'candidate navigation failed: {url}')
+                                require(page.locator('pre').all_text_contents() == expected, f'changed example text: {url}')
+                                require(page.evaluate('document.documentElement.scrollWidth <= innerWidth'),
+                                        f'page overflow at {width}: {relative}')
                                 colors = {}
                                 for token in ('keyword', 'comment', 'string', 'character', 'attribute', 'number', 'operator'):
                                     locator = page.locator('.ada-example .ada-' + token)
                                     if locator.count():
                                         locator.first.scroll_into_view_if_needed()
-                                        assert locator.first.is_visible()
+                                        require(locator.first.is_visible(), f'hidden token: {token}')
                                         colors[token] = locator.first.evaluate('(e) => getComputedStyle(e).color')
-                                        assert colors[token] != locator.first.evaluate('(e) => getComputedStyle(e.closest("pre")).color')
+                                        require(colors[token] != locator.first.evaluate(
+                                            '(e) => getComputedStyle(e.closest("pre")).color'), f'uncolored token: {token}')
                                 block = page.locator('pre.ada-example').first
                                 original = block.text_content()
                                 # Browser selection, then actual keyboard/clipboard copy.
                                 block.evaluate('(e) => {const r=document.createRange();r.selectNodeContents(e);const s=getSelection();s.removeAllRanges();s.addRange(r)}')
-                                assert page.evaluate('getSelection().toString()') == original
+                                require(page.evaluate('getSelection().toString()') == original, 'changed selection text')
                                 page.keyboard.press('Control+c')
-                                assert page.evaluate('navigator.clipboard.readText()') == original
+                                require(page.evaluate('navigator.clipboard.readText()') == original, 'changed clipboard text')
                                 link = page.locator('.ada-example a.ada-api-reference').first
                                 destination = None
                                 if link.count():
                                     destination = urljoin(url, link.get_attribute('href'))
-                                    link.focus(); assert link.evaluate('(e) => document.activeElement === e')
-                                    assert link.evaluate('(e) => getComputedStyle(e).outlineStyle') != 'none'
+                                    link.focus()
+                                    require(link.evaluate('(e) => document.activeElement === e'), 'link did not receive focus')
+                                    require(link.evaluate('(e) => getComputedStyle(e).outlineStyle') != 'none', 'no focus outline')
                                     page.keyboard.press('Enter'); page.wait_for_url(destination)
                                     fragment = urlsplit(destination).fragment
-                                    assert page.locator('[id="' + fragment + '"]').count() == 1
+                                    require(page.locator('[id="' + fragment + '"]').count() == 1, 'ambiguous or missing anchor')
                                     page.goto(url)
                                 screenshot = f'{name}-{width}-{theme}-js{int(javascript)}.png'
                                 if colors.get('string'):
@@ -95,40 +90,50 @@ def run(workspace, output):
                                                              javascript=javascript, colors=colors,
                                                              destination=destination, exact_text=True, clipboard=True,
                                                              no_page_overflow=True, screenshot=screenshot))
-                            # Feature-off visual parity: independent official and candidate rendering.
-                            for relative in ('index.html', 'guides/typed-access-guide.html', 'api/index.html'):
-                                captures = []
-                                for variant in ('baseline', 'candidate'):
-                                    # Isolate history, focus, selection and scroll state;
-                                    # the API router/iframe settles after outer load.
-                                    comparison = context.new_page()
-                                    comparison.goto(base + '/' + variant + '/core-search/site/' + relative,
-                                                    wait_until='networkidle')
-                                    for frame in comparison.frames:
-                                        frame.wait_for_load_state('load')
-                                    # JS-disabled/background documents may pause
-                                    # font/rAF promises. No such promise is needed
-                                    # for the system-font-only static baseline.
-                                    comparison.wait_for_timeout(250)
-                                    capture = comparison.screenshot(animations='disabled', caret='hide')
-                                    captures.append(capture)
-                                    filename = f'legacy-{relative.replace("/", "-")}-{width}-{theme}-js{int(javascript)}-{variant}.png'
-                                    (output/filename).write_bytes(capture)
-                                    comparison.close()
-                                assert captures[0] == captures[1], ('legacy presentation', relative, width, theme, javascript)
-                                results['legacy_comparisons'].append(dict(page=relative, width=width, height=900,
-                                                                         theme=theme, javascript=javascript,
-                                                                         screenshot_bytes_equal=True))
                             context.close()
             finally:
                 browser.close()
-        assert not results['runtime_errors'], results['runtime_errors']
-        assert not results['unexpected_requests'], results['unexpected_requests']
+            # Apply the chosen raster backend only to the independent visual
+            # comparison, not the existing interactive browser checks above.
+            options = launch_options(CAPTURE_BACKEND)
+            browser = playwright.chromium.launch(**options)
+            try:
+                write_json(output/'environment.json', environment(browser, options))
+                for width in (1280, 390):
+                    for theme in ('light', 'dark'):
+                        for javascript in (True, False):
+                            for relative in PAGES:
+                                stem = f'legacy-{relative.replace("/", "-")}-{width}-{theme}-js{int(javascript)}'
+                                order = [f'{stem}-{side}' for side in ('baseline', 'candidate')]
+                                captures = []
+                                for side, identity in zip(('baseline', 'candidate'), order):
+                                    context = new_context(browser, width, theme, javascript)
+                                    try:
+                                        url = f'{base}/{side}/core-search/site/{relative}'
+                                        captures.append(capture(context, url, output/f'{identity}.png', width=width,
+                                                                theme=theme, javascript=javascript, identity=identity))
+                                    finally:
+                                        context.close()
+                                report = compare(output, stem, captures, order)
+                                results['legacy_comparisons'].append(dict(
+                                    page=relative, width=width, height=900, theme=theme, javascript=javascript,
+                                    passed=report['passed'], screenshot_bytes_equal=report['screenshot_bytes_equal'],
+                                    evidence=f'{stem}-comparison.json'))
+                                for record in captures:
+                                    for event in ('runtime_errors', 'unexpected_requests'):
+                                        results[event].extend(record['events'][event])
+            finally:
+                browser.close()
+        require(not results['runtime_errors'], results['runtime_errors'])
+        require(not results['unexpected_requests'], results['unexpected_requests'])
+        comparisons = results['legacy_comparisons']
+        require(len(comparisons) == 24 and all(case['passed'] for case in comparisons),
+                f'legacy presentation failed; see comparison evidence in {output}')
+        require(len(results['cases']) == 24, 'incomplete interactive examples matrix')
         observed = {token for case in results['cases'] for token in case['colors']}
-        assert {'keyword', 'comment', 'string', 'attribute'} <= observed
+        require({'keyword', 'comment', 'string', 'attribute'} <= observed, 'incomplete syntax token coverage')
     finally:
-        server.shutdown(); thread.join(); server.server_close()
-        (output/'results.json').write_text(json.dumps(results, indent=2) + '\n')
+        write_json(output/'results.json', results)
     return results
 
 
