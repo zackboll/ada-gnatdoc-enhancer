@@ -4,13 +4,21 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from .body_inventory import package_header, parse_generic_template, parse_unit, Unit
+from .body_inventory import package_header, parse_generic_template, parse_private_library, parse_unit, Unit
 from .source_view import owned
 from .util import digest, inside, require
 
 
 MODE = 'public-specifications-and-bodies'
 SOURCE_PATH = re.compile(r'[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*\Z')
+
+
+class Units(dict):
+    """Publication inventory with separately held, non-publishable type evidence."""
+
+    def __init__(self):
+        super().__init__()
+        self.private_libraries = {}
 
 
 def path_name(root, name):
@@ -36,7 +44,8 @@ def inventory(config, sources):
     require(len({str(d).casefold() for d in directories}) == len(directories) and not any(
         d.is_relative_to(parent) for i, d in enumerate(directories) for parent in directories[:i]),
         'overlapping or case-colliding body-mode source directories')
-    specs = {}; owners = {}; seen = set(); units = {}; bodies = {}
+    specs = {}; owners = {}; seen = set(); units = Units(); bodies = {}
+    private_claims = {}
     for directory in directories:
         require(directory.is_dir() and all(not p.is_symlink() for p in (directory, *directory.parents)),
                 'missing or symlink source-view directory')
@@ -49,6 +58,14 @@ def inventory(config, sources):
             require(name.casefold() not in seen and p.suffix in ('.ads', '.adb'),
                     'unsupported or case-colliding Ada source path')
             seen.add(name.casefold())
+            if p.suffix == '.ads':
+                # Only ownership/type evidence, never a specification, body,
+                # or anchor in the publication or native fingerprint schema.
+                text = owned(config.root, name).read_text(encoding='utf-8')
+                if re.search(r'\bprivate\s+package\b', text, re.I):
+                    claim = package_header(text, body=False, private_library=True)
+                    if claim is not None:
+                        private_claims[claim] = None if claim in private_claims else parse_private_library(text)
     for key, pkg in sorted(sources.items()):
         name = pkg.path.relative_to(config.root).as_posix()
         require(name.casefold() in seen and pkg.path.suffix == '.ads', 'unsupported specification ownership')
@@ -60,6 +77,8 @@ def inventory(config, sources):
         units[key] = parse_unit(pkg.source, body=False) or parse_generic_template(pkg.source)
         if units[key] is not None:
             require(units[key].name == key, 'conflicting specification library identity')
+    units.private_libraries.update({key: unit if key not in sources else None
+                                    for key, unit in private_claims.items()})
     for directory in directories:
         for p in sorted(directory.rglob('*.adb')):
             if p.is_dir():

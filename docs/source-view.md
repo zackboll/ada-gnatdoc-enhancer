@@ -126,7 +126,7 @@ This is a conservative lexical subset of Ada 2022 RM 6.3, 6.3.1 and 6.8, not a
 compiler or general Ada name resolver. Review and compile the same production
 sources independently. A link requires one direct, complete same-package
 implementation of a public native-backed declaration,
-with matching callable kind, defining name, parameter names, order, modes,
+with matching callable kind, defining name, parameter names, order, modes, explicit aliasing,
 supported subtype and result identities, and defaults. Omitted `in` and explicit
 `in` are equivalent. Known Standard and
 directly owned type marks can be matched in selected and bare notation when
@@ -165,8 +165,16 @@ checks renaming targets at the declaration site, not at the later profile,
 and requires independently owned declarations on both sides. This pass cannot
 displace a released or BODY-004A destination or ordinary line reservation.
 See [BODY-004B resolution and evidence](body-profile-resolution-004b.md) for
-the supported subset. `use`-clause lookup, explicitly aliased formals, and
-conformance-based exclusion of possible overload candidates remain unsupported.
+the supported subset.
+
+BODY-004C supports explicitly aliased subtype-mark formals in the body-only
+grammar. The aliasing flag is part of full conformance, not a reason to exclude
+a competing overload. A formerly unsupported helper can stop blocking only
+when its independently bound subtype proves it is disjoint from the public
+profile and the remaining body conforms uniquely. See
+[BODY-004C conformance and evidence](body-profile-conformance-004c.md).
+Neither `use`-clause lookup (E9) nor exclusion by names, modes or aliasing (E10)
+is supported.
 
 Starting in v0.1.9, an ordinary expression function directly owned by that
 package body can supply the

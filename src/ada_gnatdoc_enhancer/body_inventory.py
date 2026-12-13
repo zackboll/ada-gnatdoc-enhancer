@@ -229,13 +229,15 @@ class Walker:
                     break
             self.expect(';')
 
-    def unit(self, body, *, generic_template=False):
+    def unit(self, body, *, generic_template=False, private_library=False):
         self.at = 0
         self.need(self.balanced)
         contexts = self.context()
         if generic_template:
             self.expect('generic')
             self.generic_formals()
+        if private_library:
+            self.expect('private')
         line = self.lines[self.at] if self.word else 0
         self.expect('package')
         if body:
@@ -515,11 +517,13 @@ class Walker:
                 self.statement()
 
 
-def package_header(text, *, body):
+def package_header(text, *, body, private_library=False):
     """Recognize the first library declaration, not any subsequent text match."""
     try:
         walker = Walker(text)
         walker.context()
+        if private_library:
+            walker.expect('private')
         walker.expect('package')
         if body:
             walker.expect('body')
@@ -548,5 +552,13 @@ def parse_generic_template(text):
     """Supplemental member evidence only; never admit a generic unit as a body owner."""
     try:
         return Walker(text).unit(False, generic_template=True)
+    except (Unsupported, RecursionError):
+        return None
+
+
+def parse_private_library(text):
+    """Supplemental type evidence only; never an owner of published sources."""
+    try:
+        return Walker(text).unit(False, private_library=True)
     except (Unsupported, RecursionError):
         return None

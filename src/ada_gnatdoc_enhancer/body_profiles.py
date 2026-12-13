@@ -47,16 +47,28 @@ Subtype = Mark | ClassWide | AccessProfile
 
 
 @dataclass(frozen=True)
+class Formal:
+    name: str
+    mode: str
+    subtype: Subtype | None
+    default: tuple[str, ...] = ()
+    aliased: bool = False
+
+
+@dataclass(frozen=True)
 class Profile:
     # None for a mark means resolution failed, not a wildcard match.
-    formals: tuple[tuple[str, str, Subtype | None, tuple[str, ...]], ...]
+    formals: tuple[Formal, ...]
     result: Mark | ClassWide | None
 
     @property
     def resolved(self):
         return self.result is not None and all(
-            subtype is not None and default != ('?',)
-            for _, _, subtype, default in self.formals)
+            formal.subtype is not None and formal.default != ('?',) for formal in self.formals)
+
+    @property
+    def explicitly_aliased(self):
+        return any(formal.aliased for formal in self.formals)
 
 
 class UnsupportedProfile(ValueError):
@@ -76,11 +88,13 @@ def split_top(items, delimiter):
 
 
 class Binder:
-    def __init__(self, resolve_type, resolve_default):
+    def __init__(self, resolve_type, resolve_default, *, allow_aliased=False, resolve_aliased=None):
         self.resolve_type = resolve_type
         self.resolve_default = resolve_default
+        self.allow_aliased = allow_aliased
+        self.resolve_aliased = resolve_aliased if resolve_aliased is not None else resolve_type
 
-    def mark(self, items, hiding):
+    def mark(self, items, hiding, *, aliased=False):
         base = items
         for suffix in (("'class",), ("'", 'class')):
             if items[-len(suffix):] == suffix:
@@ -88,7 +102,8 @@ class Binder:
                 break
         if not type_mark(base):
             raise UnsupportedProfile()
-        identity = None if base[0] in hiding else self.resolve_type(base)
+        resolve = self.resolve_aliased if aliased else self.resolve_type
+        identity = None if base[0] in hiding else resolve(base)
         if base == items or identity is None:
             return identity
         return None if isinstance(identity, str) and identity.startswith('standard.') else ClassWide(identity)
@@ -105,10 +120,10 @@ class Binder:
             raise UnsupportedProfile()
         kind, formals, result = self.callable(items[0], items[1:], hiding, nested=True)
         # An unresolved component never proves disjointness from an overload.
-        if result is None or any(subtype is None for _, _, subtype, _ in formals):
+        if result is None or any(formal.subtype is None for formal in formals):
             return None
         return AccessProfile(kind, not_null, protected,
-                             tuple((name, mode, subtype) for name, mode, subtype, _ in formals), result)
+                             tuple((formal.name, formal.mode, formal.subtype) for formal in formals), result)
 
     def default(self, items, subtype, hiding):
         if len(items) == 1:
@@ -136,6 +151,13 @@ class Binder:
                         or any(not identifier(t) for t in new) or len(new) != len(set(new)) or names.intersection(new)):
                     raise UnsupportedProfile()
                 hiding = enclosing | names
+                # RM 6.1(15/5–16): ALIASED precedes MODE in the subtype-mark
+                # alternative, not the separate access_definition alternative.
+                aliased = rest[:1] == ('aliased',)
+                if aliased:
+                    if not self.allow_aliased or nested:
+                        raise UnsupportedProfile()
+                    rest = rest[1:]
                 mode = 'in'
                 explicit_mode = False
                 for prefix in MODES:
@@ -146,13 +168,13 @@ class Binder:
                     raise UnsupportedProfile()
                 mark = parts[0]
                 if mark[:1] == ('access',) or mark[:2] == ('not', 'null'):
-                    if nested or explicit_mode or len(parts) != 1:
+                    if nested or explicit_mode or aliased or len(parts) != 1:
                         raise UnsupportedProfile()
                     subtype = self.access(mark, hiding)
                 else:
-                    subtype = self.mark(mark, hiding)
+                    subtype = self.mark(mark, hiding, aliased=aliased)
                 default = self.default(parts[1], subtype, hiding) if len(parts) == 2 else ()
-                formals.extend((name, mode, subtype, default) for name in new)
+                formals.extend(Formal(name, mode, subtype, default, aliased) for name in new)
                 names.update(new)
             items = items[end+1:]
         if kind == 'function' and items[:1] == ('return',):
@@ -259,5 +281,9 @@ class Scope:
             return ('constant', unit.name, name)
         return None
 
-    def profile(self):
-        return Binder(self.mark, self.default).profile(self.header.profile)
+    def profile(self, *, allow_aliased=False):
+        return Binder(self.mark, self.default, allow_aliased=allow_aliased,
+                      resolve_aliased=self.aliased_mark).profile(self.header.profile)
+
+    def aliased_mark(self, items):
+        return self.mark(items)

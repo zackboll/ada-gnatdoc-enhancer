@@ -4,7 +4,8 @@ from types import SimpleNamespace
 import unittest
 
 from ada_gnatdoc_enhancer.body_destinations import PACKAGE_RULES, package_reconciliation
-from ada_gnatdoc_enhancer.body_inventory import parse_generic_template, parse_unit
+from ada_gnatdoc_enhancer.body_inventory import parse_generic_template, parse_private_library, parse_unit
+from ada_gnatdoc_enhancer.body_sources import Units
 
 
 PARENT = 'package Lib is end Lib;'
@@ -17,17 +18,22 @@ NONCONFORMANT = (None, 'unsupported-or-nonconformant-body-profile')
 
 
 def run(spec, body, *, spec_context=CTX, body_context='', extras=(PARENT, TYPES),
-        rules=PACKAGE_RULES, reverse=False):
+        rules=PACKAGE_RULES, reverse=False, private=()):
     s = parse_unit(spec_context + '\npackage Lib.Client is\n' + spec + '\nend Lib.Client;', body=False)
     b = parse_unit(body_context + '\npackage body Lib.Client is\n' + body + '\nend Lib.Client;', body=True)
     if s is None or b is None:
         raise ValueError('invalid test boundary')
-    units = {s.name: s}
+    units = Units(); units[s.name] = s
     for text in extras:
         u = parse_unit(text, body=False) or parse_generic_template(text)
         if u is None:
             raise ValueError('invalid test dependency')
         units[u.name] = u
+    for text in private:
+        u = parse_private_library(text)
+        if u is None:
+            raise ValueError('invalid private library fixture')
+        units.private_libraries[u.name] = u if u.name not in units.private_libraries else None
     operations = [SimpleNamespace(declaration=SimpleNamespace(kind=h.kind, name=h.name, source_line=h.line),
                                   section=SimpleNamespace(anchor=f'{h.name}:{h.line}'))
                   for h in s.headers if h.public]
@@ -35,7 +41,10 @@ def run(spec, body, *, spec_context=CTX, body_context='', extras=(PARENT, TYPES)
         operations.reverse()
         s = replace(s, headers=s.headers[::-1])
         b = replace(b, headers=b.headers[::-1])
-        units = dict(reversed(list(units.items())))
+        reversed_units = Units()
+        reversed_units.update(reversed(list(units.items())))
+        reversed_units.private_libraries.update(reversed(list(units.private_libraries.items())))
+        units = reversed_units
         units[s.name] = s
     return package_reconciliation(SimpleNamespace(name=s.name), operations, s, b, units, rules=rules)
 

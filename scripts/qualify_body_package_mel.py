@@ -38,7 +38,7 @@ def frozen_run(python, cwd, code):
                                    cwd=cwd, env=env, text=True)
 
 
-def check_frozen(python, work):
+def check_frozen(python, work, *, commit=FROZEN, tree=TREE):
     actual = json.loads(frozen_run(python, work, '''
 import hashlib, importlib.metadata, json, sys
 from pathlib import Path
@@ -54,12 +54,12 @@ print(json.dumps(dict(origin=str(root), files={p.relative_to(root).as_posix(): h
                 for p in root.rglob('*') if p.is_file() and '__pycache__' not in p.parts})))
 '''))
     git = lambda *args: subprocess.check_output(['git', '-C', str(REPOSITORY), *args])
-    require(git('rev-parse', FROZEN+'^{tree}').decode().strip() == TREE, 'frozen BODY-004A tree mismatch')
+    require(git('rev-parse', commit+'^{tree}').decode().strip() == tree, 'frozen body authority tree mismatch')
     prefix = 'src/ada_gnatdoc_enhancer/'
-    paths = git('ls-tree', '-r', '--name-only', FROZEN, prefix).decode().splitlines()
-    require(actual['files'] == {p.removeprefix(prefix): digest(git('show', FROZEN+':'+p)) for p in paths},
-            'installed BODY-004A differs from the frozen Git tree')
-    return dict(actual, commit=FROZEN, tree=TREE)
+    paths = git('ls-tree', '-r', '--name-only', commit, prefix).decode().splitlines()
+    require(actual['files'] == {p.removeprefix(prefix): digest(git('show', commit+':'+p)) for p in paths},
+            'installed body authority differs from the frozen Git tree')
+    return dict(actual, commit=commit, tree=tree)
 
 
 def runtime_sources():
