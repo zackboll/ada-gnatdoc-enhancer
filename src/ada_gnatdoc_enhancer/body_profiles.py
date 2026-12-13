@@ -18,8 +18,20 @@ MODES = (('in', 'out'), ('in',), ('out',))
 
 
 @dataclass(frozen=True)
+class InstanceMember:
+    owner: str
+    instance: str
+    position: int
+    generic: str
+    member: str
+
+
+Mark = str | InstanceMember
+
+
+@dataclass(frozen=True)
 class ClassWide:
-    base: str
+    base: Mark
 
 
 @dataclass(frozen=True)
@@ -27,18 +39,18 @@ class AccessProfile:
     kind: str
     not_null: bool
     protected: bool
-    formals: tuple[tuple[str, str, str | ClassWide], ...]
-    result: str | ClassWide  # empty string for a procedure
+    formals: tuple[tuple[str, str, Mark | ClassWide], ...]
+    result: Mark | ClassWide  # empty string for a procedure
 
 
-Subtype = str | ClassWide | AccessProfile
+Subtype = Mark | ClassWide | AccessProfile
 
 
 @dataclass(frozen=True)
 class Profile:
     # None for a mark means resolution failed, not a wildcard match.
     formals: tuple[tuple[str, str, Subtype | None, tuple[str, ...]], ...]
-    result: str | ClassWide | None
+    result: Mark | ClassWide | None
 
     @property
     def resolved(self):
@@ -79,7 +91,7 @@ class Binder:
         identity = None if base[0] in hiding else self.resolve_type(base)
         if base == items or identity is None:
             return identity
-        return None if identity.startswith('standard.') else ClassWide(identity)
+        return None if isinstance(identity, str) and identity.startswith('standard.') else ClassWide(identity)
 
     def access(self, items, hiding):
         not_null = items[:2] == ('not', 'null')
