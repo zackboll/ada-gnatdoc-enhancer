@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from .body_inventory import package_header, parse_unit, Unit
+from .body_inventory import package_header, parse_generic_template, parse_unit, Unit
 from .source_view import owned
 from .util import digest, inside, require
 
@@ -57,7 +57,7 @@ def inventory(config, sources):
         require(raw.decode('utf-8').replace('\r\n', '\n') == pkg.source,
                 'source changed while constructing source view')
         specs[name] = dict(package=pkg.name, sha256=digest(raw))
-        units[key] = parse_unit(pkg.source, body=False)
+        units[key] = parse_unit(pkg.source, body=False) or parse_generic_template(pkg.source)
         if units[key] is not None:
             require(units[key].name == key, 'conflicting specification library identity')
     for directory in directories:

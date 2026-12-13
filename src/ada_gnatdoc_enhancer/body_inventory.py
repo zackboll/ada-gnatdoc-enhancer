@@ -44,6 +44,19 @@ class Header:
 
 
 @dataclass(frozen=True)
+class WithClause:
+    name: str
+    private: bool
+    limited: bool
+
+
+@dataclass(frozen=True)
+class PackageReference:
+    form: str
+    target: str
+
+
+@dataclass(frozen=True)
 class Binding:
     """Direct declarations only; positions are token ordinals within a unit."""
 
@@ -52,6 +65,7 @@ class Binding:
     public: bool
     mark: tuple[str, ...] = ()  # typed constant, or declaring enumeration type
     partial_type: bool = False
+    package_reference: PackageReference | None = None
 
 
 @dataclass
@@ -70,12 +84,15 @@ class Unit:
     direct: dict[str, list[Binding]] = field(default_factory=dict)
     with_names: set[str] = field(default_factory=set)
     public_withs: set[str] = field(default_factory=set)
+    with_clauses: list[WithClause] = field(default_factory=list)
+    generic: bool = False
 
 
 class Walker:
     def __init__(self, text):
         self.words = []; self.lines = []; self.pairs = {}
         self.with_names = set(); self.public_withs = set()
+        self.with_clauses = []
         line = 1; stack = []; self.balanced = True
         for token in tokenize(text):
             if token.kind not in ('space', 'comment'):
@@ -203,6 +220,7 @@ class Walker:
             while True:
                 name = self.name()
                 self.with_names.add(name)
+                self.with_clauses.append(WithClause(name, private, limited))
                 if not limited:
                     contexts.add(name)
                     if not private:
@@ -211,10 +229,13 @@ class Walker:
                     break
             self.expect(';')
 
-    def unit(self, body):
+    def unit(self, body, *, generic_template=False):
         self.at = 0
         self.need(self.balanced)
         contexts = self.context()
+        if generic_template:
+            self.expect('generic')
+            self.generic_formals()
         line = self.lines[self.at] if self.word else 0
         self.expect('package')
         if body:
@@ -225,7 +246,8 @@ class Walker:
         self.expect('is')
         self.need(self.word not in ('new', 'separate'))
         unit = Unit(name, line, body, contexts, with_names=self.with_names,
-                    public_withs=self.public_withs)
+                    public_withs=self.public_withs, with_clauses=self.with_clauses,
+                    generic=generic_template)
         self.region(name, body, unit=unit)
         self.need(not self.word)
         return unit
@@ -250,13 +272,30 @@ class Walker:
             self.need(not executable)
         self.close(name)
 
+    def generic_formals(self):
+        while self.word in ('with', 'use', 'type') or identifier(self.word):
+            # Formal type/object and WITH package/subprogram declarations.
+            self.statement()
+
+    def package_reference(self, form, start):
+        """Recognize only a selected name and (for an instance) opaque actuals."""
+        end = self.at
+        self.at = start
+        try:
+            target = self.name()
+            if form == 'instance' and self.word == '(':
+                self.at = self.pairs[self.at] + 1
+            return PackageReference(form, target) if self.at == end - 1 else None
+        except Unsupported:
+            return None
+        finally:
+            self.at = end
+
     def declaration(self, unit, public, generic=False):
         start = self.at
         if self.take('generic'):
             self.need(not generic)
-            while self.word in ('with', 'use', 'type') or identifier(self.word):
-                # Formal type/object and WITH package/subprogram declarations.
-                self.statement()
+            self.generic_formals()
             self.need(self.word in ('package', 'procedure', 'function'))
             self.declaration(unit, public, generic=True)
             return
@@ -279,6 +318,7 @@ class Walker:
             leading_aspects = self.take('with')
             unsupported_aspects = leading_aspects and not self.aspects()
             released_expression = False
+            target_at = None
             if kind == 'entry' and self.take('when'):
                 self.scan({'is'}, forbidden={';', 'begin', 'end', 'declare'})
                 body = True
@@ -296,9 +336,11 @@ class Walker:
                     # Only trailing aspects belong to RM 6.8 syntax.
                     unsupported_aspects |= leading_aspects
                 else:
+                    if form == 'instance':
+                        target_at = self.at + 1  # skip NEW
                     self.statement()
             elif self.take('renames'):
-                form = 'renaming'; self.statement()
+                form = 'renaming'; target_at = self.at; self.statement()
             else:
                 form = 'declaration'; self.expect(';')
             if unit is not None:
@@ -306,7 +348,11 @@ class Walker:
                     unit.headers.append(Header(kind, name, self.lines[start], profile,
                                                'generic' if generic else 'aspects' if unsupported_aspects else form,
                                                  public, released_expression, start))
-                self.bind(unit, name, kind, start, public)
+                reference = None
+                if (kind == 'package' and target_at is not None and not generic and not body and
+                        not leading_aspects and profile == ('package', name)):
+                    reference = self.package_reference(form, target_at)
+                self.bind(unit, name, kind, start, public, package_reference=reference)
             return
         self.need(not generic and start == head)
         if kind in ('use', 'pragma', 'for'):
@@ -494,5 +540,13 @@ def package_header(text, *, body):
 def parse_unit(text, *, body):
     try:
         return Walker(text).unit(body)
+    except (Unsupported, RecursionError):
+        return None
+
+
+def parse_generic_template(text):
+    """Supplemental member evidence only; never admit a generic unit as a body owner."""
+    try:
+        return Walker(text).unit(False, generic_template=True)
     except (Unsupported, RecursionError):
         return None

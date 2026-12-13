@@ -162,7 +162,13 @@ def audit(source, wheel, sdist, rebuilt):
                 'tests/fixtures/body-profile-conformance/profile_conformance.ads',
                 'tests/fixtures/body-profile-conformance/profile_conformance.adb',
                 'tests/fixtures/body-profile-conformance/profile_shadow.ads',
-                'tests/real-fixtures/body-navigation/profile-004a-destinations.json']
+                'tests/real-fixtures/body-navigation/profile-004a-destinations.json',
+                'docs/body-profile-resolution-004b.md', 'scripts/body_package_compiler.py',
+                'scripts/compare_body_package_resolution.py', 'scripts/qualify_body_package_fixture.py',
+                'scripts/qualify_body_package_mel.py', 'scripts/qualify_body_package_retained.py',
+                'scripts/check_body_package_browser.py', 'tests/test_body_package_resolution.py',
+                *('tests/fixtures/body-package-resolution/'+name for name in
+                  ('lab.ads', 'lab-types.ads', 'lab-other.ads', 'lab-client.ads', 'lab-client.adb'))]
     for directory in ('tests', 'scripts', 'examples'):
         required.extend(p.relative_to(source).as_posix() for p in (source/directory).rglob('*')
                         if p.is_file() and '__pycache__' not in p.parts and p.suffix != '.pyc')

@@ -158,6 +158,16 @@ This pass does not change native declaration admission or source visibility.
 It can only replace a released unsupported-profile omission with a unique link;
 all released links and ordinary line reservations take priority.
 
+The BODY-004B pass also recognizes uniquely visible abbreviated enclosing
+library names, direct public-specification or body package renamings, and
+type members of directly owned public specification generic instances. It
+checks renaming targets at the declaration site, not at the later profile,
+and requires independently owned declarations on both sides. This pass cannot
+displace a released or BODY-004A destination or ordinary line reservation.
+See [BODY-004B resolution and evidence](body-profile-resolution-004b.md) for
+the supported subset. `use`-clause lookup, explicitly aliased formals, and
+conformance-based exclusion of possible overload candidates remain unsupported.
+
 Starting in v0.1.9, an ordinary expression function directly owned by that
 package body can supply the
 implementation, including parameterless functions, overloaded functions and

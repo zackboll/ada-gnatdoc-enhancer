@@ -57,7 +57,8 @@ def project_additions(old, a, *, schema, destinations, omission, kinds):
                     continue
                 body = bodies[spec['package']]
                 line = destinations.pop(key)
-                require(entry.pop('body_omission', None) == omission and
+                expected = omission[key] if isinstance(omission, dict) else omission
+                require(entry.pop('body_omission', None) == expected and
                         0 < line <= body['lines'], 'not an omitted bounded expression candidate' if
                         omission == 'implementation-expression' else 'not an omitted unsupported profile')
                 entry.update(body_source=body['source'], body_line=line)
