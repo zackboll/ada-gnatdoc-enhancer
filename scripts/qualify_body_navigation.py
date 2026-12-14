@@ -251,7 +251,7 @@ def browser(workspace, results, *, strict_http=False, exact_tokens=False):
     thread = threading.Thread(target=server.serve_forever, daemon=True); thread.start()
     origin = f'http://127.0.0.1:{server.server_port}/'
     checks, journeys, external, errors, http_errors = [], [], [], [], []
-    token_checks, failed_requests = [], []
+    token_checks, failed_requests, replaced_restorations = [], [], []
     try:
         with sync_playwright() as p:
             options = {'executable_path': os.environ['CHROMIUM_PATH']} if os.environ.get('CHROMIUM_PATH') else {}
@@ -267,8 +267,25 @@ def browser(workspace, results, *, strict_http=False, exact_tokens=False):
                         if strict_http:
                             context.on('response', lambda response: http_errors.append((response.status, response.url))
                                        if response.status >= 400 else None)
+                        restoring = None
                         if exact_tokens:
-                            context.on('requestfailed', lambda request: failed_requests.append((request.url, request.failure)))
+                            def request_failed(request):
+                                failure = (request.url, request.failure)
+                                if (restoring is not None and request.url == restoring['url'] and
+                                        request.resource_type == 'document' and request.failure == 'net::ERR_ABORTED'):
+                                    restoring['aborted'].append((request, failure))
+                                else:
+                                    failed_requests.append(failure)
+
+                            def request_finished(request):
+                                if (restoring is not None and request.url == restoring['url'] and
+                                        request.resource_type == 'document'):
+                                    response = request.response()
+                                    if response is not None and response.ok:
+                                        restoring['completed'].append(request)
+
+                            context.on('requestfailed', request_failed)
+                            context.on('requestfinished', request_finished)
                         def offline(route):
                             url = route.request.url
                             relative = url.removeprefix(origin).partition('?')[0]
@@ -367,14 +384,26 @@ def browser(workspace, results, *, strict_http=False, exact_tokens=False):
                                 page.reload(); expect(page.locator(':target')).to_be_visible()
                                 fresh = context.new_page(); fresh.goto(target)
                                 expect(fresh.locator(':target')).to_have_attribute('id', 'L'+str(j['body_line'])); fresh.close()
-                                page.go_back(); page.wait_for_url(api)
                                 if exact_tokens and searched:
-                                    # Restoring the outer URL does not mean its router
-                                    # has finished loading the bookmarked iframe. Forward
-                                    # would otherwise interrupt that document request.
+                                    restoring = dict(url=base+j['api'], aborted=[], completed=[])
+                                page.go_back(); page.wait_for_url(api)
+                                if restoring is not None:
+                                    # Chromium's native history restoration and the router can
+                                    # request the same iframe document. Retain a cancellation
+                                    # separately only if its replacement finished successfully
+                                    # and restored the exact expected native anchor before Forward.
                                     frame = page.frame(name='document-content')
                                     frame.wait_for_url(base+j['api']+'#'+j['anchor'], wait_until='load')
                                     expect(scope.locator(':target')).to_have_attribute('id', j['anchor'])
+                                    cancelled = restoring['aborted']
+                                    if len(cancelled) == 1 and any(
+                                            r is not cancelled[0][0] and r.frame is frame for r in restoring['completed']):
+                                        replaced_restorations.append(dict(url=restoring['url'], error=cancelled[0][1][1],
+                                                                          anchor=j['anchor'], width=width, theme=theme,
+                                                                          javascript=js))
+                                    else:
+                                        failed_requests.extend(failure for _, failure in cancelled)
+                                    restoring = None
                                 page.go_forward(); page.wait_for_url(target)
                                 page.get_by_text('Corresponding operations', exact=True).click()
                                 row = page.locator('nav li').filter(has=page.get_by_role('link', name=
@@ -402,7 +431,8 @@ def browser(workspace, results, *, strict_http=False, exact_tokens=False):
     (workspace/'body-browser.json').write_text(sorted_json(dict(chromium=version, checks=checks, journeys=journeys,
                                                                external_requests=external, runtime_errors=errors,
                                                                **({'http_errors': http_errors} if strict_http else {}),
-                                                               **(dict(token_checks=token_checks, failed_requests=failed_requests)
+                                                                **(dict(token_checks=token_checks, failed_requests=failed_requests,
+                                                                        replaced_restorations=replaced_restorations)
                                                                   if exact_tokens else {}))))
     require(not external and not errors and not http_errors, 'body navigation offline/runtime failure')
 

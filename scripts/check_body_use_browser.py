@@ -36,6 +36,11 @@ def run(candidate, work):
     output = read(work/'body-browser.json')
     require(len(output['journeys']) == 14*8 and len(output['token_checks']) == 14*8*2 and
             len(output['checks']) == len(bodies)*8, 'incomplete E9 browser coverage')
+    key = lambda row: (row['anchor'], row['width'], row['theme'], row['javascript'])
+    replacements = output['replaced_restorations']
+    require(len({key(r) for r in replacements}) == len(replacements) and
+            {key(r) for r in replacements} <= {key(j) for j in output['journeys'] if j['search']},
+            'a history replacement was not corroborated by a completed search journey')
     require(not any(output[k] for k in ('runtime_errors', 'external_requests', 'http_errors', 'failed_requests')),
             'E9 browser recorded failed/unexpected requests or runtime errors')
 
