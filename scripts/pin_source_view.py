@@ -11,7 +11,7 @@ from pathlib import Path
 from ada_gnatdoc_enhancer.config import load
 from ada_gnatdoc_enhancer.inventory import packages
 from ada_gnatdoc_enhancer.native_html import snapshot
-from ada_gnatdoc_enhancer.source_view import native_fingerprints, owned
+from ada_gnatdoc_enhancer.source_view import native_evidence, native_fingerprints, owned
 from ada_gnatdoc_enhancer.util import digest, require, site_root, sorted_json
 
 
@@ -52,12 +52,58 @@ def pin(root, config_path, site, output, schema_version=1):
     print('native_manifest_sha256 = "' + digest(raw) + '"')
 
 
+def pin_supplemental(root, config_path, native_manifest, native_sha256, output, private_specs):
+    """Draft an explicit dependency pin for review, never infer authorization."""
+    from ada_gnatdoc_enhancer.body_inventory import parse_private_library
+    from ada_gnatdoc_enhancer.body_sources import MODE, path_name
+
+    config = load(root, config_path)
+    require(all(not p.is_symlink() for p in (root.absolute(), *root.absolute().parents)),
+            'symlink source-view root')
+    options = dict(schema_version=2, mode=MODE, native_manifest=native_manifest, native_manifest_sha256=native_sha256)
+    native_evidence(config.root, options)
+    require(output.absolute().is_relative_to(config.root), 'supplemental evidence must be source-owned')
+    name = output.absolute().relative_to(config.root).as_posix()
+    path_name(config.root, name)
+    require(all(not p.is_symlink() for p in output.absolute().parents), 'symlink evidence output path')
+    directories = [path_name(config.root, d) for d in config.sources]
+    children, names, units = {}, set(), set()
+    require(private_specs, 'select at least one private child')
+    for name in private_specs:
+        path = path_name(config.root, name)
+        require(path.suffix == '.ads' and name.casefold() not in names and
+                sum(path.is_relative_to(d) for d in directories) == 1, 'invalid supplemental private-child path')
+        raw = owned(config.root, name).read_bytes()
+        unit = parse_private_library(raw.decode('utf-8'))
+        require(unit is not None and '.' in unit.name and unit.name not in units,
+                'invalid or duplicate supplemental private child: ' + name)
+        children[name] = dict(package=unit.name, sha256=digest(raw))
+        names.add(name.casefold()); units.add(unit.name)
+    raw = sorted_json(dict(schema_version=1, native_manifest_sha256=native_sha256, private_children=children)).encode()
+    with output.open('xb') as stream: stream.write(raw)
+    return dict(manifest=output.absolute().relative_to(config.root).as_posix(), sha256=digest(raw))
+
+
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--source-root', type=Path, required=True)
     p.add_argument('--config', required=True)
-    p.add_argument('--site', type=Path, required=True)
+    p.add_argument('--site', type=Path)
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--schema-version', type=int, choices=(1, 2), default=1)
+    p.add_argument('--native-manifest')
+    p.add_argument('--native-manifest-sha256')
+    p.add_argument('--private-spec', action='append')
     a = p.parse_args()
-    pin(a.source_root, a.config, a.site, a.output, a.schema_version)
+    if a.private_spec:
+        if a.site or a.schema_version != 2 or not a.native_manifest or not a.native_manifest_sha256:
+            p.error('supplemental pinning requires schema 2 and an existing native manifest and SHA-256, not --site')
+        evidence = pin_supplemental(a.source_root, a.config, a.native_manifest, a.native_manifest_sha256,
+                                    a.output, a.private_spec)
+        print('[source_view.supplemental_evidence]')
+        for key, value in evidence.items():
+            print(f'{key} = "{value}"')
+    else:
+        if not a.site or a.native_manifest or a.native_manifest_sha256:
+            p.error('native pinning requires --site, without an existing native pin')
+        pin(a.source_root, a.config, a.site, a.output, a.schema_version)

@@ -30,7 +30,7 @@ class PackageScope(Scope):
         super().__init__(*args)
         self.standard = standard
         self.rules = rules
-        self.used_rule = False
+        self.used_rules = set()
         self.site = self.body if self.implementation else self.spec
         self.visibility = {False: self.library_visibility(False), True: self.library_visibility(True)}
 
@@ -100,6 +100,49 @@ class PackageScope(Scope):
             return owner + '.' + member
         return None
 
+    def aliased_mark(self, items):
+        identity = self.mark(items)
+        if identity is not None or 'E2' not in self.rules or not self.complete or not self.implementation or len(items) != 3:
+            return identity
+        # A private child may supply subtype evidence only through a direct
+        # body alias. Do not add it to public or historical type resolution.
+        alias, _, member = items
+        owners = self.bindings_before(alias, self.body, self.header.position)
+        if len(owners) != 1 or owners[0][0] is not self.body:
+            return None
+        binding = owners[0][1]
+        ref = binding.package_reference
+        if ref is None or ref.form != 'renaming':
+            return None
+        child = ref.target
+        parent, _, _ = child.rpartition('.')
+        unit = getattr(self.sources, 'private_libraries', {}).get(child)
+        if (unit is None or not parent or not self.spec.name.startswith(parent+'.') or
+                self.roots(alias, self.visibility[True]) - {child}):
+            return None
+        # RM 10.1.2: the body of a public descendant can see the private
+        # child through a nonlimited WITH or its own spec's PRIVATE WITH.
+        if not any(c.name == child and not c.limited and (site is self.spec or not c.private)
+                   for site in (self.spec, self.body) for c in site.with_clauses):
+            return None
+        path = prefixes(child)
+        visibility = self.visibility[True]
+        if (self.roots(path[0], visibility) != {path[0]} or
+                self.bindings_before(path[0], self.body, binding.position) or
+                child+'.'+member in visibility.possible):
+            return None
+        for prefix, selected in zip(path, path[1:]):
+            owner = self.sources.get(prefix)
+            if owner is None or owner.generic or selected.rsplit('.', 1)[1] in owner.direct:
+                return None
+        # A subtype declaration may denote the same Ada type as a public
+        # formal. Only an actual type declaration establishes this witness.
+        if not self.owned_type(unit, member, None) or not any(
+                b.public and b.kind == 'type' for b in unit.direct[member]):
+            return None
+        self.used_rules.add('E2')
+        return child+'.'+member
+
     def instance_member(self, unit, name, binding, member):
         if unit is not self.spec or not binding.public:
             return None
@@ -140,17 +183,22 @@ class PackageScope(Scope):
                 # but do not hide a different plausible library identity.
                 if owner is not None and not roots - {owner}:
                     identity = self.library_type(owner, member)
-                    self.used_rule |= identity is not None
+                    if identity is not None:
+                        self.used_rules.add('E2')
+                        if ref.target != owner:
+                            self.used_rules.add('E1')
                     return identity
             if ref.form == 'instance' and 'E8' in self.rules and not roots:
                 identity = self.instance_member(unit, package, binding, member)
-                self.used_rule |= identity is not None
+                if identity is not None:
+                    self.used_rules.add('E8')
                 return identity
             return None
         owner = self.library(package, self.site, self.header.position)
         if owner is not None:
             identity = self.library_type(owner, member)
-            self.used_rule |= owner != package and identity is not None
+            if owner != package and identity is not None:
+                self.used_rules.add('E1')
             return identity
         # Preserve the old complete-spelling rule for unrelated external
         # marks. Never infer an external owner or type via E1/E2.

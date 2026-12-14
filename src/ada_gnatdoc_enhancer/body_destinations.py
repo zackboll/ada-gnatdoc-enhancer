@@ -7,12 +7,13 @@ Ada conformance rules. A potential homograph we cannot rule out blocks a link.
 from __future__ import annotations
 
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import cache
 import re
 
 from .body_package_resolution import PackageScope
-from .body_profiles import AccessProfile, ClassWide, Profile, Scope
+from .body_inventory import Header
+from .body_profiles import AccessProfile, Formal, Profile, Scope, Subtype
 from .profiles import callable_profile, closing, type_mark
 
 
@@ -64,7 +65,7 @@ def profile(items, resolve):
                 if name in names:
                     return None
                 names.add(name)
-                formals.append((name, mode, subtype, default))
+                formals.append(Formal(name, mode, subtype, default))
     result = mark(items[at+1:]) if items[0] == 'function' else ''
     return Profile(tuple(formals), result)
 
@@ -148,12 +149,30 @@ def may_overlap(left, right):
     # Compare only candidates for this deliberately narrow subtype-identity
     # relation (not Ada overload legality, which uses base types). Unknown
     # marks do not make a candidate disjoint.
-    pairs = [(a[2], b[2]) for a, b in zip(left.formals, right.formals)]
+    pairs = [(a.subtype, b.subtype) for a, b in zip(left.formals, right.formals)]
     pairs.append((left.result, right.result))
     return all(subtype_overlap(a, b) for a, b in pairs)
 
 
 PACKAGE_RULES = frozenset({'E1', 'E2', 'E8'})
+BODY_RULES = PACKAGE_RULES | {'E7'}
+AMBIGUOUS = (None, 'ambiguous-body-candidates')
+PROFILE_OMISSIONS = {'unsupported-or-unresolved-profile', 'unsupported-or-nonconformant-body-profile'}
+
+
+@dataclass(frozen=True)
+class SubtypeDifference:
+    formal_index: int | None  # zero-based; None denotes the result
+    specification: Subtype
+    blocker: Subtype
+
+
+@dataclass(frozen=True)
+class BlockerResolution:
+    header: Header
+    profile: Profile
+    rules: tuple[str, ...]
+    differences: tuple[SubtypeDifference, ...]
 
 
 @dataclass(frozen=True)
@@ -161,8 +180,11 @@ class Reconciliation:
     released: dict
     frozen_raw: dict
     frozen: dict
+    package_raw: dict
+    package_final: dict
     raw: dict
     final: dict
+    blockers: dict[str, tuple[BlockerResolution, ...]] = field(default_factory=dict)
 
 
 def reconcile(pkg, declarations, specification, implementation, sources):
@@ -185,16 +207,16 @@ def additive(prior, raw, occupied, reasons, witnessed=None):
     return final
 
 
-def package_reconciliation(pkg, declarations, specification, implementation, sources, *, rules=PACKAGE_RULES):
-    """Keep both prior authorities and ordinary reservations ahead of new links."""
+def package_reconciliation(pkg, declarations, specification, implementation, sources, *, rules=BODY_RULES):
+    """Keep all prior authorities and ordinary reservations ahead of new links."""
     rules = frozenset(rules)
-    if rules - PACKAGE_RULES:
-        raise ValueError('unknown package resolution rule')
+    if rules - BODY_RULES:
+        raise ValueError('unknown body resolution rule')
     operations = [d for d in declarations if d.declaration.kind in ('function', 'procedure')]
     if implementation is None or specification is None or specification.generic:
         reason = 'no-qualified-package-body' if implementation is None else 'unsupported-specification-scope'
         omitted = {d.section.anchor: (None, reason) for d in operations}
-        return Reconciliation(omitted, omitted, omitted, omitted, omitted)
+        return Reconciliation(omitted, omitted, omitted, omitted, omitted, omitted, omitted)
     historical_sources = {key: None if unit is not None and unit.generic else unit
                           for key, unit in sources.items()}
     ancestors = []
@@ -220,28 +242,91 @@ def package_reconciliation(pkg, declarations, specification, implementation, sou
     frozen_raw, frozen_reserved = match(operations, specification, implementation, extended)
     occupied = reserved | {line for line, _ in released.values() if line is not None}
     frozen = additive(released, frozen_raw, occupied, {'unsupported-or-unresolved-profile'})
-    if not rules:
-        return Reconciliation(released, frozen_raw, frozen, frozen_raw, frozen)
-
-    evidence = {}
+    @cache
+    def bound(header, *, body, aliased):
+        resolve = resolver(specification, implementation, ancestors, header.line, implementation=body)
+        scope = PackageScope(specification, implementation, ancestors, sources, header, body, resolve,
+                             standard=STANDARD, rules=rules & PACKAGE_RULES)
+        parsed = scope.profile(allow_aliased=aliased)
+        if parsed is not None and parsed.explicitly_aliased:
+            scope.used_rules.add('E7')
+        return parsed, tuple(sorted(scope.used_rules))
 
     def package_bind(header, *, body):
-        key = id(header), body
-        if key not in evidence:
-            resolve = resolver(specification, implementation, ancestors, header.line, implementation=body)
-            scope = PackageScope(specification, implementation, ancestors, sources, header, body, resolve,
-                                 standard=STANDARD, rules=rules)
-            evidence[key] = scope.profile(), scope.used_rule
-        return evidence[key][0]
+        return bound(header, body=body, aliased=False)[0]
+
+    def alias_bind(header, *, body):
+        baseline = package_bind(header, body=body)
+        if baseline is not None or 'aliased' not in header.profile:
+            return baseline
+        parsed, _ = bound(header, body=body, aliased=True)
+        # A newly parseable but incompletely resolved profile must not stop
+        # blocking on the strength of arity or another resolved component.
+        return parsed if parsed is not None and parsed.resolved else None
+
+    occupied |= frozen_reserved | {line for line, _ in frozen.values() if line is not None}
+    package_raw, package_final, package_reserved = frozen_raw, frozen, set()
+    if rules & PACKAGE_RULES:
+        paired = {}
+        package_raw, package_reserved = match(operations, specification, implementation, package_bind, paired=paired)
+        witnessed = {anchor for anchor, (spec_header, body_header) in paired.items()
+                     if bound(spec_header, body=False, aliased=False)[1] or
+                        bound(body_header, body=True, aliased=False)[1]}
+        package_final = additive(frozen, package_raw, occupied, PROFILE_OMISSIONS, witnessed)
+    if 'E7' not in rules:
+        return Reconciliation(released, frozen_raw, frozen, package_raw, package_final, package_raw, package_final)
 
     paired = {}
-    raw, _ = match(operations, specification, implementation, package_bind, paired=paired)
-    witnessed = {anchor for anchor, (spec_header, body_header) in paired.items()
-                 if evidence[id(spec_header), False][1] or evidence[id(body_header), True][1]}
-    occupied |= frozen_reserved | {line for line, _ in frozen.values() if line is not None}
-    final = additive(frozen, raw, occupied, {'unsupported-or-unresolved-profile',
-                                           'unsupported-or-nonconformant-body-profile'}, witnessed)
-    return Reconciliation(released, frozen_raw, frozen, raw, final)
+    raw, _ = match(operations, specification, implementation, alias_bind, paired=paired)
+    occupied |= package_reserved | {line for line, _ in package_final.values() if line is not None}
+    final = dict(package_final)
+    blockers = {}
+    candidates = defaultdict(list)
+    for h in implementation.headers:
+        candidates[h.kind, h.name].append(h)
+    for anchor, (spec_header, body_header) in paired.items():
+        line, _ = raw[anchor]
+        if line is None or line in occupied or package_final[anchor][0] is not None:
+            continue
+        expected = alias_bind(spec_header, body=False)
+        if package_final[anchor] == package_raw[anchor] == AMBIGUOUS:
+            previous_spec = package_bind(spec_header, body=False)
+            # The same conforming pair must already have been established in
+            # BODY-004B. E7 fixes ambiguity, not the pair's own profile.
+            if previous_spec != expected or package_bind(body_header, body=True) != expected:
+                continue
+            evidence = resolved_blockers(expected, body_header, candidates[body_header.kind, body_header.name],
+                                         package_bind, bound)
+            if evidence:
+                blockers[anchor] = evidence
+                final[anchor] = raw[anchor]
+        elif package_final[anchor][1] in PROFILE_OMISSIONS and expected.explicitly_aliased:
+            final[anchor] = raw[anchor]
+    return Reconciliation(released, frozen_raw, frozen, package_raw, package_final, raw, final, blockers)
+
+
+def resolved_blockers(expected, chosen, candidates, previous_bind, bound):
+    """Explain every formerly plausible competitor using resolved subtype evidence only."""
+    evidence = []
+    for header in candidates:
+        if header is chosen:
+            continue
+        previous = previous_bind(header, body=True)
+        if not may_overlap(expected, previous):
+            continue
+        profile, rules = bound(header, body=True, aliased=True)
+        if (previous is not None or profile is None or not profile.resolved or 'E7' not in rules or
+                len(expected.formals) != len(profile.formals)):
+            return ()
+        differences = tuple(SubtypeDifference(i, a.subtype, b.subtype)
+                            for i, (a, b) in enumerate(zip(expected.formals, profile.formals))
+                            if not subtype_overlap(a.subtype, b.subtype))
+        if not subtype_overlap(expected.result, profile.result):
+            differences += (SubtypeDifference(None, expected.result, profile.result),)
+        if not differences:
+            return ()
+        evidence.append(BlockerResolution(header, profile, rules, differences))
+    return tuple(sorted(evidence, key=lambda e: (e.header.line, e.header.position)))
 
 
 def match(operations, specification, implementation, bind, *, paired=None):

@@ -105,6 +105,49 @@ and separate subunits do not authorize `.adb` publication. If an eligible
 body's complete single-unit boundary cannot be established (e.g. an unsupported
 statement or a second compilation unit), publication fails closed.
 
+### Optional schema-2 private-child type evidence
+
+Schema 2 can additionally use a reviewed private-child specification to resolve
+a type mark in an explicitly aliased **body** formal through a direct package
+renaming and a checked nonlimited context clause. A declaration of a subtype
+alias does not establish that two types differ. If the private child is not
+authorized, an overload that needs it remains ambiguous. This option is not
+available in schema 1 and does not change the five-field native manifest.
+
+```toml
+[source_view.supplemental_evidence]
+manifest = "docs/source-private-dependencies.json"
+sha256 = "<SHA-256 of the independently reviewed supplemental manifest>"
+```
+
+The supplemental JSON has exactly three fields: `schema_version` (integer
+`1`), `native_manifest_sha256` (the exact configured native evidence digest),
+and `private_children` (a nonempty object). Each key in `private_children` is a
+canonical project-relative `.ads` path in a configured source directory. Each
+value has exactly `package` (the lowercase qualified library-unit identity) and
+`sha256` (lowercase SHA-256 of the complete original file bytes). The loader
+checks the separate manifest pin and its native binding; enhance and verify
+check them again, validate the source hashes and library ownership, and reject
+duplicate claims or missing files. Unlisted files cannot supply type evidence.
+
+Use `scripts/pin_source_view.py --schema-version 2 --source-root <root>
+--config <config> --native-manifest <project-relative-path>
+--native-manifest-sha256 <reviewed-native-digest> --private-spec <relative-ads>
+--output <new-manifest-path>` to draft the supplemental manifest. Repeat
+`--private-spec` to select more than one file. Independently review the selected
+complete sources, unit names and manifest before placing its SHA-256 in TOML.
+Keep both evidence files outside the published site. Changing the native pin
+requires re-review of the supplemental binding, even if the private bytes did
+not change. Do not derive authorization from an enhanced site.
+
+The only new publication identity is `source_view.supplemental_evidence` in
+`api/presentation.json`, containing the configured manifest path and SHA-256.
+`source_view.native_evidence` is unchanged. No supplemental manifest content,
+private-library source, source page, native declaration link or search entry is
+published. This does not redact names or comments already present in a public
+specification or eligible complete body. Output metadata cannot authorize
+modified input, even when the output hashes have been recomputed.
+
 ## Layout and navigation
 
 For `ada/src/ams-mel-ir-image.ads`, the static page is
@@ -126,7 +169,7 @@ This is a conservative lexical subset of Ada 2022 RM 6.3, 6.3.1 and 6.8, not a
 compiler or general Ada name resolver. Review and compile the same production
 sources independently. A link requires one direct, complete same-package
 implementation of a public native-backed declaration,
-with matching callable kind, defining name, parameter names, order, modes,
+with matching callable kind, defining name, parameter names, order, modes, explicit aliasing,
 supported subtype and result identities, and defaults. Omitted `in` and explicit
 `in` are equivalent. Known Standard and
 directly owned type marks can be matched in selected and bare notation when
@@ -165,8 +208,16 @@ checks renaming targets at the declaration site, not at the later profile,
 and requires independently owned declarations on both sides. This pass cannot
 displace a released or BODY-004A destination or ordinary line reservation.
 See [BODY-004B resolution and evidence](body-profile-resolution-004b.md) for
-the supported subset. `use`-clause lookup, explicitly aliased formals, and
-conformance-based exclusion of possible overload candidates remain unsupported.
+the supported subset.
+
+BODY-004C supports explicitly aliased subtype-mark formals in the body-only
+grammar. The aliasing flag is part of full conformance, not a reason to exclude
+a competing overload. A formerly unsupported helper can stop blocking only
+when its independently bound subtype proves it is disjoint from the public
+profile and the remaining body conforms uniquely. See
+[BODY-004C conformance and evidence](body-profile-conformance-004c.md).
+Neither `use`-clause lookup (E9) nor exclusion by names, modes or aliasing (E10)
+is supported.
 
 Starting in v0.1.9, an ordinary expression function directly owned by that
 package body can supply the

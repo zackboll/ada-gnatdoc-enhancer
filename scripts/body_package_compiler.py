@@ -9,7 +9,7 @@ from compare_release_016_017 import require
 
 COORD = r'(?:(\d+)\|)?(\d+)([A-Za-z+*])?(\d*)'
 REFS = re.compile(r'\s(?:(\d+)\|)?(\d+)([a-z<>=^])(\d+)(?:\[(?:(\d+)\|)?(\d+)\])?(?=\s|$)')
-TOKEN = re.compile(r'--[^\n]*|"(?:""|[^"\n])*"|[0-9][0-9_]*\.[0-9][0-9_]*|\w+|:=|=>|[^\s]')
+TOKEN = re.compile(r'--[^\n]*|"(?:""|[^"\n])*"|\'[^\n]\'|[0-9][0-9_]*\.[0-9][0-9_]*|\w+|:=|=>|[^\s]')
 STANDARD = {'boolean', 'character', 'wide_character', 'wide_wide_character', 'string', 'wide_string',
             'wide_wide_string', 'integer', 'natural', 'positive', 'short_integer', 'short_short_integer',
             'long_integer', 'long_long_integer', 'float', 'short_float', 'long_float', 'long_long_float', 'duration'}
@@ -145,7 +145,21 @@ def tokens(path, *, offset=1):
             for hit in TOKEN.finditer(text):
                 if hit[0].startswith('--'):
                     break
-                yield hit[0].lower(), (path.name, line, hit.start()+1)
+                word = hit[0]
+                yield (word if word.startswith(('"', "'")) else word.lower()), (path.name, line, hit.start()+1)
+
+
+@dataclass(frozen=True)
+class Formal:
+    defining_token: tuple
+    mode: tuple
+    subtype: tuple
+    default: str | None
+    aliased: bool
+
+    @property
+    def designation(self):
+        return self.defining_token[0], self.mode, self.default, self.aliased
 
 
 class Callable:
@@ -153,8 +167,13 @@ class Callable:
     def __init__(self, path, position, name):
         self.stream = iter(tokens(path, offset=position[1]))
         self.advance()
+        previous = None
         while self.token[1] != position:
+            require(self.word and self.token[1][1:] < position[1:], f'missing callable token: {position}')
+            previous = self.word
             self.advance()
+        require(previous in {'procedure', 'function'}, f'not a defining callable token: {position}')
+        self.kind = previous
         self.take(name.lower())
         self.formals, self.result = self.profile()
         require(self.word in {';', 'is', 'with'}, f'incomplete compiler-oracle profile at {position}')
@@ -207,14 +226,20 @@ class Callable:
                 while self.word == ',':
                     self.take(); names.append(self.identifier())
                 self.take(':')
+                aliased = self.word == 'aliased'
+                if aliased:
+                    self.take('aliased')
                 mode = []
-                while self.word in {'in', 'out'}:
+                if self.word == 'in':
+                    mode.append(self.take('in')[0])
+                if self.word == 'out':
                     mode.append(self.take()[0])
                 mark = self.subtype()
+                require(mark[0] == 'mark' or not (aliased or mode), 'invalid anonymous access designation')
                 default = None
                 if self.word == ':=':
                     self.take(); default = self.take()[0]
-                formals.extend((name, tuple(mode or ['in']), mark, default) for name in names)
+                formals.extend(Formal(name, tuple(mode or ['in']), mark, default, aliased) for name in names)
                 if self.word != ';':
                     break
                 self.take()
@@ -237,6 +262,8 @@ def profiles(ali, spec_position, body_position, name):
     require(spec.kind in ('U', 'V') and [p for p, role, _ in spec.refs if role == 'b'] == [body_position],
             f'wrong GNAT callable completion: {spec_position}')
     sites = [Callable(ali.paths[p[0]], p, name) for p in (spec_position, body_position)]
+    kind = {'U': 'procedure', 'V': 'function'}[spec.kind]
+    require(all(site.kind == kind for site in sites), 'wrong defining callable kind')
 
     def compare(a, b, decl=None):
         require(a[0] == b[0], f'different subtype constructs: {a}, {b}')
@@ -254,13 +281,16 @@ def profiles(ali, spec_position, body_position, name):
     def formals(a, b, *, nested=False):
         require(len(a) == len(b), 'different formal counts')
         rows = []
-        for ((name1, p1), mode1, mark1, default1), ((name2, p2), mode2, mark2, default2) in zip(a, b):
-            require((name1, mode1, default1) == (name2, mode2, default2), 'different formal profile')
+        for left, right in zip(a, b):
+            require(left.designation == right.designation, 'different formal profile')
+            name1, p1 = left.defining_token
+            _, p2 = right.defining_token
             formal = ali.entity(p1, name1)
             if not nested:
-                require(any(p == p1 and role in '>=^' for p, role, _ in spec.refs), 'formal not owned by callable')
-            rows.append(dict(name=name1, mode=mode1, default=default1, specification_formal=p1,
-                             implementation_formal=p2, subtype=compare(mark1, mark2, formal)))
+                require(any(p == p1 and role in '<>=^' for p, role, _ in spec.refs), 'formal not owned by callable')
+            rows.append(dict(name=name1, mode=left.mode, default=left.default, aliased=left.aliased,
+                             specification_formal=p1, implementation_formal=p2,
+                             subtype=compare(left.subtype, right.subtype, formal)))
         return rows
 
     def result(a, b, decl):
@@ -269,6 +299,28 @@ def profiles(ali, spec_position, body_position, name):
 
     return dict(form=sites[1].form, formals=formals(*(site.formals for site in sites)),
                 result=result(*(site.result for site in sites), spec))
+
+
+def helper_profile(ali, position, name):
+    """Audit a body-only procedure independently of any completion relation."""
+    helper = ali.entity(position, name)
+    # GNAT may emit a self-reference for a body that declares its own entity.
+    require(helper.kind == 'U' and not any(role == 'b' and dest != position for dest, role, _ in helper.refs),
+            f'expected a body-only procedure definition: {position}')
+    site = Callable(ali.paths[position[0]], position, name)
+    require(site.kind == 'procedure' and site.form == 'ordinary-body' and site.result is None,
+            'expected a procedure body')
+    rows = []
+    for formal in site.formals:
+        spelling, coordinate = formal.defining_token
+        item = ali.entity(coordinate, spelling)
+        require(any(p == coordinate and role in '<>=^' for p, role, _ in helper.refs),
+                'formal not owned by helper')
+        require(formal.subtype[0] == 'mark', 'unsupported helper formal subtype construct')
+        _, evidence = ali.mark(formal.subtype[2], descriptor(item), descriptor_file=position[0])
+        rows.append(dict(name=spelling, formal=coordinate, mode=formal.mode, aliased=formal.aliased,
+                         default=formal.default, class_wide=formal.subtype[1], subtype=evidence))
+    return dict(declaration=position, form=site.form, formals=rows, result=None)
 
 
 def sha(path):

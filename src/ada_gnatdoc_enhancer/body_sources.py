@@ -4,13 +4,21 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from .body_inventory import package_header, parse_generic_template, parse_unit, Unit
-from .source_view import owned
+from .body_inventory import package_header, parse_generic_template, parse_private_library, parse_unit, private_library_claim, Unit
+from .source_view import owned, supplemental_evidence
 from .util import digest, inside, require
 
 
 MODE = 'public-specifications-and-bodies'
 SOURCE_PATH = re.compile(r'[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*\Z')
+
+
+class Units(dict):
+    """Publication inventory with separately held, non-publishable type evidence."""
+
+    def __init__(self):
+        super().__init__()
+        self.private_libraries = {}
 
 
 def path_name(root, name):
@@ -36,7 +44,9 @@ def inventory(config, sources):
     require(len({str(d).casefold() for d in directories}) == len(directories) and not any(
         d.is_relative_to(parent) for i, d in enumerate(directories) for parent in directories[:i]),
         'overlapping or case-colliding body-mode source directories')
-    specs = {}; owners = {}; seen = set(); units = {}; bodies = {}
+    specs = {}; owners = {}; seen = set(); units = Units(); bodies = {}
+    reviewed = supplemental_evidence(config.root, config.source_view)
+    private_owners = {entry['package']: name for name, entry in reviewed.items()}
     for directory in directories:
         require(directory.is_dir() and all(not p.is_symlink() for p in (directory, *directory.parents)),
                 'missing or symlink source-view directory')
@@ -49,6 +59,22 @@ def inventory(config, sources):
             require(name.casefold() not in seen and p.suffix in ('.ads', '.adb'),
                     'unsupported or case-colliding Ada source path')
             seen.add(name.casefold())
+            if reviewed and p.suffix == '.ads':
+                raw = owned(config.root, name).read_bytes()
+                entry = reviewed.get(name)
+                if entry is not None:
+                    require(digest(raw) == entry['sha256'], 'supplemental private-child source hash mismatch: ' + name)
+                text = raw.decode('utf-8')
+                # Unlisted files can veto a competing claim, never supply type facts.
+                if re.search(r'\bprivate\b', text, re.I):
+                    claim = private_library_claim(text)
+                    require(claim not in private_owners or private_owners[claim] == name,
+                            'duplicate supplemental private library claim: ' + name)
+                if entry is not None:
+                    unit = parse_private_library(text)
+                    require(unit is not None and unit.name == entry['package'] and unit.name not in sources,
+                            'incorrect supplemental private library ownership: ' + name)
+                    units.private_libraries[unit.name] = unit
     for key, pkg in sorted(sources.items()):
         name = pkg.path.relative_to(config.root).as_posix()
         require(name.casefold() in seen and pkg.path.suffix == '.ads', 'unsupported specification ownership')
@@ -60,6 +86,8 @@ def inventory(config, sources):
         units[key] = parse_unit(pkg.source, body=False) or parse_generic_template(pkg.source)
         if units[key] is not None:
             require(units[key].name == key, 'conflicting specification library identity')
+    require(units.private_libraries.keys() == private_owners.keys(),
+            'missing supplemental private-child source in configured directories')
     for directory in directories:
         for p in sorted(directory.rglob('*.adb')):
             if p.is_dir():
