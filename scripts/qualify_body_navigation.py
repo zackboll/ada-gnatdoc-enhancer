@@ -289,11 +289,14 @@ def browser(workspace, results, *, strict_http=False, exact_tokens=False):
                                     column = j[side+'_column']
                                     records = result['source_view']['files' if side == 'spec' else 'bodies']
                                     record, = [r for r in records if r['page'] == j[side]]
-                                    raw = (workspace/(name+'-authority')/record['source']).read_bytes()
-                                    check_source_page(page, raw, record['lines'])
+                                    raw = (workspace/(name+'-authority')/record['source']).read_bytes().decode('utf-8')
+                                    # The complete historical check below also drives Line 1;
+                                    # do not change the active fragment during this journey.
+                                    require(page.locator('pre.source-code code').text_content() == raw,
+                                            'exact journey source text differs')
                                     target = page.locator(':target')
                                     expect(target).to_have_attribute('id', 'L'+str(line))
-                                    raw_line = raw.decode('utf-8').splitlines()[line-1]
+                                    raw_line = raw.splitlines()[line-1]
                                     actual = target.text_content().removesuffix('\n')
                                     require(actual == raw_line and re.match(re.escape(j['symbol'])+r'(?!\w)',
                                             actual[column-1:], re.I), 'wrong compiler defining token in Chromium')
