@@ -43,12 +43,16 @@ The two public profiles use `Frame_Lease` at `ams-mel-ir-image.ads:327:9`
 and `Navigation_Request` at `ams-mel-ir-image.ads:769:9`. The distinct GNAT
 subtype occurrences establish disjointness independently of the completion
 references. E7 parses the helper and E2 resolves its selected subtype.
-Disabling either E7 or E2 preserves the original ambiguous omissions.
+Disabling E7, E2, or the supplemental private-child authorization preserves
+the original ambiguous omissions.
 The target is a private library child. Its visible type declaration is
 available only as separate, body-only evidence under RM 10.1.2. The E7
 resolver requires a direct body alias and a checked nonlimited context clause
 on the body or its specification. It never admits the private package to the
-publication or changes the native evidence schema.
+publication or changes the native evidence schema. R1 requires the separate
+[schema-2 supplemental pin](source-view.md#optional-schema-2-private-child-type-evidence)
+before a private child can supply any type facts. A pin for one native authority
+does not authorize another.
 
 | Formal | Declaration | Ordinary completion |
 | --- | --- | --- |
@@ -65,6 +69,14 @@ including case and doubled quotes. An access-to-object overload is a
 separate legal but deliberately unsupported control. The exact publication
 oracle rejects resealed changes to destinations, omission reasons, counts,
 and reciprocal navigation without trusting the candidate's metadata.
+The additional private-child fixture independently compiles the two overloads
+and the body-only helper. The actual TOML/pinning/enhance/verify path checks
+ambiguity without the separate pin, exact recovery with it, and confidentiality
+with search enabled. Private-only mutations preserve public specification,
+body, native HTML/CSS and native manifest bytes; changing an otherwise valid
+compilable private spec is rejected, as are missing files, duplicate claims or
+entries, a wrong owner or file hash, stale authority/evidence, and resealed
+output metadata.
 
 The `pinned-mel` and `retained` modes use independently installed official
 v0.1.9, frozen BODY-004A and frozen BODY-004B. Prepare the native export and
@@ -75,7 +87,8 @@ library project, and retains raw ALI, source/runtime fingerprints and a
 compiler ledger. The retained replay uses the frozen compile's exact source
 bytes and obtains retained positions from its own compiler records. A
 schema-2 projection permits only the independently audited links, reciprocal
-rows, omission transitions and corresponding manifest changes. Disabled
+rows, omission transitions, corresponding counts and hashes, and the precise
+supplemental identity derived independently from the reviewed input pin. Disabled
 browsing and schema 1 must be byte-identical; all modes require unchanged file
 inventories, idempotence and independent rebuild equality.
 

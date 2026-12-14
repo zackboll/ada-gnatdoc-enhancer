@@ -246,6 +246,7 @@ jobs:
           python scripts/qualify_body_aliased_formals.py fixture "${args[@]}" --workspace "$RUNNER_TEMP/body-004c-fixture"
           python -O scripts/qualify_body_aliased_formals.py fixture "${args[@]}" --workspace "$RUNNER_TEMP/body-004c-fixture-optimized"
           cmp "$RUNNER_TEMP"/body-004c-fixture{,-optimized}/compiler/ledger.json
+          cmp "$RUNNER_TEMP"/body-004c-fixture{,-optimized}/private-evidence/compiler/ledger.json
       - name: Official-wheel expression collision and omission publication parity
         run: |
           args=(--official-python "$RUNNER_TEMP/body-baseline-env/bin/python" --frozen-main "$RUNNER_TEMP/source-feature-main")
@@ -279,6 +280,11 @@ jobs:
             ${{ runner.temp }}/body-004c-fixture*/compiler/ledger.json
             ${{ runner.temp }}/body-004c-fixture*/compiler/*.ali
             ${{ runner.temp }}/body-004c-fixture*/compiler/*/compiler.log
+            ${{ runner.temp }}/body-004c-fixture*/private-evidence/compiler*/ledger.json
+            ${{ runner.temp }}/body-004c-fixture*/private-evidence/compiler*/*.ali
+            ${{ runner.temp }}/body-004c-fixture*/private-evidence/compiler*/compiler.log
+            ${{ runner.temp }}/body-004c-fixture*/private-evidence/authority/private-dependencies.json
+            ${{ runner.temp }}/body-004c-fixture*/private-evidence/authority/project.toml
             ${{ runner.temp }}/body-navigation/body-publication.json
             ${{ runner.temp }}/body-navigation/body-browser.json
             ${{ runner.temp }}/expression-compatibility/expression-compatibility.json

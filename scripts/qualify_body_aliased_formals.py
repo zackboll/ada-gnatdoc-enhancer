@@ -26,7 +26,7 @@ from body_package_compiler import Callable, CrossReferences, helper_profile, pro
 from compare_body_aliased_formals import compare
 from compare_body_package_resolution import compare as compare_package
 from compare_release_016_017 import require
-from pin_source_view import pin
+from pin_source_view import pin, pin_supplemental
 from qualify_body_navigation import BASELINE
 from qualify_body_package_mel import MANIFEST, OMISSIONS, REPOSITORY, check_frozen, check_official, render, runtime_sources
 from qualify_body_package_retained import FIXTURE as RETAINED
@@ -37,12 +37,20 @@ TREE_B = '12aa9459d18bb030f24832727fec54ae3d7d11f9'
 FIXTURE = REPOSITORY/'tests/fixtures/body-aliased-formals'
 SPEC, BODY = 'leases.ads', 'leases.adb'
 NATIVE = 'api/'+digest(b'Leases')+'.html'
-KINDS = digest(b'Kinds')+'.html'
 ROWS = ((5, 15, 'Close'), (6, 10, 'Close'), (7, 20, 'Modes'), (11, 30, 'Text'),
         (13, 35, 'Retained'), (14, 37, 'Ordinary'))
 RESEARCH_SHA = '9f55cf9d0b87ae87ae4b81b91c1967dc6c067574e9a45577824d30310828f04e'
 MEL = 'e108396b95d3d8515618fd34087cb31632f47a70'
 MEL_TREE = '6c2f9dcff1ee1cbb22827cc8644b9854ac7cb027'
+PRIVATE_MEL = 'ada/src/ams-mel_c_api.ads'
+REVIEWED_PRIVATE = {
+    'pinned': ('5b09b96793c91165fac51e158bb9bd4e5239c208771e1164b34549f6913676dc',
+               '6460ccb38a8d5de75067fca35d219a3c8ce1040fad8dfe09bb118586839cfaf6'),
+    'mel': ('30f1f81c00631f63134707c3c511eedb775cf8cf63246954ea946172d23de565',
+            '2e2ad7f898dd74cc560487a3fd01f32431526164051724e69ad181083b839363'),
+    'commands': ('66b7492cabd29328bf29b77da681c16edd7c4c1fcdbe222c9e621878e4f75b28',
+                 'e9cf5a7247b60d2fbbb09b64c3b8cade933dec7f0079a197f557a5c7917644e1'),
+}
 
 
 def read(path):
@@ -172,11 +180,13 @@ def publications(work, root, filename, pristine, config, interpreters, additions
     return comparisons
 
 
-def native_fixture(root):
+def fixture_acquisition(root, inputs, pages):
     api = root/'api'; api.mkdir(parents=True)
     (api/'gnatdoc.css').write_text('/* Fixture GNATdoc stylesheet. */\n')
-    def page(path, package, source, entries):
-        lines = (FIXTURE/source).read_text().splitlines()
+    links = []
+    for package, source, entries in pages:
+        filename = digest(package.encode())+'.html'
+        lines = (inputs/source).read_text().splitlines()
         sections = []
         for start, end, name in entries:
             code = '\n'.join(line.strip() for line in lines[start-1:end])
@@ -184,25 +194,28 @@ def native_fixture(root):
                 code = code.removesuffix(';')
             sections.append(f'<h4 id={digest(str(start).encode())}>{name}</h4>'
                             f'<pre class=ada-code-snippet><code>{escape(code)}\n</code></pre>')
-        path.write_text('<!DOCTYPE html><html><link rel=stylesheet href=gnatdoc.css>'
+        (api/filename).write_text('<!DOCTYPE html><html><link rel=stylesheet href=gnatdoc.css>'
                         f'<body class=content><h1>{package}</h1><h2>Description</h2><p>E7 fixture</p>'
                         + ''.join(sections) + '</body></html>\n')
-
-    page(api/KINDS, 'Kinds', 'kinds.ads', [(2, 2, 'Handle')])
-    page(root/NATIVE, 'Leases', SPEC, [(2, 2, 'Frame_Lease'), (3, 3, 'Navigation_Request'),
-                                     (15, 15, 'Unsupported')]+
-         [(a, 10 if name == 'Modes' else a, name) for a, _, name in ROWS])
+        links.append(f'<li><a href={filename} target=document-content>{package}</a></li>')
+    inventory_html = '\n'.join(links)
     (api/'index.html').write_text(f'''<!DOCTYPE html><html class=main>
 <link rel=stylesheet href=gnatdoc.css><body class=main><div class=side-navigation>
 <ul class=tab-bar><li class=tab><a href=#compilation-units>Compilation Units</a>
 <li class=tab><a href=#tagged-types>Tagged Types</a></ul><div class=content-column>
 <h2 id=compilation-units>Compilation Units</h2><ul>
-<li><a href={KINDS} target=document-content>Kinds</a></li>
-<li><a href={Path(NATIVE).name} target=document-content>Leases</a></li></ul>
+{inventory_html}</ul>
 <h2 id=tagged-types>Tagged types</h2><ul></ul></div></div>
 <div class=document-content><iframe name=document-content></iframe></div></body></html>
 ''')
     return root
+
+
+def native_fixture(root):
+    return fixture_acquisition(root, FIXTURE, [
+        ('Kinds', 'kinds.ads', [(2, 2, 'Handle')]),
+        ('Leases', SPEC, [(2, 2, 'Frame_Lease'), (3, 3, 'Navigation_Request'), (15, 15, 'Unsupported')]+
+         [(a, 10 if name == 'Modes' else a, name) for a, _, name in ROWS])])
 
 
 def mutations(work, baseline_site, site, additions):
@@ -300,7 +313,10 @@ type_links = true
                             calls(work/'b-2'), additions)
     require(len([e for e in stages.values() if e['blockers']]) == 2, 'fixture lacks both blocker witnesses')
     rejected = mutations(work, work/'b-2', work/'candidate-2', additions)
-    return dict(comparisons=report, reconciliation=stages, mutations=rejected, compiler_controls=ledger['rejected'])
+    from qualify_body_private_evidence import qualify
+    private = qualify(work/'private-evidence', interpreters)
+    return dict(comparisons=report, reconciliation=stages, mutations=rejected, compiler_controls=ledger['rejected'],
+                private_evidence=private)
 
 
 def calls(site):
@@ -327,6 +343,9 @@ def reconciliation(config, official, prior_a, prior_b, additions):
         result = package_reconciliation(*args)
         without_e2 = package_reconciliation(*args, rules=BODY_RULES - {'E2'}) if wanted.keys() & {
             e['anchor'] for e in entries} else None
+        if without_e2 is not None:
+            without_e7 = package_reconciliation(*args, rules=BODY_RULES - {'E7'})
+            without_private = package_reconciliation(*args[:-1], dict(units)) if units.private_libraries else None
         reversed_units = type(units)()
         reversed_units.update(reversed(list(units.items())))
         reversed_units.private_libraries.update(reversed(list(units.private_libraries.items())))
@@ -348,7 +367,8 @@ def reconciliation(config, official, prior_a, prior_b, additions):
                           blockers=[asdict(w) for w in evidence])
             if row and 'blocker' in row:
                 require(raw == final and prior[-1] == result.package_raw[anchor] == AMBIGUOUS and
-                        without_e2.raw[anchor] == without_e2.final[anchor] == AMBIGUOUS,
+                        without_e2.raw[anchor] == without_e2.final[anchor] ==
+                        without_e7.raw[anchor] == without_e7.final[anchor] == AMBIGUOUS,
                         'missing E7/E2 causal regression: '+anchor)
                 witness, = evidence
                 helper = row['blocker']
@@ -357,12 +377,17 @@ def reconciliation(config, official, prior_a, prior_b, additions):
                 spec_type = row['profile']['formals'][0]['subtype']['specification']
                 expected_spec = spec_type['declaring_unit']+'.'+row['spec_type_name'] if 'spec_type_name' in row else (
                     'leases.'+('frame_lease' if e['line'] == 5 else 'navigation_request'))
+                expected_spec = row.get('spec_identity', expected_spec)
                 expected_helper = formal['subtype']['declaring_unit']+'.'+row.get('helper_type_name', 'handle')
                 require(witness.header.line == helper['declaration'][1] and witness.header.name == row['name'].lower() and
                         witness.rules == ('E2', 'E7') and diff.formal_index == 0 and
                         (diff.specification, diff.blocker) == (expected_spec, expected_helper),
                         'matcher blocker subtype differs from independent GNAT evidence: '+anchor)
-                record['without_E2'] = without_e2.final[anchor]
+                record.update(without_E2=without_e2.final[anchor], without_E7=without_e7.final[anchor])
+                if without_private is not None:
+                    require(without_private.raw[anchor] == without_private.final[anchor] == AMBIGUOUS,
+                            'missing private authorization causal regression: '+anchor)
+                    record['without_private_evidence'] = without_private.final[anchor]
             rows[anchor] = record
     require(wanted.keys() <= rows.keys(), 'independently authorized callable missing')
     return rows
@@ -438,12 +463,31 @@ def mel_compiler(work, root, ali_path, baseline_calls, *, pinned):
     return additions
 
 
-def replay(work, root, filename, pristine, config, previous, additions, *, schema2=None):
+def reviewed_mel_pin(root, filename, options, corpus):
+    native_sha, private_sha = REVIEWED_PRIVATE[corpus]
+    require(options['native_manifest_sha256'] == native_sha and sha(root/PRIVATE_MEL) == private_sha,
+            'reviewed MEL private source or native authority changed')
+    out = root/'private-dependencies.json'
+    expected = sorted_json(dict(schema_version=1, native_manifest_sha256=native_sha, private_children={
+        PRIVATE_MEL: dict(package='ams.mel_c_api', sha256=private_sha)})).encode()
+    recorded = pin_supplemental(root, filename, options['native_manifest'], native_sha, out, [PRIVATE_MEL])
+    require(out.read_bytes() == expected and recorded == dict(manifest=out.name, sha256=digest(expected)),
+            'MEL supplemental manifest differs from independent review projection')
+    return recorded
+
+
+def replay(work, root, filename, pristine, config, previous, additions, *, schema2=None, supplemental=None):
     """Compare with already fully qualified, independently rendered historical inputs."""
     result = {}
     for schema in (0, 1, 2):
         options = prior_options(root, filename, pristine, schema, previous['b'][schema])
         require(schema != 2 or schema2 is None or options == schema2, 'historical schema-2 configuration differs')
+        if schema == 2 and supplemental is not None:
+            unapproved = work/'without-private-evidence'; shutil.copytree(pristine, unapproved)
+            settings = replace(config, source_view=options)
+            enhance(settings, unapproved); verify(settings, unapproved)
+            result['without_private_evidence'] = compare(previous['b'][2], unapproved, schema=2)
+            options = dict(options, supplemental_evidence=supplemental)
         settings = replace(config, source_view=options)
         site, rebuilt = work/f'candidate-{schema}', work/f'rebuilt-{schema}'
         for target in (site, rebuilt):
@@ -454,7 +498,8 @@ def replay(work, root, filename, pristine, config, previous, additions, *, schem
         enhance(settings, rebuilt); verify(settings, rebuilt)
         require(initial == hashes(site) == hashes(rebuilt), 'E7 idempotence or independent rebuild differs')
         b = previous['b'][schema]
-        result[schema] = compare(b, site, schema=schema, authorized=additions if schema == 2 else ())
+        result[schema] = compare(b, site, schema=schema, authorized=additions if schema == 2 else (),
+                                 supplemental=supplemental if schema == 2 else None)
         if schema != 2:
             for label in ('official', 'a'):
                 compare(previous[label][schema], site, schema=schema)
@@ -557,7 +602,9 @@ def pinned_mel(work, export, prior, mel_repository, interpreters):
     bf = 'ams-mel-ir-image.ali'
     destinations = mel_compiler(work, export, work/'ada/obj'/bf, prev['b'], pinned=True)
     require(fingerprint(work/'ada/src') == fingerprint(export/'ada/src'), 'project compiler source bytes differ')
-    stages = reconciliation(config, prev['official'], prev['a'], prev['b'], destinations)
+    supplemental = reviewed_mel_pin(root, filename, prior_identity['source_view'], 'pinned')
+    settings = replace(config, source_view=dict(config.source_view, supplemental_evidence=supplemental))
+    stages = reconciliation(settings, prev['official'], prev['a'], prev['b'], destinations)
     b_stats = read(prior/'body-package-mel.json')['stats']
     # BODY-003 independently established the official 591 expression completions.
     expressions = 591 + b_stats['additions']['expression-function']
@@ -568,20 +615,22 @@ def pinned_mel(work, export, prior, mel_repository, interpreters):
         'implementation-expression': 10, 'unsupported-or-nonconformant-body-profile': 4, 'specification-renaming': 1},
         'unexpected pinned MEL omission distribution')
     comparisons = replay(work, root, filename, native, config, baseline_sites, destinations,
-                         schema2=prior_identity['source_view'])
+                         schema2=prior_identity['source_view'], supplemental=supplemental)
     require(len(comparisons[2]['changed_files']) == 4, 'unexpected pinned publication delta')
     (work/'reconciliation.json').write_text(sorted_json(stages))
     print('pinned MEL:', coverage['before'], '+', len(destinations), '=', coverage['after'], flush=True)
-    return dict(stats=coverage, comparisons=comparisons, cumulative=cumulative, source_tree=MEL_TREE,
+    return dict(stats=coverage, comparisons=comparisons, cumulative=cumulative, supplemental_evidence=supplemental, source_tree=MEL_TREE,
                 source_commit=MEL, source_sha256=source_hashes)
 
 
-def retained(work, prior, interpreters):
+def retained(work, prior, interpreters, *, core_prior=None):
     measurements = {}
     provenance = read(RETAINED/'provenance.json')
-    report = read(prior/'retained.json')['corpora']
+    report = read(prior/'retained.json')['corpora'] | (
+        read(core_prior/'retained.json')['corpora'] if core_prior is not None else {})
     for name in ('mel', 'commands', 'core'):
-        previous = prior/name; out = work/name; out.mkdir()
+        previous = (core_prior if name == 'core' and core_prior is not None else prior)/name
+        out = work/name; out.mkdir()
         origin = 'core' if name == 'core' else 'mel'
         root = out/'source'; shutil.copytree(previous/'authority', root)
         filename = BASELINE[origin]
@@ -603,7 +652,13 @@ def retained(work, prior, interpreters):
         prev = {label: calls(paths[2]) for label, paths in sites.items()}
         destinations = [] if name == 'core' else mel_compiler(out, compiled,
             previous/'ali/ams-mel-ir-image.ali', prev['b'], pinned=False)
-        stages = reconciliation(config, prev['official'], prev['a'], prev['b'], destinations)
+        supplemental = None
+        settings = config
+        if destinations:
+            options = prior_options(root, filename, native, 2, sites['b'][2])
+            supplemental = reviewed_mel_pin(root, filename, options, name)
+            settings = replace(config, source_view=dict(options, supplemental_evidence=supplemental))
+        stages = reconciliation(settings, prev['official'], prev['a'], prev['b'], destinations)
         coverage = stats(stages, prev['b'], destinations)
         require(coverage['before'] == {'mel': 1025, 'commands': 1036, 'core': 272}[name],
                 'wrong retained BODY-004B total')
@@ -611,9 +666,10 @@ def retained(work, prior, interpreters):
             exponent, = [a for a, e in prev['b'].items() if e['source'] == 'public/opencv-core.ads' and e['line'] == 1011]
             require(stages[exponent]['final'] == (None, 'unsupported-or-unresolved-profile'),
                     'Core exponent default is no longer unsupported')
-        comparisons = replay(out, root, filename, native, config, sites, destinations)
+        comparisons = replay(out, root, filename, native, config, sites, destinations, supplemental=supplemental)
         (out/'reconciliation.json').write_text(sorted_json(stages))
-        measurements[name] = dict(stats=coverage, comparisons=comparisons, prior_qualification=report[name])
+        measurements[name] = dict(stats=coverage, comparisons=comparisons, supplemental_evidence=supplemental,
+                                  prior_qualification=report[name])
         print(name+':', coverage['before'], '+', len(destinations), '=', coverage['after'], flush=True)
     return measurements
 
@@ -623,7 +679,7 @@ if __name__ == '__main__':
     parser.add_argument('corpus', choices=('fixture', 'pinned-mel', 'retained'))
     for key in ('official-python', 'frozen-a-python', 'frozen-b-python', 'workspace'):
         parser.add_argument('--'+key, type=Path, required=True)
-    for key in ('historical', 'export', 'mel-repository'):
+    for key in ('historical', 'historical-core', 'export', 'mel-repository'):
         parser.add_argument('--'+key, type=Path)
     cli = parser.parse_args()
     work = cli.workspace.resolve(); work.mkdir(parents=True)
@@ -637,5 +693,6 @@ if __name__ == '__main__':
         data = pinned_mel(work, cli.export.resolve(), cli.historical.resolve(), cli.mel_repository.resolve(), interpreters)
     else:
         require(cli.historical, 'retained corpora require a frozen retained replay')
-        data = retained(work, cli.historical.resolve(), interpreters)
+        data = retained(work, cli.historical.resolve(), interpreters,
+                        core_prior=cli.historical_core.resolve() if cli.historical_core else None)
     (work/'qualification.json').write_text(sorted_json(dict(authorities=identity, **data)))

@@ -1,4 +1,6 @@
-"""Exact additive BODY-004C projection from independently audited destinations."""
+"""Exact BODY-004C projection from independent destinations and input pin."""
+import json
+
 from compare_body_package_resolution import compare as compare_package
 from compare_expression_destinations import project_additions
 from compare_release_016_017 import files, require
@@ -8,8 +10,9 @@ from compare_release_017_018 import MANIFEST, manifest, sha
 AMBIGUOUS = 'ambiguous-body-candidates'
 
 
-def compare(baseline, candidate, *, schema, authorized=()):
-    if schema != 2 or not authorized:
+def compare(baseline, candidate, *, schema, authorized=(), supplemental=None):
+    require(schema == 2 or supplemental is None, 'supplemental metadata requires schema 2')
+    if schema != 2 or (not authorized and supplemental is None):
         return compare_package(baseline, candidate, schema=schema, authorized=authorized)
     old, new = files(baseline), files(candidate)
     require(old.keys() == new.keys() and MANIFEST in old, 'publication file inventory changed')
@@ -46,6 +49,10 @@ def compare(baseline, candidate, *, schema, authorized=()):
                 'E7 destination is already occupied')
     wanted = project_additions(old, data, schema=schema, destinations=destinations, omission=omissions,
                                kinds=('procedure', 'function'))
+    if supplemental is not None:
+        require('supplemental_evidence' not in view, 'baseline unexpectedly has supplemental evidence')
+        view['supplemental_evidence'] = supplemental
+        wanted[MANIFEST] = (json.dumps(data, sort_keys=True, ensure_ascii=False, indent=2)+'\n').encode()
     differences = sorted(n for n in old if wanted[n] != new[n])
     require(not differences, 'unclassified BODY-004C publication delta: '+repr(differences))
     return dict(schema=schema, files=len(old), additions=len(destinations),

@@ -135,7 +135,10 @@ class PackageScope(Scope):
             owner = self.sources.get(prefix)
             if owner is None or owner.generic or selected.rsplit('.', 1)[1] in owner.direct:
                 return None
-        if not self.owned_type(unit, member, None):
+        # A subtype declaration may denote the same Ada type as a public
+        # formal. Only an actual type declaration establishes this witness.
+        if not self.owned_type(unit, member, None) or not any(
+                b.public and b.kind == 'type' for b in unit.direct[member]):
             return None
         self.used_rules.add('E2')
         return child+'.'+member

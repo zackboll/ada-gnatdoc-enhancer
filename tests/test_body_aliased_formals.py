@@ -97,6 +97,7 @@ class AliasedFormals(unittest.TestCase):
         self.assertEqual(r.blockers['p:3'][0].rules, ('E2', 'E7'))
         for change in (dict(spec_context='limited private with Lib.Types;'), dict(spec_context=''),
                        dict(private=(private, private)), dict(private=(private.replace('Item', 'Other_Item'),)),
+                       dict(private=(private.replace('type Item is tagged null record', 'subtype Item is Integer'),)),
                        dict(rules=BODY_RULES - {'E2'})):
             with self.subTest(change=change):
                 r = run(public+';', body, **(args | change))

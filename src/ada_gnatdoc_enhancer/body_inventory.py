@@ -517,13 +517,11 @@ class Walker:
                 self.statement()
 
 
-def package_header(text, *, body, private_library=False):
+def package_header(text, *, body):
     """Recognize the first library declaration, not any subsequent text match."""
     try:
         walker = Walker(text)
         walker.context()
-        if private_library:
-            walker.expect('private')
         walker.expect('package')
         if body:
             walker.expect('body')
@@ -560,5 +558,20 @@ def parse_private_library(text):
     """Supplemental type evidence only; never an owner of published sources."""
     try:
         return Walker(text).unit(False, private_library=True)
+    except (Unsupported, RecursionError):
+        return None
+
+
+def private_library_claim(text):
+    """Recognize competing private library names even with unsupported tails."""
+    try:
+        walker = Walker(text)
+        walker.context()
+        walker.expect('private')
+        if walker.take('generic'):
+            walker.generic_formals()
+        walker.need(walker.word in ('package', 'procedure', 'function'))
+        walker.at += 1
+        return walker.name()
     except (Unsupported, RecursionError):
         return None

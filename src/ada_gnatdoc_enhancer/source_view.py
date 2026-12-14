@@ -36,7 +36,7 @@ def owned(root: Path, name: str) -> Path:
 def unique(pairs):
     result = {}
     for key, value in pairs:
-        require(key not in result, 'duplicate native source-view evidence key')
+        require(key not in result, 'duplicate source-view evidence key')
         result[key] = value
     return result
 
@@ -88,6 +88,43 @@ def native_evidence(root, options):
                 require(owner not in packages, 'duplicate package in body-mode evidence')
                 packages.add(owner); seen.add(name.casefold())
     return data
+
+
+def supplemental_evidence(root, options):
+    """A separate review pin, scoped to the exact schema-2 native authority."""
+    if 'supplemental_evidence' not in options:
+        return {}
+    from .body_sources import path_name
+    from .util import QNAME
+    pin = options['supplemental_evidence']
+    require(options.get('schema_version') == 2 and isinstance(pin, dict) and
+            set(pin) == {'manifest', 'sha256'} and isinstance(pin['sha256'], str) and
+            re.fullmatch('[a-f0-9]{64}', pin['sha256']), 'invalid supplemental source-view pin')
+    path_name(root, pin['manifest'])
+    raw = owned(root, pin['manifest']).read_bytes()
+    require(digest(raw) == pin['sha256'], 'supplemental source-view evidence hash mismatch')
+    try:
+        data = json.loads(raw, object_pairs_hook=unique)
+    except (ValueError, UnicodeError) as error:
+        raise EnhancementError('invalid supplemental source-view evidence JSON') from error
+    require(isinstance(data, dict) and set(data) == {'schema_version', 'native_manifest_sha256', 'private_children'} and
+            type(data['schema_version']) is int and data['schema_version'] == 1 and
+            isinstance(data['native_manifest_sha256'], str) and re.fullmatch('[a-f0-9]{64}', data['native_manifest_sha256'])
+            and data['native_manifest_sha256'] == options['native_manifest_sha256'],
+            'invalid supplemental schema or stale native evidence binding')
+    children = data['private_children']
+    require(isinstance(children, dict) and children, 'missing supplemental private-child entries')
+    paths, units = set(), set()
+    for name, entry in children.items():
+        path_name(root, name)
+        require(name.endswith('.ads') and name.casefold() not in paths and isinstance(entry, dict) and
+                set(entry) == {'package', 'sha256'} and isinstance(entry['package'], str) and
+                '.' in entry['package'] and re.fullmatch(QNAME, entry['package']) and
+                entry['package'] == entry['package'].lower() and isinstance(entry['sha256'], str) and
+                re.fullmatch('[a-f0-9]{64}', entry['sha256']), 'invalid supplemental private-child entry')
+        require(entry['package'] not in units, 'duplicate supplemental private library identity')
+        paths.add(name.casefold()); units.add(entry['package'])
+    return children
 
 
 def native_fingerprints(native):
@@ -243,9 +280,12 @@ def build(config, native, source):
         records.append(dict(package=pkg.name, source=name, page=page, sha256=digest(raw),
                             lines=count, declarations=entries))
     identity = {'schema_version': schema, 'mode': config.source_view['mode'],
-                'native_evidence': config.source_view, 'files': records}
+                'native_evidence': {k: v for k, v in config.source_view.items() if k != 'supplemental_evidence'},
+                'files': records}
     if schema == 2:
         identity['bodies'] = body_records
+        if 'supplemental_evidence' in config.source_view:
+            identity['supplemental_evidence'] = config.source_view['supplemental_evidence']
     return values, links, identity, titles
 
 
