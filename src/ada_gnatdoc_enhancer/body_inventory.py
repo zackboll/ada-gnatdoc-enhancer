@@ -48,6 +48,17 @@ class WithClause:
     name: str
     private: bool
     limited: bool
+    position: int = 0
+
+
+@dataclass(frozen=True)
+class UseClause:
+    position: int
+    line: int
+    context: bool
+    public: bool
+    kind: str
+    names: tuple[str, ...]
 
 
 @dataclass(frozen=True)
@@ -86,6 +97,8 @@ class Unit:
     public_withs: set[str] = field(default_factory=set)
     with_clauses: list[WithClause] = field(default_factory=list)
     generic: bool = False
+    use_clauses: list[UseClause] = field(default_factory=list)
+    derivations: list[tuple[int, bool, tuple[str, ...]]] = field(default_factory=list)
 
 
 class Walker:
@@ -93,6 +106,7 @@ class Walker:
         self.words = []; self.lines = []; self.pairs = {}
         self.with_names = set(); self.public_withs = set()
         self.with_clauses = []
+        self.context_uses = []
         line = 1; stack = []; self.balanced = True
         for token in tokenize(text):
             if token.kind not in ('space', 'comment'):
@@ -206,11 +220,39 @@ class Walker:
             not (self.words[i] == '(' and self.pairs[i] == i + 1)
             for i in range(start, end))
 
+    def use_clause(self, start, *, context, public):
+        # The historical walker accepts any bounded USE. Record unsupported
+        # spellings as blockers instead of changing historical admission.
+        end = self.at
+        items = self.words[start+1:end-1]
+        if items[:2] == ['all', 'type']:
+            kind, names = 'all-type', ()
+        elif items[:1] == ['type']:
+            kind, names = 'type', ()  # only operator symbols become visible
+        else:
+            kind, names = 'package', []
+            self.at = start + 1
+            try:
+                while True:
+                    names.append(self.name())
+                    if not self.take(','):
+                        break
+                self.need(self.at == end - 1)
+            except Unsupported:
+                kind, names = 'unsupported', ()
+            finally:
+                self.at = end
+        return UseClause(start, self.lines[start], context, public, kind, tuple(names))
+
     def context(self):
         contexts = set()
         while True:
             if self.word in ('use', 'pragma'):
-                self.statement(); continue
+                start = self.at
+                self.statement()
+                if self.words[start] == 'use':
+                    self.context_uses.append(self.use_clause(start, context=True, public=True))
+                continue
             start = self.at
             limited = self.take('limited')
             private = self.take('private')
@@ -220,7 +262,7 @@ class Walker:
             while True:
                 name = self.name()
                 self.with_names.add(name)
-                self.with_clauses.append(WithClause(name, private, limited))
+                self.with_clauses.append(WithClause(name, private, limited, start))
                 if not limited:
                     contexts.add(name)
                     if not private:
@@ -249,7 +291,7 @@ class Walker:
         self.need(self.word not in ('new', 'separate'))
         unit = Unit(name, line, body, contexts, with_names=self.with_names,
                     public_withs=self.public_withs, with_clauses=self.with_clauses,
-                    generic=generic_template)
+                    generic=generic_template, use_clauses=self.context_uses.copy())
         self.region(name, body, unit=unit)
         self.need(not self.word)
         return unit
@@ -367,6 +409,8 @@ class Walker:
                 self.statement()
                 if kind == 'pragma' and unit is not None:
                     unit.pragmas.append(tuple(self.words[start+1:self.at-1]))
+                elif kind == 'use' and unit is not None:
+                    unit.use_clauses.append(self.use_clause(start, context=False, public=public))
             return
         if kind in ('type', 'subtype'):
             self.at += 1
@@ -387,6 +431,18 @@ class Walker:
                 words = tuple(self.words[tail:self.at-1])
                 partial = kind == 'type' and ('is' not in words or words[-1:] == ('private',))
                 self.bind(unit, name, kind, start, public, partial_type=partial)
+                if kind == 'type' and 'is' in words:
+                    definition = words[words.index('is')+1:]
+                    # Derived types can implicitly declare inherited primitives.
+                    # Preserve only enough syntax for a separate E9 veto.
+                    i = 0
+                    while definition[i:i+1] in (('abstract',), ('limited',), ('synchronized',)):
+                        i += 1
+                    if definition[i:i+1] == ('new',):
+                        unit.derivations.append((start, public, definition[i+1:]))
+                    elif definition[i:i+2] == ('interface', 'and') or definition[i:i+3] in (
+                            ('task', 'interface', 'and'), ('protected', 'interface', 'and')):
+                        unit.derivations.append((start, public, ()))
                 # Aspect-bearing enumerations still introduce literal names.
                 # The checked closing parenthesis bounds the literal list;
                 # representation clauses and record components do not leak.

@@ -245,12 +245,13 @@ def oracle(name, root, data):
     return out
 
 
-def browser(workspace, results, *, strict_http=False):
+def browser(workspace, results, *, strict_http=False, exact_tokens=False):
     from playwright.sync_api import expect, sync_playwright
     server = ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=str(workspace)))
     thread = threading.Thread(target=server.serve_forever, daemon=True); thread.start()
     origin = f'http://127.0.0.1:{server.server_port}/'
     checks, journeys, external, errors, http_errors = [], [], [], [], []
+    token_checks, failed_requests = [], []
     try:
         with sync_playwright() as p:
             options = {'executable_path': os.environ['CHROMIUM_PATH']} if os.environ.get('CHROMIUM_PATH') else {}
@@ -266,8 +267,12 @@ def browser(workspace, results, *, strict_http=False):
                         if strict_http:
                             context.on('response', lambda response: http_errors.append((response.status, response.url))
                                        if response.status >= 400 else None)
+                        if exact_tokens:
+                            context.on('requestfailed', lambda request: failed_requests.append((request.url, request.failure)))
                         def offline(route):
-                            if route.request.url.startswith(origin):
+                            url = route.request.url
+                            relative = url.removeprefix(origin).partition('?')[0]
+                            if url.startswith(origin) and (not exact_tokens or relative in allowed_requests):
                                 route.continue_()
                             else:
                                 external.append(route.request.url); route.abort()
@@ -275,6 +280,25 @@ def browser(workspace, results, *, strict_http=False):
                         page = context.new_page(); page.set_default_timeout(10000)
                         for name, result in results.items():
                             base = origin+name+'/'
+                            if exact_tokens:
+                                allowed_requests = {name+'/'+p.relative_to(workspace/name).as_posix()
+                                                    for p in (workspace/name).rglob('*') if p.is_file()}
+
+                                def defining_token(j, side):
+                                    line = j[side+'_line']
+                                    column = j[side+'_column']
+                                    records = result['source_view']['files' if side == 'spec' else 'bodies']
+                                    record, = [r for r in records if r['page'] == j[side]]
+                                    raw = (workspace/(name+'-authority')/record['source']).read_bytes()
+                                    check_source_page(page, raw, record['lines'])
+                                    target = page.locator(':target')
+                                    expect(target).to_have_attribute('id', 'L'+str(line))
+                                    raw_line = raw.decode('utf-8').splitlines()[line-1]
+                                    actual = target.text_content().removesuffix('\n')
+                                    require(actual == raw_line and re.match(re.escape(j['symbol'])+r'(?!\w)',
+                                            actual[column-1:], re.I), 'wrong compiler defining token in Chromium')
+                                    token_checks.append(dict(site=name, side=side, line=line, column=column,
+                                                             symbol=j['symbol'], width=width, theme=theme, javascript=js))
                             def go(link, url):
                                 # Start from the link and move focus using real
                                 # keyboard input. In an iframe, focusing an
@@ -331,6 +355,8 @@ def browser(workspace, results, *, strict_http=False):
                                 target = base+j['body']+'#L'+str(j['body_line'])
                                 go(native_body, target)
                                 expect(page.locator(':target')).to_have_attribute('id', 'L'+str(j['body_line']))
+                                if exact_tokens:
+                                    defining_token(j, 'body')
                                 length = j['profile'].count('\n') + 1
                                 actual = ''.join(page.locator(f'#L{i}').text_content() for i in
                                                  range(j['body_line'], j['body_line']+length))
@@ -344,6 +370,8 @@ def browser(workspace, results, *, strict_http=False):
                                     j['package']+'.'+j['symbol']+' (line '+str(j['body_line'])+')', exact=True))
                                 destination = base+j['spec']+'#L'+str(j['spec_line'])
                                 go(row.get_by_role('link', name='View specification at line '+str(j['spec_line'])), destination)
+                                if exact_tokens:
+                                    defining_token(j, 'spec')
                                 page.get_by_text('Corresponding operations', exact=True).click()
                                 row = page.locator('nav li').filter(has=page.get_by_role('link', name=
                                     j['package']+'.'+j['symbol']+' (line '+str(j['spec_line'])+')', exact=True))
@@ -362,7 +390,9 @@ def browser(workspace, results, *, strict_http=False):
         server.shutdown(); server.server_close(); thread.join(timeout=2)
     (workspace/'body-browser.json').write_text(sorted_json(dict(chromium=version, checks=checks, journeys=journeys,
                                                                external_requests=external, runtime_errors=errors,
-                                                               **({'http_errors': http_errors} if strict_http else {}))))
+                                                               **({'http_errors': http_errors} if strict_http else {}),
+                                                               **(dict(token_checks=token_checks, failed_requests=failed_requests)
+                                                                  if exact_tokens else {}))))
     require(not external and not errors and not http_errors, 'body navigation offline/runtime failure')
 
 

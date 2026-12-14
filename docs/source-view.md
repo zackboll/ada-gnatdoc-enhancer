@@ -216,8 +216,11 @@ a competing overload. A formerly unsupported helper can stop blocking only
 when its independently bound subtype proves it is disjoint from the public
 profile and the remaining body conforms uniquely. See
 [BODY-004C conformance and evidence](body-profile-conformance-004c.md).
-Neither `use`-clause lookup (E9) nor exclusion by names, modes or aliasing (E10)
-is supported.
+BODY-005 also supports a [verified subset of `use` package visibility](body-use-visibility-005.md)
+for ordinary bodies and expression functions. Both headers must bind independently
+and fully conform. An unknown supplier, shadow, unsupported scope, or ambiguous
+identity leaves the existing omission in place. E10 (exclusion by names, modes
+or aliasing) is not supported.
 
 Starting in v0.1.9, an ordinary expression function directly owned by that
 package body can supply the

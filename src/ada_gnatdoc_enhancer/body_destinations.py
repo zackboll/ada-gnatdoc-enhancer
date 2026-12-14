@@ -14,6 +14,7 @@ import re
 from .body_package_resolution import PackageScope
 from .body_inventory import Header
 from .body_profiles import AccessProfile, Formal, Profile, Scope, Subtype
+from .body_use_visibility import UseScope, UseWitness
 from .profiles import callable_profile, closing, type_mark
 
 
@@ -155,7 +156,7 @@ def may_overlap(left, right):
 
 
 PACKAGE_RULES = frozenset({'E1', 'E2', 'E8'})
-BODY_RULES = PACKAGE_RULES | {'E7'}
+BODY_RULES = PACKAGE_RULES | {'E7', 'E9'}
 AMBIGUOUS = (None, 'ambiguous-body-candidates')
 PROFILE_OMISSIONS = {'unsupported-or-unresolved-profile', 'unsupported-or-nonconformant-body-profile'}
 
@@ -185,6 +186,7 @@ class Reconciliation:
     raw: dict
     final: dict
     blockers: dict[str, tuple[BlockerResolution, ...]] = field(default_factory=dict)
+    use_witnesses: dict[str, tuple[UseWitness, ...]] = field(default_factory=dict)
 
 
 def reconcile(pkg, declarations, specification, implementation, sources):
@@ -273,36 +275,66 @@ def package_reconciliation(pkg, declarations, specification, implementation, sou
                      if bound(spec_header, body=False, aliased=False)[1] or
                         bound(body_header, body=True, aliased=False)[1]}
         package_final = additive(frozen, package_raw, occupied, PROFILE_OMISSIONS, witnessed)
-    if 'E7' not in rules:
-        return Reconciliation(released, frozen_raw, frozen, package_raw, package_final, package_raw, package_final)
-
-    paired = {}
-    raw, _ = match(operations, specification, implementation, alias_bind, paired=paired)
     occupied |= package_reserved | {line for line, _ in package_final.values() if line is not None}
     final = dict(package_final)
     blockers = {}
-    candidates = defaultdict(list)
-    for h in implementation.headers:
-        candidates[h.kind, h.name].append(h)
-    for anchor, (spec_header, body_header) in paired.items():
-        line, _ = raw[anchor]
-        if line is None or line in occupied or package_final[anchor][0] is not None:
-            continue
-        expected = alias_bind(spec_header, body=False)
-        if package_final[anchor] == package_raw[anchor] == AMBIGUOUS:
-            previous_spec = package_bind(spec_header, body=False)
-            # The same conforming pair must already have been established in
-            # BODY-004B. E7 fixes ambiguity, not the pair's own profile.
-            if previous_spec != expected or package_bind(body_header, body=True) != expected:
+    raw = package_raw
+    if 'E7' in rules:
+        paired = {}
+        raw, alias_reserved = match(operations, specification, implementation, alias_bind, paired=paired)
+        candidates = defaultdict(list)
+        for h in implementation.headers:
+            candidates[h.kind, h.name].append(h)
+        for anchor, (spec_header, body_header) in paired.items():
+            line, _ = raw[anchor]
+            if line is None or line in occupied or package_final[anchor][0] is not None:
                 continue
-            evidence = resolved_blockers(expected, body_header, candidates[body_header.kind, body_header.name],
-                                         package_bind, bound)
-            if evidence:
-                blockers[anchor] = evidence
+            expected = alias_bind(spec_header, body=False)
+            if package_final[anchor] == package_raw[anchor] == AMBIGUOUS:
+                previous_spec = package_bind(spec_header, body=False)
+                # The same conforming pair must already have been established in
+                # BODY-004B. E7 fixes ambiguity, not the pair's own profile.
+                if previous_spec != expected or package_bind(body_header, body=True) != expected:
+                    continue
+                evidence = resolved_blockers(expected, body_header, candidates[body_header.kind, body_header.name],
+                                             package_bind, bound)
+                if evidence:
+                    blockers[anchor] = evidence
+                    final[anchor] = raw[anchor]
+            elif package_final[anchor][1] in PROFILE_OMISSIONS and expected.explicitly_aliased:
                 final[anchor] = raw[anchor]
-        elif package_final[anchor][1] in PROFILE_OMISSIONS and expected.explicitly_aliased:
-            final[anchor] = raw[anchor]
-    return Reconciliation(released, frozen_raw, frozen, package_raw, package_final, raw, final, blockers)
+        occupied |= alias_reserved | {line for line, _ in final.values() if line is not None}
+
+    witnesses = {}
+    if 'E9' in rules and any(u is not None and any(c.kind == 'package' for c in u.use_clauses)
+                             for u in (specification, implementation, *ancestors)):
+        @cache
+        def use_bound(header, *, body):
+            resolve = resolver(specification, implementation, ancestors, header.line, implementation=body)
+            scope = UseScope(specification, implementation, ancestors, sources, header, body, resolve,
+                             standard=STANDARD, rules=rules & PACKAGE_RULES)
+            parsed = scope.profile(allow_aliased='E7' in rules) if scope.used is not None else None
+            evidence = tuple(w for group in scope.witnesses.values() for w in group)
+            # An incomplete E9 profile (including one backed only by legacy
+            # opaque type facts) must not remove a competitor.
+            if parsed is None or not parsed.resolved:
+                return None, ()
+            return parsed, evidence
+
+        paired = {}
+        use_raw, _ = match(operations, specification, implementation,
+                           lambda h, *, body: use_bound(h, body=body)[0], paired=paired)
+        reasons = PROFILE_OMISSIONS | {'implementation-expression', AMBIGUOUS[1],
+                                       'ambiguous-specification-candidates'}
+        for anchor, (spec_header, body_header) in paired.items():
+            _, spec_uses = use_bound(spec_header, body=False)
+            _, body_uses = use_bound(body_header, body=True)
+            if spec_uses or body_uses:
+                witnesses[anchor] = spec_uses + body_uses
+        final = additive(final, use_raw, occupied, reasons, witnesses)
+        witnesses = {a: w for a, w in witnesses.items() if final[a] == use_raw[a] and
+                     final[a][0] is not None and final[a][0] not in occupied}
+    return Reconciliation(released, frozen_raw, frozen, package_raw, package_final, raw, final, blockers, witnesses)
 
 
 def resolved_blockers(expected, chosen, candidates, previous_bind, bound):
