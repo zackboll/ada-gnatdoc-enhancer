@@ -6,9 +6,11 @@ from .body_package_resolution import PackageScope, prefixes
 
 # Also block Standard identifiers that the historical subtype binder does not
 # resolve. These are not candidate types and never supply positive evidence.
+# GNAT's target-dependent Long_Long_Long_Integer is directly visible where
+# provided; it hides a homonymous declaration made visible only by USE.
 STANDARD_SHADOWS = frozenset('''standard true false constraint_error numeric_error program_error
     storage_error tasking_error universal_integer universal_real universal_fixed universal_access
-    root_integer root_real root_fixed'''.split())
+    root_integer root_real root_fixed long_long_long_integer'''.split())
 
 
 @dataclass(frozen=True)

@@ -44,7 +44,7 @@ def write(path, record):
 
 def compiler_fixture(work):
     sys.path.insert(0, str(REPOSITORY/'tests'))
-    from test_body_use_visibility import cases, inputs
+    from test_body_use_visibility import STANDARD_KIND, STANDARD_PROFILES, cases, inputs
 
     report = {}
     for label, spec, body, extras, _, rows, valid in cases():
@@ -59,16 +59,25 @@ def compiler_fixture(work):
         (target/'compiler.log').write_text(proc.stdout+proc.stderr)
         require((proc.returncode == 0) == valid, f'GNAT outcome differs: {label}: {proc.stderr}')
         if not valid:
-            require(re.search(r'ambiguous|not visible|invalid|conflicts|limited|undefined', proc.stderr, re.I),
-                    'unexpected GNAT failure: '+label)
+            if label == 'standard-hidden-mismatch':
+                require(f'expected type "Standard.{STANDARD_KIND}"' in proc.stderr and
+                        f'found type "{STANDARD_KIND}" defined at e9-kinds.ads:2' in proc.stderr,
+                        'GNAT did not distinguish the competing package type from Standard')
+            else:
+                require(re.search(r'ambiguous|not visible|invalid|conflicts|limited|undefined', proc.stderr, re.I),
+                        'unexpected GNAT failure: '+label)
         verified = []
-        if rows:
+        expected = STANDARD_PROFILES.get(label, rows)
+        if expected:
             paths = {p.name: p for p in target.glob('*.ad?')}
             ali = CrossReferences((target/body_name).with_suffix('.ali'), paths)
-            for sl, bl, owner in rows:
+            for sl, bl, owner in expected:
                 record = profiles(ali, (spec_name, sl, 13), (body_name, bl, 13), 'Pick')
                 for site in ('specification', 'implementation'):
-                    require(record['result'][site]['definition'] == (owner, 2, 9),
+                    result = record['result'][site]
+                    correct = (result.get('descriptor') == STANDARD_KIND.lower() and 'definition' not in result
+                               if owner is None else result.get('definition') == (owner, 2, 9))
+                    require(correct,
                             f'wrong independently expected type: {label}/{site}')
                 verified.append(record)
         report[label] = dict(compiled=valid, profiles=verified)
@@ -147,6 +156,36 @@ type_links = true
             report['compiler_valid_stale_pin_rejected'] = ['enhance', 'verify']
         report[str(schema)] = compare(old, candidate, rows, compile_evidence=rows, schema=schema)
     write(work/'qualification.json', report)
+
+
+def standard_publication(work, frozen, compilers, project):
+    """No E9 projection is authorized for any Standard collision case."""
+    from ada_gnatdoc_enhancer.config import load
+    from ada_gnatdoc_enhancer.pipeline import enhance, verify
+    from qualify_body_aliased_formals import options_for
+    from test_body_use_visibility import STANDARD_KIND, STANDARD_PROFILES
+
+    for label, profiles in STANDARD_PROFILES.items():
+        stage = work/label
+        root = stage/'authority'
+        source = root/'src'
+        shutil.copytree(compilers/label, source, ignore=shutil.ignore_patterns('*.ali', 'compiler.log'))
+        shutil.copyfile(project, root/project.name)
+        pages = [('E9', 'e9.ads', []), ('E9.Kinds', 'e9-kinds.ads', [(2, 2, STANDARD_KIND)]),
+                 ('E9.Other', 'e9-other.ads', [(2, 2, 'Outcome')]), ('E9.Empty', 'e9-empty.ads', []),
+                 ('E9.Client', 'e9-client.ads', [(sl, sl, 'Pick') for sl, _, _ in profiles])]
+        native = fixture_acquisition(stage/'native', source, pages)
+        config = load(root, project.name)
+        report = {}
+        for schema in (0, 1, 2):
+            config = replace(config, source_view=options_for(root, project.name, native, schema))
+            old, site = [stage/f'{name}-{schema}' for name in ('frozen', 'candidate')]
+            for path in (old, site):
+                shutil.copytree(native, path)
+            render(frozen, stage, root, project.name, config.source_view, config, old)
+            enhance(config, site); verify(config, site)
+            report[str(schema)] = compare(old, site, [], compile_evidence=[], schema=schema)
+        write(stage/'qualification.json', report)
 
 
 def use_at(ali, path, line, written, owner):
@@ -430,6 +469,7 @@ def main():
         compilers = work/'compiler'; compilers.mkdir()
         compiler_fixture(compilers)
         fixture_publication(work, args.frozen_c_python, compilers=compilers)
+        standard_publication(work, args.frozen_c_python, compilers, work/'authority/project.toml')
     elif args.mode == 'pinned-mel':
         require(all(getattr(args, key) is not None for key in ('frozen_c_python', 'historical', 'historical_b',
                     'export', 'mel_repository')), 'pinned-mel requires frozen and compiler authorities')

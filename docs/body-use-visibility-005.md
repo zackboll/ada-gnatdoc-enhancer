@@ -23,7 +23,7 @@ resolver treats the specification and implementation as distinct lexical sites:
    alias or a descendant's `with` cannot change an inherited clause's target.
 3. Require all used packages and all parents of their selected paths to be
    inventoried public specifications. At the callable site, reject a competing
-   direct declaration, a possible child/library binding, multiple suppliers,
+   direct declaration (including a homonym in `Standard`), a possible child/library binding, multiple suppliers,
    or an opaque implicit declaration. A public full type must be uniquely
    declared by the supplier; a private view or a `subtype` declaration does
    not supply new E9 identity evidence. Ordinary `use type` exposes operators,
@@ -78,6 +78,28 @@ the [BODY-004C replay](body-profile-conformance-004c.md). The compiler ledger
 checks the defining tokens, complete profiles, type declarations and the
 package occurrence at the actual USE clause. The publication comparator does
 not authorize destinations from candidate HTML or metadata.
+
+### R1: Standard visibility regression
+
+Under Ada RM 8.4, a directly visible `Standard` type hides a homonymous type
+made potentially use-visible by a package `use`. The reviewed revision
+`b00b20f64a5e72123e993866341968b0af6ba12d` missed GNAT's target-dependent
+`Standard.Long_Long_Long_Integer`. In `standard-hidden`, GNAT recorded
+`5V13*Pick{long_long_long_integer} 3|2b13`. Replacing only the expression's
+`Standard` qualifier with `E9.Kinds` was rejected: GNAT expected the Standard
+type and found the type defined in `e9-kinds.ads:2`. The reviewed resolver,
+however, issued an `E9.Kinds` witness at each site and linked specification
+line 5 to body line 2. With E9 disabled it had preserved the omission.
+
+The `-gnatS` output from the x86-64 GNAT 13.2, 14.2, 15.3, and 16.1 compilers
+listed the same named types, subtypes, and exceptions. Only
+`Long_Long_Long_Integer` was missing from the combined historical Standard
+names and E9 exclusions. R1 adds it only to the E9 exclusions: it never
+supplies a Standard type identity, even on targets that provide that type.
+Explicit selection of the package type still works where previously supported.
+The compiler and byte-parity controls cover both selections and result-only
+overloads with reversed body order; an unresolved Standard profile must not
+rule out an overload.
 
 `scripts/check_body_use_browser.py` consumes the authorized pinned MEL report,
 checking both source pages and the defining tokens through reciprocal navigation

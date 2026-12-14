@@ -20,6 +20,17 @@ SUPPLIERS = {
 SPEC = 'with E9.Kinds;\npackage E9.Client is\n   function Pick return E9.Kinds.Outcome;\nend E9.Client;\n'
 BODY = ('package body E9.Client is\n   use E9.Kinds;\n'
         '   function Pick return Outcome is (Good);\nend E9.Client;\n')
+STANDARD_KIND = 'Long_Long_Long_Integer'
+STANDARD_SUPPLIER = {'e9-kinds.ads': 'package E9.Kinds is\n'
+                     f'   type {STANDARD_KIND} is range 0 .. 10;\nend E9.Kinds;\n'}
+
+# These pins describe GNAT's completions independently of E9 authorization.
+# None means a Standard descriptor (rather than a source defining token).
+STANDARD_PROFILES = {
+    'standard-hidden': [(5, 2, None)],
+    'standard-qualified': [(5, 2, 'e9-kinds.ads')],
+    'standard-overloaded': [(5, 4, None), (6, 2, 'e9-kinds.ads')],
+}
 
 
 def cases():
@@ -64,6 +75,20 @@ def cases():
     yield 'instance-use', 'with E9.Template;\n'+SPEC, BODY.replace('use E9.Kinds;', 'package Kinds is new E9.Template;\n   use Kinds;\n   use E9.Kinds;'), {'e9-template.ads': 'generic\npackage E9.Template is end E9.Template;\n'}, (), [], True
     yield 'different-result', overloaded_spec, BODY.replace('   function Pick return Outcome is (Good);', '   function Pick return Outcome is (Good);\n   function Pick return E9.Other.Outcome is (E9.Other.Yes);'), {}, (), [(4, 3, 'e9-kinds.ads')], True
     yield 'unresolved-overload', SPEC, BODY.replace('   function Pick', '   function Pick (A : access Integer) return Outcome is (Good);\n   function Pick'), {}, (), [], True
+    selected = 'E9.Kinds.'+STANDARD_KIND
+    bare_spec = SPEC.replace('with E9.Kinds;\n', 'with E9.Kinds;\nuse E9.Kinds;\n\n').replace('E9.Kinds.Outcome', STANDARD_KIND)
+    bare_body = ('package body E9.Client is\n'
+                 f'   function Pick return {STANDARD_KIND}\n'
+                 f"     is (Standard.{STANDARD_KIND}'(0));\nend E9.Client;\n")
+    yield 'standard-hidden', bare_spec, bare_body, STANDARD_SUPPLIER, (), [], True
+    yield 'standard-hidden-mismatch', bare_spec, bare_body.replace('Standard.', 'E9.Kinds.'), STANDARD_SUPPLIER, (), [], False
+    qualified_spec = bare_spec.replace('return '+STANDARD_KIND, 'return '+selected)
+    qualified_body = bare_body.replace('return '+STANDARD_KIND, 'return '+selected).replace('Standard.', 'E9.Kinds.')
+    yield 'standard-qualified', qualified_spec, qualified_body, STANDARD_SUPPLIER, (), [], True
+    # Reverse the overload order at the completion. Neither name nor order can
+    # establish which body belongs to which declaration.
+    yield 'standard-overloaded', bare_spec.replace('end E9.Client;', f'   function Pick return {selected};\nend E9.Client;'), (
+        qualified_body.replace('end E9.Client;\n', '')+bare_body.split('\n', 1)[1]), STANDARD_SUPPLIER, (), [], True
 
 
 def inputs(spec, body, extras):
@@ -98,6 +123,12 @@ class UseVisibilityTests(unittest.TestCase):
                     expected[str(sl)] = bl, None
                 self.assertEqual(result.final, expected)
                 self.assertEqual(set(result.use_witnesses), {str(sl) for sl, _, _ in rows})
+                if label == 'standard-hidden':
+                    self.assertEqual(prior, {'5': (None, 'unsupported-or-unresolved-profile')})
+                elif label == 'standard-qualified':
+                    self.assertEqual(prior, {'5': (2, None)})
+                elif label == 'standard-overloaded':
+                    self.assertTrue(all(line is None for line, _ in prior.values()))
 
 
 class CompilerUseVisibilityTests(unittest.TestCase):

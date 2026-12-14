@@ -258,6 +258,9 @@ jobs:
           python -O scripts/qualify_body_use_visibility.py fixture "${args[@]}" --workspace "$RUNNER_TEMP/body-005-fixture-optimized"
           cmp "$RUNNER_TEMP"/body-005-fixture{,-optimized}/compiler/compiler-ledger.json
           cmp "$RUNNER_TEMP"/body-005-fixture{,-optimized}/qualification.json
+          for case in standard-hidden standard-qualified standard-overloaded; do
+            cmp "$RUNNER_TEMP"/body-005-fixture{,-optimized}/"$case/qualification.json"
+          done
       - name: Official-wheel expression collision and omission publication parity
         run: |
           args=(--official-python "$RUNNER_TEMP/body-baseline-env/bin/python" --frozen-main "$RUNNER_TEMP/source-feature-main")
@@ -300,8 +303,10 @@ jobs:
             ${{ runner.temp }}/body-005-fixture*/compiler/compiler-ledger.json
             ${{ runner.temp }}/body-005-fixture*/compiler/*/compiler.log
             ${{ runner.temp }}/body-005-fixture*/compiler/*/*.ali
+            ${{ runner.temp }}/body-005-fixture*/compiler/standard-*/*.ad?
             ${{ runner.temp }}/body-005-fixture*/compiler-valid-mutation/compiler.log
             ${{ runner.temp }}/body-005-fixture*/authority/*.json
+            ${{ runner.temp }}/body-005-fixture*/standard-*/qualification.json
             ${{ runner.temp }}/body-navigation/body-publication.json
             ${{ runner.temp }}/body-navigation/body-browser.json
             ${{ runner.temp }}/expression-compatibility/expression-compatibility.json

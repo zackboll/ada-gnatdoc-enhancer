@@ -367,7 +367,15 @@ def browser(workspace, results, *, strict_http=False, exact_tokens=False):
                                 page.reload(); expect(page.locator(':target')).to_be_visible()
                                 fresh = context.new_page(); fresh.goto(target)
                                 expect(fresh.locator(':target')).to_have_attribute('id', 'L'+str(j['body_line'])); fresh.close()
-                                page.go_back(); page.wait_for_url(api); page.go_forward(); page.wait_for_url(target)
+                                page.go_back(); page.wait_for_url(api)
+                                if exact_tokens and searched:
+                                    # Restoring the outer URL does not mean its router
+                                    # has finished loading the bookmarked iframe. Forward
+                                    # would otherwise interrupt that document request.
+                                    frame = page.frame(name='document-content')
+                                    frame.wait_for_url(base+j['api']+'#'+j['anchor'], wait_until='load')
+                                    expect(scope.locator(':target')).to_have_attribute('id', j['anchor'])
+                                page.go_forward(); page.wait_for_url(target)
                                 page.get_by_text('Corresponding operations', exact=True).click()
                                 row = page.locator('nav li').filter(has=page.get_by_role('link', name=
                                     j['package']+'.'+j['symbol']+' (line '+str(j['body_line'])+')', exact=True))
