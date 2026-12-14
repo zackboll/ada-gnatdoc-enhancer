@@ -498,8 +498,8 @@ def replay(work, root, filename, pristine, config, previous, additions, *, schem
         enhance(settings, rebuilt); verify(settings, rebuilt)
         require(initial == hashes(site) == hashes(rebuilt), 'E7 idempotence or independent rebuild differs')
         b = previous['b'][schema]
-        result[schema] = compare(b, site, schema=schema, authorized=additions if schema == 2 else (),
-                                 supplemental=supplemental if schema == 2 else None)
+        result[str(schema)] = compare(b, site, schema=schema, authorized=additions if schema == 2 else (),
+                                      supplemental=supplemental if schema == 2 else None)
         if schema != 2:
             for label in ('official', 'a'):
                 compare(previous[label][schema], site, schema=schema)
@@ -616,7 +616,7 @@ def pinned_mel(work, export, prior, mel_repository, interpreters):
         'unexpected pinned MEL omission distribution')
     comparisons = replay(work, root, filename, native, config, baseline_sites, destinations,
                          schema2=prior_identity['source_view'], supplemental=supplemental)
-    require(len(comparisons[2]['changed_files']) == 4, 'unexpected pinned publication delta')
+    require(len(comparisons['2']['changed_files']) == 4, 'unexpected pinned publication delta')
     (work/'reconciliation.json').write_text(sorted_json(stages))
     print('pinned MEL:', coverage['before'], '+', len(destinations), '=', coverage['after'], flush=True)
     return dict(stats=coverage, comparisons=comparisons, cumulative=cumulative, supplemental_evidence=supplemental, source_tree=MEL_TREE,
