@@ -10,11 +10,14 @@ from __future__ import annotations
 
 import hashlib
 import html
+import importlib.util
 import json
+import os
 import re
 import shutil
 import tempfile
 import unittest
+from collections import Counter
 from pathlib import Path
 
 from ada_gnatdoc_enhancer.config import load
@@ -341,3 +344,78 @@ class AuthenticMarketFramework(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+@unittest.skipUnless(os.environ.get('GNATDOC_CAPTURE_BROWSER_TESTS') == '1', 'opt-in live Chromium tests')
+class LiveBrowser(unittest.TestCase):
+    """Chromium navigation of every projection; tampered pages must fail."""
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location(
+            'check_declaration_markers_browser', ROOT.parent / 'scripts/check_declaration_markers_browser.py')
+        cls.check = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.check)
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.root = Path(cls.tmp.name) / 'root'
+        (cls.root / 'src').mkdir(parents=True)
+        (cls.root / 'src/markers.ads').write_text(POSITIVE, encoding='utf-8')
+        (cls.root / 'enhance.toml').write_text(CONFIG, encoding='utf-8')
+        cls.site = Path(cls.tmp.name) / 'site'
+        shutil.copytree(PRISTINE, cls.site)
+        config = load(cls.root, 'enhance.toml')
+        enhance(config, cls.site)
+        verify(config, cls.site)
+        native = (PRISTINE / 'api' / PAGE).read_text(encoding='utf-8')
+        cls.opens = [m[1] or m[2] for m in SECTION.finditer(native) if m[3] == 'Open']
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def tampered(self, name, edit):
+        copy = Path(self.tmp.name) / name
+        shutil.copytree(self.site, copy)
+        page = copy / 'api' / PAGE
+        before = page.read_text(encoding='utf-8')
+        after = edit(before)
+        self.assertNotEqual(before, after)
+        page.write_text(after, encoding='utf-8')
+        return self.check.run(self.root, 'enhance.toml', copy)
+
+    def test_every_projection_navigates_to_its_native_text(self):
+        report = self.check.run(self.root, 'enhance.toml', self.site)
+        self.assertEqual(report['status'], 'pass', report['failures'])
+        self.assertEqual(report['projections'], len(EXPECTED))
+        self.assertEqual(report['rules'], dict(sorted(Counter(r for r, _ in EXPECTED.values()).items())))
+        self.assertEqual(len(report['checks']), 2 * (3 * len(EXPECTED) + 1))
+
+    def test_tampered_pages_fail(self):
+        first, second = self.opens
+
+        def render_marker(text):
+            # GNATdoc's snippet ends at the specification's last token.
+            end = text.index('\n</code></pre>', text.index(f'id={first}>'))
+            return text[:end] + ' is abstract' + text[end:]
+
+        def swap_overloads(text):
+            return text.replace(first, 'Z' * 64).replace(second, first).replace('Z' * 64, second)
+
+        def duplicate_link(text):
+            link = f'<li><a href=#{first}>Open</a>'
+            self.assertEqual(text.count(link), 1)
+            return text.replace(link, link + link)
+
+        def off_origin(text):
+            return text.replace('</h1>', '</h1><img src="https://example.invalid/x.png" alt="">', 1)
+
+        cases = {'marker-rendered': (render_marker, 'rendered declaration equals native text'),
+                 'swapped-overloads': (swap_overloads, 'rendered declaration equals native text'),
+                 'duplicate-link': (duplicate_link, 'one summary link'),
+                 'off-origin-request': (off_origin, 'no page error or request problem')}
+        for name, (edit, failing) in cases.items():
+            with self.subTest(tamper=name):
+                report = self.tampered(name, edit)
+                self.assertEqual(report['status'], 'fail')
+                self.assertEqual({f['check'] for f in report['failures']}, {failing})
+                self.assertEqual({f.get('javascript') for f in report['failures']}, {True, False})

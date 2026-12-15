@@ -338,6 +338,11 @@ jobs:
         run: |
           GNATDOC_CAPTURE_BROWSER_TESTS=1 python -m unittest discover -s tests -p test_browser_capture.py -v
           GNATDOC_CAPTURE_BROWSER_TESTS=1 python -O -m unittest discover -s tests -p test_browser_capture.py -v
+      - name: Declaration-marker Chromium navigation and tamper detection (normal and optimized)
+        run: |
+          GNATDOC_CAPTURE_BROWSER_TESTS=1 python -m unittest -v test_declaration_markers.LiveBrowser
+          GNATDOC_CAPTURE_BROWSER_TESTS=1 python -O -m unittest -v test_declaration_markers.LiveBrowser
+        working-directory: tests
       - name: Acquire independently pinned official baseline (not a publication)
         env:
           GH_TOKEN: ${{ github.token }}
