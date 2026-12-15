@@ -1,0 +1,210 @@
+[
+ {
+  "id": "mode",
+  "kind": "mismatch",
+  "file": "variants/mode.ads",
+  "substitutions": [
+   {
+    "old": "not overriding procedure Close (Item : in out Child);",
+    "new": "not overriding procedure Close (Item : Child);"
+   }
+  ],
+  "gnat_legal": true,
+  "against_original": "reject",
+  "note": "visible parameter mode differs"
+ },
+ {
+  "id": "parameter-name",
+  "kind": "mismatch",
+  "file": "variants/parameter-name.ads",
+  "substitutions": [
+   {
+    "old": "procedure Clear (Item : in out Shape) is null;",
+    "new": "procedure Clear (Object : in out Shape) is null;"
+   }
+  ],
+  "gnat_legal": true,
+  "against_original": "reject",
+  "note": "visible formal name differs"
+ },
+ {
+  "id": "default",
+  "kind": "mismatch",
+  "file": "variants/default.ads",
+  "substitutions": [
+   {
+    "old": "function Size (Item : Store; Extra : Natural := 0) return Natural is abstract;",
+    "new": "function Size (Item : Store; Extra : Natural := 1) return Natural is abstract;"
+   }
+  ],
+  "gnat_legal": true,
+  "against_original": "reject",
+  "note": "visible default expression differs"
+ },
+ {
+  "id": "return-type",
+  "kind": "mismatch",
+  "file": "variants/return-type.ads",
+  "substitutions": [
+   {
+    "old": "function Empty (Item : Shape) return Boolean is abstract;",
+    "new": "function Empty (Item : Shape) return Natural is abstract;"
+   }
+  ],
+  "gnat_legal": true,
+  "against_original": "reject",
+  "note": "visible result subtype differs"
+ },
+ {
+  "id": "access-formal",
+  "kind": "mismatch",
+  "file": "variants/access-formal.ads",
+  "substitutions": [
+   {
+    "old": "      Process : not null access procedure (Name : String)) is abstract;",
+    "new": "      Process : not null access procedure (Label : String)) is abstract;"
+   },
+   {
+    "old": "      Process : not null access procedure (Name : String));",
+    "new": "      Process : not null access procedure (Label : String));"
+   }
+  ],
+  "gnat_legal": true,
+  "against_original": "reject",
+  "note": "visible access-to-subprogram formal differs"
+ },
+ {
+  "id": "swapped-names",
+  "kind": "swap",
+  "file": "variants/swapped-names.ads",
+  "substitutions": [
+   {
+    "old": "not overriding procedure Close (Item : in out Child);",
+    "new": "not overriding procedure Flush (Item : in out Child);"
+   },
+   {
+    "old": "not overriding procedure Flush (Item  : in out Child;\n                                   Force : Boolean := False);",
+    "new": "not overriding procedure Close (Item  : in out Child;\n                                   Force : Boolean := False);"
+   }
+  ],
+  "gnat_legal": true,
+  "against_original": "reject",
+  "note": "two declarations exchange defining names"
+ },
+ {
+  "id": "swapped-overload-formals",
+  "kind": "swap",
+  "file": "variants/swapped-overload-formals.ads",
+  "substitutions": [
+   {
+    "old": "procedure Note (Value : Integer) is null;",
+    "new": "procedure Note (Amount : Integer) is null;"
+   },
+   {
+    "old": "procedure Note (Amount : Float) is null;",
+    "new": "procedure Note (Value : Float) is null;"
+   }
+  ],
+  "gnat_legal": true,
+  "against_original": "reject",
+  "note": "two null overloads exchange formal names"
+ },
+ {
+  "id": "hidden-null-to-abstract",
+  "kind": "hidden",
+  "file": "variants/hidden-null-to-abstract.ads",
+  "substitutions": [
+   {
+    "old": "procedure Reset (Item : in out Store) is null;",
+    "new": "procedure Reset (Item : in out Store) is abstract;"
+   }
+  ],
+  "gnat_legal": true,
+  "against_original": "accept",
+  "note": "completion is source-owned and not rendered; recorded omitted tokens change from is null to is abstract"
+ },
+ {
+  "id": "hidden-indicator-removed",
+  "kind": "hidden",
+  "file": "variants/hidden-indicator-removed.ads",
+  "substitutions": [
+   {
+    "old": "overriding procedure Open (Item : in out Child);",
+    "new": "procedure Open (Item : in out Child);"
+   }
+  ],
+  "gnat_legal": true,
+  "against_original": "accept",
+  "note": "optional indicator is source-owned and not rendered; exact identity applies"
+ },
+ {
+  "id": "aspect",
+  "kind": "unsupported",
+  "file": "variants/aspect.ads",
+  "substitutions": [
+   {
+    "old": "overriding procedure Open (Item : in out Child);",
+    "new": "overriding procedure Open (Item : in out Child) with Inline;"
+   }
+  ],
+  "gnat_legal": true,
+  "against_original": "reject",
+  "note": "aspects are not projected with markers (fail closed)"
+ },
+ {
+  "id": "homograph",
+  "kind": "ambiguous",
+  "file": "variants/homograph.ads",
+  "substitutions": [
+   {
+    "old": "   --  Second overload.\n",
+    "new": "   --  Homograph of the first overload.\n   procedure Note (Value : Integer);\n\n   --  Second overload.\n"
+   }
+  ],
+  "gnat_legal": false,
+  "against_original": "reject",
+  "note": "two source declarations project to one native section"
+ },
+ {
+  "id": "function-null",
+  "kind": "illegal",
+  "file": "variants/function-null.ads",
+  "substitutions": [
+   {
+    "old": "function Count (Item : Store) return Natural is abstract;",
+    "new": "function Count (Item : Store) return Natural is null;"
+   }
+  ],
+  "gnat_legal": false,
+  "against_original": "reject",
+  "note": "a null completion belongs to a procedure only"
+ },
+ {
+  "id": "misplaced-indicator",
+  "kind": "illegal",
+  "file": "variants/misplaced-indicator.ads",
+  "substitutions": [
+   {
+    "old": "overriding procedure Open (Item : in out Child);",
+    "new": "procedure overriding Open (Item : in out Child);"
+   }
+  ],
+  "gnat_legal": false,
+  "against_original": "reject",
+  "note": "indicator after the reserved word is not an indicator"
+ },
+ {
+  "id": "wrong-indicator",
+  "kind": "boundary",
+  "file": "variants/wrong-indicator.ads",
+  "substitutions": [
+   {
+    "old": "not overriding procedure Close (Item : in out Child);",
+    "new": "overriding procedure Close (Item : in out Child);"
+   }
+  ],
+  "gnat_legal": false,
+  "against_original": "accept",
+  "note": "GNAT rejects the indicator; the enhancer does not check overriding semantics and GNATdoc renders the same specification"
+ }
+]

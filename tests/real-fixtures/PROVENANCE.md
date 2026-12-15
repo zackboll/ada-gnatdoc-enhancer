@@ -33,3 +33,16 @@ their two templates, the two actual-type owners and the conversion package.
 index lists are reduced to this selected package set; no declaration page or
 Ada source is synthesized or shortened. `qualification.json` records those
 reduced inputs and is explicitly not the full 25-instance qualification.
+`market-storage/` (GNATDOC-PUBLICATION-001) holds the five public
+specifications of the `Market.Storage.SQLite` closure, byte-identical to
+[ada-market-framework](https://github.com/zackboll/ada-market-framework)
+`e73e82ca548cf6b2e2ffc56ad778f72ed68d1cfd` (Apache-2.0), and the complete,
+unmodified GNATdoc 26.0.0 (20260415) output for an abstract project that
+`with`s `gpr/market_storage.gpr` and excludes `market_filesystem.gpr` and the
+Sparrow projects from documentation. `input.json` pins every byte and the
+acquisition command. It contains the 13 abstract `Market.Storage` and 13
+`overriding` `Market.Storage.SQLite` declarations that released 0.1.9 rejects
+(U1). This is a complete GNATdoc output for that closure, not the
+downstream publication. `market-strategies-excerpts.json` holds the three
+literal abstract `Market.Strategies` sections from the same revision, with
+page, excerpt and source hashes.
