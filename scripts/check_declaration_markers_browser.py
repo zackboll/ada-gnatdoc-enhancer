@@ -115,6 +115,7 @@ def run(root: Path, configuration: str, site: Path) -> dict:
             browser.close()
     finally:
         server.shutdown()
+        server.server_close()
     report['status'] = 'pass' if rows and not report['failures'] else 'fail'
     return report
 
