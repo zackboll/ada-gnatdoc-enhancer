@@ -1,0 +1,657 @@
+{
+ "boundary": "One GNATdoc site per library closure of an exported framework revision; evidence of engine behavior, not a downstream publication.",
+ "engine": "candidate 8fffc758334c751cc7a15639cbed3ff5bb095750",
+ "probes": {
+  "backtest": {
+   "audit_errors": [],
+   "callable_body_links": null,
+   "declarations": 268,
+   "engine_version": "0.1.9",
+   "enhance_rc": 2,
+   "enhance_tail": [
+    "gnatdoc-enhancer: native declaration profile unmatched or swapped: Market.Backtest.Allocation.Reason at 207; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)"
+   ],
+   "excluded_from_documentation": [],
+   "failures": [
+    {
+     "kind": "type",
+     "line": 210,
+     "name": "Reason",
+     "native_candidates": [
+      "type Reason is (\n   Fully_Accepted,\n   Individual_Limit,\n   Aggregate_Limit,\n   Cash_Reserve_Limit,\n   Purchase_Budget,\n   Share_Ceiling,\n   Pending_Commitments,\n   Missing_Observation,\n,\n,\n,\n   …,\n   Warm_Up);\n"
+     ],
+     "package": "Market.Backtest.Allocation",
+     "status": "unmatched"
+    }
+   ],
+   "gnatdoc_rc": 0,
+   "packages": [
+    "Market",
+    "Market.Backtest",
+    "Market.Backtest.Allocation",
+    "Market.Backtest.Benchmarks",
+    "Market.Backtest.Costs",
+    "Market.Backtest.Money",
+    "Market.Backtest.Performance",
+    "Market.Backtest.Performance.Relative",
+    "Market.Backtest.Portfolios",
+    "Market.Backtest.Portfolios.Segmented",
+    "Market.Backtest.Sizing",
+    "Market.Bars",
+    "Market.Collection",
+    "Market.Fixtures",
+    "Market.Replay",
+    "Market.Storage",
+    "Market.Strategies",
+    "Market.Strategies.Runner"
+   ],
+   "pin_rc": 1,
+   "pristine_sha256": {
+    "api/219c9f69704c791b6a2ae8e6da732b06e7e25e4d9c4a820ab1b3c38c173b8c56.html": "cb9e959c9b99c22d3df13664781c4b5d77273e4a0c3a4ab3a6cfb9938e5936c6",
+    "api/2d3b2455f01b74d8af30b8f4bd0072db412e263b59d34cd1f9dc5bc9a54638f8.html": "18f23cd585918794b64d59f6bb6319997cc94c860425c928c836255c91a487a6",
+    "api/2fd88f85c595e69afa84db8822a907811cd40bf9f82d0ef289306c896ec1e41c.html": "11e6e9346c27083485a0340ad4abb1aa9bf82a62c0076487dadcfc8b351653e1",
+    "api/3bd58f1aba7a5ea0602f5c1c915257af2c271afb2dc90e95712b39a619bc5a37.html": "95087d817039c71cd68db740f1c0a345b9484011cd194d93e697a286a34095f4",
+    "api/3ebd1ee80180260f119de943cef10cea22c19295c0d567d3db58497123271cb4.html": "d0255225126ce454491d13382175a5eb5863469c265d1e46aa1dafaac987533e",
+    "api/5c7169336a3740d095de80af44ff30960d5ea4ce6023df5acbe5fc7287d008c8.html": "e930693b454ac652f8a5a53be93419840ea10484553ccb39e6a0ad1db01dc10c",
+    "api/714d6b5f90625fcbfbe9eeb5dfb1157c4ae01884e37d6c6aad9ca4190ae266a3.html": "5a61d0c47cfcdbe2a861ecd68729015ffbbc0e61604e8a12c46fab5ebd05df40",
+    "api/88279e38c00cc17fe3e5baed8104c0a77c755e24e01f1e422d3d6b9377e86733.html": "5cdd41e5f48c8d532b124309272c335dee44ded8ac7c03cbe75a448212d66d7f",
+    "api/8b49134e8fb46e713d007b6e6debd1572115f3693da65108626cecaecfc85bd9.html": "fe1f618af9f66521b33e57aa751a30530014b2b2e43e5dababaa945de537b9ab",
+    "api/9fe43d3ec21f7ff19a8c21912dcdad66cb64f4276987b01a8beb412cc456f818.html": "a1ea23f3ddc345de0e9133aa5c607cef15f1c15080cd8b5f93cff2bc893aef53",
+    "api/a014369906069028fea5965ff3c8d7827d77de2ddd9eac7dc641fc177369f7d5.html": "d5c54fbf858c766640f5ea26da350cd1ae264f3bac456ae09de1e5cc5e92dc7e",
+    "api/d030547f58f338b10ff862e76af14712ed8676e7180fcbb62803d27e07eddbdb.html": "c95aaf5e3bc10b47dd2fec9857cb649979a7c80ce28a4bfc57943ee92a6ca8ce",
+    "api/d1e14e2e8bbda4395d4678c00c2c4b7a34ece169c80b9af6c36d9d2cc4f5a86f.html": "6988a5840c319ad2e9615eaca6a64d20c89900ce938779fbb561a30c88fda9a1",
+    "api/e2c2b64341b19ca527f519fb59e87d0188704608874e1cfc8127b4f6ee7c59ec.html": "5e094669fa75e0212c92d0b1816d4200eaac4c8f37e2749dce63d0a68e367cc4",
+    "api/e4d693d24e646cb7878426225d90d2607fd40e2e7c82f4cf8246b2cc3e0decb8.html": "430c6ca54ab3fae2dcd6917c9b49ff42adf109969e380cd03d4074e24917be08",
+    "api/e66e059c721c76e0ab24dbb2d4592927b5e028e7f1f7b3dd7523b48bb5ff2a67.html": "007e70c182ab62d11ea704e744b0dd2240af3e8873a42277acf6cd85a83197ee",
+    "api/f05e7d90371955c78b9cfbd55f3046b0e88d71632f4bb1b9840b3b12ae4d0885.html": "ae34087b6cf249b9ee57ec979710c236f4bcb311a29bf73a9044125b5bfc940b",
+    "api/fd5478704aac2657f3bc3d76ccac429f9b8c2e61424113bb23d5a40529539aa7.html": "421312b76b5131272ee79db0b7293a6d181bccdd4ba5170dd1e986ec66f9821b",
+    "api/gnatdoc.css": "e86c483e8a66f80bd653129c7ceeec99e63848ecfc308e98ea9de1693fd32e0e",
+    "api/index.html": "96f5474cde5a1c4ce27c26ceee00de97b2c0b0c2c29042fbdf50b4805d3de6bb"
+   },
+   "rules": {
+    "abstract-subprogram-profile": 17,
+    "exact": 249,
+    "overriding-indicator-profile": 1
+   },
+   "source_dirs": [
+    "backtest/src",
+    "replay/src",
+    "src",
+    "storage/interface",
+    "strategies/src",
+    "sync/planner"
+   ],
+   "verify_rc": null,
+   "with": [
+    "gpr/market_backtest.gpr"
+   ]
+  },
+  "collection": {
+   "audit_errors": [],
+   "callable_body_links": {
+    "linked": 36,
+    "specification-abstract": 13,
+    "unsupported-or-unresolved-profile": 2
+   },
+   "declarations": 80,
+   "engine_version": "0.1.9",
+   "enhance_rc": 0,
+   "enhance_tail": [],
+   "excluded_from_documentation": [],
+   "failures": [],
+   "gnatdoc_rc": 0,
+   "packages": [
+    "Market",
+    "Market.Bars",
+    "Market.Collection",
+    "Market.Fixtures",
+    "Market.Storage"
+   ],
+   "pin_rc": 0,
+   "pristine_sha256": {
+    "api/219c9f69704c791b6a2ae8e6da732b06e7e25e4d9c4a820ab1b3c38c173b8c56.html": "cb9e959c9b99c22d3df13664781c4b5d77273e4a0c3a4ab3a6cfb9938e5936c6",
+    "api/2d3b2455f01b74d8af30b8f4bd0072db412e263b59d34cd1f9dc5bc9a54638f8.html": "18f23cd585918794b64d59f6bb6319997cc94c860425c928c836255c91a487a6",
+    "api/8b49134e8fb46e713d007b6e6debd1572115f3693da65108626cecaecfc85bd9.html": "fe1f618af9f66521b33e57aa751a30530014b2b2e43e5dababaa945de537b9ab",
+    "api/a014369906069028fea5965ff3c8d7827d77de2ddd9eac7dc641fc177369f7d5.html": "d5c54fbf858c766640f5ea26da350cd1ae264f3bac456ae09de1e5cc5e92dc7e",
+    "api/e4d693d24e646cb7878426225d90d2607fd40e2e7c82f4cf8246b2cc3e0decb8.html": "430c6ca54ab3fae2dcd6917c9b49ff42adf109969e380cd03d4074e24917be08",
+    "api/gnatdoc.css": "e86c483e8a66f80bd653129c7ceeec99e63848ecfc308e98ea9de1693fd32e0e",
+    "api/index.html": "317673dd575833b3ee0789408840b358488e4214b65733ac6f1745e1870689eb"
+   },
+   "rules": {
+    "abstract-subprogram-profile": 13,
+    "exact": 67
+   },
+   "source_dirs": [
+    "src",
+    "storage/interface",
+    "sync/planner"
+   ],
+   "verify_rc": 0,
+   "with": [
+    "gpr/market_collection.gpr"
+   ]
+  },
+  "optimization": {
+   "audit_errors": [],
+   "callable_body_links": null,
+   "declarations": 365,
+   "engine_version": "0.1.9",
+   "enhance_rc": 2,
+   "enhance_tail": [
+    "gnatdoc-enhancer: native declaration profile unmatched or swapped: Market.Backtest.Allocation.Reason at 207; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)"
+   ],
+   "excluded_from_documentation": [],
+   "failures": [
+    {
+     "kind": "type",
+     "line": 210,
+     "name": "Reason",
+     "native_candidates": [
+      "type Reason is (\n   Fully_Accepted,\n   Individual_Limit,\n   Aggregate_Limit,\n   Cash_Reserve_Limit,\n   Purchase_Budget,\n   Share_Ceiling,\n   Pending_Commitments,\n   Missing_Observation,\n,\n,\n,\n   …,\n   Warm_Up);\n"
+     ],
+     "package": "Market.Backtest.Allocation",
+     "status": "unmatched"
+    },
+    {
+     "kind": "type",
+     "line": 17,
+     "name": "Metric_Name",
+     "native_candidates": [
+      "type Metric_Name is (\n   Final_Equity,\n   Net_Profit,\n   Commissions,\n   Slippage,\n   Executed_Notional,\n   Buy_Fills,\n   Sell_Fills,\n   Total_Fills,\n,\n,\n,\n,\n,\n,\n,\n   …,\n   Sharpe);\n"
+     ],
+     "package": "Market.Optimization.Analysis",
+     "status": "unmatched"
+    }
+   ],
+   "gnatdoc_rc": 0,
+   "packages": [
+    "Market",
+    "Market.Backtest",
+    "Market.Backtest.Allocation",
+    "Market.Backtest.Benchmarks",
+    "Market.Backtest.Costs",
+    "Market.Backtest.Money",
+    "Market.Backtest.Performance",
+    "Market.Backtest.Performance.Relative",
+    "Market.Backtest.Portfolios",
+    "Market.Backtest.Portfolios.Segmented",
+    "Market.Backtest.Sizing",
+    "Market.Bars",
+    "Market.Collection",
+    "Market.Fixtures",
+    "Market.Optimization",
+    "Market.Optimization.Analysis",
+    "Market.Optimization.Analysis.From_Sweeps",
+    "Market.Optimization.Sweeps",
+    "Market.Replay",
+    "Market.Storage",
+    "Market.Strategies",
+    "Market.Strategies.Runner"
+   ],
+   "pin_rc": 1,
+   "pristine_sha256": {
+    "api/219c9f69704c791b6a2ae8e6da732b06e7e25e4d9c4a820ab1b3c38c173b8c56.html": "cb9e959c9b99c22d3df13664781c4b5d77273e4a0c3a4ab3a6cfb9938e5936c6",
+    "api/22b138669ae2267899259de7bde10f77819a23e642cd55a140f23c6598abe87c.html": "b3953c88e60f297f3146c15fa3efc62630f7668017cac5b759e7fe614567414d",
+    "api/2d3b2455f01b74d8af30b8f4bd0072db412e263b59d34cd1f9dc5bc9a54638f8.html": "18f23cd585918794b64d59f6bb6319997cc94c860425c928c836255c91a487a6",
+    "api/2fd88f85c595e69afa84db8822a907811cd40bf9f82d0ef289306c896ec1e41c.html": "11e6e9346c27083485a0340ad4abb1aa9bf82a62c0076487dadcfc8b351653e1",
+    "api/3bd58f1aba7a5ea0602f5c1c915257af2c271afb2dc90e95712b39a619bc5a37.html": "95087d817039c71cd68db740f1c0a345b9484011cd194d93e697a286a34095f4",
+    "api/3ebd1ee80180260f119de943cef10cea22c19295c0d567d3db58497123271cb4.html": "d0255225126ce454491d13382175a5eb5863469c265d1e46aa1dafaac987533e",
+    "api/47a66a6b3df78380cc61d56888de0f8ecfbfa7a333e825654e57b6bfef37822c.html": "42f276377040dcfb5d6878455d460c5efbb1229d8b3bc88ad57c0a19f7251b13",
+    "api/5c7169336a3740d095de80af44ff30960d5ea4ce6023df5acbe5fc7287d008c8.html": "e930693b454ac652f8a5a53be93419840ea10484553ccb39e6a0ad1db01dc10c",
+    "api/6a9aed7d26f51e37e62b25a166cf19373387510fce6cf810a754d0ac79604be9.html": "676dfd4a958720eca07008a821c6c1942e46fdd7d1ca418c7e5f83618fdeb344",
+    "api/714d6b5f90625fcbfbe9eeb5dfb1157c4ae01884e37d6c6aad9ca4190ae266a3.html": "5a61d0c47cfcdbe2a861ecd68729015ffbbc0e61604e8a12c46fab5ebd05df40",
+    "api/88279e38c00cc17fe3e5baed8104c0a77c755e24e01f1e422d3d6b9377e86733.html": "5cdd41e5f48c8d532b124309272c335dee44ded8ac7c03cbe75a448212d66d7f",
+    "api/8b49134e8fb46e713d007b6e6debd1572115f3693da65108626cecaecfc85bd9.html": "fe1f618af9f66521b33e57aa751a30530014b2b2e43e5dababaa945de537b9ab",
+    "api/9fe43d3ec21f7ff19a8c21912dcdad66cb64f4276987b01a8beb412cc456f818.html": "a1ea23f3ddc345de0e9133aa5c607cef15f1c15080cd8b5f93cff2bc893aef53",
+    "api/a014369906069028fea5965ff3c8d7827d77de2ddd9eac7dc641fc177369f7d5.html": "d5c54fbf858c766640f5ea26da350cd1ae264f3bac456ae09de1e5cc5e92dc7e",
+    "api/af26a07d34bda8fb780258f32d8c06b0a91f53bfd7dab116fba95afbb5ee4680.html": "d7ea66adc48f3f7d3913cca3778e1d39a0a2a002843a32e020561c511b77ed61",
+    "api/d030547f58f338b10ff862e76af14712ed8676e7180fcbb62803d27e07eddbdb.html": "c95aaf5e3bc10b47dd2fec9857cb649979a7c80ce28a4bfc57943ee92a6ca8ce",
+    "api/d1e14e2e8bbda4395d4678c00c2c4b7a34ece169c80b9af6c36d9d2cc4f5a86f.html": "6988a5840c319ad2e9615eaca6a64d20c89900ce938779fbb561a30c88fda9a1",
+    "api/e2c2b64341b19ca527f519fb59e87d0188704608874e1cfc8127b4f6ee7c59ec.html": "5e094669fa75e0212c92d0b1816d4200eaac4c8f37e2749dce63d0a68e367cc4",
+    "api/e4d693d24e646cb7878426225d90d2607fd40e2e7c82f4cf8246b2cc3e0decb8.html": "430c6ca54ab3fae2dcd6917c9b49ff42adf109969e380cd03d4074e24917be08",
+    "api/e66e059c721c76e0ab24dbb2d4592927b5e028e7f1f7b3dd7523b48bb5ff2a67.html": "007e70c182ab62d11ea704e744b0dd2240af3e8873a42277acf6cd85a83197ee",
+    "api/f05e7d90371955c78b9cfbd55f3046b0e88d71632f4bb1b9840b3b12ae4d0885.html": "ae34087b6cf249b9ee57ec979710c236f4bcb311a29bf73a9044125b5bfc940b",
+    "api/fd5478704aac2657f3bc3d76ccac429f9b8c2e61424113bb23d5a40529539aa7.html": "421312b76b5131272ee79db0b7293a6d181bccdd4ba5170dd1e986ec66f9821b",
+    "api/gnatdoc.css": "e86c483e8a66f80bd653129c7ceeec99e63848ecfc308e98ea9de1693fd32e0e",
+    "api/index.html": "eee2cf24ef9a30395d38d6fed694e9103f4a3cc0181d021a53a7e1d9493837c3"
+   },
+   "rules": {
+    "abstract-subprogram-profile": 17,
+    "exact": 345,
+    "overriding-indicator-profile": 1
+   },
+   "source_dirs": [
+    "backtest/src",
+    "optimization/src",
+    "replay/src",
+    "src",
+    "storage/interface",
+    "strategies/src",
+    "sync/planner"
+   ],
+   "verify_rc": null,
+   "with": [
+    "gpr/market_optimization.gpr"
+   ]
+  },
+  "reference-strategies": {
+   "audit_errors": [],
+   "callable_body_links": {
+    "linked": 108,
+    "specification-abstract": 16,
+    "unsupported-or-unresolved-profile": 4
+   },
+   "declarations": 192,
+   "engine_version": "0.1.9",
+   "enhance_rc": 0,
+   "enhance_tail": [],
+   "excluded_from_documentation": [],
+   "failures": [],
+   "gnatdoc_rc": 0,
+   "packages": [
+    "Market",
+    "Market.Bars",
+    "Market.Collection",
+    "Market.Fixtures",
+    "Market.Indicators",
+    "Market.Indicators.ATR",
+    "Market.Indicators.Bollinger",
+    "Market.Indicators.EMA",
+    "Market.Indicators.MACD",
+    "Market.Indicators.RSI",
+    "Market.Indicators.SMA",
+    "Market.Reference",
+    "Market.Reference.Buy_Hold",
+    "Market.Reference.Cash",
+    "Market.Reference.Dual_SMA",
+    "Market.Reference.RSI",
+    "Market.Replay",
+    "Market.Storage",
+    "Market.Strategies",
+    "Market.Strategies.Runner"
+   ],
+   "pin_rc": 0,
+   "pristine_sha256": {
+    "api/0365b457be726420f2816ed45fa61421f8d707e8205a853454c2a7df18dde2d4.html": "68736cb6315c49433d2219d2d4d00ebf8c446c669bd6f3fdd8559bdce273c937",
+    "api/07d0bc0a6dc783e427a83327d354c0f96d6fc65639d53979ddca9f5d024ba4dd.html": "06f921c47fb1197d6380a5b20ece5831863ea119473956ba50b67160d943832c",
+    "api/219c9f69704c791b6a2ae8e6da732b06e7e25e4d9c4a820ab1b3c38c173b8c56.html": "cb9e959c9b99c22d3df13664781c4b5d77273e4a0c3a4ab3a6cfb9938e5936c6",
+    "api/2b9defc9e351dbc7bf846b5593120ae3735395b58be1029486bc628fc42b2fa1.html": "75649351a6e884b94f6288309519c8b615db8d6ea007c672631664a46529fff5",
+    "api/2d3b2455f01b74d8af30b8f4bd0072db412e263b59d34cd1f9dc5bc9a54638f8.html": "18f23cd585918794b64d59f6bb6319997cc94c860425c928c836255c91a487a6",
+    "api/2f93b5aa216c39478e38d3af319c0fe4bcbb522e09accb1fb4424cda6867e079.html": "b94f09ca4ed391cbb7c241ecdd04102d7b36d64a9a9929a3c9d77392a8d5eebf",
+    "api/4229923f0b251645755bd4c054fb41a7a21c149e260d6cd36d65a30f9fc8648a.html": "bd05a52ecb96d58e0ee72befa0cf28ab5491d5aec5ad632cc2431bd37fa5f492",
+    "api/770f037f9b5b9f12e09b9ca73218dea6515aaf1bf44783719fbbcc3264c187ec.html": "0a83d42cb1d209b1fccec8ab7e52785a7defe801b1d01ccf1a925686a53707c0",
+    "api/8b49134e8fb46e713d007b6e6debd1572115f3693da65108626cecaecfc85bd9.html": "fe1f618af9f66521b33e57aa751a30530014b2b2e43e5dababaa945de537b9ab",
+    "api/955759c56d113ddfe221898640ea8e6e5519d73bf24cd10e4bd65b1a458ef76f.html": "bbd0747fff80e0997695d28604da13c657f4e2089eae2be4e321382b0a9b59a0",
+    "api/9fe43d3ec21f7ff19a8c21912dcdad66cb64f4276987b01a8beb412cc456f818.html": "a1ea23f3ddc345de0e9133aa5c607cef15f1c15080cd8b5f93cff2bc893aef53",
+    "api/a014369906069028fea5965ff3c8d7827d77de2ddd9eac7dc641fc177369f7d5.html": "d5c54fbf858c766640f5ea26da350cd1ae264f3bac456ae09de1e5cc5e92dc7e",
+    "api/afdc287c7c18af9279bc139a6e741fff1f6cb5039259590551644866a823353e.html": "29648435a68fdde8d0075599e9e4b014c25915b846edd6b02bb942e32f7cf095",
+    "api/de1e4d4cf299e87d2998c9c2733343ed29e46811facc6c6148b45b4d10e1f24a.html": "57ee110c8945c587ac50db0de0f899dcfdb010d4ee84896a7dd4752bbccbf9bf",
+    "api/e0e085cc6d88ea683462b2df428e274771f02e03ef771335b37d640294512399.html": "e91ad80c1229b17716e7ad747b484b95a1cc0bf8aa969c04e954cccba30284db",
+    "api/e4d693d24e646cb7878426225d90d2607fd40e2e7c82f4cf8246b2cc3e0decb8.html": "430c6ca54ab3fae2dcd6917c9b49ff42adf109969e380cd03d4074e24917be08",
+    "api/e9d0f2c110fe91a3594cbc68a592a6b7521b37696a7a5f3dc68baf0343b060ae.html": "92239cc033cae7e8db47eafb7e44cb79775157955c75655f4005c228c7a09c97",
+    "api/ef6f898b8435e595bf0954caa8181e0c47e565fdd14e05d9827d694f9a182b30.html": "e8764d3649f68024b151d6b70ca7cca9702853f623e1933b77eee7d222caa2e8",
+    "api/f05e7d90371955c78b9cfbd55f3046b0e88d71632f4bb1b9840b3b12ae4d0885.html": "ae34087b6cf249b9ee57ec979710c236f4bcb311a29bf73a9044125b5bfc940b",
+    "api/fd5478704aac2657f3bc3d76ccac429f9b8c2e61424113bb23d5a40529539aa7.html": "421312b76b5131272ee79db0b7293a6d181bccdd4ba5170dd1e986ec66f9821b",
+    "api/gnatdoc.css": "e86c483e8a66f80bd653129c7ceeec99e63848ecfc308e98ea9de1693fd32e0e",
+    "api/index.html": "1291aa15a079da3b964a0a3ab4f282b64b1013ef0252fee326c9834dd4053040"
+   },
+   "rules": {
+    "abstract-subprogram-profile": 16,
+    "exact": 164,
+    "overriding-indicator-profile": 12
+   },
+   "source_dirs": [
+    "indicators/src",
+    "replay/src",
+    "src",
+    "storage/interface",
+    "strategies/reference",
+    "strategies/src",
+    "sync/planner"
+   ],
+   "verify_rc": 0,
+   "with": [
+    "gpr/market_reference_strategies.gpr"
+   ]
+  },
+  "replay": {
+   "audit_errors": [],
+   "callable_body_links": {
+    "linked": 53,
+    "specification-abstract": 13,
+    "unsupported-or-unresolved-profile": 4
+   },
+   "declarations": 108,
+   "engine_version": "0.1.9",
+   "enhance_rc": 0,
+   "enhance_tail": [],
+   "excluded_from_documentation": [],
+   "failures": [],
+   "gnatdoc_rc": 0,
+   "packages": [
+    "Market",
+    "Market.Bars",
+    "Market.Collection",
+    "Market.Fixtures",
+    "Market.Replay",
+    "Market.Storage"
+   ],
+   "pin_rc": 0,
+   "pristine_sha256": {
+    "api/219c9f69704c791b6a2ae8e6da732b06e7e25e4d9c4a820ab1b3c38c173b8c56.html": "cb9e959c9b99c22d3df13664781c4b5d77273e4a0c3a4ab3a6cfb9938e5936c6",
+    "api/2d3b2455f01b74d8af30b8f4bd0072db412e263b59d34cd1f9dc5bc9a54638f8.html": "18f23cd585918794b64d59f6bb6319997cc94c860425c928c836255c91a487a6",
+    "api/8b49134e8fb46e713d007b6e6debd1572115f3693da65108626cecaecfc85bd9.html": "fe1f618af9f66521b33e57aa751a30530014b2b2e43e5dababaa945de537b9ab",
+    "api/9fe43d3ec21f7ff19a8c21912dcdad66cb64f4276987b01a8beb412cc456f818.html": "a1ea23f3ddc345de0e9133aa5c607cef15f1c15080cd8b5f93cff2bc893aef53",
+    "api/a014369906069028fea5965ff3c8d7827d77de2ddd9eac7dc641fc177369f7d5.html": "d5c54fbf858c766640f5ea26da350cd1ae264f3bac456ae09de1e5cc5e92dc7e",
+    "api/e4d693d24e646cb7878426225d90d2607fd40e2e7c82f4cf8246b2cc3e0decb8.html": "430c6ca54ab3fae2dcd6917c9b49ff42adf109969e380cd03d4074e24917be08",
+    "api/gnatdoc.css": "e86c483e8a66f80bd653129c7ceeec99e63848ecfc308e98ea9de1693fd32e0e",
+    "api/index.html": "cc16cc648c84065e9b6a5eafed282bc5e86fc74d1fb3fadbb1a0a2f91aab760b"
+   },
+   "rules": {
+    "abstract-subprogram-profile": 13,
+    "exact": 95
+   },
+   "source_dirs": [
+    "replay/src",
+    "src",
+    "storage/interface",
+    "sync/planner"
+   ],
+   "verify_rc": 0,
+   "with": [
+    "gpr/market_replay.gpr"
+   ]
+  },
+  "storage-interface": {
+   "audit_errors": [],
+   "callable_body_links": {
+    "linked": 26,
+    "specification-abstract": 13
+   },
+   "declarations": 59,
+   "engine_version": "0.1.9",
+   "enhance_rc": 0,
+   "enhance_tail": [],
+   "excluded_from_documentation": [],
+   "failures": [],
+   "gnatdoc_rc": 0,
+   "packages": [
+    "Market",
+    "Market.Bars",
+    "Market.Fixtures",
+    "Market.Storage"
+   ],
+   "pin_rc": 0,
+   "pristine_sha256": {
+    "api/2d3b2455f01b74d8af30b8f4bd0072db412e263b59d34cd1f9dc5bc9a54638f8.html": "18f23cd585918794b64d59f6bb6319997cc94c860425c928c836255c91a487a6",
+    "api/8b49134e8fb46e713d007b6e6debd1572115f3693da65108626cecaecfc85bd9.html": "fe1f618af9f66521b33e57aa751a30530014b2b2e43e5dababaa945de537b9ab",
+    "api/a014369906069028fea5965ff3c8d7827d77de2ddd9eac7dc641fc177369f7d5.html": "d5c54fbf858c766640f5ea26da350cd1ae264f3bac456ae09de1e5cc5e92dc7e",
+    "api/e4d693d24e646cb7878426225d90d2607fd40e2e7c82f4cf8246b2cc3e0decb8.html": "430c6ca54ab3fae2dcd6917c9b49ff42adf109969e380cd03d4074e24917be08",
+    "api/gnatdoc.css": "e86c483e8a66f80bd653129c7ceeec99e63848ecfc308e98ea9de1693fd32e0e",
+    "api/index.html": "335a705f952f47b26e02a7441065914cc6bd4b3631c8be67ba44257234e3ce95"
+   },
+   "rules": {
+    "abstract-subprogram-profile": 13,
+    "exact": 46
+   },
+   "source_dirs": [
+    "src",
+    "storage/interface"
+   ],
+   "verify_rc": 0,
+   "with": [
+    "gpr/market_storage_interface.gpr"
+   ]
+  },
+  "storage-sqlite": {
+   "audit_errors": [],
+   "callable_body_links": {
+    "linked": 37,
+    "specification-abstract": 13,
+    "unsupported-or-unresolved-profile": 3
+   },
+   "declarations": 74,
+   "engine_version": "0.1.9",
+   "enhance_rc": 0,
+   "enhance_tail": [],
+   "excluded_from_documentation": [
+    "market_filesystem.gpr",
+    "sparrow_sqlite.gpr",
+    "sparrow_core.gpr"
+   ],
+   "failures": [],
+   "gnatdoc_rc": 0,
+   "packages": [
+    "Market",
+    "Market.Bars",
+    "Market.Fixtures",
+    "Market.Storage",
+    "Market.Storage.SQLite"
+   ],
+   "pin_rc": 0,
+   "pristine_sha256": {
+    "api/2d3b2455f01b74d8af30b8f4bd0072db412e263b59d34cd1f9dc5bc9a54638f8.html": "18f23cd585918794b64d59f6bb6319997cc94c860425c928c836255c91a487a6",
+    "api/8b49134e8fb46e713d007b6e6debd1572115f3693da65108626cecaecfc85bd9.html": "fe1f618af9f66521b33e57aa751a30530014b2b2e43e5dababaa945de537b9ab",
+    "api/a014369906069028fea5965ff3c8d7827d77de2ddd9eac7dc641fc177369f7d5.html": "d5c54fbf858c766640f5ea26da350cd1ae264f3bac456ae09de1e5cc5e92dc7e",
+    "api/a40b8b3c5c15928c2eeda53e3d814c27a8f5f87912590c6f24e4cf073ab06468.html": "604dc1bccfbe370ac3475c2041279b99abd405fe662bf31215ea236f3ac1d2cb",
+    "api/e4d693d24e646cb7878426225d90d2607fd40e2e7c82f4cf8246b2cc3e0decb8.html": "430c6ca54ab3fae2dcd6917c9b49ff42adf109969e380cd03d4074e24917be08",
+    "api/gnatdoc.css": "e86c483e8a66f80bd653129c7ceeec99e63848ecfc308e98ea9de1693fd32e0e",
+    "api/index.html": "f0afce0660967a8e3bfb6f7b4418249ee3f7e667f35f4e1b0a0ad2dd17a33354"
+   },
+   "rules": {
+    "abstract-subprogram-profile": 13,
+    "exact": 48,
+    "overriding-indicator-profile": 13
+   },
+   "source_dirs": [
+    "src",
+    "storage/interface",
+    "storage/sqlite/src"
+   ],
+   "verify_rc": 0,
+   "with": [
+    "gpr/market_storage.gpr"
+   ]
+  },
+  "strategies": {
+   "audit_errors": [],
+   "callable_body_links": {
+    "linked": 62,
+    "specification-abstract": 16,
+    "unsupported-or-unresolved-profile": 4
+   },
+   "declarations": 127,
+   "engine_version": "0.1.9",
+   "enhance_rc": 0,
+   "enhance_tail": [],
+   "excluded_from_documentation": [],
+   "failures": [],
+   "gnatdoc_rc": 0,
+   "packages": [
+    "Market",
+    "Market.Bars",
+    "Market.Collection",
+    "Market.Fixtures",
+    "Market.Replay",
+    "Market.Storage",
+    "Market.Strategies",
+    "Market.Strategies.Runner"
+   ],
+   "pin_rc": 0,
+   "pristine_sha256": {
+    "api/219c9f69704c791b6a2ae8e6da732b06e7e25e4d9c4a820ab1b3c38c173b8c56.html": "cb9e959c9b99c22d3df13664781c4b5d77273e4a0c3a4ab3a6cfb9938e5936c6",
+    "api/2d3b2455f01b74d8af30b8f4bd0072db412e263b59d34cd1f9dc5bc9a54638f8.html": "18f23cd585918794b64d59f6bb6319997cc94c860425c928c836255c91a487a6",
+    "api/8b49134e8fb46e713d007b6e6debd1572115f3693da65108626cecaecfc85bd9.html": "fe1f618af9f66521b33e57aa751a30530014b2b2e43e5dababaa945de537b9ab",
+    "api/9fe43d3ec21f7ff19a8c21912dcdad66cb64f4276987b01a8beb412cc456f818.html": "a1ea23f3ddc345de0e9133aa5c607cef15f1c15080cd8b5f93cff2bc893aef53",
+    "api/a014369906069028fea5965ff3c8d7827d77de2ddd9eac7dc641fc177369f7d5.html": "d5c54fbf858c766640f5ea26da350cd1ae264f3bac456ae09de1e5cc5e92dc7e",
+    "api/e4d693d24e646cb7878426225d90d2607fd40e2e7c82f4cf8246b2cc3e0decb8.html": "430c6ca54ab3fae2dcd6917c9b49ff42adf109969e380cd03d4074e24917be08",
+    "api/f05e7d90371955c78b9cfbd55f3046b0e88d71632f4bb1b9840b3b12ae4d0885.html": "ae34087b6cf249b9ee57ec979710c236f4bcb311a29bf73a9044125b5bfc940b",
+    "api/fd5478704aac2657f3bc3d76ccac429f9b8c2e61424113bb23d5a40529539aa7.html": "421312b76b5131272ee79db0b7293a6d181bccdd4ba5170dd1e986ec66f9821b",
+    "api/gnatdoc.css": "e86c483e8a66f80bd653129c7ceeec99e63848ecfc308e98ea9de1693fd32e0e",
+    "api/index.html": "760f54eb8cfb44ae0a2670b24beb07d36443f05aaa0e16d67535aba6ace2cc64"
+   },
+   "rules": {
+    "abstract-subprogram-profile": 16,
+    "exact": 111
+   },
+   "source_dirs": [
+    "replay/src",
+    "src",
+    "storage/interface",
+    "strategies/src",
+    "sync/planner"
+   ],
+   "verify_rc": 0,
+   "with": [
+    "gpr/market_strategies.gpr"
+   ]
+  },
+  "validation": {
+   "audit_errors": [],
+   "callable_body_links": null,
+   "declarations": 535,
+   "engine_version": "0.1.9",
+   "enhance_rc": 2,
+   "enhance_tail": [
+    "gnatdoc-enhancer: native declaration profile unmatched or swapped: Market.Backtest.Allocation.Reason at 207; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)"
+   ],
+   "excluded_from_documentation": [],
+   "failures": [
+    {
+     "kind": "type",
+     "line": 210,
+     "name": "Reason",
+     "native_candidates": [
+      "type Reason is (\n   Fully_Accepted,\n   Individual_Limit,\n   Aggregate_Limit,\n   Cash_Reserve_Limit,\n   Purchase_Budget,\n   Share_Ceiling,\n   Pending_Commitments,\n   Missing_Observation,\n,\n,\n,\n   …,\n   Warm_Up);\n"
+     ],
+     "package": "Market.Backtest.Allocation",
+     "status": "unmatched"
+    },
+    {
+     "kind": "type",
+     "line": 17,
+     "name": "Metric_Name",
+     "native_candidates": [
+      "type Metric_Name is (\n   Final_Equity,\n   Net_Profit,\n   Commissions,\n   Slippage,\n   Executed_Notional,\n   Buy_Fills,\n   Sell_Fills,\n   Total_Fills,\n,\n,\n,\n,\n,\n,\n,\n   …,\n   Sharpe);\n"
+     ],
+     "package": "Market.Optimization.Analysis",
+     "status": "unmatched"
+    },
+    {
+     "kind": "type",
+     "line": 45,
+     "name": "Statistic",
+     "native_candidates": [
+      "type Statistic is (\n   Terminal_Wealth,\n   Total_Return,\n   Mean_Return,\n   Sample_Variance,\n   Annualized_Volatility,\n   Sharpe,\n   Maximum_Drawdown,\n   Current_Drawdown,\n,\n,\n,\n,\n,\n,\n,\n,\n,\n,\n   …,\n   Relative_Drawdown);\n"
+     ],
+     "package": "Market.Validation.Statistics.Bootstrap",
+     "status": "unmatched"
+    }
+   ],
+   "gnatdoc_rc": 0,
+   "packages": [
+    "Market",
+    "Market.Backtest",
+    "Market.Backtest.Allocation",
+    "Market.Backtest.Benchmarks",
+    "Market.Backtest.Costs",
+    "Market.Backtest.Money",
+    "Market.Backtest.Performance",
+    "Market.Backtest.Performance.Relative",
+    "Market.Backtest.Portfolios",
+    "Market.Backtest.Portfolios.Segmented",
+    "Market.Backtest.Sizing",
+    "Market.Bars",
+    "Market.Collection",
+    "Market.Fixtures",
+    "Market.Optimization",
+    "Market.Optimization.Analysis",
+    "Market.Optimization.Analysis.From_Sweeps",
+    "Market.Optimization.Sweeps",
+    "Market.Replay",
+    "Market.Storage",
+    "Market.Strategies",
+    "Market.Strategies.Runner",
+    "Market.Validation",
+    "Market.Validation.Analysis",
+    "Market.Validation.Benchmarks",
+    "Market.Validation.Continuous",
+    "Market.Validation.Continuous.Analysis",
+    "Market.Validation.Sensitivity",
+    "Market.Validation.Sensitivity.Analysis",
+    "Market.Validation.Sensitivity.Runs",
+    "Market.Validation.Sensitivity.Scenarios",
+    "Market.Validation.Statistics",
+    "Market.Validation.Statistics.Bootstrap",
+    "Market.Validation.Statistics.Continuous",
+    "Market.Validation.Statistics.Distributions",
+    "Market.Validation.Statistics.Random",
+    "Market.Validation.Walk_Forward",
+    "Market.Validation.Windows"
+   ],
+   "pin_rc": 1,
+   "pristine_sha256": {
+    "api/0f79b326f5588a90da36ba088031e579da508f8047f5f17a52baae9830d1012b.html": "93181527d05b45a79e3ddb21e27b1024a3cdf1aff242f034d9c2f00414a692ad",
+    "api/162b0423273fe509a1ee7abde827d62e2d43d115a90e9ed2e75e824ecc2ceeb6.html": "fa7efba048ea80a3e25770994193a9ffa193847d21967fcf98b127982efdc548",
+    "api/219c9f69704c791b6a2ae8e6da732b06e7e25e4d9c4a820ab1b3c38c173b8c56.html": "cb9e959c9b99c22d3df13664781c4b5d77273e4a0c3a4ab3a6cfb9938e5936c6",
+    "api/22b138669ae2267899259de7bde10f77819a23e642cd55a140f23c6598abe87c.html": "b3953c88e60f297f3146c15fa3efc62630f7668017cac5b759e7fe614567414d",
+    "api/2d3b2455f01b74d8af30b8f4bd0072db412e263b59d34cd1f9dc5bc9a54638f8.html": "18f23cd585918794b64d59f6bb6319997cc94c860425c928c836255c91a487a6",
+    "api/2fd88f85c595e69afa84db8822a907811cd40bf9f82d0ef289306c896ec1e41c.html": "11e6e9346c27083485a0340ad4abb1aa9bf82a62c0076487dadcfc8b351653e1",
+    "api/31c186468baff542e0b0b00bd8534d7535c73c2f90bf07adaf75bd1659f8854f.html": "9a31c175052ee0131482004dc778ad97ce901fc290eda3f056c3e1fd2e0ee517",
+    "api/355ce50ba923b554497d409e6adb08e58f8edbd26cb8f01fc33800ea8ced0379.html": "0092a1178c97d7419978a5926f3fb6edca8c5a6c188fe94c10a7abbadca44d53",
+    "api/3bd58f1aba7a5ea0602f5c1c915257af2c271afb2dc90e95712b39a619bc5a37.html": "95087d817039c71cd68db740f1c0a345b9484011cd194d93e697a286a34095f4",
+    "api/3ebd1ee80180260f119de943cef10cea22c19295c0d567d3db58497123271cb4.html": "d0255225126ce454491d13382175a5eb5863469c265d1e46aa1dafaac987533e",
+    "api/47a66a6b3df78380cc61d56888de0f8ecfbfa7a333e825654e57b6bfef37822c.html": "42f276377040dcfb5d6878455d460c5efbb1229d8b3bc88ad57c0a19f7251b13",
+    "api/4dc4a6f5734b36c50ce00b02aa2ddc0b21a8e79179fa9fd64a22b319af66b665.html": "4ed7b6390139e906d7a327e9b533a58f9046655b18479b8d3c15181e96c360d8",
+    "api/58122dcc68fadcc46869dbb92e83f7ac7c49d3463bc8f1d806854d2930eec0f5.html": "6063d0d49f50e5dca26c95c27613ed1ce81f8220106dcf2f59b9aa94dbed4a3f",
+    "api/5a642e1032b8d6a71e5518988d0463efb750310ad14052f5f73e89237cc7e2f5.html": "dd34df065e7a1762ad3e8503633ded5cc44d0bf0fe642b2cd283e4bcb52c89f9",
+    "api/5c7169336a3740d095de80af44ff30960d5ea4ce6023df5acbe5fc7287d008c8.html": "e930693b454ac652f8a5a53be93419840ea10484553ccb39e6a0ad1db01dc10c",
+    "api/63f175265320aa4b46716101f21d3984f524e4b6923aca30145a1e86ea373676.html": "8c2bef51041f867b9ac419d6508066b61a9acec79aa3cbe551c9d72486e0684d",
+    "api/6a9aed7d26f51e37e62b25a166cf19373387510fce6cf810a754d0ac79604be9.html": "676dfd4a958720eca07008a821c6c1942e46fdd7d1ca418c7e5f83618fdeb344",
+    "api/714d6b5f90625fcbfbe9eeb5dfb1157c4ae01884e37d6c6aad9ca4190ae266a3.html": "5a61d0c47cfcdbe2a861ecd68729015ffbbc0e61604e8a12c46fab5ebd05df40",
+    "api/8385c8de0d000008df33d44df60eb27695dd0a76bacc9d4e444aabfcd36db4de.html": "c796d45d5dbd6671c8808aca33b83d231345b10ace82d8e8b59aea51b0b087c4",
+    "api/863c9bc1d781d63165e518fa0c35a06d47490924df49141e17cf92698b01c839.html": "1c48d10132c8a03bfd4b41b73e04e4702115c8620d339979619a25e92288539a",
+    "api/88279e38c00cc17fe3e5baed8104c0a77c755e24e01f1e422d3d6b9377e86733.html": "5cdd41e5f48c8d532b124309272c335dee44ded8ac7c03cbe75a448212d66d7f",
+    "api/8b49134e8fb46e713d007b6e6debd1572115f3693da65108626cecaecfc85bd9.html": "fe1f618af9f66521b33e57aa751a30530014b2b2e43e5dababaa945de537b9ab",
+    "api/8bba4fa8aa881ff3fb23afd803b61fdda4784c714717a637bd809c642da60fb9.html": "a792f3b222a5e45cca655c5b7c6748cd38e7f57c05c7ec63d3fee4fd4523da50",
+    "api/9fe43d3ec21f7ff19a8c21912dcdad66cb64f4276987b01a8beb412cc456f818.html": "a1ea23f3ddc345de0e9133aa5c607cef15f1c15080cd8b5f93cff2bc893aef53",
+    "api/a014369906069028fea5965ff3c8d7827d77de2ddd9eac7dc641fc177369f7d5.html": "d5c54fbf858c766640f5ea26da350cd1ae264f3bac456ae09de1e5cc5e92dc7e",
+    "api/a3dfdb189e18b1f416ccd0b68d07c64158e373b220f414a1f31eb3d1cf1a48b8.html": "11db85bf24efc6d32388d23a683f28630d8d7cfe41792196879fa62b64d5210b",
+    "api/a4220de6be1add05e952d631f20a6fbcbbe26e35654faa505153941388ce1255.html": "1df94d0f027aad1522d7a6a44ef10846199ff3ef2dcdba7a2e30ed9edb7175c2",
+    "api/acd0dfbe90436855365323575b49faaafcd79047ad611b4c4e5482b7b95dc550.html": "2c89baa1137b2d81a635dfe2755b9f40abc053b07592878c0634aacdeeb5321a",
+    "api/af26a07d34bda8fb780258f32d8c06b0a91f53bfd7dab116fba95afbb5ee4680.html": "d7ea66adc48f3f7d3913cca3778e1d39a0a2a002843a32e020561c511b77ed61",
+    "api/c6350f57e39af9dcb4ef9632ba4d6c5c39f2cec9b6da871e086e18e74ebf1165.html": "c978210290e6d5bd02baee904cd0ece487d1c252a9003bd18f27d8294bee373e",
+    "api/d030547f58f338b10ff862e76af14712ed8676e7180fcbb62803d27e07eddbdb.html": "c95aaf5e3bc10b47dd2fec9857cb649979a7c80ce28a4bfc57943ee92a6ca8ce",
+    "api/d1e14e2e8bbda4395d4678c00c2c4b7a34ece169c80b9af6c36d9d2cc4f5a86f.html": "6988a5840c319ad2e9615eaca6a64d20c89900ce938779fbb561a30c88fda9a1",
+    "api/e2c2b64341b19ca527f519fb59e87d0188704608874e1cfc8127b4f6ee7c59ec.html": "5e094669fa75e0212c92d0b1816d4200eaac4c8f37e2749dce63d0a68e367cc4",
+    "api/e4d693d24e646cb7878426225d90d2607fd40e2e7c82f4cf8246b2cc3e0decb8.html": "430c6ca54ab3fae2dcd6917c9b49ff42adf109969e380cd03d4074e24917be08",
+    "api/e66e059c721c76e0ab24dbb2d4592927b5e028e7f1f7b3dd7523b48bb5ff2a67.html": "007e70c182ab62d11ea704e744b0dd2240af3e8873a42277acf6cd85a83197ee",
+    "api/f05e7d90371955c78b9cfbd55f3046b0e88d71632f4bb1b9840b3b12ae4d0885.html": "ae34087b6cf249b9ee57ec979710c236f4bcb311a29bf73a9044125b5bfc940b",
+    "api/fc683d3ff48e1f922984914a573dc3a9397a0ac9b8871f44260fe53bf555ce8b.html": "2248d5e1567efbb552df6b3eb79c72c47d9367847f23122f4841f830c3f320a1",
+    "api/fd5478704aac2657f3bc3d76ccac429f9b8c2e61424113bb23d5a40529539aa7.html": "421312b76b5131272ee79db0b7293a6d181bccdd4ba5170dd1e986ec66f9821b",
+    "api/gnatdoc.css": "e86c483e8a66f80bd653129c7ceeec99e63848ecfc308e98ea9de1693fd32e0e",
+    "api/index.html": "012bff04d75bc345a9a795527a2cf0205d8c4ac4f8518abc9f49a17bb26656b0"
+   },
+   "rules": {
+    "abstract-subprogram-profile": 17,
+    "exact": 514,
+    "overriding-indicator-profile": 1
+   },
+   "source_dirs": [
+    "backtest/src",
+    "optimization/src",
+    "replay/src",
+    "src",
+    "storage/interface",
+    "strategies/src",
+    "sync/planner",
+    "validation/src"
+   ],
+   "verify_rc": null,
+   "with": [
+    "gpr/market_validation.gpr"
+   ]
+  }
+ },
+ "source_view": true
+}

@@ -31,6 +31,15 @@ default. Profiles unaffected by the two enhancements differ from official
 v0.1.5 only in the version-bound presentation manifest. See [configuration and limitations](docs/ada-examples.md).
 Preparation archives are not public release assets; publication is not authorized.
 
+## Unreleased: declaration markers
+
+GNATDOC-PUBLICATION-001 accepts overriding indicators and `is abstract`/`is
+null` completions, which GNATdoc 26.0.0 never renders, as source-owned
+omissions of an otherwise exact declaration. All other tokens must still
+match. Ambiguous, swapped and otherwise unsupported declarations are still
+rejected. See [declaration markers](docs/declaration-markers-publication-001.md).
+This change is not released.
+
 Offline full-documentation search is available through the versioned opt-in
 `[search]` configuration. See [documentation search](docs/documentation-search.md)
 for coverage, authority, bounds, and qualification. Existing consumers retain
