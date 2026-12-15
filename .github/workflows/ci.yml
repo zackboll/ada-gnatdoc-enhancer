@@ -235,18 +235,32 @@ jobs:
           python "$RUNNER_TEMP/body-004b-git/scripts/qualify_body_package_fixture.py" "${args[@]}" --workspace "$RUNNER_TEMP/body-package-fixture"
           python -O "$RUNNER_TEMP/body-004b-git/scripts/qualify_body_package_fixture.py" "${args[@]}" --workspace "$RUNNER_TEMP/body-package-fixture-optimized"
           cmp "$RUNNER_TEMP"/body-package-fixture{,-optimized}/compiler/ledger.json
-      - name: Candidate BODY-004C compiler, three-authority and mutation qualification
+      - name: Frozen BODY-004C compiler, three-authority and supplemental-evidence qualification
         run: |
           python -m venv "$RUNNER_TEMP/body-004b-env"
           frozen="$RUNNER_TEMP/body-004b-git"
           "$RUNNER_TEMP/body-004b-env/bin/python" -m pip install "$frozen[guides]"
+          git worktree add --detach "$RUNNER_TEMP/body-004c-git" 6b0781e35548fe05b3ca73c923533b8eed578a88
+          python -m venv "$RUNNER_TEMP/body-004c-env"
+          "$RUNNER_TEMP/body-004c-env/bin/python" -m pip install "$RUNNER_TEMP/body-004c-git[guides]"
           args=(--official-python "$RUNNER_TEMP/body-019-env/bin/python"
                 --frozen-a-python "$RUNNER_TEMP/body-004a-env/bin/python"
                 --frozen-b-python "$RUNNER_TEMP/body-004b-env/bin/python")
-          python scripts/qualify_body_aliased_formals.py fixture "${args[@]}" --workspace "$RUNNER_TEMP/body-004c-fixture"
-          python -O scripts/qualify_body_aliased_formals.py fixture "${args[@]}" --workspace "$RUNNER_TEMP/body-004c-fixture-optimized"
+          export PYTHONPATH="$RUNNER_TEMP/body-004c-git/src"
+          python "$RUNNER_TEMP/body-004c-git/scripts/qualify_body_aliased_formals.py" fixture "${args[@]}" --workspace "$RUNNER_TEMP/body-004c-fixture"
+          python -O "$RUNNER_TEMP/body-004c-git/scripts/qualify_body_aliased_formals.py" fixture "${args[@]}" --workspace "$RUNNER_TEMP/body-004c-fixture-optimized"
           cmp "$RUNNER_TEMP"/body-004c-fixture{,-optimized}/compiler/ledger.json
           cmp "$RUNNER_TEMP"/body-004c-fixture{,-optimized}/private-evidence/compiler/ledger.json
+      - name: Candidate BODY-005 GNAT visibility, exact projection and stale pin controls
+        run: |
+          args=(--frozen-c-python "$RUNNER_TEMP/body-004c-env/bin/python")
+          python scripts/qualify_body_use_visibility.py fixture "${args[@]}" --workspace "$RUNNER_TEMP/body-005-fixture"
+          python -O scripts/qualify_body_use_visibility.py fixture "${args[@]}" --workspace "$RUNNER_TEMP/body-005-fixture-optimized"
+          cmp "$RUNNER_TEMP"/body-005-fixture{,-optimized}/compiler/compiler-ledger.json
+          cmp "$RUNNER_TEMP"/body-005-fixture{,-optimized}/qualification.json
+          for case in standard-hidden standard-qualified standard-overloaded; do
+            cmp "$RUNNER_TEMP"/body-005-fixture{,-optimized}/"$case/qualification.json"
+          done
       - name: Official-wheel expression collision and omission publication parity
         run: |
           args=(--official-python "$RUNNER_TEMP/body-baseline-env/bin/python" --frozen-main "$RUNNER_TEMP/source-feature-main")
@@ -285,6 +299,14 @@ jobs:
             ${{ runner.temp }}/body-004c-fixture*/private-evidence/compiler*/compiler.log
             ${{ runner.temp }}/body-004c-fixture*/private-evidence/authority/private-dependencies.json
             ${{ runner.temp }}/body-004c-fixture*/private-evidence/authority/project.toml
+            ${{ runner.temp }}/body-005-fixture*/qualification.json
+            ${{ runner.temp }}/body-005-fixture*/compiler/compiler-ledger.json
+            ${{ runner.temp }}/body-005-fixture*/compiler/*/compiler.log
+            ${{ runner.temp }}/body-005-fixture*/compiler/*/*.ali
+            ${{ runner.temp }}/body-005-fixture*/compiler/standard-*/*.ad?
+            ${{ runner.temp }}/body-005-fixture*/compiler-valid-mutation/compiler.log
+            ${{ runner.temp }}/body-005-fixture*/authority/*.json
+            ${{ runner.temp }}/body-005-fixture*/standard-*/qualification.json
             ${{ runner.temp }}/body-navigation/body-publication.json
             ${{ runner.temp }}/body-navigation/body-browser.json
             ${{ runner.temp }}/expression-compatibility/expression-compatibility.json

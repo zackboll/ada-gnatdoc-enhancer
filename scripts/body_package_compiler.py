@@ -12,7 +12,8 @@ REFS = re.compile(r'\s(?:(\d+)\|)?(\d+)([a-z<>=^])(\d+)(?:\[(?:(\d+)\|)?(\d+)\])
 TOKEN = re.compile(r'--[^\n]*|"(?:""|[^"\n])*"|\'[^\n]\'|[0-9][0-9_]*\.[0-9][0-9_]*|\w+|:=|=>|[^\s]')
 STANDARD = {'boolean', 'character', 'wide_character', 'wide_wide_character', 'string', 'wide_string',
             'wide_wide_string', 'integer', 'natural', 'positive', 'short_integer', 'short_short_integer',
-            'long_integer', 'long_long_integer', 'float', 'short_float', 'long_float', 'long_long_float', 'duration'}
+            'long_integer', 'long_long_integer', 'long_long_long_integer', 'float', 'short_float', 'long_float',
+            'long_long_float', 'duration'}
 
 
 @dataclass(frozen=True)
