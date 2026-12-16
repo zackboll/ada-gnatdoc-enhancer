@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased — implementation navigation campaign audit (GNATDOC-BODY-006)
+
+* Qualification and test infrastructure only. No runtime module, asset, schema
+  or version change. Adds an independent per-callable GNAT correspondence audit
+  and campaign ledger, maintained Chromium history-restoration correlation with
+  rejection controls, deterministic reconstruction of historical qualification
+  inputs, and a consolidated runbook. See
+  [release readiness](docs/body-navigation-release-readiness.md) and the
+  [proposed v0.1.10 notes](docs/release-0.1.10-proposed-notes.md).
+
 ## 0.1.9 — release preparation (GNATDOC-REL-021; not published)
 
 * Link native-backed public declarations to verified, directly owned expression

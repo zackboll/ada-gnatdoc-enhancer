@@ -247,11 +247,12 @@ def oracle(name, root, data):
 
 def browser(workspace, results, *, strict_http=False, exact_tokens=False):
     from playwright.sync_api import expect, sync_playwright
+    from restoration_ledger import Recorder, account
     server = ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=str(workspace)))
     thread = threading.Thread(target=server.serve_forever, daemon=True); thread.start()
     origin = f'http://127.0.0.1:{server.server_port}/'
     checks, journeys, external, errors, http_errors = [], [], [], [], []
-    token_checks, failed_requests, replaced_restorations = [], [], []
+    token_checks, failed_requests, replaced_restorations, recorders = [], [], [], []
     try:
         with sync_playwright() as p:
             options = {'executable_path': os.environ['CHROMIUM_PATH']} if os.environ.get('CHROMIUM_PATH') else {}
@@ -295,6 +296,10 @@ def browser(workspace, results, *, strict_http=False, exact_tokens=False):
                                 external.append(route.request.url); route.abort()
                         context.route('**/*', offline)
                         page = context.new_page(); page.set_default_timeout(10000)
+                        if exact_tokens:
+                            # Observation only: raw CDP request/frame evidence for every Back action.
+                            recorder = Recorder(context, page)
+                            recorders.append(recorder)
                         for name, result in results.items():
                             base = origin+name+'/'
                             if exact_tokens:
@@ -386,6 +391,7 @@ def browser(workspace, results, *, strict_http=False, exact_tokens=False):
                                 expect(fresh.locator(':target')).to_have_attribute('id', 'L'+str(j['body_line'])); fresh.close()
                                 if exact_tokens and searched:
                                     restoring = dict(url=base+j['api'], aborted=[], completed=[])
+                                    recorder.begin(j, width, theme, js, restoring['url'], api)
                                 page.go_back(); page.wait_for_url(api)
                                 if restoring is not None:
                                     # Chromium's native history restoration and the router can
@@ -396,6 +402,7 @@ def browser(workspace, results, *, strict_http=False, exact_tokens=False):
                                     frame.wait_for_url(base+j['api']+'#'+j['anchor'], wait_until='load')
                                     expect(scope.locator(':target')).to_have_attribute('id', j['anchor'])
                                     cancelled = restoring['aborted']
+                                    recorder.end(frame, cancelled, restoring['completed'], base+j['api']+'#'+j['anchor'])
                                     if len(cancelled) == 1 and any(
                                             r is not cancelled[0][0] and r.frame is frame for r in restoring['completed']):
                                         replaced_restorations.append(dict(url=restoring['url'], error=cancelled[0][1][1],
@@ -434,6 +441,12 @@ def browser(workspace, results, *, strict_http=False, exact_tokens=False):
                                                                 **(dict(token_checks=token_checks, failed_requests=failed_requests,
                                                                         replaced_restorations=replaced_restorations)
                                                                   if exact_tokens else {}))))
+    if exact_tokens:
+        # Retain every raw observation before classification so a rejection stays inspectable.
+        pages = [r.record() for r in recorders]
+        (workspace/'restoration-events.json').write_text(sorted_json(pages))
+        ledger = account(pages, journeys, replaced_restorations)
+        (workspace/'restoration-ledger.json').write_text(sorted_json(dict(ledger, chromium=version)))
     require(not external and not errors and not http_errors, 'body navigation offline/runtime failure')
 
 

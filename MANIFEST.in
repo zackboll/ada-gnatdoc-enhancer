@@ -5,10 +5,14 @@ prune docs/evidence
 # These small provenance records are read by the complete shipped test suite.
 include docs/evidence/gnatdoc003/provenance.json
 include docs/evidence/gnatdoc004/provenance.json
+# The BODY-006 campaign-ledger test reads these records in every distribution.
+include docs/evidence/body006/campaign-ledger.json
+include docs/evidence/body006/callables.json
 # The BODY-004A disposable replay consumes this frozen research oracle as data.
 include research/gnatdoc-body-003/omissions.json
 recursive-include examples *.toml
 recursive-include scripts *.py
+include scripts/reconstruct_campaign.sh
 recursive-include tests *.py *.json *.toml *.ads *.html *.css *.js *.txt *.md *.adb *.gpr *.cjs
 recursive-include .github/workflows *.yml
 global-exclude __pycache__ *.py[cod]

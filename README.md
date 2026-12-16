@@ -6,6 +6,10 @@ package's **whole `.ads` file, including any private section**. The separate
 schema-2 opt-in also exposes eligible **whole `.adb` implementation bodies**.
 The [verified USE-package subset](docs/body-use-visibility-005.md) extends
 ordinary and expression-function navigation without broadening source ownership.
+The [implementation navigation release-readiness audit](docs/body-navigation-release-readiness.md)
+documents supported rules, compiler-confirmed coverage on pinned inputs, the
+[reproducible qualification runbook](docs/body-navigation-qualification.md) and
+downstream adoption requirements.
 
 ## Official release: v0.1.8
 
