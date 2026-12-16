@@ -1,0 +1,88 @@
+{
+ "complete_suite": {
+  "normal": {
+   "failures_or_errors": [],
+   "ran": 950,
+   "rc": 0,
+   "result": "OK",
+   "skipped": []
+  },
+  "optimized": {
+   "failures_or_errors": [],
+   "ran": 950,
+   "rc": 0,
+   "result": "OK",
+   "skipped": []
+  }
+ },
+ "declaration_suites": {
+  "normal": {
+   "failures_or_errors": [],
+   "live_browser": {
+    "test_declaration_enumerations.test_every_projection_navigates_to_its_native_and_source_text": "ok",
+    "test_declaration_enumerations.test_tampered_sites_fail": "ok",
+    "test_declaration_markers.test_every_projection_navigates_to_its_native_text": "ok",
+    "test_declaration_markers.test_tampered_pages_fail": "ok"
+   },
+   "ran": 170,
+   "rc": 0,
+   "result": "OK",
+   "skipped": [],
+   "tests_per_module": {
+    "test_declaration_comparison": 9,
+    "test_declaration_enumerations": 31,
+    "test_declaration_markers": 31,
+    "test_declaration_profiles": 44,
+    "test_mel_profiles": 55
+   }
+  },
+  "optimized": {
+   "failures_or_errors": [],
+   "live_browser": {
+    "test_declaration_enumerations.test_every_projection_navigates_to_its_native_and_source_text": "ok",
+    "test_declaration_enumerations.test_tampered_sites_fail": "ok",
+    "test_declaration_markers.test_every_projection_navigates_to_its_native_text": "ok",
+    "test_declaration_markers.test_tampered_pages_fail": "ok"
+   },
+   "ran": 170,
+   "rc": 0,
+   "result": "OK",
+   "skipped": [],
+   "tests_per_module": {
+    "test_declaration_comparison": 9,
+    "test_declaration_enumerations": 31,
+    "test_declaration_markers": 31,
+    "test_declaration_profiles": 44,
+    "test_mel_profiles": 55
+   }
+  }
+ },
+ "environment": "PYTHONPATH=src, GNATDOC_CAPTURE_BROWSER_TESTS=1 (live Chromium tests enabled)",
+ "interpreter": "CPython 3.13.16, markdown-it-py 3.0.0, mdurl 0.1.2, Playwright 1.64.0",
+ "source_view_and_implementation_navigation_modules": {
+  "normal": {
+   "test_body_aliased_formals": 7,
+   "test_body_package_resolution": 8,
+   "test_body_profile_conformance": 8,
+   "test_body_use_visibility": 2,
+   "test_navigation_history": 38,
+   "test_operation_navigation": 20,
+   "test_source_blocks": 19,
+   "test_source_view": 21,
+   "test_source_view_bodies": 21,
+   "test_source_view_private_evidence": 2
+  },
+  "optimized": {
+   "test_body_aliased_formals": 7,
+   "test_body_package_resolution": 8,
+   "test_body_profile_conformance": 8,
+   "test_body_use_visibility": 2,
+   "test_navigation_history": 38,
+   "test_operation_navigation": 20,
+   "test_source_blocks": 19,
+   "test_source_view": 21,
+   "test_source_view_bodies": 21,
+   "test_source_view_private_evidence": 2
+  }
+ }
+}

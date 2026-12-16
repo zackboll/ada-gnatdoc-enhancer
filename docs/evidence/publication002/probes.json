@@ -1,0 +1,732 @@
+{
+ "boundary": "One GNATdoc site per closure of the exported framework revision; not a downstream publication.",
+ "probes": {
+  "main": {
+   "backtest": {
+    "callable_body_links": null,
+    "declarations": 268,
+    "enhance_rc": 2,
+    "packages": 18,
+    "pin_error": [
+     "ada_gnatdoc_enhancer.errors.EnhancementError: native declaration profile unmatched or swapped: Market.Backtest.Allocation.Reason at 207; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)"
+    ],
+    "pin_rc": 1,
+    "pristine_equal_to_publication001": true,
+    "projections": 18,
+    "rules": {
+     "abstract-subprogram-profile": 17,
+     "exact": 249,
+     "overriding-indicator-profile": 1
+    },
+    "source_view_schema": null,
+    "unresolved_declarations": [
+     "Market.Backtest.Allocation.Reason"
+    ],
+    "verify_rc": null
+   },
+   "collection": {
+    "callable_body_links": {
+     "linked": 36,
+     "specification-abstract": 13,
+     "unsupported-or-unresolved-profile": 2
+    },
+    "declarations": 80,
+    "enhance_rc": 0,
+    "output_files": 22,
+    "output_sha256": "ce598f390d7d3429dc00dcdfeadedc126e5eb210ad20a70c98e74f3797111cc4",
+    "packages": 5,
+    "pin_rc": 0,
+    "pristine_equal_to_publication001": true,
+    "projections": 13,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 67
+    },
+    "source_view_schema": 2,
+    "unresolved_declarations": [],
+    "verify_rc": 0
+   },
+   "optimization": {
+    "callable_body_links": null,
+    "declarations": 365,
+    "enhance_rc": 2,
+    "packages": 22,
+    "pin_error": [
+     "ada_gnatdoc_enhancer.errors.EnhancementError: native declaration profile unmatched or swapped: Market.Backtest.Allocation.Reason at 207; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)"
+    ],
+    "pin_rc": 1,
+    "pristine_equal_to_publication001": true,
+    "projections": 18,
+    "rules": {
+     "abstract-subprogram-profile": 17,
+     "exact": 345,
+     "overriding-indicator-profile": 1
+    },
+    "source_view_schema": null,
+    "unresolved_declarations": [
+     "Market.Backtest.Allocation.Reason",
+     "Market.Optimization.Analysis.Metric_Name"
+    ],
+    "verify_rc": null
+   },
+   "reference-strategies": {
+    "callable_body_links": {
+     "linked": 108,
+     "specification-abstract": 16,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "declarations": 192,
+    "enhance_rc": 0,
+    "output_files": 66,
+    "output_sha256": "081450b5759483a83a1b01231ff833f3d049eccf2ae413cedb45a77dcd0300a0",
+    "packages": 20,
+    "pin_rc": 0,
+    "pristine_equal_to_publication001": true,
+    "projections": 28,
+    "rules": {
+     "abstract-subprogram-profile": 16,
+     "exact": 164,
+     "overriding-indicator-profile": 12
+    },
+    "source_view_schema": 2,
+    "unresolved_declarations": [],
+    "verify_rc": 0
+   },
+   "replay": {
+    "callable_body_links": {
+     "linked": 53,
+     "specification-abstract": 13,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "declarations": 108,
+    "enhance_rc": 0,
+    "output_files": 25,
+    "output_sha256": "12bc309fcf64ab826aa958b5a0fe6a588d509d1aa2c960b7d398a3bcdf3e5106",
+    "packages": 6,
+    "pin_rc": 0,
+    "pristine_equal_to_publication001": true,
+    "projections": 13,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 95
+    },
+    "source_view_schema": 2,
+    "unresolved_declarations": [],
+    "verify_rc": 0
+   },
+   "storage-interface": {
+    "callable_body_links": {
+     "linked": 26,
+     "specification-abstract": 13
+    },
+    "declarations": 59,
+    "enhance_rc": 0,
+    "output_files": 19,
+    "output_sha256": "c22f6738992846c58e57c2ca95aae9254f1faefc8ac366c827c98a817508c168",
+    "packages": 4,
+    "pin_rc": 0,
+    "pristine_equal_to_publication001": true,
+    "projections": 13,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 46
+    },
+    "source_view_schema": 2,
+    "unresolved_declarations": [],
+    "verify_rc": 0
+   },
+   "storage-sqlite": {
+    "callable_body_links": {
+     "linked": 37,
+     "specification-abstract": 13,
+     "unsupported-or-unresolved-profile": 3
+    },
+    "declarations": 74,
+    "enhance_rc": 0,
+    "output_files": 22,
+    "output_sha256": "9da742bb039a8459952e2836c84d28c144f1ae4ef4e615e98b0a9ad43d69bd7c",
+    "packages": 5,
+    "pin_rc": 0,
+    "pristine_equal_to_publication001": true,
+    "projections": 26,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 48,
+     "overriding-indicator-profile": 13
+    },
+    "source_view_schema": 2,
+    "unresolved_declarations": [],
+    "verify_rc": 0
+   },
+   "strategies": {
+    "callable_body_links": {
+     "linked": 62,
+     "specification-abstract": 16,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "declarations": 127,
+    "enhance_rc": 0,
+    "output_files": 31,
+    "output_sha256": "72ae0252ec03889df158a6bc0b73d21c3c2b9bff5e27e1d0310af221d5d4de5a",
+    "packages": 8,
+    "pin_rc": 0,
+    "pristine_equal_to_publication001": true,
+    "projections": 16,
+    "rules": {
+     "abstract-subprogram-profile": 16,
+     "exact": 111
+    },
+    "source_view_schema": 2,
+    "unresolved_declarations": [],
+    "verify_rc": 0
+   },
+   "validation": {
+    "callable_body_links": null,
+    "declarations": 535,
+    "enhance_rc": 2,
+    "packages": 38,
+    "pin_error": [
+     "ada_gnatdoc_enhancer.errors.EnhancementError: native declaration profile unmatched or swapped: Market.Backtest.Allocation.Reason at 207; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)"
+    ],
+    "pin_rc": 1,
+    "pristine_equal_to_publication001": true,
+    "projections": 18,
+    "rules": {
+     "abstract-subprogram-profile": 17,
+     "exact": 514,
+     "overriding-indicator-profile": 1
+    },
+    "source_view_schema": null,
+    "unresolved_declarations": [
+     "Market.Backtest.Allocation.Reason",
+     "Market.Optimization.Analysis.Metric_Name",
+     "Market.Validation.Statistics.Bootstrap.Statistic"
+    ],
+    "verify_rc": null
+   }
+  },
+  "released": {
+   "backtest": {
+    "callable_body_links": null,
+    "declarations": 268,
+    "enhance_rc": 2,
+    "packages": 18,
+    "pin_rc": null,
+    "pristine_equal_to_publication001": true,
+    "projections": 0,
+    "rules": {
+     "exact": 249
+    },
+    "source_view_schema": null,
+    "unresolved_declarations": 19,
+    "verify_rc": null
+   },
+   "collection": {
+    "callable_body_links": null,
+    "declarations": 80,
+    "enhance_rc": 2,
+    "packages": 5,
+    "pin_rc": null,
+    "pristine_equal_to_publication001": true,
+    "projections": 0,
+    "rules": {
+     "exact": 67
+    },
+    "source_view_schema": null,
+    "unresolved_declarations": 13,
+    "verify_rc": null
+   },
+   "optimization": {
+    "callable_body_links": null,
+    "declarations": 365,
+    "enhance_rc": 2,
+    "packages": 22,
+    "pin_rc": null,
+    "pristine_equal_to_publication001": true,
+    "projections": 0,
+    "rules": {
+     "exact": 345
+    },
+    "source_view_schema": null,
+    "unresolved_declarations": 20,
+    "verify_rc": null
+   },
+   "reference-strategies": {
+    "callable_body_links": null,
+    "declarations": 192,
+    "enhance_rc": 2,
+    "packages": 20,
+    "pin_rc": null,
+    "pristine_equal_to_publication001": true,
+    "projections": 0,
+    "rules": {
+     "exact": 164
+    },
+    "source_view_schema": null,
+    "unresolved_declarations": 28,
+    "verify_rc": null
+   },
+   "replay": {
+    "callable_body_links": null,
+    "declarations": 108,
+    "enhance_rc": 2,
+    "packages": 6,
+    "pin_rc": null,
+    "pristine_equal_to_publication001": true,
+    "projections": 0,
+    "rules": {
+     "exact": 95
+    },
+    "source_view_schema": null,
+    "unresolved_declarations": 13,
+    "verify_rc": null
+   },
+   "storage-interface": {
+    "callable_body_links": null,
+    "declarations": 59,
+    "enhance_rc": 2,
+    "packages": 4,
+    "pin_rc": null,
+    "pristine_equal_to_publication001": true,
+    "projections": 0,
+    "rules": {
+     "exact": 46
+    },
+    "source_view_schema": null,
+    "unresolved_declarations": 13,
+    "verify_rc": null
+   },
+   "storage-sqlite": {
+    "callable_body_links": null,
+    "declarations": 74,
+    "enhance_rc": 2,
+    "packages": 5,
+    "pin_rc": null,
+    "pristine_equal_to_publication001": true,
+    "projections": 0,
+    "rules": {
+     "exact": 48
+    },
+    "source_view_schema": null,
+    "unresolved_declarations": 26,
+    "verify_rc": null
+   },
+   "strategies": {
+    "callable_body_links": null,
+    "declarations": 127,
+    "enhance_rc": 2,
+    "packages": 8,
+    "pin_rc": null,
+    "pristine_equal_to_publication001": true,
+    "projections": 0,
+    "rules": {
+     "exact": 111
+    },
+    "source_view_schema": null,
+    "unresolved_declarations": 16,
+    "verify_rc": null
+   },
+   "validation": {
+    "callable_body_links": null,
+    "declarations": 535,
+    "enhance_rc": 2,
+    "packages": 38,
+    "pin_rc": null,
+    "pristine_equal_to_publication001": true,
+    "projections": 0,
+    "rules": {
+     "exact": 514
+    },
+    "source_view_schema": null,
+    "unresolved_declarations": 21,
+    "verify_rc": null
+   }
+  },
+  "schema1": {
+   "backtest": {
+    "callable_body_links": null,
+    "declarations": 268,
+    "enhance_rc": 0,
+    "output_files": 44,
+    "output_sha256": "9bf93c1bb1aacf9d98a7cbc832ecee4839518eff70be084c305c2c15e32de7a4",
+    "packages": 18,
+    "pin_rc": 0,
+    "pristine_equal_to_publication001": true,
+    "projections": 19,
+    "rules": {
+     "abstract-subprogram-profile": 17,
+     "enumeration-first-eight-last-lone-commas": 1,
+     "exact": 249,
+     "overriding-indicator-profile": 1
+    },
+    "source_view_schema": 1,
+    "unresolved_declarations": [],
+    "verify_rc": 0
+   },
+   "collection": {
+    "callable_body_links": null,
+    "declarations": 80,
+    "enhance_rc": 0,
+    "output_files": 18,
+    "output_sha256": "930ce3b1f95a1b94675261d327b077b021330aa19fdf7cb29882f154ed107148",
+    "packages": 5,
+    "pin_rc": 0,
+    "pristine_equal_to_publication001": true,
+    "projections": 13,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 67
+    },
+    "source_view_schema": 1,
+    "unresolved_declarations": [],
+    "verify_rc": 0
+   },
+   "optimization": {
+    "callable_body_links": null,
+    "declarations": 365,
+    "enhance_rc": 0,
+    "output_files": 52,
+    "output_sha256": "92ebe6afb01436ea066fa298956f20ae1d5d4f3b44215bea615238836cc0ff0f",
+    "packages": 22,
+    "pin_rc": 0,
+    "pristine_equal_to_publication001": true,
+    "projections": 20,
+    "rules": {
+     "abstract-subprogram-profile": 17,
+     "enumeration-first-eight-last-lone-commas": 2,
+     "exact": 345,
+     "overriding-indicator-profile": 1
+    },
+    "source_view_schema": 1,
+    "unresolved_declarations": [],
+    "verify_rc": 0
+   },
+   "reference-strategies": {
+    "callable_body_links": null,
+    "declarations": 192,
+    "enhance_rc": 0,
+    "output_files": 48,
+    "output_sha256": "897fe5b06823c0afd0ad697cf80a59e8d06c81dec7317be8888374e213c33752",
+    "packages": 20,
+    "pin_rc": 0,
+    "pristine_equal_to_publication001": true,
+    "projections": 28,
+    "rules": {
+     "abstract-subprogram-profile": 16,
+     "exact": 164,
+     "overriding-indicator-profile": 12
+    },
+    "source_view_schema": 1,
+    "unresolved_declarations": [],
+    "verify_rc": 0
+   },
+   "replay": {
+    "callable_body_links": null,
+    "declarations": 108,
+    "enhance_rc": 0,
+    "output_files": 20,
+    "output_sha256": "d58f5877b57f39b2d58eec23b59ff0429d02e5f2b31a5c068ff08eeeb25ab691",
+    "packages": 6,
+    "pin_rc": 0,
+    "pristine_equal_to_publication001": true,
+    "projections": 13,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 95
+    },
+    "source_view_schema": 1,
+    "unresolved_declarations": [],
+    "verify_rc": 0
+   },
+   "storage-interface": {
+    "callable_body_links": null,
+    "declarations": 59,
+    "enhance_rc": 0,
+    "output_files": 16,
+    "output_sha256": "b60294807938bb3609c627a1ad63c67afbaf04eedf2f18cf77b2e7ac67730615",
+    "packages": 4,
+    "pin_rc": 0,
+    "pristine_equal_to_publication001": true,
+    "projections": 13,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 46
+    },
+    "source_view_schema": 1,
+    "unresolved_declarations": [],
+    "verify_rc": 0
+   },
+   "storage-sqlite": {
+    "callable_body_links": null,
+    "declarations": 74,
+    "enhance_rc": 0,
+    "output_files": 18,
+    "output_sha256": "272f73ccad30b7116eb67a31caa76dee47f679d323a84d71eac7ea000b0b74a1",
+    "packages": 5,
+    "pin_rc": 0,
+    "pristine_equal_to_publication001": true,
+    "projections": 26,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 48,
+     "overriding-indicator-profile": 13
+    },
+    "source_view_schema": 1,
+    "unresolved_declarations": [],
+    "verify_rc": 0
+   },
+   "strategies": {
+    "callable_body_links": null,
+    "declarations": 127,
+    "enhance_rc": 0,
+    "output_files": 24,
+    "output_sha256": "4c9a1071ad30e24b75c14cb804b9c4748db0907346ef276fe9a4ba1c395273e6",
+    "packages": 8,
+    "pin_rc": 0,
+    "pristine_equal_to_publication001": true,
+    "projections": 16,
+    "rules": {
+     "abstract-subprogram-profile": 16,
+     "exact": 111
+    },
+    "source_view_schema": 1,
+    "unresolved_declarations": [],
+    "verify_rc": 0
+   },
+   "validation": {
+    "callable_body_links": null,
+    "declarations": 535,
+    "enhance_rc": 0,
+    "output_files": 84,
+    "output_sha256": "04ab87ea544bada6ba4f11ccaf67195fecece4091f77e87af96c5542af2d779b",
+    "packages": 38,
+    "pin_rc": 0,
+    "pristine_equal_to_publication001": true,
+    "projections": 21,
+    "rules": {
+     "abstract-subprogram-profile": 17,
+     "enumeration-first-eight-last-lone-commas": 3,
+     "exact": 514,
+     "overriding-indicator-profile": 1
+    },
+    "source_view_schema": 1,
+    "unresolved_declarations": [],
+    "verify_rc": 0
+   }
+  },
+  "schema2": {
+   "backtest": {
+    "callable_body_links": {
+     "linked": 125,
+     "specification-abstract": 17,
+     "unsupported-or-unresolved-profile": 10
+    },
+    "declarations": 268,
+    "enhance_rc": 0,
+    "output_files": 61,
+    "output_sha256": "1d5b446dda5dc125a8027a57155402a75b1198e2e4a9fd47eeb85621d16b4fc7",
+    "packages": 18,
+    "pin_rc": 0,
+    "pristine_equal_to_publication001": true,
+    "projections": 19,
+    "rules": {
+     "abstract-subprogram-profile": 17,
+     "enumeration-first-eight-last-lone-commas": 1,
+     "exact": 249,
+     "overriding-indicator-profile": 1
+    },
+    "source_view_schema": 2,
+    "unresolved_declarations": [],
+    "verify_rc": 0
+   },
+   "collection": {
+    "callable_body_links": {
+     "linked": 36,
+     "specification-abstract": 13,
+     "unsupported-or-unresolved-profile": 2
+    },
+    "declarations": 80,
+    "enhance_rc": 0,
+    "output_files": 22,
+    "output_sha256": "ce598f390d7d3429dc00dcdfeadedc126e5eb210ad20a70c98e74f3797111cc4",
+    "packages": 5,
+    "pin_rc": 0,
+    "pristine_equal_to_publication001": true,
+    "projections": 13,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 67
+    },
+    "source_view_schema": 2,
+    "unresolved_declarations": [],
+    "verify_rc": 0
+   },
+   "optimization": {
+    "callable_body_links": null,
+    "declarations": 365,
+    "enhance_rc": 0,
+    "output_files": 29,
+    "output_sha256": "52a70d6a24b8411adade72b0470da35ebb5aea01ef75c06ea94925e5ea74dfa1",
+    "packages": 22,
+    "pin_error": [
+     "ada_gnatdoc_enhancer.errors.EnhancementError: unsupported package body boundary: optimization/src/market-optimization.adb"
+    ],
+    "pin_rc": 1,
+    "pristine_equal_to_publication001": true,
+    "projections": 20,
+    "rules": {
+     "abstract-subprogram-profile": 17,
+     "enumeration-first-eight-last-lone-commas": 2,
+     "exact": 345,
+     "overriding-indicator-profile": 1
+    },
+    "source_view_schema": null,
+    "unresolved_declarations": [],
+    "verify_rc": 0
+   },
+   "reference-strategies": {
+    "callable_body_links": {
+     "linked": 108,
+     "specification-abstract": 16,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "declarations": 192,
+    "enhance_rc": 0,
+    "output_files": 66,
+    "output_sha256": "081450b5759483a83a1b01231ff833f3d049eccf2ae413cedb45a77dcd0300a0",
+    "packages": 20,
+    "pin_rc": 0,
+    "pristine_equal_to_publication001": true,
+    "projections": 28,
+    "rules": {
+     "abstract-subprogram-profile": 16,
+     "exact": 164,
+     "overriding-indicator-profile": 12
+    },
+    "source_view_schema": 2,
+    "unresolved_declarations": [],
+    "verify_rc": 0
+   },
+   "replay": {
+    "callable_body_links": {
+     "linked": 53,
+     "specification-abstract": 13,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "declarations": 108,
+    "enhance_rc": 0,
+    "output_files": 25,
+    "output_sha256": "12bc309fcf64ab826aa958b5a0fe6a588d509d1aa2c960b7d398a3bcdf3e5106",
+    "packages": 6,
+    "pin_rc": 0,
+    "pristine_equal_to_publication001": true,
+    "projections": 13,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 95
+    },
+    "source_view_schema": 2,
+    "unresolved_declarations": [],
+    "verify_rc": 0
+   },
+   "storage-interface": {
+    "callable_body_links": {
+     "linked": 26,
+     "specification-abstract": 13
+    },
+    "declarations": 59,
+    "enhance_rc": 0,
+    "output_files": 19,
+    "output_sha256": "c22f6738992846c58e57c2ca95aae9254f1faefc8ac366c827c98a817508c168",
+    "packages": 4,
+    "pin_rc": 0,
+    "pristine_equal_to_publication001": true,
+    "projections": 13,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 46
+    },
+    "source_view_schema": 2,
+    "unresolved_declarations": [],
+    "verify_rc": 0
+   },
+   "storage-sqlite": {
+    "callable_body_links": {
+     "linked": 37,
+     "specification-abstract": 13,
+     "unsupported-or-unresolved-profile": 3
+    },
+    "declarations": 74,
+    "enhance_rc": 0,
+    "output_files": 22,
+    "output_sha256": "9da742bb039a8459952e2836c84d28c144f1ae4ef4e615e98b0a9ad43d69bd7c",
+    "packages": 5,
+    "pin_rc": 0,
+    "pristine_equal_to_publication001": true,
+    "projections": 26,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 48,
+     "overriding-indicator-profile": 13
+    },
+    "source_view_schema": 2,
+    "unresolved_declarations": [],
+    "verify_rc": 0
+   },
+   "strategies": {
+    "callable_body_links": {
+     "linked": 62,
+     "specification-abstract": 16,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "declarations": 127,
+    "enhance_rc": 0,
+    "output_files": 31,
+    "output_sha256": "72ae0252ec03889df158a6bc0b73d21c3c2b9bff5e27e1d0310af221d5d4de5a",
+    "packages": 8,
+    "pin_rc": 0,
+    "pristine_equal_to_publication001": true,
+    "projections": 16,
+    "rules": {
+     "abstract-subprogram-profile": 16,
+     "exact": 111
+    },
+    "source_view_schema": 2,
+    "unresolved_declarations": [],
+    "verify_rc": 0
+   },
+   "validation": {
+    "callable_body_links": null,
+    "declarations": 535,
+    "enhance_rc": 0,
+    "output_files": 45,
+    "output_sha256": "78481c0c51cb49d261464ce2ed47cac84b1cf5bd2b094b41167bb83d776335bf",
+    "packages": 38,
+    "pin_error": [
+     "ada_gnatdoc_enhancer.errors.EnhancementError: unsupported package body boundary: optimization/src/market-optimization.adb"
+    ],
+    "pin_rc": 1,
+    "pristine_equal_to_publication001": true,
+    "projections": 21,
+    "rules": {
+     "abstract-subprogram-profile": 17,
+     "enumeration-first-eight-last-lone-commas": 3,
+     "exact": 514,
+     "overriding-indicator-profile": 1
+    },
+    "source_view_schema": null,
+    "unresolved_declarations": [],
+    "verify_rc": 0
+   }
+  }
+ },
+ "runs": "released: 0.1.9 without source browsing. main: the base commit with schema-2 source browsing. schema1 and schema2: the tested commit with source browsing of that schema. If pinning fails, the site is enhanced without source browsing (source_view_schema null).",
+ "six_previously_passing_closures_byte_identical_to_main": {
+  "collection": true,
+  "reference-strategies": true,
+  "replay": true,
+  "storage-interface": true,
+  "storage-sqlite": true,
+  "strategies": true
+ }
+}

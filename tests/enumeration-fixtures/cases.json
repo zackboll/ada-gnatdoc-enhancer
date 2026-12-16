@@ -1,0 +1,293 @@
+[
+ {
+  "id": "first-literal",
+  "kind": "mismatch",
+  "file": "variants/first-literal.ads",
+  "substitutions": [
+   {
+    "old": "   type Thirteen is (\n      --  Literal 1.\n      Alpha,\n      --  Literal 2.\n      Bravo,\n      --  Literal 3.\n      Charlie,\n      --  Literal 4.\n      Dingo,\n      --  Literal 5.\n      Echo,\n      --  Literal 6.\n      Foxtrot,\n      --  Literal 7.\n      Golf,\n      --  Literal 8.\n      Hotel,\n      --  Literal 9.\n      India,\n      --  Literal 10.\n      Juliett,\n      --  Literal 11.\n      Kilo,\n      --  Literal 12.\n      Lima,\n      --  Literal 13.\n      Mike);\n",
+    "new": "   type Thirteen is (\n      --  Literal 1.\n      Other,\n      --  Literal 2.\n      Bravo,\n      --  Literal 3.\n      Charlie,\n      --  Literal 4.\n      Dingo,\n      --  Literal 5.\n      Echo,\n      --  Literal 6.\n      Foxtrot,\n      --  Literal 7.\n      Golf,\n      --  Literal 8.\n      Hotel,\n      --  Literal 9.\n      India,\n      --  Literal 10.\n      Juliett,\n      --  Literal 11.\n      Kilo,\n      --  Literal 12.\n      Lima,\n      --  Literal 13.\n      Mike);\n"
+   }
+  ],
+  "gnat_legal": true,
+  "against_original": "reject",
+  "note": "literal 1 differs",
+  "native": "native/first-literal.html"
+ },
+ {
+  "id": "eighth-literal",
+  "kind": "mismatch",
+  "file": "variants/eighth-literal.ads",
+  "substitutions": [
+   {
+    "old": "   type Thirteen is (\n      --  Literal 1.\n      Alpha,\n      --  Literal 2.\n      Bravo,\n      --  Literal 3.\n      Charlie,\n      --  Literal 4.\n      Dingo,\n      --  Literal 5.\n      Echo,\n      --  Literal 6.\n      Foxtrot,\n      --  Literal 7.\n      Golf,\n      --  Literal 8.\n      Hotel,\n      --  Literal 9.\n      India,\n      --  Literal 10.\n      Juliett,\n      --  Literal 11.\n      Kilo,\n      --  Literal 12.\n      Lima,\n      --  Literal 13.\n      Mike);\n",
+    "new": "   type Thirteen is (\n      --  Literal 1.\n      Alpha,\n      --  Literal 2.\n      Bravo,\n      --  Literal 3.\n      Charlie,\n      --  Literal 4.\n      Dingo,\n      --  Literal 5.\n      Echo,\n      --  Literal 6.\n      Foxtrot,\n      --  Literal 7.\n      Golf,\n      --  Literal 8.\n      Other,\n      --  Literal 9.\n      India,\n      --  Literal 10.\n      Juliett,\n      --  Literal 11.\n      Kilo,\n      --  Literal 12.\n      Lima,\n      --  Literal 13.\n      Mike);\n"
+   }
+  ],
+  "gnat_legal": true,
+  "against_original": "reject",
+  "note": "literal 8, the last one before the commas, differs",
+  "native": "native/eighth-literal.html"
+ },
+ {
+  "id": "last-literal",
+  "kind": "mismatch",
+  "file": "variants/last-literal.ads",
+  "substitutions": [
+   {
+    "old": "   type Thirteen is (\n      --  Literal 1.\n      Alpha,\n      --  Literal 2.\n      Bravo,\n      --  Literal 3.\n      Charlie,\n      --  Literal 4.\n      Dingo,\n      --  Literal 5.\n      Echo,\n      --  Literal 6.\n      Foxtrot,\n      --  Literal 7.\n      Golf,\n      --  Literal 8.\n      Hotel,\n      --  Literal 9.\n      India,\n      --  Literal 10.\n      Juliett,\n      --  Literal 11.\n      Kilo,\n      --  Literal 12.\n      Lima,\n      --  Literal 13.\n      Mike);\n",
+    "new": "   type Thirteen is (\n      --  Literal 1.\n      Alpha,\n      --  Literal 2.\n      Bravo,\n      --  Literal 3.\n      Charlie,\n      --  Literal 4.\n      Dingo,\n      --  Literal 5.\n      Echo,\n      --  Literal 6.\n      Foxtrot,\n      --  Literal 7.\n      Golf,\n      --  Literal 8.\n      Hotel,\n      --  Literal 9.\n      India,\n      --  Literal 10.\n      Juliett,\n      --  Literal 11.\n      Kilo,\n      --  Literal 12.\n      Lima,\n      --  Literal 13.\n      Other);\n"
+   }
+  ],
+  "gnat_legal": true,
+  "against_original": "reject",
+  "note": "final literal differs",
+  "native": "native/last-literal.html"
+ },
+ {
+  "id": "reordered-visible",
+  "kind": "mismatch",
+  "file": "variants/reordered-visible.ads",
+  "substitutions": [
+   {
+    "old": "   type Thirteen is (\n      --  Literal 1.\n      Alpha,\n      --  Literal 2.\n      Bravo,\n      --  Literal 3.\n      Charlie,\n      --  Literal 4.\n      Dingo,\n      --  Literal 5.\n      Echo,\n      --  Literal 6.\n      Foxtrot,\n      --  Literal 7.\n      Golf,\n      --  Literal 8.\n      Hotel,\n      --  Literal 9.\n      India,\n      --  Literal 10.\n      Juliett,\n      --  Literal 11.\n      Kilo,\n      --  Literal 12.\n      Lima,\n      --  Literal 13.\n      Mike);\n",
+    "new": "   type Thirteen is (\n      --  Literal 1.\n      Alpha,\n      --  Literal 2.\n      Charlie,\n      --  Literal 3.\n      Bravo,\n      --  Literal 4.\n      Dingo,\n      --  Literal 5.\n      Echo,\n      --  Literal 6.\n      Foxtrot,\n      --  Literal 7.\n      Golf,\n      --  Literal 8.\n      Hotel,\n      --  Literal 9.\n      India,\n      --  Literal 10.\n      Juliett,\n      --  Literal 11.\n      Kilo,\n      --  Literal 12.\n      Lima,\n      --  Literal 13.\n      Mike);\n"
+   }
+  ],
+  "gnat_legal": true,
+  "against_original": "reject",
+  "note": "literals 2 and 3 exchanged",
+  "native": "native/reordered-visible.html"
+ },
+ {
+  "id": "reordered-last",
+  "kind": "mismatch",
+  "file": "variants/reordered-last.ads",
+  "substitutions": [
+   {
+    "old": "   type Thirteen is (\n      --  Literal 1.\n      Alpha,\n      --  Literal 2.\n      Bravo,\n      --  Literal 3.\n      Charlie,\n      --  Literal 4.\n      Dingo,\n      --  Literal 5.\n      Echo,\n      --  Literal 6.\n      Foxtrot,\n      --  Literal 7.\n      Golf,\n      --  Literal 8.\n      Hotel,\n      --  Literal 9.\n      India,\n      --  Literal 10.\n      Juliett,\n      --  Literal 11.\n      Kilo,\n      --  Literal 12.\n      Lima,\n      --  Literal 13.\n      Mike);\n",
+    "new": "   type Thirteen is (\n      --  Literal 1.\n      Alpha,\n      --  Literal 2.\n      Bravo,\n      --  Literal 3.\n      Charlie,\n      --  Literal 4.\n      Dingo,\n      --  Literal 5.\n      Echo,\n      --  Literal 6.\n      Foxtrot,\n      --  Literal 7.\n      Golf,\n      --  Literal 8.\n      Hotel,\n      --  Literal 9.\n      India,\n      --  Literal 10.\n      Juliett,\n      --  Literal 11.\n      Kilo,\n      --  Literal 12.\n      Mike,\n      --  Literal 13.\n      Lima);\n"
+   }
+  ],
+  "gnat_legal": true,
+  "against_original": "reject",
+  "note": "literals 12 and 13 exchanged",
+  "native": "native/reordered-last.html"
+ },
+ {
+  "id": "swapped-names",
+  "kind": "swap",
+  "file": "variants/swapped-names.ads",
+  "substitutions": [
+   {
+    "old": "   type Eleven is (",
+    "new": "   type Twenty is ("
+   },
+   {
+    "old": "   type Twenty is (\n      --  Literal 1.\n      Alpha,\n      --  Literal 2.\n      Bravo,\n      --  Literal 3.\n      Charlie,\n      --  Literal 4.\n      Dingo,\n      --  Literal 5.\n      Echo,\n      --  Literal 6.\n      Foxtrot,\n      --  Literal 7.\n      Golf,\n      --  Literal 8.\n      Hotel,\n      --  Literal 9.\n      India,\n      --  Literal 10.\n      Juliett,\n      --  Literal 11.\n      Kilo,\n      --  Literal 12.\n      Lima,\n      --  Literal 13.\n      Mike,\n      --  Literal 14.\n      November,\n      --  Literal 15.\n      Oscar,\n      --  Literal 16.\n      Papa,\n      --  Literal 17.\n      Quebec,\n      --  Literal 18.\n      Romeo,\n      --  Literal 19.\n      Sierra,\n      --  Literal 20.\n      Tango);\n",
+    "new": "   type Eleven is (\n      --  Literal 1.\n      Alpha,\n      --  Literal 2.\n      Bravo,\n      --  Literal 3.\n      Charlie,\n      --  Literal 4.\n      Dingo,\n      --  Literal 5.\n      Echo,\n      --  Literal 6.\n      Foxtrot,\n      --  Literal 7.\n      Golf,\n      --  Literal 8.\n      Hotel,\n      --  Literal 9.\n      India,\n      --  Literal 10.\n      Juliett,\n      --  Literal 11.\n      Kilo,\n      --  Literal 12.\n      Lima,\n      --  Literal 13.\n      Mike,\n      --  Literal 14.\n      November,\n      --  Literal 15.\n      Oscar,\n      --  Literal 16.\n      Papa,\n      --  Literal 17.\n      Quebec,\n      --  Literal 18.\n      Romeo,\n      --  Literal 19.\n      Sierra,\n      --  Literal 20.\n      Tango);\n"
+   }
+  ],
+  "gnat_legal": true,
+  "against_original": "reject",
+  "note": "two declarations exchange defining names",
+  "native": "native/swapped-names.html"
+ },
+ {
+  "id": "literal-added",
+  "kind": "mismatch",
+  "file": "variants/literal-added.ads",
+  "substitutions": [
+   {
+    "old": "   type Thirteen is (\n      --  Literal 1.\n      Alpha,\n      --  Literal 2.\n      Bravo,\n      --  Literal 3.\n      Charlie,\n      --  Literal 4.\n      Dingo,\n      --  Literal 5.\n      Echo,\n      --  Literal 6.\n      Foxtrot,\n      --  Literal 7.\n      Golf,\n      --  Literal 8.\n      Hotel,\n      --  Literal 9.\n      India,\n      --  Literal 10.\n      Juliett,\n      --  Literal 11.\n      Kilo,\n      --  Literal 12.\n      Lima,\n      --  Literal 13.\n      Mike);\n",
+    "new": "   type Thirteen is (\n      --  Literal 1.\n      Alpha,\n      --  Literal 2.\n      Bravo,\n      --  Literal 3.\n      Charlie,\n      --  Literal 4.\n      Dingo,\n      --  Literal 5.\n      Echo,\n      --  Literal 6.\n      Foxtrot,\n      --  Literal 7.\n      Golf,\n      --  Literal 8.\n      Hotel,\n      --  Literal 9.\n      India,\n      --  Literal 10.\n      Juliett,\n      --  Added.\n      Added,\n      --  Literal 11.\n      Kilo,\n      --  Literal 12.\n      Lima,\n      --  Literal 13.\n      Mike);\n"
+   }
+  ],
+  "gnat_legal": true,
+  "against_original": "reject",
+  "note": "one more deleted literal: one more comma",
+  "native": "native/literal-added.html"
+ },
+ {
+  "id": "literal-removed",
+  "kind": "mismatch",
+  "file": "variants/literal-removed.ads",
+  "substitutions": [
+   {
+    "old": "   type Thirteen is (\n      --  Literal 1.\n      Alpha,\n      --  Literal 2.\n      Bravo,\n      --  Literal 3.\n      Charlie,\n      --  Literal 4.\n      Dingo,\n      --  Literal 5.\n      Echo,\n      --  Literal 6.\n      Foxtrot,\n      --  Literal 7.\n      Golf,\n      --  Literal 8.\n      Hotel,\n      --  Literal 9.\n      India,\n      --  Literal 10.\n      Juliett,\n      --  Literal 11.\n      Kilo,\n      --  Literal 12.\n      Lima,\n      --  Literal 13.\n      Mike);\n",
+    "new": "   type Thirteen is (\n      --  Literal 1.\n      Alpha,\n      --  Literal 2.\n      Bravo,\n      --  Literal 3.\n      Charlie,\n      --  Literal 4.\n      Dingo,\n      --  Literal 5.\n      Echo,\n      --  Literal 6.\n      Foxtrot,\n      --  Literal 7.\n      Golf,\n      --  Literal 8.\n      Hotel,\n      --  Literal 9.\n      India,\n      --  Literal 11.\n      Kilo,\n      --  Literal 12.\n      Lima,\n      --  Literal 13.\n      Mike);\n"
+   }
+  ],
+  "gnat_legal": true,
+  "against_original": "reject",
+  "note": "one deleted literal fewer: one comma fewer",
+  "native": "native/literal-removed.html"
+ },
+ {
+  "id": "comment-removed",
+  "kind": "layout",
+  "file": "variants/comment-removed.ads",
+  "substitutions": [
+   {
+    "old": "   type Thirteen is (\n      --  Literal 1.\n      Alpha,\n      --  Literal 2.\n      Bravo,\n      --  Literal 3.\n      Charlie,\n      --  Literal 4.\n      Dingo,\n      --  Literal 5.\n      Echo,\n      --  Literal 6.\n      Foxtrot,\n      --  Literal 7.\n      Golf,\n      --  Literal 8.\n      Hotel,\n      --  Literal 9.\n      India,\n      --  Literal 10.\n      Juliett,\n      --  Literal 11.\n      Kilo,\n      --  Literal 12.\n      Lima,\n      --  Literal 13.\n      Mike);\n",
+    "new": "   type Thirteen is (\n      --  Literal 1.\n      Alpha,\n      --  Literal 2.\n      Bravo,\n      --  Literal 3.\n      Charlie,\n      --  Literal 4.\n      Dingo,\n      --  Literal 5.\n      Echo,\n      --  Literal 6.\n      Foxtrot,\n      --  Literal 7.\n      Golf,\n      --  Literal 8.\n      Hotel,\n      --  Literal 9.\n      India,\n      Juliett,\n      --  Literal 11.\n      Kilo,\n      --  Literal 12.\n      Lima,\n      --  Literal 13.\n      Mike);\n"
+   }
+  ],
+  "gnat_legal": true,
+  "against_original": "reject",
+  "note": "same literals, one deleted literal no longer below a comment: one comma fewer",
+  "native": "native/comment-removed.html"
+ },
+ {
+  "id": "comment-added",
+  "kind": "layout",
+  "file": "variants/comment-added.ads",
+  "substitutions": [
+   {
+    "old": "   type Mixed is (\n      Alpha,\n      Bravo,\n      --  Literal 3.\n      Charlie,\n      Dingo,\n      Echo,\n      Foxtrot,\n      Golf,\n      Hotel,\n      India,\n      --  Literal 10.\n      Juliett,\n      Kilo,\n      Lima,\n      --  Literal 13.\n      Mike);\n",
+    "new": "   type Mixed is (\n      Alpha,\n      Bravo,\n      --  Literal 3.\n      Charlie,\n      Dingo,\n      Echo,\n      Foxtrot,\n      Golf,\n      Hotel,\n      --  Literal 9.\n      India,\n      --  Literal 10.\n      Juliett,\n      Kilo,\n      Lima,\n      --  Literal 13.\n      Mike);\n"
+   }
+  ],
+  "gnat_legal": true,
+  "against_original": "reject",
+  "note": "same literals, one more deleted literal below a comment: one comma more",
+  "native": "native/comment-added.html"
+ },
+ {
+  "id": "hidden-renamed",
+  "kind": "hidden",
+  "file": "variants/hidden-renamed.ads",
+  "substitutions": [
+   {
+    "old": "   type Thirteen is (\n      --  Literal 1.\n      Alpha,\n      --  Literal 2.\n      Bravo,\n      --  Literal 3.\n      Charlie,\n      --  Literal 4.\n      Dingo,\n      --  Literal 5.\n      Echo,\n      --  Literal 6.\n      Foxtrot,\n      --  Literal 7.\n      Golf,\n      --  Literal 8.\n      Hotel,\n      --  Literal 9.\n      India,\n      --  Literal 10.\n      Juliett,\n      --  Literal 11.\n      Kilo,\n      --  Literal 12.\n      Lima,\n      --  Literal 13.\n      Mike);\n",
+    "new": "   type Thirteen is (\n      --  Literal 1.\n      Alpha,\n      --  Literal 2.\n      Bravo,\n      --  Literal 3.\n      Charlie,\n      --  Literal 4.\n      Dingo,\n      --  Literal 5.\n      Echo,\n      --  Literal 6.\n      Foxtrot,\n      --  Literal 7.\n      Golf,\n      --  Literal 8.\n      Hotel,\n      --  Literal 9.\n      India,\n      --  Literal 10.\n      Other,\n      --  Literal 11.\n      Kilo,\n      --  Literal 12.\n      Lima,\n      --  Literal 13.\n      Mike);\n"
+   }
+  ],
+  "gnat_legal": true,
+  "against_original": "accept",
+  "note": "deleted literal 10 is source-owned and not rendered; only the recorded omission changes",
+  "native": "native/hidden-renamed.html"
+ },
+ {
+  "id": "hidden-reordered",
+  "kind": "hidden",
+  "file": "variants/hidden-reordered.ads",
+  "substitutions": [
+   {
+    "old": "   type Thirteen is (\n      --  Literal 1.\n      Alpha,\n      --  Literal 2.\n      Bravo,\n      --  Literal 3.\n      Charlie,\n      --  Literal 4.\n      Dingo,\n      --  Literal 5.\n      Echo,\n      --  Literal 6.\n      Foxtrot,\n      --  Literal 7.\n      Golf,\n      --  Literal 8.\n      Hotel,\n      --  Literal 9.\n      India,\n      --  Literal 10.\n      Juliett,\n      --  Literal 11.\n      Kilo,\n      --  Literal 12.\n      Lima,\n      --  Literal 13.\n      Mike);\n",
+    "new": "   type Thirteen is (\n      --  Literal 1.\n      Alpha,\n      --  Literal 2.\n      Bravo,\n      --  Literal 3.\n      Charlie,\n      --  Literal 4.\n      Dingo,\n      --  Literal 5.\n      Echo,\n      --  Literal 6.\n      Foxtrot,\n      --  Literal 7.\n      Golf,\n      --  Literal 8.\n      Hotel,\n      --  Literal 9.\n      Juliett,\n      --  Literal 10.\n      India,\n      --  Literal 11.\n      Kilo,\n      --  Literal 12.\n      Lima,\n      --  Literal 13.\n      Mike);\n"
+   }
+  ],
+  "gnat_legal": true,
+  "against_original": "accept",
+  "note": "deleted literals 9 and 10 exchanged; only the recorded omission changes",
+  "native": "native/hidden-reordered.html"
+ },
+ {
+  "id": "aspect",
+  "kind": "unsupported",
+  "file": "variants/aspect.ads",
+  "substitutions": [
+   {
+    "old": "   type Thirteen is (\n      --  Literal 1.\n      Alpha,\n      --  Literal 2.\n      Bravo,\n      --  Literal 3.\n      Charlie,\n      --  Literal 4.\n      Dingo,\n      --  Literal 5.\n      Echo,\n      --  Literal 6.\n      Foxtrot,\n      --  Literal 7.\n      Golf,\n      --  Literal 8.\n      Hotel,\n      --  Literal 9.\n      India,\n      --  Literal 10.\n      Juliett,\n      --  Literal 11.\n      Kilo,\n      --  Literal 12.\n      Lima,\n      --  Literal 13.\n      Mike);\n",
+    "new": "   type Thirteen is (\n      --  Literal 1.\n      Alpha,\n      --  Literal 2.\n      Bravo,\n      --  Literal 3.\n      Charlie,\n      --  Literal 4.\n      Dingo,\n      --  Literal 5.\n      Echo,\n      --  Literal 6.\n      Foxtrot,\n      --  Literal 7.\n      Golf,\n      --  Literal 8.\n      Hotel,\n      --  Literal 9.\n      India,\n      --  Literal 10.\n      Juliett,\n      --  Literal 11.\n      Kilo,\n      --  Literal 12.\n      Lima,\n      --  Literal 13.\n      Mike)\n     with Size => 8;\n"
+   }
+  ],
+  "gnat_legal": true,
+  "against_original": "reject",
+  "note": "aspects are not projected",
+  "native": "native/aspect.html",
+  "own_rejection": "Enumerations.Thirteen"
+ },
+ {
+  "id": "shared-ellipsis-line",
+  "kind": "unsupported",
+  "file": "variants/shared-ellipsis-line.ads",
+  "substitutions": [
+   {
+    "old": "   type Thirteen is (\n      --  Literal 1.\n      Alpha,\n      --  Literal 2.\n      Bravo,\n      --  Literal 3.\n      Charlie,\n      --  Literal 4.\n      Dingo,\n      --  Literal 5.\n      Echo,\n      --  Literal 6.\n      Foxtrot,\n      --  Literal 7.\n      Golf,\n      --  Literal 8.\n      Hotel,\n      --  Literal 9.\n      India,\n      --  Literal 10.\n      Juliett,\n      --  Literal 11.\n      Kilo,\n      --  Literal 12.\n      Lima,\n      --  Literal 13.\n      Mike);\n",
+    "new": "   type Thirteen is (\n      --  Literal 1.\n      Alpha,\n      --  Literal 2.\n      Bravo,\n      --  Literal 3.\n      Charlie,\n      --  Literal 4.\n      Dingo,\n      --  Literal 5.\n      Echo,\n      --  Literal 6.\n      Foxtrot,\n      --  Literal 7.\n      Golf,\n      --  Literal 8.\n      Hotel,\n      --  Literal 9.\n      India,\n      --  Literal 10.\n      Juliett,\n      --  Literal 11.\n      Kilo, Lima,\n      --  Literal 13.\n      Mike);\n"
+   }
+  ],
+  "gnat_legal": true,
+  "against_original": "reject",
+  "note": "literal 12 shares the line of deleted literal 11: an excess comma on the ellipsis line",
+  "native": "native/shared-ellipsis-line.html",
+  "own_rejection": "Enumerations.Thirteen"
+ },
+ {
+  "id": "trailing-space",
+  "kind": "unsupported",
+  "file": "variants/trailing-space.ads",
+  "substitutions": [
+   {
+    "old": "   type Plain is (\n      Alpha,\n      Bravo,\n      Charlie,\n      Dingo,\n      Echo,\n      Foxtrot,\n      Golf,\n      Hotel,\n      India,\n      Juliett,\n      Kilo,\n      Lima,\n      Mike);\n",
+    "new": "   type Plain is (\n      Alpha,\n      Bravo,\n      Charlie,\n      Dingo,\n      Echo,\n      Foxtrot,\n      Golf,\n      Hotel, \n      India,\n      Juliett,\n      Kilo,\n      Lima,\n      Mike);\n"
+   }
+  ],
+  "gnat_legal": true,
+  "against_original": "accept",
+  "note": "white space at the end of the line above a deleted literal: an excess comma on the line of literal 8",
+  "native": "native/trailing-space.html",
+  "own_rejection": "Enumerations.Plain"
+ },
+ {
+  "id": "hidden-comma-below",
+  "kind": "hidden",
+  "file": "variants/hidden-comma-below.ads",
+  "substitutions": [
+   {
+    "old": "   type Thirteen is (\n      --  Literal 1.\n      Alpha,\n      --  Literal 2.\n      Bravo,\n      --  Literal 3.\n      Charlie,\n      --  Literal 4.\n      Dingo,\n      --  Literal 5.\n      Echo,\n      --  Literal 6.\n      Foxtrot,\n      --  Literal 7.\n      Golf,\n      --  Literal 8.\n      Hotel,\n      --  Literal 9.\n      India,\n      --  Literal 10.\n      Juliett,\n      --  Literal 11.\n      Kilo,\n      --  Literal 12.\n      Lima,\n      --  Literal 13.\n      Mike);\n",
+    "new": "   type Thirteen is (\n      --  Literal 1.\n      Alpha,\n      --  Literal 2.\n      Bravo,\n      --  Literal 3.\n      Charlie,\n      --  Literal 4.\n      Dingo,\n      --  Literal 5.\n      Echo,\n      --  Literal 6.\n      Foxtrot,\n      --  Literal 7.\n      Golf,\n      --  Literal 8.\n      Hotel,\n      --  Literal 9.\n      India\n      ,\n      --  Literal 10.\n      Juliett,\n      --  Literal 11.\n      Kilo,\n      --  Literal 12.\n      Lima,\n      --  Literal 13.\n      Mike);\n"
+   }
+  ],
+  "gnat_legal": true,
+  "against_original": "accept",
+  "note": "the comma of deleted literal 9 is on the next line: GNATdoc renders the same page",
+  "native": "native/hidden-comma-below.html"
+ },
+ {
+  "id": "comma-below",
+  "kind": "unsupported",
+  "file": "variants/comma-below.ads",
+  "substitutions": [
+   {
+    "old": "   type Thirteen is (\n      --  Literal 1.\n      Alpha,\n      --  Literal 2.\n      Bravo,\n      --  Literal 3.\n      Charlie,\n      --  Literal 4.\n      Dingo,\n      --  Literal 5.\n      Echo,\n      --  Literal 6.\n      Foxtrot,\n      --  Literal 7.\n      Golf,\n      --  Literal 8.\n      Hotel,\n      --  Literal 9.\n      India,\n      --  Literal 10.\n      Juliett,\n      --  Literal 11.\n      Kilo,\n      --  Literal 12.\n      Lima,\n      --  Literal 13.\n      Mike);\n",
+    "new": "   type Thirteen is (\n      --  Literal 1.\n      Alpha,\n      --  Literal 2.\n      Bravo,\n      --  Literal 3.\n      Charlie\n      ,\n      --  Literal 4.\n      Dingo,\n      --  Literal 5.\n      Echo,\n      --  Literal 6.\n      Foxtrot,\n      --  Literal 7.\n      Golf,\n      --  Literal 8.\n      Hotel,\n      --  Literal 9.\n      India,\n      --  Literal 10.\n      Juliett,\n      --  Literal 11.\n      Kilo,\n      --  Literal 12.\n      Lima,\n      --  Literal 13.\n      Mike);\n"
+   }
+  ],
+  "gnat_legal": true,
+  "against_original": "reject",
+  "note": "a rendered comma of the source is also alone on its line, outside the supported place",
+  "native": "native/comma-below.html",
+  "own_rejection": "Enumerations.Thirteen"
+ },
+ {
+  "id": "duplicate-literal",
+  "kind": "illegal",
+  "file": "variants/duplicate-literal.ads",
+  "substitutions": [
+   {
+    "old": "   type Thirteen is (\n      --  Literal 1.\n      Alpha,\n      --  Literal 2.\n      Bravo,\n      --  Literal 3.\n      Charlie,\n      --  Literal 4.\n      Dingo,\n      --  Literal 5.\n      Echo,\n      --  Literal 6.\n      Foxtrot,\n      --  Literal 7.\n      Golf,\n      --  Literal 8.\n      Hotel,\n      --  Literal 9.\n      India,\n      --  Literal 10.\n      Juliett,\n      --  Literal 11.\n      Kilo,\n      --  Literal 12.\n      Lima,\n      --  Literal 13.\n      Mike);\n",
+    "new": "   type Thirteen is (\n      --  Literal 1.\n      Alpha,\n      --  Literal 2.\n      Bravo,\n      --  Literal 3.\n      Charlie,\n      --  Literal 4.\n      Dingo,\n      --  Literal 5.\n      Echo,\n      --  Literal 6.\n      Foxtrot,\n      --  Literal 7.\n      Golf,\n      --  Literal 8.\n      Hotel,\n      --  Literal 9.\n      India,\n      --  Literal 10.\n      Bravo,\n      --  Literal 11.\n      Kilo,\n      --  Literal 12.\n      Lima,\n      --  Literal 13.\n      Mike);\n"
+   }
+  ],
+  "gnat_legal": false,
+  "against_original": "reject",
+  "note": "literals must be distinct"
+ },
+ {
+  "id": "homograph",
+  "kind": "ambiguous",
+  "file": "variants/homograph.ads",
+  "substitutions": [
+   {
+    "old": "   --  Indexed by",
+    "new": "   type Thirteen is (\n      --  Literal 1.\n      Alpha,\n      --  Literal 2.\n      Bravo,\n      --  Literal 3.\n      Charlie,\n      --  Literal 4.\n      Dingo,\n      --  Literal 5.\n      Echo,\n      --  Literal 6.\n      Foxtrot,\n      --  Literal 7.\n      Golf,\n      --  Literal 8.\n      Hotel,\n      --  Literal 9.\n      India,\n      --  Literal 10.\n      Juliett,\n      --  Literal 11.\n      Kilo,\n      --  Literal 12.\n      Lima,\n      --  Literal 13.\n      Mike);\n\n   --  Indexed by"
+   }
+  ],
+  "gnat_legal": false,
+  "against_original": "reject",
+  "note": "two source declarations project to one native section"
+ }
+]

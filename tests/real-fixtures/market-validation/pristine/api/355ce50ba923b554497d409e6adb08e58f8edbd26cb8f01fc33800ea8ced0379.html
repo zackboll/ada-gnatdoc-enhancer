@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html class=main>
+<link rel=stylesheet href=gnatdoc.css><body class=content><h1>Market.Validation.Continuous.Analysis</h1><h2>Entities</h2><h3>Record Types</h3><ul><li><a href=#bd499475bc70e62b5175da33ab1b8fe83cd1b45076125b93f3a21bb713b2a7a6>Summary</a></ul><h3>Subprograms</h3><ul><li><a href=#5f58d6de34b767b2f6086b3dce0fdae8b9f98e97468bfbec7a664d8ba7b85adb>Describe</a></ul><h2>Description</h2><p>Summarize completed continuous execution without treating folds as separately funded portfolios or averaging their risk metrics.<h4 id=5f58d6de34b767b2f6086b3dce0fdae8b9f98e97468bfbec7a664d8ba7b85adb>Describe</h4><pre class=ada-code-snippet><code>function Describe (Item : Result) return Summary
+</code></pre><p>Aggregate retained fold summaries without copying their ranking rows.<h5>Parameters</h5><dl><dt>Item<dd><p>Successful continuous result.</dl><h5>Return Value</h5><dl><dd><p>Counts and exact totals; for return and risk use the full ledger.</dl><h5>Raised exceptions</h5><dl><dt>Execution_Failure<dd><p>(Market.Backtest) Fold totals disagree with the whole-run ledger.</dl><h4 id=bd499475bc70e62b5175da33ab1b8fe83cd1b45076125b93f3a21bb713b2a7a6>Summary</h4><pre class=ada-code-snippet><code>type Summary is record
+   Folds : Positive;
+   Parameter_Changes : Natural;
+   Valuations : Natural;
+   Warm_Up_Releases : Natural;
+   Training_Runs : Long_Long_Integer;
+   Net_Profit : Backtest.Money.Amount;
+   Commissions : Backtest.Money.Amount;
+   Slippage : Backtest.Money.Amount;
+end record;
+</code></pre><p>Exact cross-fold changes and descriptive counts.<h5>Record fields</h5><dl><dt>Folds<dd><p>Number of successful evaluation folds.<dt>Parameter_Changes<dd><p>Number of consecutive replacements with different parameter digests.<dt>Valuations<dd><p>Number of scheduled evaluation valuations, including stale valuations.<dt>Warm_Up_Releases<dd><p>Number of isolated warm-up callbacks, including missing releases.<dt>Training_Runs<dd><p>Number of completed training simulations (not raw candidate count).<dt>Net_Profit<dd><p>Sum of exact equity changes across folds, in USD quanta.<dt>Commissions<dd><p>Exact total charged fees across evaluation folds, in USD quanta.<dt>Slippage<dd><p>Exact total modeled slippage across evaluation folds, in USD quanta.</dl>

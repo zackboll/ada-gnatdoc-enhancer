@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html class=main>
+<link rel=stylesheet href=gnatdoc.css><body class=content><h1>Market.Validation.Windows</h1><h2>Entities</h2><h3>Simple Types</h3><ul><li><a href=#936e7931c27487e4c14b197254014ee638a817f45e3bb14a0ee70001c56429e2>Incomplete_Policy</a><li><a href=#dd8a89ff5eb4851525b572d73b11d745a92515cd8066bcd368e7f7ae63e7b398>Mode</a><li><a href=#33bcf1098222f7ae3aa5f9dc4667e2834bb63550b854d51d66df0ca0d4ee10e9>Session_Count</a></ul><h3>Array Types</h3><ul><li><a href=#a1bf7505983c8c606b07fcc17e05ff24c4c5c5c6ec9f2a81c3058501b8714794>Plan</a></ul><h3>Record Types</h3><ul><li><a href=#17ec07c65ab838a3d116d4c4ff4a5286c790207e8e45a0411dadc4e6cdf93908>Boundary</a><li><a href=#891965d29abd256158669b75467665f5dd9a8edbc41807650e858f2ca01690bd>Configuration</a><li><a href=#37d878cfb5ce2a60cf133da5336b4cf7719b31923173b517b029fe4bbd64b01d>Fold</a><li><a href=#e27e487e9cd5c3d2b76d984f034471a1733840d58673483a421aebe5557b0e9e>Interval</a><li><a href=#e2a46185220702cb48420160c45f66b31da371a09b01537834026d1ea5e4e70b>Warm_Up_Interval</a></ul><h3>Subtypes</h3><ul><li><a href=#5ea84a1e5781b54b58f06cec2ad258841ba4e4728fcee31b5111d8c08adfcee4>Session_Length</a></ul><h3>Subprograms</h3><ul><li><a href=#338152d9e8f4d213776b80f5a84fb989763aa9b2709bdd79c02948cd37f87736>Generate</a></ul><h2>Description</h2><p>Plan inclusive intervals over explicitly scheduled replay sessions. Neither date arithmetic nor the presence of bars determines a window.<h4 id=17ec07c65ab838a3d116d4c4ff4a5286c790207e8e45a0411dadc4e6cdf93908>Boundary</h4><pre class=ada-code-snippet><code>type Boundary is record
+   Sequence : Positive;
+   Session : Collection.Session;
+end record;
+</code></pre><p>Exact position and modeled calendar metadata of a source release.<h5>Record fields</h5><dl><dt>Sequence<dd><p>One-based ordinal in the original replay.<dt>Session<dd><p>Session date, bar label and modeled UTC availability.</dl><h4 id=891965d29abd256158669b75467665f5dd9a8edbc41807650e858f2ca01690bd>Configuration</h4><pre class=ada-code-snippet><code>type Configuration is record
+   Kind : Mode;
+   First : Positive;
+   Last : Positive;
+   Training : Session_Length;
+   Testing : Session_Length;
+   Step : Session_Length;
+   Gap : Session_Count := 0;
+   Warm_Up : Session_Count := 0;
+   Incomplete : Incomplete_Policy := Reject;
+end record;
+</code></pre><p>Explicit window generation request. Only test warm-up is supported.<h5>Record fields</h5><dl><dt>Kind<dd><p>Training history movement.<dt>First<dd><p>First source release available to the plan and initial training start.<dt>Last<dd><p>Last source release available to the plan, inclusive.<dt>Training<dd><p>Initial training size, constant for fixed and rolling plans.<dt>Testing<dd><p>Full evaluation size, excluding warm-up.<dt>Step<dd><p>Advance per fold; must be at least Testing outside Fixed_Holdout.<dt>Gap<dd><p>Releases strictly between training end and testing start.<dt>Warm_Up<dd><p>Releases immediately before testing, possibly in the gap or training. Cannot precede First. Zero starts replay at the first test release.<dt>Incomplete<dd><p>Treatment of a shortened test, including for a fixed holdout.</dl><h4 id=37d878cfb5ce2a60cf133da5336b4cf7719b31923173b517b029fe4bbd64b01d>Fold</h4><pre class=ada-code-snippet><code>type Fold is record
+   Ordinal : Positive;
+   Training : Interval;
+   Testing : Interval;
+   Warm_Up : Warm_Up_Interval;
+   Test_Replay_First : Boundary;
+end record;
+</code></pre><p>Exact chronological intervals of an independently evaluated fold.<h5>Record fields</h5><dl><dt>Ordinal<dd><p>One-based fold number in chronological test order.<dt>Training<dd><p>Evaluation-only training releases.<dt>Testing<dd><p>Testing releases that can produce decisions and valuations.<dt>Warm_Up<dd><p>Prior releases for indicator state, with no orders or financial returns.<dt>Test_Replay_First<dd><p>Warm-up covers this release through Testing.First.Sequence - 1; equals Testing.First when no warm-up is requested.</dl><h4 id=338152d9e8f4d213776b80f5a84fb989763aa9b2709bdd79c02948cd37f87736>Generate</h4><pre class=ada-code-snippet><code>function Generate (Input : Replay.Snapshot; Request : Configuration; Fold_Limit : Natural) return Plan
+</code></pre><p>Resolve boundaries in O(number of folds); ignores observation values.<h5>Parameters</h5><dl><dt>Input<dd><p>Admitted replay providing exact scheduled sessions.<dt>Request<dd><p>Counts and inclusive range in source replay coordinates.<dt>Fold_Limit<dd><p>Maximum scheduled folds; exceeding it does not truncate.</dl><h5>Return Value</h5><dl><dd><p>Nonempty plan with disjoint test evaluation intervals.</dl><h5>Raised exceptions</h5><dl><dt>Invalid_Plan<dd><p>First is after Last, Last is beyond Input, Training is longer than the range, Step is shorter than Testing for Rolling or Expanding (tests would overlap), no session remains for Gap and a test, the warm-up needs history before First, a partial test is rejected, or Drop leaves no complete fold.<dt>Limit_Exceeded<dd><p>More folds would be generated than Fold_Limit.<dt>Not_Admitted<dd><p>(Market.Replay) Input has not been admitted.</dl><h4 id=936e7931c27487e4c14b197254014ee638a817f45e3bb14a0ee70001c56429e2>Incomplete_Policy</h4><pre class=ada-code-snippet><code>type Incomplete_Policy is (
+   Drop,
+   Include,
+   Reject);
+</code></pre><p>Policy when a test starts inside the range but its end would exceed it.<h5>Enumeration Literal</h5><dl><dt>Drop<dd><p>Stop before the partial fold; fail if no complete fold exists.<dt>Include<dd><p>Schedule a final shortened nonempty test.<dt>Reject<dd><p>Reject the entire plan.</dl><h4 id=e27e487e9cd5c3d2b76d984f034471a1733840d58673483a421aebe5557b0e9e>Interval</h4><pre class=ada-code-snippet><code>type Interval is record
+   First : Boundary;
+   Last : Boundary;
+end record;
+</code></pre><p>One inclusive, nonempty interval in a generated fold.<h5>Record fields</h5><dl><dt>First<dd><p>First included session.<dt>Last<dd><p>Last included session.</dl><h4 id=dd8a89ff5eb4851525b572d73b11d745a92515cd8066bcd368e7f7ae63e7b398>Mode</h4><pre class=ada-code-snippet><code>type Mode is (
+   Fixed_Holdout,
+   Rolling,
+   Expanding);
+</code></pre><p>How training history moves between folds.<h5>Enumeration Literal</h5><dl><dt>Fixed_Holdout<dd><p>One training/test pair; Step is ignored.<dt>Rolling<dd><p>Training start and end both move by Step.<dt>Expanding<dd><p>Training start stays fixed; its end moves by Step.</dl><h4 id=a1bf7505983c8c606b07fcc17e05ff24c4c5c5c6ec9f2a81c3058501b8714794>Plan</h4><pre class=ada-code-snippet><code>type Plan is array (Positive range &lt;>) of Fold;
+</code></pre><p>Owned chronological fold list with lower bound one.<h4 id=33bcf1098222f7ae3aa5f9dc4667e2834bb63550b854d51d66df0ca0d4ee10e9>Session_Count</h4><pre class=ada-code-snippet><code>type Session_Count is range 0 .. Natural'Last;
+</code></pre><p>Scheduled session count, not a calendar-day duration.<h4 id=5ea84a1e5781b54b58f06cec2ad258841ba4e4728fcee31b5111d8c08adfcee4>Session_Length</h4><pre class=ada-code-snippet><code>subtype Session_Length is Session_Count range 1 .. Session_Count'Last;
+</code></pre><p>Nonzero count of scheduled sessions.<h4 id=e2a46185220702cb48420160c45f66b31da371a09b01537834026d1ea5e4e70b>Warm_Up_Interval</h4><pre class=ada-code-snippet><code>type Warm_Up_Interval (Present : Boolean := False) is record
+   case Present is
+      when True =>
+         Releases : Interval;
+      when False => null;
+   end case;
+end record;
+</code></pre><p>Exact warm-up boundaries, absent if the plan requests no warm-up.<h5>Record fields</h5><dl><dt>Present<dd><p>True when the interval contains at least one release.<dt>Releases<dd><p>Inclusive interval immediately before testing.</dl>

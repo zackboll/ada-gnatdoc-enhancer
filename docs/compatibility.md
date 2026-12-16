@@ -187,6 +187,16 @@ name and is not itself a supported target. Previously supported Ada Market
 Framework, OpenCV Core and MEL publications are byte-identical. See
 `docs/declaration-markers-publication-001.md`.
 
+## GNATDOC-PUBLICATION-002 abbreviated enumerations
+
+GNATdoc 26.0.0 can leave lines with a lone comma in an abbreviated
+enumeration (more than ten literals). `enumeration-first-eight-last-lone-commas`
+accepts them only if the native lines equal GNATdoc's own abbreviation of the
+source declaration. Other excess commas, aspects and layouts stay rejected,
+and the existing abbreviation rule is unchanged. Schema-2 source browsing does
+not support a package body that declares a subprogram named `Parallel`. See
+`docs/enumeration-commas-publication-002.md`.
+
 ## GNATDOC-006 generic-instance presentation (historical)
 
 All four pinned native API structural qualifications remain passing. Core's

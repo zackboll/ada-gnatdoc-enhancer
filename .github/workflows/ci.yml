@@ -52,6 +52,7 @@ jobs:
           python -m unittest discover -s tests -p test_declaration_profiles.py -v
           python -m unittest discover -s tests -p test_mel_profiles.py -v
           python -m unittest discover -s tests -p test_declaration_markers.py -v
+          python -m unittest discover -s tests -p test_declaration_enumerations.py -v
       - name: Synthetic four-profile conformance
         run: gnatdoc-enhancer conformance --fixtures tests/fixtures
       - name: Pinned external dependency reduced-fixture and adversarial qualification
@@ -65,6 +66,7 @@ jobs:
         run: |
           gnatdoc-enhancer qualify --spec tests/real-fixtures/geometry/input.json --source-root tests/real-fixtures/geometry/source --site "$GITHUB_WORKSPACE/tests/real-fixtures/geometry/pristine" --workspace "$RUNNER_TEMP/real-geometry"
           gnatdoc-enhancer qualify --spec tests/real-fixtures/market-storage/input.json --source-root tests/real-fixtures/market-storage/source --site "$GITHUB_WORKSPACE/tests/real-fixtures/market-storage/pristine" --workspace "$RUNNER_TEMP/real-market-storage"
+          gnatdoc-enhancer qualify --spec tests/real-fixtures/market-validation/input.json --source-root tests/real-fixtures/market-validation/source --site "$GITHUB_WORKSPACE/tests/real-fixtures/market-validation/pristine" --workspace "$RUNNER_TEMP/real-market-validation"
       - name: Compile and CLI checks
         run: |
           python -m compileall -q src
@@ -338,10 +340,10 @@ jobs:
         run: |
           GNATDOC_CAPTURE_BROWSER_TESTS=1 python -m unittest discover -s tests -p test_browser_capture.py -v
           GNATDOC_CAPTURE_BROWSER_TESTS=1 python -O -m unittest discover -s tests -p test_browser_capture.py -v
-      - name: Declaration-marker Chromium navigation and tamper detection (normal and optimized)
+      - name: Declaration-projection Chromium navigation and tamper detection (normal and optimized)
         run: |
-          GNATDOC_CAPTURE_BROWSER_TESTS=1 python -m unittest -v test_declaration_markers.LiveBrowser
-          GNATDOC_CAPTURE_BROWSER_TESTS=1 python -O -m unittest -v test_declaration_markers.LiveBrowser
+          GNATDOC_CAPTURE_BROWSER_TESTS=1 python -m unittest -v test_declaration_markers.LiveBrowser test_declaration_enumerations.LiveBrowser
+          GNATDOC_CAPTURE_BROWSER_TESTS=1 python -O -m unittest -v test_declaration_markers.LiveBrowser test_declaration_enumerations.LiveBrowser
         working-directory: tests
       - name: Acquire independently pinned official baseline (not a publication)
         env:

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html class=main>
+<link rel=stylesheet href=gnatdoc.css><body class=content><h1>Market.Validation.Sensitivity.Analysis</h1><h2>Entities</h2><h3>Generic formal parameters</h3><ul><li><a href=#766e0405cfcd927ab644c0b0a50c9ea8345f9559cc4fd16b5673d37c9e2cca9b>Experiments</a></ul><h3>Simple Types</h3><ul><li><a href=#18d8fa7ccac03c2d73b3d9b8408da6c9f1211b0bbc5e71e687d40059a549b7f3>Axis</a><li><a href=#31c91a86651d41e45ce5a9d391904f9965e59095c2f39918eca9c18532ef6316>Metric_Name</a></ul><h3>Array Types</h3><ul><li><a href=#af1cb7e08ddf6f9b5c5537626cd8b498244b6a0da8b52d2121f6ee72a38afb9e>Cells</a><li><a href=#109c26aea2cbfbb974f3c06b17f8f181eb348cab35ab2cdae60442e25e70ae2b>Coverage_Counts</a><li><a href=#1a4cd5c515947add6e0ce0b4118313a802e8ff7a20c6df6a43755b68c46d548b>Neighbors</a></ul><h3>Record Types</h3><ul><li><a href=#ac34bbc0dfda1346f8ed705469a07c7a8159e210d0c575b44956128b461fb159>Cell</a><li><a href=#314e8adf218f7b88d17eef0b53121c67c22574e8626efc764c7159621101b640>Neighbor</a><li><a href=#f9e7e09d3d7fe9b2e36a5f2cdeda025c05eda3f887f0cdd0c6a1ce7d470a0580>Summary</a></ul><h3>Subtypes</h3><ul><li><a href=#537dae866d18d3dbd14e538bfd4578a59f4a27423c47ea93393160ee7abc47ac>Level</a></ul><h3>Subprograms</h3><ul><li><a href=#20e169a2b02009b2a9fad3b45886cea8f9b8590cda895c7d4cbb54ea1c45700b>Adjacent</a><li><a href=#d5a020dcc87bf12770ada2b8200fcebff61622e7ce6246b55712f0cfa85c07b2>Describe</a><li><a href=#e4be9e328053e5d405a7838b8f63d2f290adf585e64547166fbcb74f47274829>Level_Of</a><li><a href=#1ea317366b1339e842c78a701ac1acb4b920010b84500b9e6e73abc1affcc3a6>Line</a><li><a href=#77192ce8964f398817579efd2daebd2ed081269eb8499a5acf67f4d1ba1569a6>Table</a></ul><h2>Description</h2><p>Describe observed scenario and paired fold results without assuming monotonicity, estimating thresholds or combining independently reset equity.<h4 id=20e169a2b02009b2a9fad3b45886cea8f9b8590cda895c7d4cbb54ea1c45700b>Adjacent</h4><pre class=ada-code-snippet><code>function Adjacent (Ordered : Experiments.Outcomes) return Neighbors
+</code></pre><p>Compare adjacent tested levels, including reversals.<h5>Parameters</h5><dl><dt>Ordered<dd><p>Axis line in caller order, typically from Line.</dl><h5>Return Value</h5><dl><dd><p>Adjacent pairs; empty if fewer than two rows were supplied.</dl><h4 id=18d8fa7ccac03c2d73b3d9b8408da6c9f1211b0bbc5e71e687d40059a549b7f3>Axis</h4><pre class=ada-code-snippet><code>type Axis is (
+   Fixed_Commission,
+   Proportional_Commission,
+   Adverse_Slippage);
+</code></pre><p>Cost coordinate to vary while holding other settings fixed.<h5>Enumeration Literal</h5><dl><dt>Fixed_Commission<dd><p>Fixed fee in eight-place USD quanta.<dt>Proportional_Commission<dd><p>Proportional commission in integral basis points.<dt>Adverse_Slippage<dd><p>Adverse slippage in integral basis points.</dl><h4 id=ac34bbc0dfda1346f8ed705469a07c7a8159e210d0c575b44956128b461fb159>Cell</h4><pre class=ada-code-snippet><code>type Cell is record
+   First : Level;
+   Second : Level;
+   Observation : Experiments.Outcome;
+end record;
+</code></pre><p>One observed cell in a sparse two-axis table; untested pairs have no cell.<h5>Record fields</h5><dl><dt>First<dd><p>Exact coordinate on the first requested axis.<dt>Second<dd><p>Exact coordinate on the second requested axis.<dt>Observation<dd><p>Owned observation, possibly unevaluated.</dl><h4 id=af1cb7e08ddf6f9b5c5537626cd8b498244b6a0da8b52d2121f6ee72a38afb9e>Cells</h4><pre class=ada-code-snippet><code>type Cells is array (Positive range &lt;>) of Cell;
+</code></pre><p>Sparse cells ordered by scenario ordinal for framework-produced input.<h4 id=109c26aea2cbfbb974f3c06b17f8f181eb348cab35ab2cdae60442e25e70ae2b>Coverage_Counts</h4><pre class=ada-code-snippet><code>type Coverage_Counts is array (Metric_Name) of Natural;
+</code></pre><p>Number of available observations per metric; denominator is Scheduled.<h4 id=d5a020dcc87bf12770ada2b8200fcebff61622e7ce6246b55712f0cfa85c07b2>Describe</h4><pre class=ada-code-snippet><code>function Describe (Rows : Experiments.Outcomes) return Summary
+</code></pre><p>Summarize like-for-like completed rows in O(N log N) time and O(N) space. Use one experiment across costs or a single cost across chronological folds.<h5>Parameters</h5><dl><dt>Rows<dd><p>Owned outcome values; retained comparisons supply baseline pairs.</dl><h5>Return Value</h5><dl><dd><p>Descriptive statistics, coverage and exact direct cost totals.</dl><h5>Raised exceptions</h5><dl><dt>Constraint_Error<dd><p>A direct cost sum exceeds Exact_Change.</dl><h4 id=766e0405cfcd927ab644c0b0a50c9ea8345f9559cc4fd16b5673d37c9e2cca9b>Experiments</h4><pre class=ada-code-snippet><code>with package Experiments is new Market.Validation.Sensitivity.Runs (&lt;>);
+</code></pre><p>Completed sensitivity reports, with their caller's typed parameters.<h4 id=537dae866d18d3dbd14e538bfd4578a59f4a27423c47ea93393160ee7abc47ac>Level</h4><pre class=ada-code-snippet><code>subtype Level is Backtest.Money.Amount;
+</code></pre><p>Order-preserving exact coordinate: monetary quanta for fixed fees, otherwise basis points.<h4 id=e4be9e328053e5d405a7838b8f63d2f290adf585e64547166fbcb74f47274829>Level_Of</h4><pre class=ada-code-snippet><code>function Level_Of (Costs : Scenarios.Policy; Along : Axis) return Level
+</code></pre><p>Read the coordinate for an axis from an effective policy.<h5>Parameters</h5><dl><dt>Costs<dd><p>Effective cost settings.<dt>Along<dd><p>Coordinate to inspect.</dl><h5>Return Value</h5><dl><dd><p>Exact level in the unit of Along.</dl><h4 id=1ea317366b1339e842c78a701ac1acb4b920010b84500b9e6e73abc1affcc3a6>Line</h4><pre class=ada-code-snippet><code>function Line (Rows : Experiments.Outcomes; Along : Axis; Holding : Scenarios.Policy)
+               return Experiments.Outcomes
+</code></pre><p>Select an axis line through a particular cost setting, preserving caller order.<h5>Parameters</h5><dl><dt>Rows<dd><p>One standalone experiment or one fold, in scenario order.<dt>Along<dd><p>Coordinate allowed to vary.<dt>Holding<dd><p>Costs fixing both other coordinates; Along is ignored.</dl><h5>Return Value</h5><dl><dd><p>Only observed matches, including unevaluated rows, with lower bound one.</dl><h4 id=31c91a86651d41e45ce5a9d391904f9965e59095c2f39918eca9c18532ef6316>Metric_Name</h4><pre class=ada-code-snippet><code>type Metric_Name is (
+   Total_Return,
+   Maximum_Drawdown,
+   CAGR,
+   Sharpe,
+   Annualized_Volatility);
+</code></pre><p>Coverage of each financial metric over completed rows.<h5>Enumeration Literal</h5><dl><dt>Total_Return<dd><p>Total return fraction.<dt>Maximum_Drawdown<dd><p>Nonnegative maximum drawdown fraction.<dt>CAGR<dd><p>Optional ACT/365 growth.<dt>Sharpe<dd><p>Optional annualized Sharpe.<dt>Annualized_Volatility<dd><p>Optional annualized sample volatility.</dl><h4 id=314e8adf218f7b88d17eef0b53121c67c22574e8626efc764c7159621101b640>Neighbor</h4><pre class=ada-code-snippet><code>type Neighbor (Comparable : Boolean := False) is record
+   Before : Positive;
+   After : Positive;
+   case Comparable is
+      when True =>
+         Before_Profit : Profitability;
+         After_Profit : Profitability;
+         Transition : Boolean;
+         Change : Comparison;
+      when False => null;
+   end case;
+end record;
+</code></pre><p>One neighboring pair. Missing evaluations do not bridge gaps.<h5>Record fields</h5><dl><dt>Comparable<dd><p>True if both rows completed.<dt>Before<dd><p>Scenario ordinal at the earlier caller-ordered level.<dt>After<dd><p>Scenario ordinal at the next caller-ordered level.<dt>Before_Profit<dd><p>Scenario ordinal at the next caller-ordered level. Exact sign class at the earlier level.<dt>After_Profit<dd><p>Exact sign class at the later level.<dt>Transition<dd><p>True for any change of sign class, including to or from break-even.<dt>Change<dd><p>After minus Before, not a continuous slope or threshold.</dl><h4 id=1a4cd5c515947add6e0ce0b4118313a802e8ff7a20c6df6a43755b68c46d548b>Neighbors</h4><pre class=ada-code-snippet><code>type Neighbors is array (Positive range &lt;>) of Neighbor;
+</code></pre><p>Observed pairs in line order. The first pair has index <code>Ordered'First</code> of the line passed to <code>Neighbors</code> (one for a line from <code>Line</code>, <code>Rows_Of</code> or <code>Scenario_Rows</code>).<h4 id=f9e7e09d3d7fe9b2e36a5f2cdeda025c05eda3f887f0cdd0c6a1ce7d470a0580>Summary</h4><pre class=ada-code-snippet><code>type Summary is record
+   Scheduled : Natural;
+   Evaluated : Natural;
+   Unevaluated : Natural;
+   Profitable : Natural;
+   Break_Even : Natural;
+   Unprofitable : Natural;
+   Profitable_Fraction : Backtest.Performance.Metric;
+   Coverage : Coverage_Counts;
+   Best_Return : Backtest.Performance.Metric;
+   Worst_Return : Backtest.Performance.Metric;
+   Mean_Return : Backtest.Performance.Metric;
+   Median_Return : Backtest.Performance.Metric;
+   Worst_Drawdown : Backtest.Performance.Metric;
+   Paired : Natural;
+   Mean_Degradation : Backtest.Performance.Metric;
+   Lost_Profitability : Natural;
+   Improved : Natural;
+   Commissions : Exact_Change;
+   Slippage : Exact_Change;
+end record;
+</code></pre><p>Summary over one scenario axis or one scenario's chronological folds.<h5>Record fields</h5><dl><dt>Scheduled<dd><p>All supplied rows, including unevaluated ones.<dt>Evaluated<dd><p>Successfully completed rows, including zero-trade runs.<dt>Unevaluated<dd><p>Rows with no eligible training winner.<dt>Profitable<dd><p>Rows with strictly positive exact P&amp;L.<dt>Break_Even<dd><p>Rows with exactly zero P&amp;L.<dt>Unprofitable<dd><p>Rows with strictly negative exact P&amp;L.<dt>Profitable_Fraction<dd><p>Profitable divided by Evaluated, absent if no evaluation completed.<dt>Coverage<dd><p>Available observations per metric.<dt>Best_Return<dd><p>Maximum observed return fraction, absent without an evaluated row.<dt>Worst_Return<dd><p>Minimum observed return fraction, absent without an evaluated row.<dt>Mean_Return<dd><p>Equally weighted arithmetic mean return, absent without an evaluated row.<dt>Median_Return<dd><p>Middle sorted return or mean of middle two; absent without an evaluated row.<dt>Worst_Drawdown<dd><p>Largest drawdown magnitude, absent without an evaluated row.<dt>Paired<dd><p>Number of completed rows with a corresponding baseline comparison.<dt>Mean_Degradation<dd><p>Mean baseline minus observed return fraction; positive means degradation.<dt>Lost_Profitability<dd><p>Profitable baseline pairs with exact zero or negative scenario P&amp;L.<dt>Improved<dd><p>Pairs with strictly higher exact scenario P&amp;L than baseline P&amp;L.<dt>Commissions<dd><p>Sum of actual fees in USD quanta over Evaluated independent runs.<dt>Slippage<dd><p>Sum of modeled slippage in USD quanta over Evaluated independent runs.</dl><h4 id=77192ce8964f398817579efd2daebd2ed081269eb8499a5acf67f4d1ba1569a6>Table</h4><pre class=ada-code-snippet><code>function Table (Rows : Experiments.Outcomes; First, Second : Axis; Holding : Scenarios.Policy) return Cells
+</code></pre><p>Tabulate given scenarios at two varying coordinates and one fixed setting.<h5>Parameters</h5><dl><dt>Rows<dd><p>One standalone experiment or fold in scenario order.<dt>First<dd><p>First displayed coordinate.<dt>Second<dd><p>Different second displayed coordinate.<dt>Holding<dd><p>Cost policy supplying the third coordinate.</dl><h5>Return Value</h5><dl><dd><p>Observed cells only, in input order and indexed from one.</dl><h5>Raised exceptions</h5><dl><dt>Constraint_Error<dd><p>First and Second denote the same axis.</dl>

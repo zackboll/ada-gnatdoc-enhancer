@@ -1,0 +1,60 @@
+{
+ "P1": {
+  "declarations": {
+   "Market.Backtest.Allocation.Reason": {
+    "literals": 13,
+    "lone_commas": 3
+   },
+   "Market.Optimization.Analysis.Metric_Name": {
+    "literals": 17,
+    "lone_commas": 7
+   },
+   "Market.Validation.Statistics.Bootstrap.Statistic": {
+    "literals": 20,
+    "lone_commas": 10
+   }
+  },
+  "status": "resolved by this task"
+ },
+ "S1": {
+  "affects": "schema-2 source browsing of closures that contain Market.Optimization (optimization, validation)",
+  "cause": "`parallel` is in RESERVED of profiles.py, so the package-body parser does not accept the designator of `function Parallel`.",
+  "declaration": "optimization/src/market-optimization.ads:45 and the corresponding body",
+  "error": [
+   "ada_gnatdoc_enhancer.errors.EnhancementError: unsupported package body boundary: optimization/src/market-optimization.adb"
+  ],
+  "framework_package_bodies": 112,
+  "gnat": "GNAT 14.2.0 accepts a function named Parallel with -gnat2012 and with -gnat2022 (gcc -c -gnatc)",
+  "rejected_package_bodies": 1,
+  "scratch_experiment": {
+   "boundary": "A diagnosis, not a qualification: the tested engine with `parallel` removed from RESERVED.",
+   "results": {
+    "optimization": {
+     "callable_body_links": {
+      "linked": 159,
+      "no-qualified-package-body": 23,
+      "specification-abstract": 17,
+      "unsupported-or-unresolved-profile": 11
+     },
+     "enhance_rc": 0,
+     "pin_rc": 0,
+     "source_view_schema": 2,
+     "verify_rc": 0
+    },
+    "validation": {
+     "callable_body_links": {
+      "linked": 195,
+      "no-qualified-package-body": 74,
+      "specification-abstract": 17,
+      "unsupported-or-unresolved-profile": 14
+     },
+     "enhance_rc": 0,
+     "pin_rc": 0,
+     "source_view_schema": 2,
+     "verify_rc": 0
+    }
+   }
+  },
+  "status": "open; not changed here"
+ }
+}

@@ -131,6 +131,61 @@ def enumeration(items, *, abbreviated=False):
     return tuple(literals)
 
 
+def abbreviated_lines(source):
+    """Replay GNATdoc 26.0.0's abbreviation of an enumeration of n > 10 literals.
+
+    Same steps as `gnatdoc-comments-extractor-code_snippets.adb:103-273`, on
+    the source declaration: blank every comment and the space before it,
+    replace literal n-1 by an ellipsis, then delete literals n-2 down to 9.
+    A literal below other code on its line goes with the preceding comma. A
+    literal that starts its line also gives up the line: the rest of it (its
+    comma) replaces the last character of the line above. If that line is a
+    blanked comment or is empty, no comma is replaced and one is left alone.
+    Returns the nonblank lines without indentation.
+    """
+    matches = [m for m in TOKEN.finditer(source) if m.lastgroup != 'space']
+    literals = [m for m in matches if m.lastgroup != 'comment'][4:-2:2]
+    lines = source.split('\n')
+
+    def place(match):
+        start = match.start()
+        return source.count('\n', 0, start), start-source.rfind('\n', 0, start)-1, len(match[0])
+
+    for match in matches:
+        if match.lastgroup == 'comment':
+            line, column, _ = place(match)
+            lines[line] = lines[line][:column].rstrip()
+    line, column, size = place(literals[-2])
+    lines[line] = lines[line][:column]+'…'+lines[line][column+size:]
+    for match in reversed(literals[8:-2]):
+        line, column, size = place(match)
+        before = lines[line][:column].rstrip();after = lines[line][column+size:]
+        if before:lines[line] = before[:-1]+after
+        else:
+            lines[line-1] = lines[line-1][:-1]+after
+            del lines[line]
+    return [line.strip() for line in lines if line.strip()]
+
+
+def lone_commas(source, native, owned, rendered):
+    """The number of lone `,` lines of an otherwise valid abbreviation, or 0.
+
+    `owned` is a verified enumeration of more than ten literals. The native
+    tokens must be the declaration through the comma of literal 8, the excess
+    commas, one ellipsis and the last literal. Each excess comma must be a
+    whole line directly above the ellipsis line, with no other such line. The
+    native lines must be exactly those GNATdoc derives from this source, which
+    settles the count. Any other excess comma stays rejected.
+    """
+    excess = len(rendered)-25
+    if excess < 1 or rendered != owned[:20]+(',',)*excess+('…',)+owned[-4:]:return 0
+    lines = [line.strip() for line in native.split('\n') if line.strip()]
+    ellipsis = next((i for i, line in enumerate(lines) if line.startswith('…')), 0)
+    alone = [i for i, line in enumerate(lines) if line == ',']
+    if alone != list(range(ellipsis-excess, ellipsis)) or lines != abbreviated_lines(source):return 0
+    return excess
+
+
 def callable_profile(items):
     """Consume a complete, simple callable spec; return its suffix boundary."""
     if len(items)<2 or items[0] not in ('procedure','function') or not identifier(items[1]):return None
@@ -270,6 +325,7 @@ class Projection:
     hidden_literals: int = 0
     omitted_source_tokens: tuple[str, ...] = ()
     target_name: str | None = None
+    lone_commas: int = 0
 
 
 @lru_cache(maxsize=8192)
@@ -315,4 +371,8 @@ def reconcile(source: str, native: str, declarations: tuple[str, ...] = ()) -> P
         if (len(literals)>10 and visible==literals[:8]+('…',)+literals[-1:]
                 and owned[:4]==rendered[:4]):
             return Projection('enumeration-first-eight-last',len(literals)-9)
+        excess=lone_commas(source,native,owned,rendered) if len(literals)>10 else 0
+        if excess:
+            return Projection('enumeration-first-eight-last-lone-commas',len(literals)-9,
+                              omitted_source_tokens=literals[8:-1],lone_commas=excess)
     return None
