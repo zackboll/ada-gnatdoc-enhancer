@@ -1,0 +1,352 @@
+{
+ "browser": "Chromium via Playwright 1.64.0, local HTTP only",
+ "missing_reports": [],
+ "not_run": "check_metadata_browser.py: its known failures on framework sites are outside this task.",
+ "qualify": {
+  "market-storage": {
+   "normal_rc": 0,
+   "optimized_rc": 0,
+   "reports_equal": true,
+   "structural_result": "pass"
+  },
+  "market-validation": {
+   "normal_rc": 0,
+   "optimized_rc": 0,
+   "reports_equal": true,
+   "structural_result": "pass"
+  }
+ },
+ "reports": {
+  "enumerations-navigation": {
+   "checks": 178,
+   "checks_by_kind": {
+    "fragment target is the projected heading": 26,
+    "no page error or request problem": 2,
+    "one summary link": 26,
+    "rendered declaration equals native text": 26,
+    "search offers the declaration": 49,
+    "search result opens the declaration": 49
+   },
+   "failed_checks": [],
+   "passed": 178,
+   "projections": 13,
+   "rc": 0,
+   "rules": {
+    "enumeration-first-eight-last": 3,
+    "enumeration-first-eight-last-lone-commas": 10
+   },
+   "status": "pass"
+  },
+  "markers-navigation": {
+   "checks": 98,
+   "checks_by_kind": {
+    "fragment target is the projected heading": 32,
+    "no page error or request problem": 2,
+    "one summary link": 32,
+    "rendered declaration equals native text": 32
+   },
+   "failed_checks": [],
+   "passed": 98,
+   "projections": 16,
+   "rc": 0,
+   "rules": {
+    "abstract-subprogram-profile": 5,
+    "expression-function-profile": 1,
+    "null-procedure-profile": 5,
+    "overriding-indicator-profile": 5
+   },
+   "status": "pass"
+  },
+  "market-storage-navigation": {
+   "checks": 158,
+   "checks_by_kind": {
+    "fragment target is the projected heading": 52,
+    "no page error or request problem": 2,
+    "one summary link": 52,
+    "rendered declaration equals native text": 52
+   },
+   "failed_checks": [],
+   "passed": 158,
+   "projections": 26,
+   "rc": 0,
+   "rules": {
+    "abstract-subprogram-profile": 13,
+    "overriding-indicator-profile": 13
+   },
+   "status": "pass"
+  },
+  "market-storage-real": {
+   "checks": 48,
+   "failed_checks": [],
+   "passed": 48,
+   "rc": 0,
+   "status": "pass"
+  },
+  "market-validation-navigation": {
+   "checks": 174,
+   "checks_by_kind": {
+    "fragment target is the projected heading": 42,
+    "no page error or request problem": 2,
+    "one summary link": 42,
+    "rendered declaration equals native text": 42,
+    "search offers the declaration": 23,
+    "search result opens the declaration": 23
+   },
+   "failed_checks": [],
+   "passed": 174,
+   "projections": 21,
+   "rc": 0,
+   "rules": {
+    "abstract-subprogram-profile": 17,
+    "enumeration-first-eight-last-lone-commas": 3,
+    "overriding-indicator-profile": 1
+   },
+   "status": "pass"
+  },
+  "market-validation-real": {
+   "checks": 48,
+   "failed_checks": [],
+   "passed": 48,
+   "rc": 0,
+   "status": "pass"
+  },
+  "probe-backtest-schema1": {
+   "checks": 128,
+   "checks_by_kind": {
+    "fragment target is the projected heading": 38,
+    "no page error or request problem": 2,
+    "one specification link": 2,
+    "one summary link": 38,
+    "rendered declaration equals native text": 38,
+    "search offers the declaration": 4,
+    "search result opens the declaration": 4,
+    "specification link reaches the complete declaration": 2
+   },
+   "failed_checks": [],
+   "passed": 128,
+   "projections": 19,
+   "rc": 0,
+   "rules": {
+    "abstract-subprogram-profile": 17,
+    "enumeration-first-eight-last-lone-commas": 1,
+    "overriding-indicator-profile": 1
+   },
+   "status": "pass"
+  },
+  "probe-backtest-schema2": {
+   "checks": 128,
+   "checks_by_kind": {
+    "fragment target is the projected heading": 38,
+    "no page error or request problem": 2,
+    "one specification link": 2,
+    "one summary link": 38,
+    "rendered declaration equals native text": 38,
+    "search offers the declaration": 4,
+    "search result opens the declaration": 4,
+    "specification link reaches the complete declaration": 2
+   },
+   "failed_checks": [],
+   "passed": 128,
+   "projections": 19,
+   "rc": 0,
+   "rules": {
+    "abstract-subprogram-profile": 17,
+    "enumeration-first-eight-last-lone-commas": 1,
+    "overriding-indicator-profile": 1
+   },
+   "status": "pass"
+  },
+  "probe-collection-schema2": {
+   "checks": 80,
+   "checks_by_kind": {
+    "fragment target is the projected heading": 26,
+    "no page error or request problem": 2,
+    "one summary link": 26,
+    "rendered declaration equals native text": 26
+   },
+   "failed_checks": [],
+   "passed": 80,
+   "projections": 13,
+   "rc": 0,
+   "rules": {
+    "abstract-subprogram-profile": 13
+   },
+   "status": "pass"
+  },
+  "probe-optimization-schema1": {
+   "checks": 154,
+   "checks_by_kind": {
+    "fragment target is the projected heading": 40,
+    "no page error or request problem": 2,
+    "one specification link": 4,
+    "one summary link": 40,
+    "rendered declaration equals native text": 40,
+    "search offers the declaration": 12,
+    "search result opens the declaration": 12,
+    "specification link reaches the complete declaration": 4
+   },
+   "failed_checks": [],
+   "passed": 154,
+   "projections": 20,
+   "rc": 0,
+   "rules": {
+    "abstract-subprogram-profile": 17,
+    "enumeration-first-eight-last-lone-commas": 2,
+    "overriding-indicator-profile": 1
+   },
+   "status": "pass"
+  },
+  "probe-optimization-schema2": {
+   "checks": 146,
+   "checks_by_kind": {
+    "fragment target is the projected heading": 40,
+    "no page error or request problem": 2,
+    "one summary link": 40,
+    "rendered declaration equals native text": 40,
+    "search offers the declaration": 12,
+    "search result opens the declaration": 12
+   },
+   "failed_checks": [],
+   "passed": 146,
+   "projections": 20,
+   "rc": 0,
+   "rules": {
+    "abstract-subprogram-profile": 17,
+    "enumeration-first-eight-last-lone-commas": 2,
+    "overriding-indicator-profile": 1
+   },
+   "status": "pass"
+  },
+  "probe-reference-strategies-schema2": {
+   "checks": 170,
+   "checks_by_kind": {
+    "fragment target is the projected heading": 56,
+    "no page error or request problem": 2,
+    "one summary link": 56,
+    "rendered declaration equals native text": 56
+   },
+   "failed_checks": [],
+   "passed": 170,
+   "projections": 28,
+   "rc": 0,
+   "rules": {
+    "abstract-subprogram-profile": 16,
+    "overriding-indicator-profile": 12
+   },
+   "status": "pass"
+  },
+  "probe-replay-schema2": {
+   "checks": 80,
+   "checks_by_kind": {
+    "fragment target is the projected heading": 26,
+    "no page error or request problem": 2,
+    "one summary link": 26,
+    "rendered declaration equals native text": 26
+   },
+   "failed_checks": [],
+   "passed": 80,
+   "projections": 13,
+   "rc": 0,
+   "rules": {
+    "abstract-subprogram-profile": 13
+   },
+   "status": "pass"
+  },
+  "probe-storage-interface-schema2": {
+   "checks": 80,
+   "checks_by_kind": {
+    "fragment target is the projected heading": 26,
+    "no page error or request problem": 2,
+    "one summary link": 26,
+    "rendered declaration equals native text": 26
+   },
+   "failed_checks": [],
+   "passed": 80,
+   "projections": 13,
+   "rc": 0,
+   "rules": {
+    "abstract-subprogram-profile": 13
+   },
+   "status": "pass"
+  },
+  "probe-storage-sqlite-schema2": {
+   "checks": 158,
+   "checks_by_kind": {
+    "fragment target is the projected heading": 52,
+    "no page error or request problem": 2,
+    "one summary link": 52,
+    "rendered declaration equals native text": 52
+   },
+   "failed_checks": [],
+   "passed": 158,
+   "projections": 26,
+   "rc": 0,
+   "rules": {
+    "abstract-subprogram-profile": 13,
+    "overriding-indicator-profile": 13
+   },
+   "status": "pass"
+  },
+  "probe-strategies-schema2": {
+   "checks": 98,
+   "checks_by_kind": {
+    "fragment target is the projected heading": 32,
+    "no page error or request problem": 2,
+    "one summary link": 32,
+    "rendered declaration equals native text": 32
+   },
+   "failed_checks": [],
+   "passed": 98,
+   "projections": 16,
+   "rc": 0,
+   "rules": {
+    "abstract-subprogram-profile": 16
+   },
+   "status": "pass"
+  },
+  "probe-validation-schema1": {
+   "checks": 186,
+   "checks_by_kind": {
+    "fragment target is the projected heading": 42,
+    "no page error or request problem": 2,
+    "one specification link": 6,
+    "one summary link": 42,
+    "rendered declaration equals native text": 42,
+    "search offers the declaration": 23,
+    "search result opens the declaration": 23,
+    "specification link reaches the complete declaration": 6
+   },
+   "failed_checks": [],
+   "passed": 186,
+   "projections": 21,
+   "rc": 0,
+   "rules": {
+    "abstract-subprogram-profile": 17,
+    "enumeration-first-eight-last-lone-commas": 3,
+    "overriding-indicator-profile": 1
+   },
+   "status": "pass"
+  },
+  "probe-validation-schema2": {
+   "checks": 174,
+   "checks_by_kind": {
+    "fragment target is the projected heading": 42,
+    "no page error or request problem": 2,
+    "one summary link": 42,
+    "rendered declaration equals native text": 42,
+    "search offers the declaration": 23,
+    "search result opens the declaration": 23
+   },
+   "failed_checks": [],
+   "passed": 174,
+   "projections": 21,
+   "rc": 0,
+   "rules": {
+    "abstract-subprogram-profile": 17,
+    "enumeration-first-eight-last-lone-commas": 3,
+    "overriding-indicator-profile": 1
+   },
+   "status": "pass"
+  }
+ }
+}
