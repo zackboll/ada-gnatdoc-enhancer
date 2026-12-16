@@ -18,7 +18,8 @@ source browsing, a declaration named `Parallel` whose native text needs a
 source-verified projection: a renaming, an overriding or null procedure, or a
 literal of an abbreviated enumeration. Where the word is only the name of a type,
 literal or instance, it omitted body links and highlighted the name as a keyword.
-Of all this, only S1 occurred in the framework.
+In the framework only S1 stopped a publication. Its own documentation
+configuration also shows the name `Parallel` as a keyword in five example pages.
 
 ### What the compiler does
 
@@ -32,6 +33,10 @@ Measured with GNAT 13.2, 14.2, 15.3 and 16.1, which agree on every word
 | `-gnat2005` | `parallel`, `some` |
 | `-gnat2012`, also without a switch | `parallel` |
 | `-gnat2022`, also `-gnatX` and `-gnatX0` | `parallel` |
+
+The qualifier repeats the measurement for the five numbered modes. The results
+for `-gnatX`, `-gnatX0` and no switch are in
+[`compiler.json`](evidence/publication003/compiler.json).
 
 * **No tested GNAT reserves `parallel`, in any mode.** It also does not
   implement `parallel for` and `parallel do`; both are syntax errors. The
@@ -160,7 +165,12 @@ the same as with `main`.
 
 On the seven retained configurations of PUBLICATION-001 (framework, four OpenCV
 Core, two MEL Bridge), which do not set a mode, all output is byte-identical to
-`main`.
+`main`. So is the MEL Bridge publication at `e108396` with its private-child
+evidence: 1,107 of 1,108 callables have a body link, as in BODY-005.
+
+If `gnat2022` is set for these configurations, no link changes. Only
+`presentation.json` differs, and in the framework's configuration the five
+example pages that no longer show `Parallel` as a keyword.
 
 ## Independent finding: P2
 

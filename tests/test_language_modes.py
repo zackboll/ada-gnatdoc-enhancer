@@ -379,12 +379,13 @@ class OtherReaders(unittest.TestCase):
         result = QUALIFIER.publish(FIXTURES / 'parallel/source/src', FIXTURES / 'parallel/pristine', 'gnat2022', self.temp / 'site')
         self.assertEqual(result['outcome'], 'accept', result.get('reason'))
         root = self.temp / 'site/root'
-        child = root / 'src/lanes-users-parallel.ads'
+        # The first file of the scan: nothing can be left over from an earlier one.
+        child = root / 'src/a-child.ads'
         child.write_text('private package Lanes.Users.Parallel is\n   type Depth is range 0 .. 9;\nend Lanes.Users.Parallel;\n',
                          encoding='utf-8')
         sha = digest((root / 'native-bodies.json').read_bytes())
         pin = QUALIFIER.PIN.pin_supplemental(root, 'plain.toml', 'native-bodies.json', sha, root / 'private.json',
-                                             ['src/lanes-users-parallel.ads'])
+                                             ['src/a-child.ads'])
         config = load(root, 'enhance.toml')
         config = replace(config, source_view=config.source_view | {'supplemental_evidence': pin})
         self.assertIsNone(failure(body_inventory, config, packages(config)))
@@ -399,7 +400,7 @@ class OtherReaders(unittest.TestCase):
         # Not a private unit at all: a clean rejection, with and without a mode.
         child.write_text('package Lanes.Users.Parallel is\nend Lanes.Users.Parallel;\n', encoding='utf-8')
         evidence = json.loads((root / 'private.json').read_text(encoding='utf-8'))
-        evidence['private_children']['src/lanes-users-parallel.ads']['sha256'] = digest(child.read_bytes())
+        evidence['private_children']['src/a-child.ads']['sha256'] = digest(child.read_bytes())
         (root / 'private.json').write_text(sorted_json(evidence), encoding='utf-8')
         pin['sha256'] = digest((root / 'private.json').read_bytes())
         for mode in (None, 'gnat2022'):
