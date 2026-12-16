@@ -1,0 +1,20 @@
+{
+ "environment": "PYTHONPATH=src, GNATDOC_CAPTURE_BROWSER_TESTS=1 (live Chromium capture tests enabled)",
+ "interpreter": "CPython 3.13.16, markdown-it-py 3.0.0, mdurl 0.1.2, Playwright 1.64.0",
+ "normal": {
+  "failures_or_errors": [],
+  "ok": 902,
+  "ran": 902,
+  "rc": 0,
+  "result": "OK",
+  "skipped": []
+ },
+ "optimized": {
+  "failures_or_errors": [],
+  "ok": 902,
+  "ran": 902,
+  "rc": 0,
+  "result": "OK",
+  "skipped": []
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "base_main_commit": "74d9b8624f0c3da839714e3f4d1351a7cd9b4c09",
+ "base_main_tree": "602ae2fd10aa897aef5fcfff6093a5082e414daa",
+ "candidate_commit": "8fffc758334c751cc7a15639cbed3ff5bb095750",
+ "candidate_tree": "8dd6236d6272806ba0f78f7a1d4a93a030a9ef38",
+ "evidence_source": "git archive 8fffc758334c751cc7a15639cbed3ff5bb095750 (exact candidate tree), not the working tree",
+ "framework_acquisition": "git archive of the commit into a disposable directory; no framework file modified",
+ "framework_commit": "e73e82ca548cf6b2e2ffc56ad778f72ed68d1cfd",
+ "framework_repository": "https://github.com/zackboll/ada-market-framework",
+ "framework_tree": "86e3cc7415f09ca47fd052021ac23c92854067da",
+ "gnat": "gcc (Debian 14.2.0-19) 14.2.0",
+ "gnatdoc": "GNATdoc 26.0.0 (20260415)",
+ "gnatdoc_sha256": "d256f0ece2f181046dfeb3ce490d7aa5c994992550c78da14e9065d453aa52c5",
+ "released_baseline": "ada-gnatdoc-enhancer 0.1.9 (official release wheel, installed)"
+}

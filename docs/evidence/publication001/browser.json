@@ -1,0 +1,304 @@
+{
+ "browser": "Chromium via Playwright 1.64.0 (CPython 3.13.16), local HTTP only",
+ "live_unit_tests": "test_declaration_markers.LiveBrowser and test_browser_capture.LiveCapture ran in unit.json",
+ "note": "check_metadata_browser.py deep-links into the alphabetically first package; the framework root package Market has no declaration, so that check raises IndexError on probe sites (pre-existing checker assumption, unchanged here). All its other checks are recorded.",
+ "reports": {
+  "markers-metadata": {
+   "browser": "Chromium 156.0.8078.4",
+   "check_names": [
+    "API frame titles follow package navigation and history",
+    "API search and clear",
+    "JavaScript-disabled native navigation frame title",
+    "JavaScript-disabled page title",
+    "deep-linked native declaration keeps its title",
+    "mobile JavaScript-disabled iframe metadata history",
+    "mobile JavaScript-disabled metadata and reload",
+    "page title language charset below prefix"
+   ],
+   "checks": 26,
+   "failed_checks": [],
+   "pages": 2,
+   "passed": 26,
+   "prefix": "/ada-gnatdoc-enhancer/",
+   "rc": 0,
+   "scope": "local Chromium below a project prefix; not hosted, cross-browser or screen-reader",
+   "status": "pass"
+  },
+  "markers-navigation": {
+   "check_names": [
+    "fragment target is the projected heading",
+    "no page error or request problem",
+    "one summary link",
+    "rendered declaration equals native text"
+   ],
+   "checks": 98,
+   "failed_checks": [],
+   "passed": 98,
+   "projections": 16,
+   "rc": 0,
+   "rules": {
+    "abstract-subprogram-profile": 5,
+    "expression-function-profile": 1,
+    "null-procedure-profile": 5,
+    "overriding-indicator-profile": 5
+   },
+   "scope": "source-verified declaration projections in an enhanced site",
+   "status": "pass"
+  },
+  "market-storage-navigation": {
+   "check_names": [
+    "fragment target is the projected heading",
+    "no page error or request problem",
+    "one summary link",
+    "rendered declaration equals native text"
+   ],
+   "checks": 158,
+   "failed_checks": [],
+   "passed": 158,
+   "projections": 26,
+   "rc": 0,
+   "rules": {
+    "abstract-subprogram-profile": 13,
+    "overriding-indicator-profile": 13
+   },
+   "scope": "source-verified declaration projections in an enhanced site",
+   "status": "pass"
+  },
+  "market-storage-real": {
+   "browser": "Chromium 156.0.8078.4",
+   "check_names": [
+    "JavaScript-disabled document titles",
+    "JavaScript-disabled native navigation",
+    "document title Back Forward restoration",
+    "document title language charset and frame titles",
+    "follow local type link to unique native anchor",
+    "keyboard focus and visible outline",
+    "no JavaScript errors",
+    "package bookmark direct link Back Forward",
+    "package-only policy has no operation categories",
+    "responsive outer viewport",
+    "search and clear",
+    "syntax and local type links",
+    "theme assets and color scheme"
+   ],
+   "checks": 48,
+   "consumer_source": "e73e82ca548cf6b2e2ffc56ad778f72ed68d1cfd",
+   "failed_checks": [],
+   "navigation_mode": "packages",
+   "passed": 48,
+   "rc": 0,
+   "scope": "isolated real native API site; not consumer portal",
+   "status": "pass"
+  },
+  "probe-collection-navigation": {
+   "check_names": [
+    "fragment target is the projected heading",
+    "no page error or request problem",
+    "one summary link",
+    "rendered declaration equals native text"
+   ],
+   "checks": 80,
+   "failed_checks": [],
+   "passed": 80,
+   "projections": 13,
+   "rc": 0,
+   "rules": {
+    "abstract-subprogram-profile": 13
+   },
+   "scope": "source-verified declaration projections in an enhanced site",
+   "status": "pass"
+  },
+  "probe-reference-strategies-metadata": {
+   "browser": "Chromium 156.0.8078.4",
+   "check_names": [
+    "API frame titles follow package navigation and history",
+    "API search and clear",
+    "JavaScript-disabled native navigation frame title",
+    "JavaScript-disabled page title",
+    "deep-linked native declaration keeps its title",
+    "mobile JavaScript-disabled iframe metadata history",
+    "mobile JavaScript-disabled metadata and reload",
+    "page title language charset below prefix"
+   ],
+   "checks": 368,
+   "failed_checks": [
+    {
+     "check": "deep-linked native declaration keeps its title",
+     "reason": "list index out of range",
+     "status": "fail",
+     "theme": "light",
+     "width": 1280
+    },
+    {
+     "check": "deep-linked native declaration keeps its title",
+     "reason": "list index out of range",
+     "status": "fail",
+     "theme": "dark",
+     "width": 1280
+    },
+    {
+     "check": "deep-linked native declaration keeps its title",
+     "reason": "list index out of range",
+     "status": "fail",
+     "theme": "light",
+     "width": 390
+    },
+    {
+     "check": "deep-linked native declaration keeps its title",
+     "reason": "list index out of range",
+     "status": "fail",
+     "theme": "dark",
+     "width": 390
+    }
+   ],
+   "pages": 59,
+   "passed": 364,
+   "prefix": "/ada-market-framework/",
+   "rc": 0,
+   "scope": "local Chromium below a project prefix; not hosted, cross-browser or screen-reader",
+   "status": "fail"
+  },
+  "probe-reference-strategies-navigation": {
+   "check_names": [
+    "fragment target is the projected heading",
+    "no page error or request problem",
+    "one summary link",
+    "rendered declaration equals native text"
+   ],
+   "checks": 170,
+   "failed_checks": [],
+   "passed": 170,
+   "projections": 28,
+   "rc": 0,
+   "rules": {
+    "abstract-subprogram-profile": 16,
+    "overriding-indicator-profile": 12
+   },
+   "scope": "source-verified declaration projections in an enhanced site",
+   "status": "pass"
+  },
+  "probe-replay-navigation": {
+   "check_names": [
+    "fragment target is the projected heading",
+    "no page error or request problem",
+    "one summary link",
+    "rendered declaration equals native text"
+   ],
+   "checks": 80,
+   "failed_checks": [],
+   "passed": 80,
+   "projections": 13,
+   "rc": 0,
+   "rules": {
+    "abstract-subprogram-profile": 13
+   },
+   "scope": "source-verified declaration projections in an enhanced site",
+   "status": "pass"
+  },
+  "probe-storage-interface-navigation": {
+   "check_names": [
+    "fragment target is the projected heading",
+    "no page error or request problem",
+    "one summary link",
+    "rendered declaration equals native text"
+   ],
+   "checks": 80,
+   "failed_checks": [],
+   "passed": 80,
+   "projections": 13,
+   "rc": 0,
+   "rules": {
+    "abstract-subprogram-profile": 13
+   },
+   "scope": "source-verified declaration projections in an enhanced site",
+   "status": "pass"
+  },
+  "probe-storage-sqlite-metadata": {
+   "browser": "Chromium 156.0.8078.4",
+   "check_names": [
+    "API frame titles follow package navigation and history",
+    "API search and clear",
+    "JavaScript-disabled native navigation frame title",
+    "JavaScript-disabled page title",
+    "deep-linked native declaration keeps its title",
+    "mobile JavaScript-disabled iframe metadata history",
+    "mobile JavaScript-disabled metadata and reload",
+    "page title language charset below prefix"
+   ],
+   "checks": 104,
+   "failed_checks": [
+    {
+     "check": "deep-linked native declaration keeps its title",
+     "reason": "list index out of range",
+     "status": "fail",
+     "theme": "light",
+     "width": 1280
+    },
+    {
+     "check": "deep-linked native declaration keeps its title",
+     "reason": "list index out of range",
+     "status": "fail",
+     "theme": "dark",
+     "width": 1280
+    },
+    {
+     "check": "deep-linked native declaration keeps its title",
+     "reason": "list index out of range",
+     "status": "fail",
+     "theme": "light",
+     "width": 390
+    },
+    {
+     "check": "deep-linked native declaration keeps its title",
+     "reason": "list index out of range",
+     "status": "fail",
+     "theme": "dark",
+     "width": 390
+    }
+   ],
+   "pages": 15,
+   "passed": 100,
+   "prefix": "/ada-market-framework/",
+   "rc": 0,
+   "scope": "local Chromium below a project prefix; not hosted, cross-browser or screen-reader",
+   "status": "fail"
+  },
+  "probe-storage-sqlite-navigation": {
+   "check_names": [
+    "fragment target is the projected heading",
+    "no page error or request problem",
+    "one summary link",
+    "rendered declaration equals native text"
+   ],
+   "checks": 158,
+   "failed_checks": [],
+   "passed": 158,
+   "projections": 26,
+   "rc": 0,
+   "rules": {
+    "abstract-subprogram-profile": 13,
+    "overriding-indicator-profile": 13
+   },
+   "scope": "source-verified declaration projections in an enhanced site",
+   "status": "pass"
+  },
+  "probe-strategies-navigation": {
+   "check_names": [
+    "fragment target is the projected heading",
+    "no page error or request problem",
+    "one summary link",
+    "rendered declaration equals native text"
+   ],
+   "checks": 98,
+   "failed_checks": [],
+   "passed": 98,
+   "projections": 16,
+   "rc": 0,
+   "rules": {
+    "abstract-subprogram-profile": 16
+   },
+   "scope": "source-verified declaration projections in an enhanced site",
+   "status": "pass"
+  }
+ }
+}

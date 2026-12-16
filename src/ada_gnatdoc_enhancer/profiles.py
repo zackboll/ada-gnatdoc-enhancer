@@ -147,11 +147,82 @@ def callable_profile(items):
     return at
 
 
+INDICATORS = (('not', 'overriding'), ('overriding',))
+# Completion suffix of an ordinary, abstract or null subprogram declaration.
+MARKER_SUFFIXES = {(';',): None, ('is', 'abstract', ';'): 'abstract', ('is', 'null', ';'): 'null'}
+MARKER_RULES = {None: 'overriding-indicator-profile', 'abstract': 'abstract-subprogram-profile',
+                'null': 'null-procedure-profile'}
+
+
+def overriding_indicator(items):
+    """The leading Ada overriding indicator tokens, or ()."""
+    for candidate in INDICATORS:
+        if items[:len(candidate)] == candidate:
+            return candidate
+    return ()
+
+
+def formal_part(items):
+    """Nonempty formal groups `Name {, Name} : ...` split at top-level `;`.
+
+    Only the group structure is checked here. Every token after the colon
+    (mode, subtype mark or access definition, default) is compared with the
+    native rendering token for token by the caller.
+    """
+    groups = [];start = 0;depth = 0
+    for i, t in enumerate(items):
+        if t == '(':depth += 1
+        elif t == ')':depth -= 1
+        elif t == ';' and depth == 0:groups.append(items[start:i]);start = i+1
+    groups.append(items[start:])
+    for group in groups:
+        if ':' not in group:return False
+        colon = group.index(':');names = group[:colon]
+        if not names or len(names) % 2 != 1 or not all(
+                identifier(t) if i % 2 == 0 else t == ',' for i, t in enumerate(names)):return False
+        if not group[colon+1:] or group[colon+1] in (':=', ';', ')'):return False
+    return True
+
+
+def marker_profile(items):
+    """`[overriding indicator] specification [is abstract | is null];`
+
+    GNATdoc 26.0.0 renders a subprogram declaration as its specification
+    only (from the first to the last token of `F_Subp_Spec`), so the
+    indicator and an `is abstract`/`is null` completion are source-owned and
+    not rendered. Return `(rule, specification, omitted tokens)` only when the
+    specification is complete: `procedure|function Identifier`, an optional
+    balanced formal part with named groups, and for a function `return` and a
+    (qualified) subtype mark; then exactly one of the three suffixes. A null
+    completion must belong to a procedure. Aspects, renamings, bodies,
+    instances, generic, operator and access-result forms are not projected.
+    A declaration without indicator or completion is left to exact identity.
+    """
+    lead = overriding_indicator(items);spec = items[len(lead):]
+    if len(spec) < 3 or spec[0] not in ('procedure', 'function') or not identifier(spec[1]):return None
+    at = 2
+    if spec[at:at+1] == ('(',):
+        end = closing(spec, at)
+        if not formal_part(spec[at+1:end]):return None
+        at = end+1
+    if spec[0] == 'function':
+        if spec[at:at+1] != ('return',):return None
+        start = at+1;at = start
+        while at < len(spec) and (identifier(spec[at]) or spec[at] == '.'):at += 1
+        if not type_mark(spec[start:at]):return None
+    kind = MARKER_SUFFIXES.get(spec[at:], False)
+    if kind is False or (kind is None and not lead):return None
+    if kind == 'null' and spec[0] != 'procedure':return None
+    return MARKER_RULES[kind], spec[:at], lead+spec[at:-1]
+
+
 def renaming_profile(items, declarations):
     """Only a unique direct, non-renaming target in a verified flat package.
 
     Reject even distinguishable overloads and renaming chains for now. This also
-    excludes cycles, cross-package names, generic and operator renamings.
+    excludes cycles, cross-package names, generic and operator renamings. An
+    overload with a leading overriding indicator counts like any other, but
+    such a declaration is not itself an eligible target.
     """
     at=callable_profile(items)
     if at is None or len(items)!=at+3 or items[at]!='renames' or items[-1]!=';':return None
@@ -159,8 +230,9 @@ def renaming_profile(items, declarations):
     if not identifier(target) or target==items[1]:return None
     candidates=[]
     for declaration in declarations:
-        owned=tokens(declaration)
-        if len(owned)>1 and owned[1]==target:candidates.append(owned)
+        owned=tokens(declaration);name=len(overriding_indicator(owned))+1
+        # Keep the indicator: the eligibility check below must still see it.
+        if owned[name:name+1]==(target,):candidates.append(owned)
     if len(candidates)!=1:return None
     owned=candidates[0];end=callable_profile(owned)
     if end is None or owned[end:]!=(';',):return None
@@ -230,6 +302,13 @@ def reconcile(source: str, native: str, declarations: tuple[str, ...] = ()) -> P
         return Projection('record-convention-aspect',omitted_source_tokens=('with','convention','=>','c'))
     profile=expression_profile(owned)
     if profile is not None and rendered==profile:return Projection('expression-function-profile')
+    # GNATdoc 26.0.0 also omits an expression function's overriding indicator.
+    lead=overriding_indicator(owned)
+    if profile is not None and lead and rendered==profile[len(lead):]:
+        return Projection('expression-function-profile',omitted_source_tokens=lead)
+    marker=marker_profile(owned)
+    if marker is not None and rendered==marker[1]:
+        return Projection(marker[0],omitted_source_tokens=marker[2])
     literals=enumeration(owned)
     if literals is not None and '…' in rendered:
         visible=enumeration(rendered,abbreviated=True)

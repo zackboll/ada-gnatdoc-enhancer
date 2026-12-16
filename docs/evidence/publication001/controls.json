@@ -1,0 +1,2518 @@
+{
+ "cases": {
+  "access-formal": {
+   "against_original": {
+    "outcome": "reject",
+    "reason": "native declaration profile unmatched or swapped: Markers.Visit at 20; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)"
+   },
+   "against_own_output": {
+    "outcome": "accept",
+    "projections": [
+     {
+      "anchor": "14445ace23f6f77e49cedbf79895b586c7ab4eabea6e62c1ea0f7e63eaabda42",
+      "line": 8,
+      "name": "Open",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "27bd1e9e7fded05bbcf2aa9becde9f68ed9e8c236927799efa8b4863a6191a2d",
+      "line": 11,
+      "name": "Count",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "fd577f0a83f5ab4c70fd9e933a03a88a241f3580afce1bf5050fd100257b9127",
+      "line": 14,
+      "name": "Reset",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "d28cf996ae0a8d6a7887a34deb5615033ce70416f5fe657e27bcc3c4b4bd2c39",
+      "line": 17,
+      "name": "Size",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "fe8e62728c7d100d6bfee90cf702903d973c1bf62b3452d2054a583e8eb4e22b",
+      "line": 20,
+      "name": "Visit",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "156701405f9bd5a7c78987c465b996c8a7a5d528fa03c64c0870d1f01e94fc6c",
+      "line": 28,
+      "name": "Open",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "e1947bc4939be34a1b34f11771e97fe3fec6308899c2cfe26e5de93c33681d3c",
+      "line": 31,
+      "name": "Count",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "ac621a8bd50db7778509a6d06179576f8071b03c028a9d62f1320daa241dc856",
+      "line": 35,
+      "name": "Close",
+      "omitted_source_tokens": [
+       "not",
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "0c57978ba2954b7a2ad6cf791f7ab87e4fd86c624f68f4fd71a5cf4f0c24bce3",
+      "line": 38,
+      "name": "Reset",
+      "omitted_source_tokens": [
+       "overriding",
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "4bc6e81523e2089e7a2bba0d8226ecb7148611036c5f9bcf1f9a0ca01cb769b5",
+      "line": 41,
+      "name": "Size",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "expression-function-profile"
+     },
+     {
+      "anchor": "86ea6f646185e8e48c3669e0c08d261005b5296fb40da631119a5c4dc8294020",
+      "line": 44,
+      "name": "Visit",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "41421473a559497806909c21ff9f3d8dbc9d72d75e1df18492e29a660d336201",
+      "line": 49,
+      "name": "Flush",
+      "omitted_source_tokens": [
+       "not",
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "ffb62a7db5ae8070b0052e2a60e5de7df6f9450fc28363449e9e9e7faa358862",
+      "line": 57,
+      "name": "Empty",
+      "omitted_source_tokens": [
+       "not",
+       "overriding",
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "50ca73cba86ba566a22b41567993c9c71f089097d979deba37d5673f1b5ac359",
+      "line": 61,
+      "name": "Clear",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "bc26c9e114f58833e27f5c90c2f58fab928b52569ab2698d9d77a9d7b48d1b47",
+      "line": 64,
+      "name": "Note",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "014b02ddba0938683b6a5c26c9c100e9f3446685b2dfd8e041534c5fe6fb394c",
+      "line": 67,
+      "name": "Note",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     }
+    ]
+   },
+   "gnat": {
+    "legal": true,
+    "messages": []
+   },
+   "kind": "mismatch",
+   "note": "visible access-to-subprogram formal differs",
+   "own_output_equals_original": false,
+   "result": "pass"
+  },
+  "aspect": {
+   "against_original": {
+    "outcome": "reject",
+    "reason": "native declaration profile unmatched or swapped: Markers.Open at 28; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)"
+   },
+   "against_own_output": {
+    "outcome": "reject",
+    "reason": "native declaration profile unmatched or swapped: Markers.Open at 28; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)"
+   },
+   "gnat": {
+    "legal": true,
+    "messages": []
+   },
+   "kind": "unsupported",
+   "note": "aspects are not projected with markers (fail closed)",
+   "own_output_equals_original": true,
+   "result": "pass"
+  },
+  "default": {
+   "against_original": {
+    "outcome": "reject",
+    "reason": "native declaration profile unmatched or swapped: Markers.Size at 17; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)"
+   },
+   "against_own_output": {
+    "outcome": "accept",
+    "projections": [
+     {
+      "anchor": "14445ace23f6f77e49cedbf79895b586c7ab4eabea6e62c1ea0f7e63eaabda42",
+      "line": 8,
+      "name": "Open",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "27bd1e9e7fded05bbcf2aa9becde9f68ed9e8c236927799efa8b4863a6191a2d",
+      "line": 11,
+      "name": "Count",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "fd577f0a83f5ab4c70fd9e933a03a88a241f3580afce1bf5050fd100257b9127",
+      "line": 14,
+      "name": "Reset",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "d28cf996ae0a8d6a7887a34deb5615033ce70416f5fe657e27bcc3c4b4bd2c39",
+      "line": 17,
+      "name": "Size",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "fd682943cb3efdbda072ce6b0580d01341bf475d00c6658cf94999e759dff8f6",
+      "line": 20,
+      "name": "Visit",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "156701405f9bd5a7c78987c465b996c8a7a5d528fa03c64c0870d1f01e94fc6c",
+      "line": 28,
+      "name": "Open",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "e1947bc4939be34a1b34f11771e97fe3fec6308899c2cfe26e5de93c33681d3c",
+      "line": 31,
+      "name": "Count",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "ac621a8bd50db7778509a6d06179576f8071b03c028a9d62f1320daa241dc856",
+      "line": 35,
+      "name": "Close",
+      "omitted_source_tokens": [
+       "not",
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "0c57978ba2954b7a2ad6cf791f7ab87e4fd86c624f68f4fd71a5cf4f0c24bce3",
+      "line": 38,
+      "name": "Reset",
+      "omitted_source_tokens": [
+       "overriding",
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "4bc6e81523e2089e7a2bba0d8226ecb7148611036c5f9bcf1f9a0ca01cb769b5",
+      "line": 41,
+      "name": "Size",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "expression-function-profile"
+     },
+     {
+      "anchor": "f088d7a74aca69d6495a9af7233ee74d236db0ae4cb83ed90bfc93afb64bf11e",
+      "line": 44,
+      "name": "Visit",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "41421473a559497806909c21ff9f3d8dbc9d72d75e1df18492e29a660d336201",
+      "line": 49,
+      "name": "Flush",
+      "omitted_source_tokens": [
+       "not",
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "ffb62a7db5ae8070b0052e2a60e5de7df6f9450fc28363449e9e9e7faa358862",
+      "line": 57,
+      "name": "Empty",
+      "omitted_source_tokens": [
+       "not",
+       "overriding",
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "50ca73cba86ba566a22b41567993c9c71f089097d979deba37d5673f1b5ac359",
+      "line": 61,
+      "name": "Clear",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "bc26c9e114f58833e27f5c90c2f58fab928b52569ab2698d9d77a9d7b48d1b47",
+      "line": 64,
+      "name": "Note",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "014b02ddba0938683b6a5c26c9c100e9f3446685b2dfd8e041534c5fe6fb394c",
+      "line": 67,
+      "name": "Note",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     }
+    ]
+   },
+   "gnat": {
+    "legal": true,
+    "messages": []
+   },
+   "kind": "mismatch",
+   "note": "visible default expression differs",
+   "own_output_equals_original": false,
+   "result": "pass"
+  },
+  "function-null": {
+   "against_original": {
+    "outcome": "reject",
+    "reason": "native declaration profile unmatched or swapped: Markers.Count at 11; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)"
+   },
+   "gnat": {
+    "legal": false,
+    "messages": [
+     "markers.ads:13:52: error: only procedures can be null"
+    ]
+   },
+   "kind": "illegal",
+   "note": "a null completion belongs to a procedure only",
+   "result": "pass"
+  },
+  "hidden-indicator-removed": {
+   "against_original": {
+    "outcome": "accept",
+    "projections": [
+     {
+      "anchor": "14445ace23f6f77e49cedbf79895b586c7ab4eabea6e62c1ea0f7e63eaabda42",
+      "line": 8,
+      "name": "Open",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "27bd1e9e7fded05bbcf2aa9becde9f68ed9e8c236927799efa8b4863a6191a2d",
+      "line": 11,
+      "name": "Count",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "fd577f0a83f5ab4c70fd9e933a03a88a241f3580afce1bf5050fd100257b9127",
+      "line": 14,
+      "name": "Reset",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "d28cf996ae0a8d6a7887a34deb5615033ce70416f5fe657e27bcc3c4b4bd2c39",
+      "line": 17,
+      "name": "Size",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "fd682943cb3efdbda072ce6b0580d01341bf475d00c6658cf94999e759dff8f6",
+      "line": 20,
+      "name": "Visit",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "e1947bc4939be34a1b34f11771e97fe3fec6308899c2cfe26e5de93c33681d3c",
+      "line": 31,
+      "name": "Count",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "ac621a8bd50db7778509a6d06179576f8071b03c028a9d62f1320daa241dc856",
+      "line": 35,
+      "name": "Close",
+      "omitted_source_tokens": [
+       "not",
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "0c57978ba2954b7a2ad6cf791f7ab87e4fd86c624f68f4fd71a5cf4f0c24bce3",
+      "line": 38,
+      "name": "Reset",
+      "omitted_source_tokens": [
+       "overriding",
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "4bc6e81523e2089e7a2bba0d8226ecb7148611036c5f9bcf1f9a0ca01cb769b5",
+      "line": 41,
+      "name": "Size",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "expression-function-profile"
+     },
+     {
+      "anchor": "f088d7a74aca69d6495a9af7233ee74d236db0ae4cb83ed90bfc93afb64bf11e",
+      "line": 44,
+      "name": "Visit",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "41421473a559497806909c21ff9f3d8dbc9d72d75e1df18492e29a660d336201",
+      "line": 49,
+      "name": "Flush",
+      "omitted_source_tokens": [
+       "not",
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "ffb62a7db5ae8070b0052e2a60e5de7df6f9450fc28363449e9e9e7faa358862",
+      "line": 57,
+      "name": "Empty",
+      "omitted_source_tokens": [
+       "not",
+       "overriding",
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "50ca73cba86ba566a22b41567993c9c71f089097d979deba37d5673f1b5ac359",
+      "line": 61,
+      "name": "Clear",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "bc26c9e114f58833e27f5c90c2f58fab928b52569ab2698d9d77a9d7b48d1b47",
+      "line": 64,
+      "name": "Note",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "014b02ddba0938683b6a5c26c9c100e9f3446685b2dfd8e041534c5fe6fb394c",
+      "line": 67,
+      "name": "Note",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     }
+    ]
+   },
+   "against_own_output": {
+    "outcome": "accept",
+    "projections": [
+     {
+      "anchor": "14445ace23f6f77e49cedbf79895b586c7ab4eabea6e62c1ea0f7e63eaabda42",
+      "line": 8,
+      "name": "Open",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "27bd1e9e7fded05bbcf2aa9becde9f68ed9e8c236927799efa8b4863a6191a2d",
+      "line": 11,
+      "name": "Count",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "fd577f0a83f5ab4c70fd9e933a03a88a241f3580afce1bf5050fd100257b9127",
+      "line": 14,
+      "name": "Reset",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "d28cf996ae0a8d6a7887a34deb5615033ce70416f5fe657e27bcc3c4b4bd2c39",
+      "line": 17,
+      "name": "Size",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "fd682943cb3efdbda072ce6b0580d01341bf475d00c6658cf94999e759dff8f6",
+      "line": 20,
+      "name": "Visit",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "e1947bc4939be34a1b34f11771e97fe3fec6308899c2cfe26e5de93c33681d3c",
+      "line": 31,
+      "name": "Count",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "ac621a8bd50db7778509a6d06179576f8071b03c028a9d62f1320daa241dc856",
+      "line": 35,
+      "name": "Close",
+      "omitted_source_tokens": [
+       "not",
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "0c57978ba2954b7a2ad6cf791f7ab87e4fd86c624f68f4fd71a5cf4f0c24bce3",
+      "line": 38,
+      "name": "Reset",
+      "omitted_source_tokens": [
+       "overriding",
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "4bc6e81523e2089e7a2bba0d8226ecb7148611036c5f9bcf1f9a0ca01cb769b5",
+      "line": 41,
+      "name": "Size",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "expression-function-profile"
+     },
+     {
+      "anchor": "f088d7a74aca69d6495a9af7233ee74d236db0ae4cb83ed90bfc93afb64bf11e",
+      "line": 44,
+      "name": "Visit",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "41421473a559497806909c21ff9f3d8dbc9d72d75e1df18492e29a660d336201",
+      "line": 49,
+      "name": "Flush",
+      "omitted_source_tokens": [
+       "not",
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "ffb62a7db5ae8070b0052e2a60e5de7df6f9450fc28363449e9e9e7faa358862",
+      "line": 57,
+      "name": "Empty",
+      "omitted_source_tokens": [
+       "not",
+       "overriding",
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "50ca73cba86ba566a22b41567993c9c71f089097d979deba37d5673f1b5ac359",
+      "line": 61,
+      "name": "Clear",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "bc26c9e114f58833e27f5c90c2f58fab928b52569ab2698d9d77a9d7b48d1b47",
+      "line": 64,
+      "name": "Note",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "014b02ddba0938683b6a5c26c9c100e9f3446685b2dfd8e041534c5fe6fb394c",
+      "line": 67,
+      "name": "Note",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     }
+    ]
+   },
+   "gnat": {
+    "legal": true,
+    "messages": []
+   },
+   "kind": "hidden",
+   "note": "optional indicator is source-owned and not rendered; exact identity applies",
+   "own_output_equals_original": true,
+   "result": "pass"
+  },
+  "hidden-null-to-abstract": {
+   "against_original": {
+    "outcome": "accept",
+    "projections": [
+     {
+      "anchor": "14445ace23f6f77e49cedbf79895b586c7ab4eabea6e62c1ea0f7e63eaabda42",
+      "line": 8,
+      "name": "Open",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "27bd1e9e7fded05bbcf2aa9becde9f68ed9e8c236927799efa8b4863a6191a2d",
+      "line": 11,
+      "name": "Count",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "fd577f0a83f5ab4c70fd9e933a03a88a241f3580afce1bf5050fd100257b9127",
+      "line": 14,
+      "name": "Reset",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "d28cf996ae0a8d6a7887a34deb5615033ce70416f5fe657e27bcc3c4b4bd2c39",
+      "line": 17,
+      "name": "Size",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "fd682943cb3efdbda072ce6b0580d01341bf475d00c6658cf94999e759dff8f6",
+      "line": 20,
+      "name": "Visit",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "156701405f9bd5a7c78987c465b996c8a7a5d528fa03c64c0870d1f01e94fc6c",
+      "line": 28,
+      "name": "Open",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "e1947bc4939be34a1b34f11771e97fe3fec6308899c2cfe26e5de93c33681d3c",
+      "line": 31,
+      "name": "Count",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "ac621a8bd50db7778509a6d06179576f8071b03c028a9d62f1320daa241dc856",
+      "line": 35,
+      "name": "Close",
+      "omitted_source_tokens": [
+       "not",
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "0c57978ba2954b7a2ad6cf791f7ab87e4fd86c624f68f4fd71a5cf4f0c24bce3",
+      "line": 38,
+      "name": "Reset",
+      "omitted_source_tokens": [
+       "overriding",
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "4bc6e81523e2089e7a2bba0d8226ecb7148611036c5f9bcf1f9a0ca01cb769b5",
+      "line": 41,
+      "name": "Size",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "expression-function-profile"
+     },
+     {
+      "anchor": "f088d7a74aca69d6495a9af7233ee74d236db0ae4cb83ed90bfc93afb64bf11e",
+      "line": 44,
+      "name": "Visit",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "41421473a559497806909c21ff9f3d8dbc9d72d75e1df18492e29a660d336201",
+      "line": 49,
+      "name": "Flush",
+      "omitted_source_tokens": [
+       "not",
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "ffb62a7db5ae8070b0052e2a60e5de7df6f9450fc28363449e9e9e7faa358862",
+      "line": 57,
+      "name": "Empty",
+      "omitted_source_tokens": [
+       "not",
+       "overriding",
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "50ca73cba86ba566a22b41567993c9c71f089097d979deba37d5673f1b5ac359",
+      "line": 61,
+      "name": "Clear",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "bc26c9e114f58833e27f5c90c2f58fab928b52569ab2698d9d77a9d7b48d1b47",
+      "line": 64,
+      "name": "Note",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "014b02ddba0938683b6a5c26c9c100e9f3446685b2dfd8e041534c5fe6fb394c",
+      "line": 67,
+      "name": "Note",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     }
+    ]
+   },
+   "against_own_output": {
+    "outcome": "accept",
+    "projections": [
+     {
+      "anchor": "14445ace23f6f77e49cedbf79895b586c7ab4eabea6e62c1ea0f7e63eaabda42",
+      "line": 8,
+      "name": "Open",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "27bd1e9e7fded05bbcf2aa9becde9f68ed9e8c236927799efa8b4863a6191a2d",
+      "line": 11,
+      "name": "Count",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "fd577f0a83f5ab4c70fd9e933a03a88a241f3580afce1bf5050fd100257b9127",
+      "line": 14,
+      "name": "Reset",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "d28cf996ae0a8d6a7887a34deb5615033ce70416f5fe657e27bcc3c4b4bd2c39",
+      "line": 17,
+      "name": "Size",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "fd682943cb3efdbda072ce6b0580d01341bf475d00c6658cf94999e759dff8f6",
+      "line": 20,
+      "name": "Visit",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "156701405f9bd5a7c78987c465b996c8a7a5d528fa03c64c0870d1f01e94fc6c",
+      "line": 28,
+      "name": "Open",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "e1947bc4939be34a1b34f11771e97fe3fec6308899c2cfe26e5de93c33681d3c",
+      "line": 31,
+      "name": "Count",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "ac621a8bd50db7778509a6d06179576f8071b03c028a9d62f1320daa241dc856",
+      "line": 35,
+      "name": "Close",
+      "omitted_source_tokens": [
+       "not",
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "0c57978ba2954b7a2ad6cf791f7ab87e4fd86c624f68f4fd71a5cf4f0c24bce3",
+      "line": 38,
+      "name": "Reset",
+      "omitted_source_tokens": [
+       "overriding",
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "4bc6e81523e2089e7a2bba0d8226ecb7148611036c5f9bcf1f9a0ca01cb769b5",
+      "line": 41,
+      "name": "Size",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "expression-function-profile"
+     },
+     {
+      "anchor": "f088d7a74aca69d6495a9af7233ee74d236db0ae4cb83ed90bfc93afb64bf11e",
+      "line": 44,
+      "name": "Visit",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "41421473a559497806909c21ff9f3d8dbc9d72d75e1df18492e29a660d336201",
+      "line": 49,
+      "name": "Flush",
+      "omitted_source_tokens": [
+       "not",
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "ffb62a7db5ae8070b0052e2a60e5de7df6f9450fc28363449e9e9e7faa358862",
+      "line": 57,
+      "name": "Empty",
+      "omitted_source_tokens": [
+       "not",
+       "overriding",
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "50ca73cba86ba566a22b41567993c9c71f089097d979deba37d5673f1b5ac359",
+      "line": 61,
+      "name": "Clear",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "bc26c9e114f58833e27f5c90c2f58fab928b52569ab2698d9d77a9d7b48d1b47",
+      "line": 64,
+      "name": "Note",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "014b02ddba0938683b6a5c26c9c100e9f3446685b2dfd8e041534c5fe6fb394c",
+      "line": 67,
+      "name": "Note",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     }
+    ]
+   },
+   "gnat": {
+    "legal": true,
+    "messages": []
+   },
+   "kind": "hidden",
+   "note": "completion is source-owned and not rendered; recorded omitted tokens change from is null to is abstract",
+   "own_output_equals_original": true,
+   "result": "pass"
+  },
+  "homograph": {
+   "against_original": {
+    "outcome": "reject",
+    "reason": "ambiguous source declarations share native anchor: Markers.Note"
+   },
+   "gnat": {
+    "legal": false,
+    "messages": [
+     "markers.ads:69:14: error: \"Note\" conflicts with declaration at line 66"
+    ]
+   },
+   "kind": "ambiguous",
+   "note": "two source declarations project to one native section",
+   "result": "pass"
+  },
+  "misplaced-indicator": {
+   "against_original": {
+    "outcome": "reject",
+    "reason": "native declaration profile unmatched or swapped: Markers.overriding at 28; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)"
+   },
+   "gnat": {
+    "legal": false,
+    "messages": [
+     "markers.ads:30:13: error: identifier expected"
+    ]
+   },
+   "kind": "illegal",
+   "note": "indicator after the reserved word is not an indicator",
+   "result": "pass"
+  },
+  "mode": {
+   "against_original": {
+    "outcome": "reject",
+    "reason": "native declaration profile unmatched or swapped: Markers.Close at 35; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)"
+   },
+   "against_own_output": {
+    "outcome": "accept",
+    "projections": [
+     {
+      "anchor": "14445ace23f6f77e49cedbf79895b586c7ab4eabea6e62c1ea0f7e63eaabda42",
+      "line": 8,
+      "name": "Open",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "27bd1e9e7fded05bbcf2aa9becde9f68ed9e8c236927799efa8b4863a6191a2d",
+      "line": 11,
+      "name": "Count",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "fd577f0a83f5ab4c70fd9e933a03a88a241f3580afce1bf5050fd100257b9127",
+      "line": 14,
+      "name": "Reset",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "d28cf996ae0a8d6a7887a34deb5615033ce70416f5fe657e27bcc3c4b4bd2c39",
+      "line": 17,
+      "name": "Size",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "fd682943cb3efdbda072ce6b0580d01341bf475d00c6658cf94999e759dff8f6",
+      "line": 20,
+      "name": "Visit",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "156701405f9bd5a7c78987c465b996c8a7a5d528fa03c64c0870d1f01e94fc6c",
+      "line": 28,
+      "name": "Open",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "e1947bc4939be34a1b34f11771e97fe3fec6308899c2cfe26e5de93c33681d3c",
+      "line": 31,
+      "name": "Count",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "ac621a8bd50db7778509a6d06179576f8071b03c028a9d62f1320daa241dc856",
+      "line": 35,
+      "name": "Close",
+      "omitted_source_tokens": [
+       "not",
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "0c57978ba2954b7a2ad6cf791f7ab87e4fd86c624f68f4fd71a5cf4f0c24bce3",
+      "line": 38,
+      "name": "Reset",
+      "omitted_source_tokens": [
+       "overriding",
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "4bc6e81523e2089e7a2bba0d8226ecb7148611036c5f9bcf1f9a0ca01cb769b5",
+      "line": 41,
+      "name": "Size",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "expression-function-profile"
+     },
+     {
+      "anchor": "f088d7a74aca69d6495a9af7233ee74d236db0ae4cb83ed90bfc93afb64bf11e",
+      "line": 44,
+      "name": "Visit",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "41421473a559497806909c21ff9f3d8dbc9d72d75e1df18492e29a660d336201",
+      "line": 49,
+      "name": "Flush",
+      "omitted_source_tokens": [
+       "not",
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "ffb62a7db5ae8070b0052e2a60e5de7df6f9450fc28363449e9e9e7faa358862",
+      "line": 57,
+      "name": "Empty",
+      "omitted_source_tokens": [
+       "not",
+       "overriding",
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "50ca73cba86ba566a22b41567993c9c71f089097d979deba37d5673f1b5ac359",
+      "line": 61,
+      "name": "Clear",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "bc26c9e114f58833e27f5c90c2f58fab928b52569ab2698d9d77a9d7b48d1b47",
+      "line": 64,
+      "name": "Note",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "014b02ddba0938683b6a5c26c9c100e9f3446685b2dfd8e041534c5fe6fb394c",
+      "line": 67,
+      "name": "Note",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     }
+    ]
+   },
+   "gnat": {
+    "legal": true,
+    "messages": []
+   },
+   "kind": "mismatch",
+   "note": "visible parameter mode differs",
+   "own_output_equals_original": false,
+   "result": "pass"
+  },
+  "parameter-name": {
+   "against_original": {
+    "outcome": "reject",
+    "reason": "native declaration profile unmatched or swapped: Markers.Clear at 61; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)"
+   },
+   "against_own_output": {
+    "outcome": "accept",
+    "projections": [
+     {
+      "anchor": "14445ace23f6f77e49cedbf79895b586c7ab4eabea6e62c1ea0f7e63eaabda42",
+      "line": 8,
+      "name": "Open",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "27bd1e9e7fded05bbcf2aa9becde9f68ed9e8c236927799efa8b4863a6191a2d",
+      "line": 11,
+      "name": "Count",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "fd577f0a83f5ab4c70fd9e933a03a88a241f3580afce1bf5050fd100257b9127",
+      "line": 14,
+      "name": "Reset",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "d28cf996ae0a8d6a7887a34deb5615033ce70416f5fe657e27bcc3c4b4bd2c39",
+      "line": 17,
+      "name": "Size",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "fd682943cb3efdbda072ce6b0580d01341bf475d00c6658cf94999e759dff8f6",
+      "line": 20,
+      "name": "Visit",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "156701405f9bd5a7c78987c465b996c8a7a5d528fa03c64c0870d1f01e94fc6c",
+      "line": 28,
+      "name": "Open",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "e1947bc4939be34a1b34f11771e97fe3fec6308899c2cfe26e5de93c33681d3c",
+      "line": 31,
+      "name": "Count",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "ac621a8bd50db7778509a6d06179576f8071b03c028a9d62f1320daa241dc856",
+      "line": 35,
+      "name": "Close",
+      "omitted_source_tokens": [
+       "not",
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "0c57978ba2954b7a2ad6cf791f7ab87e4fd86c624f68f4fd71a5cf4f0c24bce3",
+      "line": 38,
+      "name": "Reset",
+      "omitted_source_tokens": [
+       "overriding",
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "4bc6e81523e2089e7a2bba0d8226ecb7148611036c5f9bcf1f9a0ca01cb769b5",
+      "line": 41,
+      "name": "Size",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "expression-function-profile"
+     },
+     {
+      "anchor": "f088d7a74aca69d6495a9af7233ee74d236db0ae4cb83ed90bfc93afb64bf11e",
+      "line": 44,
+      "name": "Visit",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "41421473a559497806909c21ff9f3d8dbc9d72d75e1df18492e29a660d336201",
+      "line": 49,
+      "name": "Flush",
+      "omitted_source_tokens": [
+       "not",
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "ffb62a7db5ae8070b0052e2a60e5de7df6f9450fc28363449e9e9e7faa358862",
+      "line": 57,
+      "name": "Empty",
+      "omitted_source_tokens": [
+       "not",
+       "overriding",
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "50ca73cba86ba566a22b41567993c9c71f089097d979deba37d5673f1b5ac359",
+      "line": 61,
+      "name": "Clear",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "bc26c9e114f58833e27f5c90c2f58fab928b52569ab2698d9d77a9d7b48d1b47",
+      "line": 64,
+      "name": "Note",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "014b02ddba0938683b6a5c26c9c100e9f3446685b2dfd8e041534c5fe6fb394c",
+      "line": 67,
+      "name": "Note",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     }
+    ]
+   },
+   "gnat": {
+    "legal": true,
+    "messages": []
+   },
+   "kind": "mismatch",
+   "note": "visible formal name differs",
+   "own_output_equals_original": false,
+   "result": "pass"
+  },
+  "return-type": {
+   "against_original": {
+    "outcome": "reject",
+    "reason": "native declaration profile unmatched or swapped: Markers.Empty at 57; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)"
+   },
+   "against_own_output": {
+    "outcome": "accept",
+    "projections": [
+     {
+      "anchor": "14445ace23f6f77e49cedbf79895b586c7ab4eabea6e62c1ea0f7e63eaabda42",
+      "line": 8,
+      "name": "Open",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "27bd1e9e7fded05bbcf2aa9becde9f68ed9e8c236927799efa8b4863a6191a2d",
+      "line": 11,
+      "name": "Count",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "fd577f0a83f5ab4c70fd9e933a03a88a241f3580afce1bf5050fd100257b9127",
+      "line": 14,
+      "name": "Reset",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "d28cf996ae0a8d6a7887a34deb5615033ce70416f5fe657e27bcc3c4b4bd2c39",
+      "line": 17,
+      "name": "Size",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "fd682943cb3efdbda072ce6b0580d01341bf475d00c6658cf94999e759dff8f6",
+      "line": 20,
+      "name": "Visit",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "156701405f9bd5a7c78987c465b996c8a7a5d528fa03c64c0870d1f01e94fc6c",
+      "line": 28,
+      "name": "Open",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "e1947bc4939be34a1b34f11771e97fe3fec6308899c2cfe26e5de93c33681d3c",
+      "line": 31,
+      "name": "Count",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "ac621a8bd50db7778509a6d06179576f8071b03c028a9d62f1320daa241dc856",
+      "line": 35,
+      "name": "Close",
+      "omitted_source_tokens": [
+       "not",
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "0c57978ba2954b7a2ad6cf791f7ab87e4fd86c624f68f4fd71a5cf4f0c24bce3",
+      "line": 38,
+      "name": "Reset",
+      "omitted_source_tokens": [
+       "overriding",
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "4bc6e81523e2089e7a2bba0d8226ecb7148611036c5f9bcf1f9a0ca01cb769b5",
+      "line": 41,
+      "name": "Size",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "expression-function-profile"
+     },
+     {
+      "anchor": "f088d7a74aca69d6495a9af7233ee74d236db0ae4cb83ed90bfc93afb64bf11e",
+      "line": 44,
+      "name": "Visit",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "41421473a559497806909c21ff9f3d8dbc9d72d75e1df18492e29a660d336201",
+      "line": 49,
+      "name": "Flush",
+      "omitted_source_tokens": [
+       "not",
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "146a96bf20d90332e05cd3bb88700fa67d464aa6e80bfd7cda62f17ad51331a6",
+      "line": 57,
+      "name": "Empty",
+      "omitted_source_tokens": [
+       "not",
+       "overriding",
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "50ca73cba86ba566a22b41567993c9c71f089097d979deba37d5673f1b5ac359",
+      "line": 61,
+      "name": "Clear",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "bc26c9e114f58833e27f5c90c2f58fab928b52569ab2698d9d77a9d7b48d1b47",
+      "line": 64,
+      "name": "Note",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "014b02ddba0938683b6a5c26c9c100e9f3446685b2dfd8e041534c5fe6fb394c",
+      "line": 67,
+      "name": "Note",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     }
+    ]
+   },
+   "gnat": {
+    "legal": true,
+    "messages": []
+   },
+   "kind": "mismatch",
+   "note": "visible result subtype differs",
+   "own_output_equals_original": false,
+   "result": "pass"
+  },
+  "swapped-names": {
+   "against_original": {
+    "outcome": "reject",
+    "reason": "native declaration profile unmatched or swapped: Markers.Flush at 35; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)"
+   },
+   "against_own_output": {
+    "outcome": "accept",
+    "projections": [
+     {
+      "anchor": "14445ace23f6f77e49cedbf79895b586c7ab4eabea6e62c1ea0f7e63eaabda42",
+      "line": 8,
+      "name": "Open",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "27bd1e9e7fded05bbcf2aa9becde9f68ed9e8c236927799efa8b4863a6191a2d",
+      "line": 11,
+      "name": "Count",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "fd577f0a83f5ab4c70fd9e933a03a88a241f3580afce1bf5050fd100257b9127",
+      "line": 14,
+      "name": "Reset",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "d28cf996ae0a8d6a7887a34deb5615033ce70416f5fe657e27bcc3c4b4bd2c39",
+      "line": 17,
+      "name": "Size",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "fd682943cb3efdbda072ce6b0580d01341bf475d00c6658cf94999e759dff8f6",
+      "line": 20,
+      "name": "Visit",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "156701405f9bd5a7c78987c465b996c8a7a5d528fa03c64c0870d1f01e94fc6c",
+      "line": 28,
+      "name": "Open",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "e1947bc4939be34a1b34f11771e97fe3fec6308899c2cfe26e5de93c33681d3c",
+      "line": 31,
+      "name": "Count",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "b6c77a28f7941bc6c14a968a26a7c92f32eca7c876e1c650ab32746ed2b7175f",
+      "line": 35,
+      "name": "Flush",
+      "omitted_source_tokens": [
+       "not",
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "0c57978ba2954b7a2ad6cf791f7ab87e4fd86c624f68f4fd71a5cf4f0c24bce3",
+      "line": 38,
+      "name": "Reset",
+      "omitted_source_tokens": [
+       "overriding",
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "4bc6e81523e2089e7a2bba0d8226ecb7148611036c5f9bcf1f9a0ca01cb769b5",
+      "line": 41,
+      "name": "Size",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "expression-function-profile"
+     },
+     {
+      "anchor": "f088d7a74aca69d6495a9af7233ee74d236db0ae4cb83ed90bfc93afb64bf11e",
+      "line": 44,
+      "name": "Visit",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "95b3c108b3d4e259a0ae0e0498a269a3e5557711d4c1e0451107d751f7a4f93c",
+      "line": 49,
+      "name": "Close",
+      "omitted_source_tokens": [
+       "not",
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "ffb62a7db5ae8070b0052e2a60e5de7df6f9450fc28363449e9e9e7faa358862",
+      "line": 57,
+      "name": "Empty",
+      "omitted_source_tokens": [
+       "not",
+       "overriding",
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "50ca73cba86ba566a22b41567993c9c71f089097d979deba37d5673f1b5ac359",
+      "line": 61,
+      "name": "Clear",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "bc26c9e114f58833e27f5c90c2f58fab928b52569ab2698d9d77a9d7b48d1b47",
+      "line": 64,
+      "name": "Note",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "014b02ddba0938683b6a5c26c9c100e9f3446685b2dfd8e041534c5fe6fb394c",
+      "line": 67,
+      "name": "Note",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     }
+    ]
+   },
+   "gnat": {
+    "legal": true,
+    "messages": []
+   },
+   "kind": "swap",
+   "note": "two declarations exchange defining names",
+   "own_output_equals_original": false,
+   "result": "pass"
+  },
+  "swapped-overload-formals": {
+   "against_original": {
+    "outcome": "reject",
+    "reason": "native declaration profile unmatched or swapped: Markers.Note at 64; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)"
+   },
+   "against_own_output": {
+    "outcome": "accept",
+    "projections": [
+     {
+      "anchor": "14445ace23f6f77e49cedbf79895b586c7ab4eabea6e62c1ea0f7e63eaabda42",
+      "line": 8,
+      "name": "Open",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "27bd1e9e7fded05bbcf2aa9becde9f68ed9e8c236927799efa8b4863a6191a2d",
+      "line": 11,
+      "name": "Count",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "fd577f0a83f5ab4c70fd9e933a03a88a241f3580afce1bf5050fd100257b9127",
+      "line": 14,
+      "name": "Reset",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "d28cf996ae0a8d6a7887a34deb5615033ce70416f5fe657e27bcc3c4b4bd2c39",
+      "line": 17,
+      "name": "Size",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "fd682943cb3efdbda072ce6b0580d01341bf475d00c6658cf94999e759dff8f6",
+      "line": 20,
+      "name": "Visit",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "156701405f9bd5a7c78987c465b996c8a7a5d528fa03c64c0870d1f01e94fc6c",
+      "line": 28,
+      "name": "Open",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "e1947bc4939be34a1b34f11771e97fe3fec6308899c2cfe26e5de93c33681d3c",
+      "line": 31,
+      "name": "Count",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "ac621a8bd50db7778509a6d06179576f8071b03c028a9d62f1320daa241dc856",
+      "line": 35,
+      "name": "Close",
+      "omitted_source_tokens": [
+       "not",
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "0c57978ba2954b7a2ad6cf791f7ab87e4fd86c624f68f4fd71a5cf4f0c24bce3",
+      "line": 38,
+      "name": "Reset",
+      "omitted_source_tokens": [
+       "overriding",
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "4bc6e81523e2089e7a2bba0d8226ecb7148611036c5f9bcf1f9a0ca01cb769b5",
+      "line": 41,
+      "name": "Size",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "expression-function-profile"
+     },
+     {
+      "anchor": "f088d7a74aca69d6495a9af7233ee74d236db0ae4cb83ed90bfc93afb64bf11e",
+      "line": 44,
+      "name": "Visit",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "41421473a559497806909c21ff9f3d8dbc9d72d75e1df18492e29a660d336201",
+      "line": 49,
+      "name": "Flush",
+      "omitted_source_tokens": [
+       "not",
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "ffb62a7db5ae8070b0052e2a60e5de7df6f9450fc28363449e9e9e7faa358862",
+      "line": 57,
+      "name": "Empty",
+      "omitted_source_tokens": [
+       "not",
+       "overriding",
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "50ca73cba86ba566a22b41567993c9c71f089097d979deba37d5673f1b5ac359",
+      "line": 61,
+      "name": "Clear",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "bc26c9e114f58833e27f5c90c2f58fab928b52569ab2698d9d77a9d7b48d1b47",
+      "line": 64,
+      "name": "Note",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "014b02ddba0938683b6a5c26c9c100e9f3446685b2dfd8e041534c5fe6fb394c",
+      "line": 67,
+      "name": "Note",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     }
+    ]
+   },
+   "gnat": {
+    "legal": true,
+    "messages": []
+   },
+   "kind": "swap",
+   "note": "two null overloads exchange formal names",
+   "own_output_equals_original": false,
+   "result": "pass"
+  },
+  "wrong-indicator": {
+   "against_original": {
+    "outcome": "accept",
+    "projections": [
+     {
+      "anchor": "14445ace23f6f77e49cedbf79895b586c7ab4eabea6e62c1ea0f7e63eaabda42",
+      "line": 8,
+      "name": "Open",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "27bd1e9e7fded05bbcf2aa9becde9f68ed9e8c236927799efa8b4863a6191a2d",
+      "line": 11,
+      "name": "Count",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "fd577f0a83f5ab4c70fd9e933a03a88a241f3580afce1bf5050fd100257b9127",
+      "line": 14,
+      "name": "Reset",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "d28cf996ae0a8d6a7887a34deb5615033ce70416f5fe657e27bcc3c4b4bd2c39",
+      "line": 17,
+      "name": "Size",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "fd682943cb3efdbda072ce6b0580d01341bf475d00c6658cf94999e759dff8f6",
+      "line": 20,
+      "name": "Visit",
+      "omitted_source_tokens": [
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "156701405f9bd5a7c78987c465b996c8a7a5d528fa03c64c0870d1f01e94fc6c",
+      "line": 28,
+      "name": "Open",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "e1947bc4939be34a1b34f11771e97fe3fec6308899c2cfe26e5de93c33681d3c",
+      "line": 31,
+      "name": "Count",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "ac621a8bd50db7778509a6d06179576f8071b03c028a9d62f1320daa241dc856",
+      "line": 35,
+      "name": "Close",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "0c57978ba2954b7a2ad6cf791f7ab87e4fd86c624f68f4fd71a5cf4f0c24bce3",
+      "line": 38,
+      "name": "Reset",
+      "omitted_source_tokens": [
+       "overriding",
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "4bc6e81523e2089e7a2bba0d8226ecb7148611036c5f9bcf1f9a0ca01cb769b5",
+      "line": 41,
+      "name": "Size",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "expression-function-profile"
+     },
+     {
+      "anchor": "f088d7a74aca69d6495a9af7233ee74d236db0ae4cb83ed90bfc93afb64bf11e",
+      "line": 44,
+      "name": "Visit",
+      "omitted_source_tokens": [
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "41421473a559497806909c21ff9f3d8dbc9d72d75e1df18492e29a660d336201",
+      "line": 49,
+      "name": "Flush",
+      "omitted_source_tokens": [
+       "not",
+       "overriding"
+      ],
+      "rule": "overriding-indicator-profile"
+     },
+     {
+      "anchor": "ffb62a7db5ae8070b0052e2a60e5de7df6f9450fc28363449e9e9e7faa358862",
+      "line": 57,
+      "name": "Empty",
+      "omitted_source_tokens": [
+       "not",
+       "overriding",
+       "is",
+       "abstract"
+      ],
+      "rule": "abstract-subprogram-profile"
+     },
+     {
+      "anchor": "50ca73cba86ba566a22b41567993c9c71f089097d979deba37d5673f1b5ac359",
+      "line": 61,
+      "name": "Clear",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "bc26c9e114f58833e27f5c90c2f58fab928b52569ab2698d9d77a9d7b48d1b47",
+      "line": 64,
+      "name": "Note",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     },
+     {
+      "anchor": "014b02ddba0938683b6a5c26c9c100e9f3446685b2dfd8e041534c5fe6fb394c",
+      "line": 67,
+      "name": "Note",
+      "omitted_source_tokens": [
+       "is",
+       "null"
+      ],
+      "rule": "null-procedure-profile"
+     }
+    ]
+   },
+   "gnat": {
+    "legal": false,
+    "messages": [
+     "markers.ads:37:15: error: subprogram \"Close\" is not overriding"
+    ]
+   },
+   "kind": "boundary",
+   "note": "GNAT rejects the indicator; the enhancer does not check overriding semantics and GNATdoc renders the same specification",
+   "result": "pass"
+  }
+ },
+ "failures": [],
+ "fixture_sha256": {
+  "README.md": "f52c5b3e4d7244492e07229c4e9071de193e2195dbe73501cb2d4c02dd730349",
+  "cases.json": "fabc10fa9dd0b492155fe0a6387810488036a5b2299b1f80741296a0230e4e4f",
+  "markers/pristine/api/0c72058cb79c9abed9c859cba6e54f8260baeda9dea1cd48620cc3aebee98a97.html": "0cf3146c269af8c758905058958436dbb4a1123ce320ea0eb73e40c8046d1f75",
+  "markers/pristine/api/gnatdoc.css": "e86c483e8a66f80bd653129c7ceeec99e63848ecfc308e98ea9de1693fd32e0e",
+  "markers/pristine/api/index.html": "0936826fcbe9496fbb93ce08766d63c52aaa8f561d8274188b2eb1f6c0bb40e6",
+  "markers/source/src/markers.ads": "bbf6e126c2230bb94b4639ebec967b46e60caabecb80c08cacc8344a79deb3b0",
+  "variants/access-formal.ads": "69457409d9b21c98cd7fa5ff2f5fb2e26607d5389168dc490b8652d4e4fab5c8",
+  "variants/aspect.ads": "eb05808e796f04b7d87ee12e483087c5aa394ca5e25e85550271bcf9d198e374",
+  "variants/default.ads": "e38679d5c92220582717d3e4f552fdc4cfc04b1c26388bc041ef07d861ba46e9",
+  "variants/function-null.ads": "75ca2e62efd4c680324f05b812966167d17ba7b1a3b5f2a935bda8ce106f689b",
+  "variants/hidden-indicator-removed.ads": "a7d53d39a31f5a5697d253937cc4203f6f40a3d9f80c794c65da9e642df5fdcf",
+  "variants/hidden-null-to-abstract.ads": "820abffa17997676326596707830ee7f201bb7caf6446e0ad5efaf23f40ce6fa",
+  "variants/homograph.ads": "0313ae44102faf56e4654d28e983de65ad0693cc55b4b4cd83992e6441fd0d55",
+  "variants/misplaced-indicator.ads": "14973e89b48c4e1d5c95363e52c0500d47738d55d960356ee10af8a0490efb5e",
+  "variants/mode.ads": "e81c2504afdfe42611363ca64b8cf6468d13d52b9553cce4f179a354e44da63b",
+  "variants/parameter-name.ads": "95bd052a33bc1dec4df7f2b719ab1aa48919d5821129b7fbdb2b29e962a359dc",
+  "variants/return-type.ads": "ce5f7ef190051356ba6b663824460efc894729c5ffbbfa307920c6ee3271b171",
+  "variants/swapped-names.ads": "2079b483e4377d619ea16713de4bb73f3d3c918b5795142b3c04a59489bd676f",
+  "variants/swapped-overload-formals.ads": "41a8b309d41b8f5b18554c40837bae433481bf375af4b970f7e44dd60c534f73",
+  "variants/wrong-indicator.ads": "a814eeb4c50632303daffa1a07954357ba7473df9e8c1bc29ade3d71d58b41ce"
+ },
+ "gnat": "gcc (Debian 14.2.0-19) 14.2.0",
+ "gnatdoc": "GNATdoc 26.0.0 (20260415)",
+ "gnatdoc_sha256": "d256f0ece2f181046dfeb3ce490d7aa5c994992550c78da14e9065d453aa52c5",
+ "normal_run_rc": 0,
+ "optimized_run": {
+  "byte_identical_to_normal_run": true,
+  "python_flag": "-O",
+  "qualification_json_sha256": "658920a5dd080718b9ad01eeca2e168ae76d5c9c39f744687021a8b28a44e939",
+  "rc": 0
+ },
+ "positive": {
+  "gnat": {
+   "legal": true,
+   "messages": []
+  },
+  "gnatdoc_reproduces_committed_output": true,
+  "publication": {
+   "idempotent": true,
+   "outcome": "accept",
+   "output_sha256": "a494235ff072b7b6d49636b82bfff556231cd72448f0fd90867bb91fb0944ebc",
+   "projections": [
+    {
+     "anchor": "14445ace23f6f77e49cedbf79895b586c7ab4eabea6e62c1ea0f7e63eaabda42",
+     "line": 8,
+     "name": "Open",
+     "omitted_source_tokens": [
+      "is",
+      "abstract"
+     ],
+     "rule": "abstract-subprogram-profile"
+    },
+    {
+     "anchor": "27bd1e9e7fded05bbcf2aa9becde9f68ed9e8c236927799efa8b4863a6191a2d",
+     "line": 11,
+     "name": "Count",
+     "omitted_source_tokens": [
+      "is",
+      "abstract"
+     ],
+     "rule": "abstract-subprogram-profile"
+    },
+    {
+     "anchor": "fd577f0a83f5ab4c70fd9e933a03a88a241f3580afce1bf5050fd100257b9127",
+     "line": 14,
+     "name": "Reset",
+     "omitted_source_tokens": [
+      "is",
+      "null"
+     ],
+     "rule": "null-procedure-profile"
+    },
+    {
+     "anchor": "d28cf996ae0a8d6a7887a34deb5615033ce70416f5fe657e27bcc3c4b4bd2c39",
+     "line": 17,
+     "name": "Size",
+     "omitted_source_tokens": [
+      "is",
+      "abstract"
+     ],
+     "rule": "abstract-subprogram-profile"
+    },
+    {
+     "anchor": "fd682943cb3efdbda072ce6b0580d01341bf475d00c6658cf94999e759dff8f6",
+     "line": 20,
+     "name": "Visit",
+     "omitted_source_tokens": [
+      "is",
+      "abstract"
+     ],
+     "rule": "abstract-subprogram-profile"
+    },
+    {
+     "anchor": "156701405f9bd5a7c78987c465b996c8a7a5d528fa03c64c0870d1f01e94fc6c",
+     "line": 28,
+     "name": "Open",
+     "omitted_source_tokens": [
+      "overriding"
+     ],
+     "rule": "overriding-indicator-profile"
+    },
+    {
+     "anchor": "e1947bc4939be34a1b34f11771e97fe3fec6308899c2cfe26e5de93c33681d3c",
+     "line": 31,
+     "name": "Count",
+     "omitted_source_tokens": [
+      "overriding"
+     ],
+     "rule": "overriding-indicator-profile"
+    },
+    {
+     "anchor": "ac621a8bd50db7778509a6d06179576f8071b03c028a9d62f1320daa241dc856",
+     "line": 35,
+     "name": "Close",
+     "omitted_source_tokens": [
+      "not",
+      "overriding"
+     ],
+     "rule": "overriding-indicator-profile"
+    },
+    {
+     "anchor": "0c57978ba2954b7a2ad6cf791f7ab87e4fd86c624f68f4fd71a5cf4f0c24bce3",
+     "line": 38,
+     "name": "Reset",
+     "omitted_source_tokens": [
+      "overriding",
+      "is",
+      "null"
+     ],
+     "rule": "null-procedure-profile"
+    },
+    {
+     "anchor": "4bc6e81523e2089e7a2bba0d8226ecb7148611036c5f9bcf1f9a0ca01cb769b5",
+     "line": 41,
+     "name": "Size",
+     "omitted_source_tokens": [
+      "overriding"
+     ],
+     "rule": "expression-function-profile"
+    },
+    {
+     "anchor": "f088d7a74aca69d6495a9af7233ee74d236db0ae4cb83ed90bfc93afb64bf11e",
+     "line": 44,
+     "name": "Visit",
+     "omitted_source_tokens": [
+      "overriding"
+     ],
+     "rule": "overriding-indicator-profile"
+    },
+    {
+     "anchor": "41421473a559497806909c21ff9f3d8dbc9d72d75e1df18492e29a660d336201",
+     "line": 49,
+     "name": "Flush",
+     "omitted_source_tokens": [
+      "not",
+      "overriding"
+     ],
+     "rule": "overriding-indicator-profile"
+    },
+    {
+     "anchor": "ffb62a7db5ae8070b0052e2a60e5de7df6f9450fc28363449e9e9e7faa358862",
+     "line": 57,
+     "name": "Empty",
+     "omitted_source_tokens": [
+      "not",
+      "overriding",
+      "is",
+      "abstract"
+     ],
+     "rule": "abstract-subprogram-profile"
+    },
+    {
+     "anchor": "50ca73cba86ba566a22b41567993c9c71f089097d979deba37d5673f1b5ac359",
+     "line": 61,
+     "name": "Clear",
+     "omitted_source_tokens": [
+      "is",
+      "null"
+     ],
+     "rule": "null-procedure-profile"
+    },
+    {
+     "anchor": "bc26c9e114f58833e27f5c90c2f58fab928b52569ab2698d9d77a9d7b48d1b47",
+     "line": 64,
+     "name": "Note",
+     "omitted_source_tokens": [
+      "is",
+      "null"
+     ],
+     "rule": "null-procedure-profile"
+    },
+    {
+     "anchor": "014b02ddba0938683b6a5c26c9c100e9f3446685b2dfd8e041534c5fe6fb394c",
+     "line": 67,
+     "name": "Note",
+     "omitted_source_tokens": [
+      "is",
+      "null"
+     ],
+     "rule": "null-procedure-profile"
+    }
+   ]
+  },
+  "second_copy": {
+   "idempotent": true,
+   "outcome": "accept",
+   "output_sha256": "a494235ff072b7b6d49636b82bfff556231cd72448f0fd90867bb91fb0944ebc",
+   "projections": [
+    {
+     "anchor": "14445ace23f6f77e49cedbf79895b586c7ab4eabea6e62c1ea0f7e63eaabda42",
+     "line": 8,
+     "name": "Open",
+     "omitted_source_tokens": [
+      "is",
+      "abstract"
+     ],
+     "rule": "abstract-subprogram-profile"
+    },
+    {
+     "anchor": "27bd1e9e7fded05bbcf2aa9becde9f68ed9e8c236927799efa8b4863a6191a2d",
+     "line": 11,
+     "name": "Count",
+     "omitted_source_tokens": [
+      "is",
+      "abstract"
+     ],
+     "rule": "abstract-subprogram-profile"
+    },
+    {
+     "anchor": "fd577f0a83f5ab4c70fd9e933a03a88a241f3580afce1bf5050fd100257b9127",
+     "line": 14,
+     "name": "Reset",
+     "omitted_source_tokens": [
+      "is",
+      "null"
+     ],
+     "rule": "null-procedure-profile"
+    },
+    {
+     "anchor": "d28cf996ae0a8d6a7887a34deb5615033ce70416f5fe657e27bcc3c4b4bd2c39",
+     "line": 17,
+     "name": "Size",
+     "omitted_source_tokens": [
+      "is",
+      "abstract"
+     ],
+     "rule": "abstract-subprogram-profile"
+    },
+    {
+     "anchor": "fd682943cb3efdbda072ce6b0580d01341bf475d00c6658cf94999e759dff8f6",
+     "line": 20,
+     "name": "Visit",
+     "omitted_source_tokens": [
+      "is",
+      "abstract"
+     ],
+     "rule": "abstract-subprogram-profile"
+    },
+    {
+     "anchor": "156701405f9bd5a7c78987c465b996c8a7a5d528fa03c64c0870d1f01e94fc6c",
+     "line": 28,
+     "name": "Open",
+     "omitted_source_tokens": [
+      "overriding"
+     ],
+     "rule": "overriding-indicator-profile"
+    },
+    {
+     "anchor": "e1947bc4939be34a1b34f11771e97fe3fec6308899c2cfe26e5de93c33681d3c",
+     "line": 31,
+     "name": "Count",
+     "omitted_source_tokens": [
+      "overriding"
+     ],
+     "rule": "overriding-indicator-profile"
+    },
+    {
+     "anchor": "ac621a8bd50db7778509a6d06179576f8071b03c028a9d62f1320daa241dc856",
+     "line": 35,
+     "name": "Close",
+     "omitted_source_tokens": [
+      "not",
+      "overriding"
+     ],
+     "rule": "overriding-indicator-profile"
+    },
+    {
+     "anchor": "0c57978ba2954b7a2ad6cf791f7ab87e4fd86c624f68f4fd71a5cf4f0c24bce3",
+     "line": 38,
+     "name": "Reset",
+     "omitted_source_tokens": [
+      "overriding",
+      "is",
+      "null"
+     ],
+     "rule": "null-procedure-profile"
+    },
+    {
+     "anchor": "4bc6e81523e2089e7a2bba0d8226ecb7148611036c5f9bcf1f9a0ca01cb769b5",
+     "line": 41,
+     "name": "Size",
+     "omitted_source_tokens": [
+      "overriding"
+     ],
+     "rule": "expression-function-profile"
+    },
+    {
+     "anchor": "f088d7a74aca69d6495a9af7233ee74d236db0ae4cb83ed90bfc93afb64bf11e",
+     "line": 44,
+     "name": "Visit",
+     "omitted_source_tokens": [
+      "overriding"
+     ],
+     "rule": "overriding-indicator-profile"
+    },
+    {
+     "anchor": "41421473a559497806909c21ff9f3d8dbc9d72d75e1df18492e29a660d336201",
+     "line": 49,
+     "name": "Flush",
+     "omitted_source_tokens": [
+      "not",
+      "overriding"
+     ],
+     "rule": "overriding-indicator-profile"
+    },
+    {
+     "anchor": "ffb62a7db5ae8070b0052e2a60e5de7df6f9450fc28363449e9e9e7faa358862",
+     "line": 57,
+     "name": "Empty",
+     "omitted_source_tokens": [
+      "not",
+      "overriding",
+      "is",
+      "abstract"
+     ],
+     "rule": "abstract-subprogram-profile"
+    },
+    {
+     "anchor": "50ca73cba86ba566a22b41567993c9c71f089097d979deba37d5673f1b5ac359",
+     "line": 61,
+     "name": "Clear",
+     "omitted_source_tokens": [
+      "is",
+      "null"
+     ],
+     "rule": "null-procedure-profile"
+    },
+    {
+     "anchor": "bc26c9e114f58833e27f5c90c2f58fab928b52569ab2698d9d77a9d7b48d1b47",
+     "line": 64,
+     "name": "Note",
+     "omitted_source_tokens": [
+      "is",
+      "null"
+     ],
+     "rule": "null-procedure-profile"
+    },
+    {
+     "anchor": "014b02ddba0938683b6a5c26c9c100e9f3446685b2dfd8e041534c5fe6fb394c",
+     "line": 67,
+     "name": "Note",
+     "omitted_source_tokens": [
+      "is",
+      "null"
+     ],
+     "rule": "null-procedure-profile"
+    }
+   ]
+  }
+ },
+ "result": "pass"
+}
