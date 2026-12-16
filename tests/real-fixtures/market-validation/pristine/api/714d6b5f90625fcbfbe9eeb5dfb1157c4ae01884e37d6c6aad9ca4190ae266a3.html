@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html class=main>
+<link rel=stylesheet href=gnatdoc.css><body class=content><h1>Market.Backtest.Portfolios.Segmented</h1><h2>Entities</h2><h3>Array Types</h3><ul><li><a href=#88c21561643852666e91712c8afcdb1ae63ef3316d96e2310b59b425bc6a1512>Positions</a><li><a href=#261b3dcad3b7bfeb0a0659e83a498bac3665a72fe8674620fc9e38dbdcb94de4>Segments</a></ul><h3>Record Types</h3><ul><li><a href=#688a04853134904b1fd4e9dbe4710b4826d62b72e00f8c4771e9bab93c7c6867>Boundary_State</a><li><a href=#2cc7f01e646968db060493bc0fb7cbab713bc60a0c2023ff532dbfbd5ec5d04b>Segment</a></ul><h3>Subprograms</h3><ul><li><a href=#8798f0004a54892b7d0d8ec4508a21f9307d45276166f9ffe22d244050b4caf2>Run</a></ul><h2>Description</h2><p>Execution adapter for chronological validation drivers. It runs fresh strategy lifecycles on one ledger without lending mutable account data.<h4 id=688a04853134904b1fd4e9dbe4710b4826d62b72e00f8c4771e9bab93c7c6867>Boundary_State</h4><pre class=ada-code-snippet><code>type Boundary_State (Slots : Positive) is record
+   Account : Balances;
+   Holdings : Positions (1 .. Slots);
+   Intentions : Natural;
+   Buys : Natural;
+   Sells : Natural;
+   Cash_Deferrals : Natural;
+   Missing_Openings : Natural;
+end record;
+</code></pre><p>Balances, positions and cumulative counts at a lifecycle boundary.<h5>Record fields</h5><dl><dt>Slots<dd><p>Number of canonical instrument slots.<dt>Account<dd><p>Last marked balances or original cash baseline.<dt>Holdings<dd><p>Positions at the same mark time as Account.<dt>Intentions<dd><p>Accepted targets, including repeated and zero targets.<dt>Buys<dd><p>Full buy fills.<dt>Sells<dd><p>Full sell fills.<dt>Cash_Deferrals<dd><p>Unfunded attempts.<dt>Missing_Openings<dd><p>Missing opening slots, regardless of whether a target existed.</dl><h4 id=88c21561643852666e91712c8afcdb1ae63ef3316d96e2310b59b425bc6a1512>Positions</h4><pre class=ada-code-snippet><code>type Positions is array (Positive range &lt;>) of Position;
+</code></pre><p>Owned position copies in canonical slot order.<h4 id=8798f0004a54892b7d0d8ec4508a21f9307d45276166f9ffe22d244050b4caf2>Run</h4><pre class=ada-code-snippet><code>function Run
+  (Input : Replay.Snapshot; Schedule : Execution_Schedule; Plan : Segments;
+   Settings : Configuration;
+   Prepare : not null access procedure (Ordinal : Positive);
+   Create : not null access procedure
+     (Ordinal : Positive; Execute : not null access procedure
+        (Self : in out Strategies.Strategy'Class;
+         Notify : access procedure
+           (Batch : Replay.Batch; Account : Account_Snapshot; Decisions : in out Strategies.Decision_Set)));
+   Observe : not null access procedure
+     (Ordinal : Positive; Entry_State, Exit_State : Boundary_State; Replay_ID : String)) return Result
+</code></pre><p>Fund one ledger and drive each segment to completion before preparing the next one. Retire all desired targets before the next Start; only unresolved intents in the preceding Exit count as cancellations. Warm-up observes isolated cash and its own marks. Callbacks see local replay sequences; ledger records and target origins use the global, evaluation-only sequence starting at one. No strategy can see the ledger or source by reference. Callbacks run synchronously on the caller task.<h5>Parameters</h5><dl><dt>Input<dd><p>Immutable admitted history, borrowed for this call.<dt>Schedule<dd><p>Opening for every source release in order.<dt>Plan<dd><p>Evaluation and warm-up bounds in source coordinates.<dt>Settings<dd><p>Original capital and common financial assumptions.<dt>Prepare<dd><p>Called before retirement and construction for each segment, with its one-based ordinal. Does not receive account state.<dt>Create<dd><p>Constructs a fresh owned instance and calls Execute exactly once synchronously. Pass a synchronous account callback or null for plain releases. The instance must outlive Execute.<dt>Observe<dd><p>Receives entry after retirement and exit after Finish, with replay digest including the segment's warm-up. Both states are copies.</dl><h5>Return Value</h5><dl><dd><p>Owned evaluation-only result; no forced liquidation.</dl><h5>Raised exceptions</h5><dl><dt>Invalid_Configuration<dd><p>Invalid geometry, schedule or capital.<dt>Execution_Failure<dd><p>A ledger check failed. Callback and replay exceptions propagate; nothing is returned after a failure.</dl><h4 id=2cc7f01e646968db060493bc0fb7cbab713bc60a0c2023ff532dbfbd5ec5d04b>Segment</h4><pre class=ada-code-snippet><code>type Segment is record
+   History : Positive;
+   First : Positive;
+   Last : Positive;
+end record;
+</code></pre><p>A lifecycle's replay bounds in the original source snapshot.<h5>Record fields</h5><dl><dt>History<dd><p>Inclusive warm-up start, or First if no warm-up is requested.<dt>First<dd><p>Inclusive first evaluation release.<dt>Last<dd><p>Inclusive last evaluation release.</dl><h4 id=261b3dcad3b7bfeb0a0659e83a498bac3665a72fe8674620fc9e38dbdcb94de4>Segments</h4><pre class=ada-code-snippet><code>type Segments is array (Positive range &lt;>) of Segment;
+</code></pre><p>Nonempty list of ordered, adjacent evaluation intervals, indexed from one.

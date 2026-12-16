@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html class=main>
+<link rel=stylesheet href=gnatdoc.css><body class=content><h1>Market.Validation.Analysis</h1><h2>Entities</h2><h3>Generic formal parameters</h3><ul><li><a href=#2dbbe14b06897a224df8cbbb432efe00ccd91191aa41858737125cd6bda5dab0>Validation_Run</a></ul><h3>Array Types</h3><ul><li><a href=#7595bf19a03e5b96a829ebcc65cf700cc65d6f3aef14cdcc4a119a314f42131b>Frequencies</a></ul><h3>Record Types</h3><ul><li><a href=#a93523dfd41ae324d63bb5d301f323350aa0d5f7e3815cd5fb9a485105fd2a84>Frequency</a><li><a href=#cd64c9ebcc62b32b7551afa5e806b6bc75bfe9a8005beea2dd0cc2672c738420>Summary</a></ul><h3>Subprograms</h3><ul><li><a href=#96cdb1d291ce7c6da79de413255a1bf434b7960522b8e38e1b73ed816a824e7e>Describe</a></ul><h2>Description</h2><p>Descriptive statistics for independent capital resets, not a single portfolio curve. No aggregate annualization, inference or future forecast.<h4 id=96cdb1d291ce7c6da79de413255a1bf434b7960522b8e38e1b73ed816a824e7e>Describe</h4><pre class=ada-code-snippet><code>function Describe (Item : Validation_Run.Result) return Summary
+</code></pre><p>Describe completed held-out runs without a simulation or callback. Aggregate work is O(F log F) and additional aggregate space is O(F).<h5>Parameters</h5><dl><dt>Item<dd><p>Completed validation; serialize calls borrowing it.</dl><h5>Return Value</h5><dl><dd><p>Independent summary with explicit coverage and absent empty aggregates.</dl><h4 id=7595bf19a03e5b96a829ebcc65cf700cc65d6f3aef14cdcc4a119a314f42131b>Frequencies</h4><pre class=ada-code-snippet><code>type Frequencies is array (Positive range &lt;>) of Frequency;
+</code></pre><p>Frequencies in ascending ASCII parameter ID order, indexed from one.<h4 id=a93523dfd41ae324d63bb5d301f323350aa0d5f7e3815cd5fb9a485105fd2a84>Frequency</h4><pre class=ada-code-snippet><code>type Frequency is record
+   Parameter_ID : Optimization.Digest;
+   Folds : Positive;
+end record;
+</code></pre><p>Count of selected configurations sharing one canonical parameter ID.<h5>Record fields</h5><dl><dt>Parameter_ID<dd><p>Same parameter identity used by the training sweep, not a rank.<dt>Folds<dd><p>Number of completed tests using this exact parameter identity.</dl><h4 id=cd64c9ebcc62b32b7551afa5e806b6bc75bfe9a8005beea2dd0cc2672c738420>Summary</h4><pre class=ada-code-snippet><code>type Summary (Distinct : Natural) is record
+   Scheduled : Natural;
+   Evaluated : Natural;
+   Unevaluable : Natural;
+   Profitable : Natural;
+   Profitable_Fraction : Backtest.Performance.Metric;
+   Profit_Coverage : Natural;
+   Return_Coverage : Natural;
+   Mean_Return : Backtest.Performance.Metric;
+   Median_Return : Backtest.Performance.Metric;
+   Best_Return : Backtest.Performance.Metric;
+   Worst_Return : Backtest.Performance.Metric;
+   Degradation_Coverage : Natural;
+   Mean_Degradation : Backtest.Performance.Metric;
+   Drawdown_Coverage : Natural;
+   Worst_Drawdown : Backtest.Performance.Metric;
+   Comparable_Pairs : Natural;
+   Parameter_Changes : Natural;
+   Selections : Frequencies (1 .. Distinct);
+end record;
+</code></pre><p>Owned aggregate statistics. All ratios are approximate fractions, not percentages.<h5>Record fields</h5><dl><dt>Distinct<dd><p>Number of different parameter identities selected.<dt>Scheduled<dd><p>All planned folds in the completed validation, including no-winner folds.<dt>Evaluated<dd><p>Folds with a successfully completed test.<dt>Unevaluable<dd><p>Folds without an eligible training winner.<dt>Profitable<dd><p>Tests whose exact net profit is strictly positive.<dt>Profitable_Fraction<dd><p>Profitable / Evaluated, absent if Evaluated is zero.<dt>Profit_Coverage<dd><p>Denominator for profitable fraction (the evaluated count).<dt>Return_Coverage<dd><p>Number of test returns used for mean, median, best and worst.<dt>Mean_Return<dd><p>Equally weighted arithmetic mean of test returns, absent if no returns.<dt>Median_Return<dd><p>Middle sorted return, or mean of the middle two, absent if no returns.<dt>Best_Return<dd><p>Maximum test total return, absent if no tests.<dt>Worst_Return<dd><p>Minimum test total return, absent if no tests.<dt>Degradation_Coverage<dd><p>Number of folds contributing both a training and a testing return.<dt>Mean_Degradation<dd><p>Mean of (selected training return minus test return) across paired folds. Positive denotes deterioration; not adjusted for window length.<dt>Drawdown_Coverage<dd><p>Number of test maximum drawdowns inspected.<dt>Worst_Drawdown<dd><p>Largest individual testing drawdown magnitude; absent if no tests.<dt>Comparable_Pairs<dd><p>Adjacent scheduled pairs where both folds have a completed test.<dt>Parameter_Changes<dd><p>Comparable pairs with different parameter identities. Never skips gaps.<dt>Selections<dd><p>Counts of selected parameter identities over Evaluated folds only.</dl><h4 id=2dbbe14b06897a224df8cbbb432efe00ccd91191aa41858737125cd6bda5dab0>Validation_Run</h4><pre class=ada-code-snippet><code>with package Validation_Run is new Market.Validation.Walk_Forward (&lt;>);
+</code></pre><p>Typed validation runner whose completed folds are summarized.

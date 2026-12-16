@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html class=main>
+<link rel=stylesheet href=gnatdoc.css><body class=content><h1>Market.Backtest.Performance</h1><h2>Entities</h2><h3>Exceptions</h3><ul><li><a href=#24115bf41857a2ec34476d2e6fd2ece790146bb538512c9d11d13ceddffd52dc>Invalid_Series</a></ul><h3>Simple Types</h3><ul><li><a href=#857d4384d0126787c670cbcf43c98dc015ce7e4ecd38abfcef79f100a3d0a193>Ratio</a></ul><h3>Array Types</h3><ul><li><a href=#eab3250866c41f34fe592a159a46da907cbefa242e92f3b9efd48d8407485bf7>Observations</a></ul><h3>Record Types</h3><ul><li><a href=#a486dacb2f72d38563e4e921db7c505e455e0ffcff4e0fb45f29639227c20f09>Drawdown_Extent</a><li><a href=#ae515bc86cec4c5ac08daeb4821259dc08f1c8fc422687cb68270c3ff6252b39>Metric</a><li><a href=#0610275ed6810d8bd7e392a90193f58422207da8a873298ee794374bec50d078>Observation</a><li><a href=#572cfefe4cb71c48f114cdebf0f596a8c8356c4af76990d13035ec341c66e509>Summary</a></ul><h3>Subtypes</h3><ul><li><a href=#c0896fa33e7396d263738038b3b31324ec442d0cecd4c929200858ac29fcad1b>Periods_Per_Year</a></ul><h3>Subprograms</h3><ul><li><a href=#c9211841f4c13d5f7c861702e9382d425288ca7c27c165cc253a4ae48951cc50>Analyze</a><li><a href=#6dc4dcc8c846dcaa6e15d7415a19337a480b2e9ac09f2e5eca6e17ae2cd1af63>Drawdown_Step</a><li><a href=#fa22edec54b90df386dc62fc6bd747a96011d661546b2fcc70de31cdb8801b3b>Period_Return</a></ul><h2>Description</h2><p>Approximate ratios over chronological, exact nonnegative USD equity. Annualized risk uses sample dispersion and a zero risk-free rate.<h4 id=c9211841f4c13d5f7c861702e9382d425288ca7c27c165cc253a4ae48951cc50>Analyze</h4><pre class=ada-code-snippet><code>function Analyze
+  (Initial : Money.Amount; Baseline_At : Collection.Timestamp; Items : Observations;
+   Periods : Periods_Per_Year) return Summary
+</code></pre><p>Summarize in one chronological pass using exact peak comparisons and online sample variance. Any undefined period makes both risk metrics unavailable rather than conditioning them on the remaining periods.<h5>Parameters</h5><dl><dt>Initial<dd><p>Strictly positive starting equity.<dt>Baseline_At<dd><p>Time of initial equity, strictly before the first release; ignored when Items is empty.<dt>Items<dd><p>Increasing session dates and UTC availability times.<dt>Periods<dd><p>Explicit annualization factor; no inferred calendar rate.</dl><h5>Return Value</h5><dl><dd><p>Summary over all evaluation observations, including stale ones.</dl><h5>Raised exceptions</h5><dl><dt>Invalid_Series<dd><p>Invalid chronology, equity, date or capital.</dl><h4 id=a486dacb2f72d38563e4e921db7c505e455e0ffcff4e0fb45f29639227c20f09>Drawdown_Extent</h4><pre class=ada-code-snippet><code>type Drawdown_Extent
+  (
+   Has_Loss : Boolean := False)
+is record
+   Magnitude : Ratio := 0.0;
+   case Has_Loss is
+      when True =>
+         Peak_At : Collection.Timestamp;
+         Trough_At : Collection.Timestamp;
+      when False => null;
+   end case;
+end record;
+</code></pre><p>Maximum drawdown magnitude, nonnegative, with times only for a loss.<h5>Record fields</h5><dl><dt>Has_Loss<dd><p>True if equity ever fell below an earlier peak.<dt>Magnitude<dd><p>True if equity ever fell below an earlier peak. Positive magnitude for a loss, otherwise zero.<dt>Peak_At<dd><p>True if equity ever fell below an earlier peak. Positive magnitude for a loss, otherwise zero. Earliest time the relevant running peak was reached.<dt>Trough_At<dd><p>First release attaining the maximum loss fraction.</dl><h4 id=6dc4dcc8c846dcaa6e15d7415a19337a480b2e9ac09f2e5eca6e17ae2cd1af63>Drawdown_Step</h4><pre class=ada-code-snippet><code>procedure Drawdown_Step (Peak : in out Money.Amount; Equity : Money.Amount; Loss : out Money.Amount)
+</code></pre><p>Advance an exact running peak and calculate its exact difference from equity.<h5>Parameters</h5><dl><dt>Peak<dd><p>Previous positive peak (initially starting equity); updated to the greater of Peak and Equity.<dt>Equity<dd><p>Current nonnegative equity.<dt>Loss<dd><p>Updated peak minus Equity; divide by the updated peak for the loss fraction.</dl><h5>Raised exceptions</h5><dl><dt>Invalid_Series<dd><p>Peak is nonpositive or Equity is negative.</dl><h4 id=24115bf41857a2ec34476d2e6fd2ece790146bb538512c9d11d13ceddffd52dc>Invalid_Series</h4><pre class=ada-code-snippet><code>Invalid_Series : exception;
+</code></pre><p>Invalid capital, equity, date or chronological sequence.<h4 id=ae515bc86cec4c5ac08daeb4821259dc08f1c8fc422687cb68270c3ff6252b39>Metric</h4><pre class=ada-code-snippet><code>type Metric
+  (
+   Available : Boolean := False)
+is record
+   case Available is
+      when True =>
+         Value : Ratio;
+      when False => null;
+   end case;
+end record;
+</code></pre><p>A ratio whose absence differs from a legitimate zero.<h5>Record fields</h5><dl><dt>Available<dd><p>True if a finite result is available.<dt>Value<dd><p>True if a finite result is available. Approximate dimensionless value.</dl><h4 id=0610275ed6810d8bd7e392a90193f58422207da8a873298ee794374bec50d078>Observation</h4><pre class=ada-code-snippet><code>type Observation is record
+   Day : Collection.Date;
+   At_Time : Collection.Timestamp;
+   Equity : Money.Amount;
+   Stale : Boolean;
+end record;
+</code></pre><p>Equity sampled at one completed evaluation release.<h5>Record fields</h5><dl><dt>Day<dd><p>Gregorian session date, YYYY-MM-DD.<dt>At_Time<dd><p>Modeled release time in canonical UTC.<dt>Equity<dd><p>Exact nonnegative equity.<dt>Stale<dd><p>True if any held instrument uses a retained earlier closing mark.</dl><h4 id=eab3250866c41f34fe592a159a46da907cbefa242e92f3b9efd48d8407485bf7>Observations</h4><pre class=ada-code-snippet><code>type Observations is array (Schedule_Index range &lt;>) of Observation;
+</code></pre><p>Up to Replay.Max_Sessions observations, excluding warm-up and baseline.<h4 id=fa22edec54b90df386dc62fc6bd747a96011d661546b2fcc70de31cdb8801b3b>Period_Return</h4><pre class=ada-code-snippet><code>function Period_Return (Before, After : Money.Amount) return Metric
+</code></pre><p>Compute a period return without discarding zero-denominator periods.<h5>Parameters</h5><dl><dt>Before<dd><p>Nonnegative prior equity or initial capital.<dt>After<dd><p>Nonnegative current equity.</dl><h5>Return Value</h5><dl><dd><p>Unavailable if Before is zero; otherwise (After - Before) / Before.</dl><h5>Raised exceptions</h5><dl><dt>Invalid_Series<dd><p>Either amount is negative.</dl><h4 id=c0896fa33e7396d263738038b3b31324ec442d0cecd4c929200858ac29fcad1b>Periods_Per_Year</h4><pre class=ada-code-snippet><code>subtype Periods_Per_Year is Positive range 1 .. 366;
+</code></pre><p>Evaluation periods assumed per year; 252 is a daily US-equity example.<h4 id=857d4384d0126787c670cbcf43c98dc015ce7e4ecd38abfcef79f100a3d0a193>Ratio</h4><pre class=ada-code-snippet><code>type Ratio is new Long_Long_Float;
+</code></pre><p>Approximate, dimensionless result, expressed as a fraction, not percent.<h4 id=572cfefe4cb71c48f114cdebf0f596a8c8356c4af76990d13035ec341c66e509>Summary</h4><pre class=ada-code-snippet><code>type Summary is record
+   Net_Profit : Money.Amount;
+   Total_Return : Ratio;
+   Maximum_Drawdown : Drawdown_Extent;
+   Annualized_Volatility : Metric;
+   Sharpe : Metric;
+   CAGR : Metric;
+   Undefined_Returns : Natural;
+   Stale_Valuations : Natural;
+end record;
+</code></pre><p>Copyable summary, including availability and retained-mark diagnostics.<h5>Record fields</h5><dl><dt>Net_Profit<dd><p>Exact final minus initial equity.<dt>Total_Return<dd><p>Final equity divided by initial capital minus one; zero for no periods.<dt>Maximum_Drawdown<dd><p>Maximum peak-relative loss over baseline and evaluation observations.<dt>Annualized_Volatility<dd><p>Sample return standard deviation multiplied by sqrt(Periods).<dt>Sharpe<dd><p>Zero risk-free rate; unavailable with zero or unavailable dispersion.<dt>CAGR<dd><p>ACT/365 growth from first to last evaluation dates; unavailable if duration is zero or the annualized ratio would overflow. Zero final equity, or a ratio too small to represent, gives -1.0.<dt>Undefined_Returns<dd><p>Count of periods with no return because prior equity was zero.<dt>Stale_Valuations<dd><p>Count of valuations using retained marks; ratios include those marks.</dl>

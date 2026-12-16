@@ -46,3 +46,13 @@ acquisition command. It contains the 13 abstract `Market.Storage` and 13
 downstream publication. `market-strategies-excerpts.json` holds the three
 literal abstract `Market.Strategies` sections from the same revision, with
 page, excerpt and source hashes.
+
+`market-validation/` (GNATDOC-PUBLICATION-002) holds the 38 public
+specifications of the `gpr/market_validation.gpr` closure, byte-identical to
+the same ada-market-framework revision (Apache-2.0), and its complete,
+unmodified GNATdoc 26.0.0 (20260415) output. `input.json` pins every byte and
+the acquisition command. It contains the three enumerations that GNATdoc
+abbreviates with lone comma lines (P1): `Market.Backtest.Allocation.Reason`,
+`Market.Optimization.Analysis.Metric_Name` and
+`Market.Validation.Statistics.Bootstrap.Statistic`. It is not the downstream
+publication.

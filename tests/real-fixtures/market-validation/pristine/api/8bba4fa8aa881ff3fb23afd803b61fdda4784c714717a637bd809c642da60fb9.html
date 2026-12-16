@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html class=main>
+<link rel=stylesheet href=gnatdoc.css><body class=content><h1>Market.Validation.Sensitivity</h1><h2>Entities</h2><h3>Simple Types</h3><ul><li><a href=#56fea00f19556a59d54e64f87480f921dbfc5dd0eb9abbb6522acc71f9498da8>Exact_Change</a><li><a href=#0982737561cdee28900b454a512cb9820069c59260acc9f4c1b6ce5a24b939b8>Profitability</a></ul><h3>Record Types</h3><ul><li><a href=#a6b3eab18fc6bf63fffa4d851a678b1fac06aa4aa6644ec610ac4b3a9788ae14>Budget</a><li><a href=#a947fc67aae370a990707f9a09485af69b833dfaad8220d7e9d679ccf06431e0>Comparison</a></ul><h3>Subtypes</h3><ul><li><a href=#eeca28ed40d4777f54dac6f2b049bde98ada40bd7bf632b1b01bde0da361b5ec>Work_Count</a></ul><h3>Subprograms</h3><ul><li><a href=#9eba3d4f4ab172ff02d597852473e7cc01caf8db5c90772400e38f6ffdae05ea>Classify</a><li><a href=#f8960131aa0c9b88f6b4d1f9b975f2a8ea9134876f00bd73f8614da16a8686d2>Compare</a></ul><h2>Description</h2><p>Offline cost experiments using independent cash-constrained simulations.<h4 id=a6b3eab18fc6bf63fffa4d851a678b1fac06aa4aa6644ec610ac4b3a9788ae14>Budget</h4><pre class=ada-code-snippet><code>type Budget is record
+   Scenarios : Natural;
+   Folds : Natural;
+   Evaluations : Work_Count;
+   Slot_Releases : Work_Count;
+   Retained_Rows : Work_Count;
+end record;
+</code></pre><p>Limits charged before starting strategy factories, even for no-winner folds.<h5>Record fields</h5><dl><dt>Scenarios<dd><p>Maximum scenarios, including the designated baseline.<dt>Folds<dd><p>Maximum scheduled validation folds; not charged for standalone runs.<dt>Evaluations<dd><p>Raw training candidates plus all possible independent tests.<dt>Slot_Releases<dd><p>Sum of series times releases for charged runs, including warm-up.<dt>Retained_Rows<dd><p>Scenario outcomes plus baseline fold and raw ranking rows.</dl><h4 id=9eba3d4f4ab172ff02d597852473e7cc01caf8db5c90772400e38f6ffdae05ea>Classify</h4><pre class=ada-code-snippet><code>function Classify (Net_Profit : Backtest.Money.Amount) return Profitability
+</code></pre><p>Classify exact net P&amp;L on the monetary grid.<h5>Parameters</h5><dl><dt>Net_Profit<dd><p>Ending minus starting equity in USD quanta.</dl><h5>Return Value</h5><dl><dd><p>Strict sign classification.</dl><h4 id=f8960131aa0c9b88f6b4d1f9b975f2a8ea9134876f00bd73f8614da16a8686d2>Compare</h4><pre class=ada-code-snippet><code>function Compare (Observed, Reference : Backtest.Portfolios.Report) return Comparison
+</code></pre><p>Compare two completed portfolio summaries without simulating either.<h5>Parameters</h5><dl><dt>Observed<dd><p>Scenario whose performance is being described.<dt>Reference<dd><p>Designated baseline or neighboring completed run.</dl><h5>Return Value</h5><dl><dd><p>Signed differences and exact-profit transitions.</dl><h4 id=a947fc67aae370a990707f9a09485af69b833dfaad8220d7e9d679ccf06431e0>Comparison</h4><pre class=ada-code-snippet><code>type Comparison is record
+   Final_Equity : Exact_Change;
+   Net_Profit : Exact_Change;
+   Total_Return : Backtest.Performance.Ratio;
+   Maximum_Drawdown : Backtest.Performance.Ratio;
+   Sharpe : Backtest.Performance.Metric;
+   Commissions : Exact_Change;
+   Slippage : Exact_Change;
+   Buy_Notional : Exact_Change;
+   Sell_Notional : Exact_Change;
+   Buys : Long_Long_Integer;
+   Sells : Long_Long_Integer;
+   Cash_Deferrals : Long_Long_Integer;
+   Missing_Openings : Long_Long_Integer;
+   Unresolved_Targets : Long_Long_Integer;
+   Becomes_Unprofitable : Boolean;
+   Loses_Profitability : Boolean;
+end record;
+</code></pre><p>Signed scenario minus reference differences, not causal attribution. Monetary fields use exact USD quanta; ratio differences are fractions.<h5>Record fields</h5><dl><dt>Final_Equity<dd><p>Change in marked ending equity, including changed executions/exposure.<dt>Net_Profit<dd><p>Change in exact net profit.<dt>Total_Return<dd><p>Change in total return.<dt>Maximum_Drawdown<dd><p>Change in drawdown magnitude; positive means a deeper drawdown.<dt>Sharpe<dd><p>Change in Sharpe, absent unless available on both sides.<dt>Commissions<dd><p>Change in actual commissions, already reflected in equity.<dt>Slippage<dd><p>Change in modeled slippage, already reflected in execution prices.<dt>Buy_Notional<dd><p>Change in executed gross buy notional.<dt>Sell_Notional<dd><p>Change in executed gross sell notional.<dt>Buys<dd><p>Change in successful buy count.<dt>Sells<dd><p>Change in successful sell count.<dt>Cash_Deferrals<dd><p>Change in count of unfunded attempts.<dt>Missing_Openings<dd><p>Change in count of missing openings.<dt>Unresolved_Targets<dd><p>Change in count of unresolved targets at EOF.<dt>Becomes_Unprofitable<dd><p>The reference was profitable and the scenario is strictly unprofitable.<dt>Loses_Profitability<dd><p>The reference was profitable and the scenario is break-even or worse.</dl><h4 id=56fea00f19556a59d54e64f87480f921dbfc5dd0eb9abbb6522acc71f9498da8>Exact_Change</h4><pre class=ada-code-snippet><code>type Exact_Change is range -(10 ** 38 - 1) .. 10 ** 38 - 1;
+</code></pre><p>Exact signed eight-place USD quanta for differences and sums. The enlarged range accommodates differences even at opposite Amount limits.<h4 id=0982737561cdee28900b454a512cb9820069c59260acc9f4c1b6ce5a24b939b8>Profitability</h4><pre class=ada-code-snippet><code>type Profitability is (
+   Unprofitable,
+   Break_Even,
+   Profitable);
+</code></pre><p>Sign of exact net P&amp;L, independent of displayed return rounding.<h5>Enumeration Literal</h5><dl><dt>Unprofitable<dd><p>Exact net P&amp;L below zero.<dt>Break_Even<dd><p>Exact net P&amp;L is zero.<dt>Profitable<dd><p>Exact net P&amp;L above zero.</dl><h4 id=eeca28ed40d4777f54dac6f2b049bde98ada40bd7bf632b1b01bde0da361b5ec>Work_Count</h4><pre class=ada-code-snippet><code>subtype Work_Count is Long_Long_Integer range 0 .. Long_Long_Integer'Last;
+</code></pre><p>Cumulative admission units; all ceilings are explicit.

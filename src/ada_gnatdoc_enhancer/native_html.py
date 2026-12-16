@@ -106,6 +106,9 @@ def snapshot(config: Config, site: Path) -> NativeSite:
                     'omitted_source_tokens':list(projection.omitted_source_tokens),
                     'source_target':(package.name+'.'+projection.target_name if projection.target_name else None),
                     'omitted_text_ownership':'source only; not visibly rendered by GNATdoc'})
+                if projection.lone_commas:
+                    # Rendered by GNATdoc, absent from the source, left as they are.
+                    profile_matches[-1]['renderer_lone_comma_lines']=projection.lone_commas
     return NativeSite(api, index, (api / 'gnatdoc.css').read_bytes(), records, nav_items, profile_matches)
 
 

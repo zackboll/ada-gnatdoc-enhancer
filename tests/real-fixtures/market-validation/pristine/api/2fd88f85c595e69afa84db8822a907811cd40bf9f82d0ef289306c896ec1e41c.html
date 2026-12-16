@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html class=main>
+<link rel=stylesheet href=gnatdoc.css><body class=content><h1>Market.Backtest.Benchmarks</h1><h2>Entities</h2><h3>Exceptions</h3><ul><li><a href=#5b5d20231b9c2bd39eeb5ef2bcba80d849b75ebd8f61b15f20f701a2ea8f9b65>Incompatible_Portfolios</a><li><a href=#4ca1377a4b31c6c9f14e66b581c2c0d571986713f652337ce804d436ebe7027e>Invalid_Definition</a><li><a href=#4e6ad1fce47f09bc9b31af4e9aa061af4e8e40861dc5f18a0d0d9eff01acc305>Limit_Exceeded</a></ul><h3>Simple Types</h3><ul><li><a href=#f5c1d89c4b4bd67a302391725a634d41a4c29b6be9b6616907457779a4a17633>Kind</a><li><a href=#9b0edf7b7d7de3e6d69b12ec0c12dbda0b062306fb13e674adb5100405e38210>Result</a></ul><h3>Record Types</h3><ul><li><a href=#ee2a630234470b1babfc8f8deaa0e4d3e428c0037e80e7333d0ff498c972c660>Budget</a><li><a href=#4522d3bb5e7dc72c6fc81de38fc14000996823ee3b22eafbd98509756cca9058>Definition</a><li><a href=#9507f2e2640585bd19b22b25923eaa816b569aa166ab250ffd6f4dc5a0caf74f>Evidence</a><li><a href=#a73d97b727f8946593ffbcf0894ac565f259d09747f01570af0920bd1f039543>Timings</a></ul><h3>Subprograms</h3><ul><li><a href=#596cf14f60b48a288fea721702b2e707deaa10adf3f756d78d82ed2b553fbb08>Analytics</a><li><a href=#2e0db1bfb751482cea62fb0932a12d5595bdb93f08f4586ea615d2088d673576>Compare</a><li><a href=#0f8184738d5417a16d863b03097ad02a7a0d27d84aacd38cbcf861ef7394678f>Execution</a><li><a href=#a8fbdae2b27fa240061775d849a793a490980aebe11272b281f662aaeca0a216>Policy_Of</a><li><a href=#8c3db7637e1c9a091b24e7c6887cc6fa30e89008d45ac63e6ae001a6c40ecd77>Scheduled_Count</a></ul><h2>Description</h2><p>Compare a completed portfolio with one explicit, independently funded passive simulation. Uses the next-open ledger, not a price index. No strategy, provider connection or factory is accepted from callers.<h4 id=596cf14f60b48a288fea721702b2e707deaa10adf3f756d78d82ed2b553fbb08>Analytics</h4><pre class=ada-code-snippet><code>function Analytics (Item : Result) return Performance.Relative.Result
+</code></pre><p>Read the completed aligned analytics.<h5>Parameters</h5><dl><dt>Item<dd><p>Completed comparison.</dl><h5>Return Value</h5><dl><dd><p>Owned copy (linear in evaluation session count).</dl><h4 id=ee2a630234470b1babfc8f8deaa0e4d3e428c0037e80e7333d0ff498c972c660>Budget</h4><pre class=ada-code-snippet><code>type Budget is record
+   Sessions : Natural range 0 .. Replay.Max_Sessions;
+   Slot_Releases : Natural range 0 .. Replay.Max_Observations;
+   Rows : Natural range 0 .. Replay.Max_Sessions;
+end record;
+</code></pre><p>Caller-selected admission ceilings within the replay hard limits.<h5>Record fields</h5><dl><dt>Sessions<dd><p>Most paired evaluation sessions, 0 .. Replay.Max_Sessions.<dt>Slot_Releases<dd><p>Most benchmark replay slots times all releases, including warm-up.<dt>Rows<dd><p>Most retained comparison rows (one per evaluation release).</dl><h4 id=2e0db1bfb751482cea62fb0932a12d5595bdb93f08f4586ea615d2088d673576>Compare</h4><pre class=ada-code-snippet><code>function Compare
+  (Strategy : Portfolios.Result; Input : not null access constant Replay.Snapshot;
+   Schedule : Execution_Schedule; Choice : Definition; Settings : Portfolios.Configuration;
+   Limits : Budget; Inspect : access procedure (Ledger : Portfolios.Result) := null;
+   Profile : access Timings := null) return Result
+</code></pre><p>Preflight, execute the passive policy once and compare at every exact evaluation opening/release. The inputs are borrowed synchronously. Both curves are funded at the opening (Opens_At) of the first evaluation release; with no evaluation release the funding instant is 0001-01-01T00:00:00Z, which then labels the relative drawdown endpoints.<h5>Parameters</h5><dl><dt>Strategy<dd><p>Successful completed portfolio, standalone or segmented.<dt>Input<dd><p>Admitted replay for the passive benchmark, possibly with different keys and warm-up releases but the same evaluation calendar.<dt>Schedule<dd><p>Opening for every release in Input, in order.<dt>Choice<dd><p>Explicit benchmark definition.<dt>Settings<dd><p>Starting capital, costs, model and annualization must match Strategy. The passive ceiling is independent.<dt>Limits<dd><p>Work and retention ceilings, checked before simulation.<dt>Inspect<dd><p>Optional synchronous visitor of the successful passive ledger. May copy values but not retain the ledger; exceptions propagate.<dt>Profile<dd><p>Optional timing output written only on successful comparison.</dl><h5>Return Value</h5><dl><dd><p>Owned comparison; no active callbacks or sweeps are performed.</dl><h5>Raised exceptions</h5><dl><dt>Invalid_Definition<dd><p>Missing full key or excessive fixed target.<dt>Limit_Exceeded<dd><p>Work or retention ceiling exceeded.<dt>Incompatible_Portfolios<dd><p>Nonmatching settings or times.<dt>Invalid_Configuration<dd><p>(Market.Backtest) Invalid replay or schedule.<dt>Not_Admitted<dd><p>(Market.Replay) Input is not admitted.<dt>Invalid_Commission<dd><p>(Market.Backtest.Costs) Invalid fixed commission.<dt>Invalid_Execution_Price<dd><p>(Market.Backtest.Costs) Invalid adjusted price.<dt>Execution_Failure<dd><p>(Market.Backtest) Ledger consistency failure.</dl><h4 id=4522d3bb5e7dc72c6fc81de38fc14000996823ee3b22eafbd98509756cca9058>Definition</h4><pre class=ada-code-snippet><code>type Definition (Mode : Kind) is record
+   case Mode is
+      when Cash => null;
+      when Fixed_Shares | Allocated_Capital =>
+         Key : Storage.Series;
+         case Mode is
+            when Fixed_Shares =>
+               Shares : Strategies.Target_Quantity;
+            when Allocated_Capital =>
+               Allocation : Sizing.Allocation_Rate;
+            when Cash => null;
+         end case;
+   end case;
+end record;
+</code></pre><p>Explicit benchmark choice. Only the full Key may be purchased.<h5>Record fields</h5><dl><dt>Mode<dd><p>Selects the initial acquisition policy.<dt>Key<dd><p>Complete selected raw USD daily identity in the benchmark replay.<dt>Shares<dd><p>Complete selected raw USD daily identity in the benchmark replay. Exact initial target, bounded by the configured ceiling.<dt>Allocation<dd><p>Complete selected raw USD daily identity in the benchmark replay. Exact initial target, bounded by the configured ceiling. Share of original capital (bps) available for estimated cost.</dl><h4 id=9507f2e2640585bd19b22b25923eaa816b569aa166ab250ffd6f4dc5a0caf74f>Evidence</h4><pre class=ada-code-snippet><code>type Evidence is record
+   Strategy_Settings : Portfolios.Configuration;
+   Benchmark_Settings : Portfolios.Configuration;
+   Strategy_Replay : Performance.Relative.Digest;
+   Benchmark_Replay : Performance.Relative.Digest;
+   Strategy_Trace : Performance.Relative.Digest;
+   Benchmark_Trace : Performance.Relative.Digest;
+   Benchmark_ID : Performance.Relative.Digest;
+   Comparison_ID : Performance.Relative.Digest;
+   Strategy_Report : Portfolios.Report;
+   Benchmark_Report : Portfolios.Report;
+   Desired : Target_Intent;
+   Held : Strategies.Target_Quantity;
+end record;
+</code></pre><p>Owned, copyable execution evidence. The two configurations may differ only in ceiling; replay keys and warm-up schedules need not match.<h5>Record fields</h5><dl><dt>Strategy_Settings<dd><p>Completed active configuration (including its own target ceiling).<dt>Benchmark_Settings<dd><p>Passive configuration used by the ledger.<dt>Strategy_Replay<dd><p>Admitted replay identity for the completed active portfolio.<dt>Benchmark_Replay<dd><p>Admitted replay identity for the passive simulation.<dt>Strategy_Trace<dd><p>Exact-trace SHA-256 of the completed active ledger.<dt>Benchmark_Trace<dd><p>Exact-trace SHA-256 of the passive ledger.<dt>Benchmark_ID<dd><p>Versioned benchmark policy and passive trace digest.<dt>Comparison_ID<dd><p>Versioned matched comparison digest of policy and exact evidence.<dt>Strategy_Report<dd><p>Final active balances and execution diagnostics.<dt>Benchmark_Report<dd><p>Final benchmark balances and execution diagnostics; absent openings count replay slots, including inactive slots of a cash benchmark.<dt>Desired<dd><p>Frozen acquisition target and its provenance, absent if never selected.<dt>Held<dd><p>Actual final shares for the selected key, zero for cash.</dl><h4 id=0f8184738d5417a16d863b03097ad02a7a0d27d84aacd38cbcf861ef7394678f>Execution</h4><pre class=ada-code-snippet><code>function Execution (Item : Result) return Evidence
+</code></pre><p>Read the exact-trace identities, assumptions and execution totals.<h5>Parameters</h5><dl><dt>Item<dd><p>Completed comparison.</dl><h5>Return Value</h5><dl><dd><p>Independent copy of the summary evidence.</dl><h4 id=5b5d20231b9c2bd39eeb5ef2bcba80d849b75ebd8f61b15f20f701a2ea8f9b65>Incompatible_Portfolios</h4><pre class=ada-code-snippet><code>Incompatible_Portfolios : exception;
+</code></pre><p>Funding, costs, execution model, periods/year, or evaluation schedule differ.<h4 id=4ca1377a4b31c6c9f14e66b581c2c0d571986713f652337ce804d436ebe7027e>Invalid_Definition</h4><pre class=ada-code-snippet><code>Invalid_Definition : exception;
+</code></pre><p>Definition's key is not selected or fixed shares exceed the ceiling.<h4 id=f5c1d89c4b4bd67a302391725a634d41a4c29b6be9b6616907457779a4a17633>Kind</h4><pre class=ada-code-snippet><code>type Kind is (
+   Cash,
+   Fixed_Shares,
+   Allocated_Capital);
+</code></pre><p>Initial passive funding policy.<h5>Enumeration Literal</h5><dl><dt>Cash<dd><p>Zero-interest cash only; never submits a target.<dt>Fixed_Shares<dd><p>Requests an explicit share quantity once.<dt>Allocated_Capital<dd><p>Sizes once from a completed close and a basis-point cash budget.</dl><h4 id=4e6ad1fce47f09bc9b31af4e9aa061af4e8e40861dc5f18a0d0d9eff01acc305>Limit_Exceeded</h4><pre class=ada-code-snippet><code>Limit_Exceeded : exception;
+</code></pre><p>Admission would exceed a caller-supplied ceiling.<h4 id=a8fbdae2b27fa240061775d849a793a490980aebe11272b281f662aaeca0a216>Policy_Of</h4><pre class=ada-code-snippet><code>function Policy_Of (Item : Result) return Definition
+</code></pre><p>Read the benchmark definition.<h5>Parameters</h5><dl><dt>Item<dd><p>Completed comparison.</dl><h5>Return Value</h5><dl><dd><p>Owned copy of the explicit definition, including the full key if investable.</dl><h4 id=9b0edf7b7d7de3e6d69b12ec0c12dbda0b062306fb13e674adb5100405e38210>Result</h4><pre class=ada-code-snippet><code>type Result (&lt;>) is private;
+</code></pre><p>Owned analytics and evidence, independent of both ledgers and the replay. Serialize access to each copy.<h4 id=8c3db7637e1c9a091b24e7c6887cc6fa30e89008d45ac63e6ae001a6c40ecd77>Scheduled_Count</h4><pre class=ada-code-snippet><code>function Scheduled_Count (Item : Result) return Natural
+</code></pre><p>Count scheduled pairs without copying aligned analytics.<h5>Parameters</h5><dl><dt>Item<dd><p>Completed comparison.</dl><h5>Return Value</h5><dl><dd><p>Number of matched evaluation releases, including undefined periods.</dl><h4 id=a73d97b727f8946593ffbcf0894ac565f259d09747f01570af0920bd1f039543>Timings</h4><pre class=ada-code-snippet><code>type Timings is record
+   Simulation : Duration;
+   Capture : Duration;
+   Alignment : Duration;
+   Analytics : Duration;
+end record;
+</code></pre><p>Optional monotonic wall seconds for core comparison stages, not hashed.<h5>Record fields</h5><dl><dt>Simulation<dd><p>Passive portfolio engine, including its absolute analytics.<dt>Capture<dd><p>Capture of the two completed exact equity arrays.<dt>Alignment<dd><p>Ordinal date and release-time alignment of the completed series.<dt>Analytics<dd><p>Remaining equity analysis and exact equity hashing after capture.</dl>

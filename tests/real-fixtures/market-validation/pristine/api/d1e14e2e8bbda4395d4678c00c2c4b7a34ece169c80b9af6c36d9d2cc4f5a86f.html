@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html class=main>
+<link rel=stylesheet href=gnatdoc.css><body class=content><h1>Market.Backtest.Performance.Relative</h1><h2>Entities</h2><h3>Exceptions</h3><ul><li><a href=#d010ed92bab91efb58ca9ab262d1d5ac66e588eae33fd40ed3ff9b7f71f9f5ec>Incompatible_Series</a></ul><h3>Simple Types</h3><ul><li><a href=#22247ebe3475d9eb222d943e2b0a00726753884fb5c1d541ff3f188ff3af5a82>Result</a></ul><h3>Record Types</h3><ul><li><a href=#bf08387abb98f73e7edb42d9a8ab6c34632886384f1a5274ee324bf0ce2d849f>Endpoint</a><li><a href=#b193698abb587128d25c27598ecb41147d6e526908028dc10f0017c9651e79c8>Excess_Profit</a><li><a href=#354e29a378c497a0ddbd13834c5dcc0a2c94c45d2d82c663681e8e1b4aa7a1f4>Pair</a><li><a href=#e3095849c74e93a6ca1499b1eea274271639aaf066612e77c57b08d298fc5bda>Relative_Drawdown</a><li><a href=#f6e2f0701a6ad1ade8721f4882b758cbef0a866d36140de2daa7af66f724cbf5>Report</a></ul><h3>Subtypes</h3><ul><li><a href=#7714014927f39636b453947b7a19644a5c8bf21074af312f94c2358c18a867f7>Digest</a></ul><h3>Constants</h3><ul><li><a href=#bcad4b777cdb7e18ad631cca345578c8da87a5291ebf2240e55b6f840ca4f2cc>Policy</a></ul><h3>Subprograms</h3><ul><li><a href=#02eeb1025182c2ef0dd3f4dc678e95a0675dde3c30480cbf9557b3abba0b95c1>Analyze</a><li><a href=#549b6f9727aa732601e7276d6a22ea203c3ca14cad7f915eb5ad467b0915f673>Funding_Time</a><li><a href=#63e875a705f25898156f33616a5910aa8abec65339e84210b0be7cac938b3149>Identity</a><li><a href=#c8413c1ccd4b011b858b285a7da56b1e9f6cdf6a1968c44601d3d8793d57c0a7>Pair_At</a><li><a href=#707116b5f05dbe1ec47ec2e60ea81f256b276abce2c98abfb2d169cbb877836d>Summary_Of</a></ul><h2>Description</h2><p>Provider-independent analysis of two completed equity curves. Dates and modeled UTC releases match one for one; no imputation or inner join. Exact amounts use USD quanta; all ratios are approximate fractions.<h4 id=02eeb1025182c2ef0dd3f4dc678e95a0675dde3c30480cbf9557b3abba0b95c1>Analyze</h4><pre class=ada-code-snippet><code>function Analyze
+  (Strategy_Initial, Benchmark_Initial : Money.Amount; Baseline_At : Collection.Timestamp;
+   Strategy, Benchmark : Observations; Strategy_Periods, Benchmark_Periods : Periods_Per_Year;
+   Alignment_Seconds : access Duration := null) return Result
+</code></pre><p>Compare exact monetary series on the same schedule. Storage and work are linear in the count (bounded by Schedule_Index). An empty pair returns baseline wealth of one and no period statistics.<h5>Parameters</h5><dl><dt>Strategy_Initial<dd><p>Positive starting strategy equity.<dt>Benchmark_Initial<dd><p>Positive starting benchmark equity.<dt>Baseline_At<dd><p>Common modeled UTC funding time, strictly before the first release; must be canonical even if both arrays are empty.<dt>Strategy<dd><p>Chronological completed strategy observations.<dt>Benchmark<dd><p>Chronological completed benchmark observations.<dt>Strategy_Periods<dd><p>Strategy periods per year.<dt>Benchmark_Periods<dd><p>Benchmark periods per year.<dt>Alignment_Seconds<dd><p>Optional output for elapsed monotonic time spent matching dates and release times, written after this check succeeds.</dl><h5>Return Value</h5><dl><dd><p>Owned paired observations, exact equity identity and analytics.</dl><h5>Raised exceptions</h5><dl><dt>Incompatible_Series<dd><p>Counts, dates, times or annualization differ.<dt>Invalid_Series<dd><p>(Market.Backtest.Performance) Nonpositive starting capital, or invalid baseline, chronology, date or equity.</dl><h4 id=7714014927f39636b453947b7a19644a5c8bf21074af312f94c2358c18a867f7>Digest</h4><pre class=ada-code-snippet><code>subtype Digest is String (1 .. 64);
+</code></pre><p>Lowercase SHA-256 in hexadecimal.<h4 id=bf08387abb98f73e7edb42d9a8ab6c34632886384f1a5274ee324bf0ce2d849f>Endpoint</h4><pre class=ada-code-snippet><code>type Endpoint is record
+   Session : Natural;
+   Day : Collection.Date;
+   At_Time : Collection.Timestamp;
+end record;
+</code></pre><p>An endpoint in scheduled order, including the initial funding baseline.<h5>Record fields</h5><dl><dt>Session<dd><p>Zero for the funding baseline, otherwise one-based evaluation ordinal.<dt>Day<dd><p>Session date, or UTC date of funding for the baseline.<dt>At_Time<dd><p>Modeled UTC availability, or baseline funding time.</dl><h4 id=b193698abb587128d25c27598ecb41147d6e526908028dc10f0017c9651e79c8>Excess_Profit</h4><pre class=ada-code-snippet><code>type Excess_Profit (Available : Boolean := False) is record
+   case Available is
+      when True =>
+         Value : Money.Amount;
+      when False => null;
+   end case;
+end record;
+</code></pre><p>Exact excess P&amp;L is comparable only with equal original funding.<h5>Record fields</h5><dl><dt>Available<dd><p>True when both initial amounts match.<dt>Value<dd><p>Exact strategy minus benchmark net P&amp;L in USD quanta.</dl><h4 id=549b6f9727aa732601e7276d6a22ea203c3ca14cad7f915eb5ad467b0915f673>Funding_Time</h4><pre class=ada-code-snippet><code>function Funding_Time (Item : Result) return Collection.Timestamp
+</code></pre><p>Read the common modeled funding time, even for an empty comparison.<h5>Parameters</h5><dl><dt>Item<dd><p>Completed comparison.</dl><h5>Return Value</h5><dl><dd><p>Canonical UTC baseline passed to Analyze.</dl><h4 id=63e875a705f25898156f33616a5910aa8abec65339e84210b0be7cac938b3149>Identity</h4><pre class=ada-code-snippet><code>function Identity (Item : Result) return Digest
+</code></pre><p>Read the policy-versioned identity of the exact matched equity evidence.<h5>Parameters</h5><dl><dt>Item<dd><p>Completed comparison.</dl><h5>Return Value</h5><dl><dd><p>Hash of capital, baseline time, periods/year and ordered exact rows.</dl><h4 id=d010ed92bab91efb58ca9ab262d1d5ac66e588eae33fd40ed3ff9b7f71f9f5ec>Incompatible_Series</h4><pre class=ada-code-snippet><code>Incompatible_Series : exception;
+</code></pre><p>The two completed series have different counts, dates or modeled UTC releases, or use different annualization conventions.<h4 id=354e29a378c497a0ddbd13834c5dcc0a2c94c45d2d82c663681e8e1b4aa7a1f4>Pair</h4><pre class=ada-code-snippet><code>type Pair is record
+   Day : Collection.Date;
+   At_Time : Collection.Timestamp;
+   Strategy_Equity : Money.Amount;
+   Benchmark_Equity : Money.Amount;
+   Strategy_Stale : Boolean;
+   Benchmark_Stale : Boolean;
+   Strategy_Return : Metric;
+   Benchmark_Return : Metric;
+   Active_Return : Metric;
+   Strategy_Wealth : Ratio;
+   Benchmark_Wealth : Ratio;
+   Relative_Wealth : Metric;
+end record;
+</code></pre><p>A scheduled observation paired by matching date and UTC availability.<h5>Record fields</h5><dl><dt>Day<dd><p>Common Gregorian session date.<dt>At_Time<dd><p>Common modeled UTC availability, not a bar label.<dt>Strategy_Equity<dd><p>Exact marked strategy equity.<dt>Benchmark_Equity<dd><p>Exact marked benchmark equity.<dt>Strategy_Stale<dd><p>Strategy valuation used at least one retained mark.<dt>Benchmark_Stale<dd><p>Benchmark valuation used at least one retained mark.<dt>Strategy_Return<dd><p>Equity change divided by prior equity, absent at zero prior equity.<dt>Benchmark_Return<dd><p>Same convention for the benchmark.<dt>Active_Return<dd><p>Strategy minus benchmark return, absent unless both are defined.<dt>Strategy_Wealth<dd><p>Strategy equity divided by its own positive starting capital.<dt>Benchmark_Wealth<dd><p>Benchmark equity divided by its own positive starting capital.<dt>Relative_Wealth<dd><p>Strategy wealth divided by benchmark wealth, absent at zero benchmark equity.</dl><h4 id=c8413c1ccd4b011b858b285a7da56b1e9f6cdf6a1968c44601d3d8793d57c0a7>Pair_At</h4><pre class=ada-code-snippet><code>function Pair_At (Item : Result; Index : Positive) return Pair
+</code></pre><p>Read a paired observation.<h5>Parameters</h5><dl><dt>Item<dd><p>Completed comparison.<dt>Index<dd><p>One-based evaluation ordinal.</dl><h5>Return Value</h5><dl><dd><p>Owned row, including exact evidence and approximate ratios.</dl><h5>Raised exceptions</h5><dl><dt>Constraint_Error<dd><p>Index exceeds the scheduled count.</dl><h4 id=bcad4b777cdb7e18ad631cca345578c8da87a5291ebf2240e55b6f840ca4f2cc>Policy</h4><pre class=ada-code-snippet><code>Policy : constant String := "market-relative-equity-v1";
+</code></pre><p>Canonical analytics policy marker included in each equity identity.<h4 id=e3095849c74e93a6ca1499b1eea274271639aaf066612e77c57b08d298fc5bda>Relative_Drawdown</h4><pre class=ada-code-snippet><code>type Relative_Drawdown (Available : Boolean := False) is record
+   case Available is
+      when True =>
+         Maximum : Ratio;
+         Peak : Endpoint;
+         Trough : Endpoint;
+         Sessions_To_Trough : Natural;
+         Recovered : Boolean;
+         Current : Ratio;
+      when False => null;
+   end case;
+end record;
+</code></pre><p>Whole-curve drawdown of relative wealth, not a difference of drawdowns.<h5>Record fields</h5><dl><dt>Available<dd><p>False if any benchmark equity is zero.<dt>Maximum<dd><p>Nonnegative maximum peak-to-trough loss fraction.<dt>Peak<dd><p>Earliest peak for the first occurrence of the maximum loss.<dt>Trough<dd><p>First occurrence of the maximum loss (baseline if no loss).<dt>Sessions_To_Trough<dd><p>Trough ordinal minus peak ordinal; zero with no loss.<dt>Recovered<dd><p>Whether the worst episode regained its peak by the end, or no loss occurred.<dt>Current<dd><p>Nonnegative loss fraction from the latest running peak at EOF.</dl><h4 id=f6e2f0701a6ad1ade8721f4882b758cbef0a866d36140de2daa7af66f724cbf5>Report</h4><pre class=ada-code-snippet><code>type Report is record
+   Strategy_Start : Money.Amount;
+   Benchmark_Start : Money.Amount;
+   Strategy_Final : Money.Amount;
+   Benchmark_Final : Money.Amount;
+   Strategy : Summary;
+   Benchmark : Summary;
+   Excess_PnL : Excess_Profit;
+   Excess_Return : Ratio;
+   Excess_CAGR : Metric;
+   Terminal_Wealth : Metric;
+   Relative_Return : Metric;
+   Drawdown : Relative_Drawdown;
+   Mean_Strategy : Metric;
+   Mean_Benchmark : Metric;
+   Mean_Active : Metric;
+   Strategy_Variance : Metric;
+   Benchmark_Variance : Metric;
+   Covariance : Metric;
+   Active_Variance : Metric;
+   Correlation : Metric;
+   Beta : Metric;
+   Alpha : Metric;
+   Tracking_Error : Metric;
+   Information_Ratio : Metric;
+   Upside_Capture : Metric;
+   Downside_Capture : Metric;
+   Periods : Periods_Per_Year;
+   Scheduled : Natural := 0;
+   Defined : Natural := 0;
+   Undefined : Natural := 0;
+   Positive_Benchmark : Natural := 0;
+   Negative_Benchmark : Natural := 0;
+   Zero_Benchmark : Natural := 0;
+   Strategy_Wins : Natural := 0;
+   Benchmark_Wins : Natural := 0;
+   Ties : Natural := 0;
+   Win_Fraction : Metric;
+   Longest_Winning : Natural := 0;
+   Longest_Losing : Natural := 0;
+   Either_Stale : Natural := 0;
+   Defined_Wealth : Natural := 0;
+end record;
+</code></pre><p>Financial evidence and statistics for the entire common interval. Means, sample moments, regression, tracking and capture statistics are available only when there is at least one scheduled release, every release has both returns defined (Undefined = 0) and the result is finite; sample moments and the statistics derived from them also need two or more releases. A non-finite result is unavailable, not clamped.<h5>Record fields</h5><dl><dt>Strategy_Start<dd><p>Original exact strategy funding.<dt>Benchmark_Start<dd><p>Original exact benchmark funding.<dt>Strategy_Final<dd><p>Last marked strategy equity, or initial capital if empty.<dt>Benchmark_Final<dd><p>Last marked benchmark equity, or initial capital if empty.<dt>Strategy<dd><p>Absolute strategy P&amp;L, total return, drawdown, volatility, Sharpe and CAGR.<dt>Benchmark<dd><p>Absolute benchmark metrics with the same conventions.<dt>Excess_PnL<dd><p>Exact profit difference, absent if original funding differs.<dt>Excess_Return<dd><p>Strategy total return minus benchmark total return.<dt>Excess_CAGR<dd><p>Strategy ACT/365 CAGR minus benchmark CAGR when both are available.<dt>Terminal_Wealth<dd><p>Ending relative wealth; one with no observations, absent if the final benchmark equity is zero.<dt>Relative_Return<dd><p>Terminal_Wealth minus one, not the arithmetic excess return; available exactly when Terminal_Wealth is.<dt>Drawdown<dd><p>Whole-curve relative-wealth drawdown, including baseline of one.<dt>Mean_Strategy<dd><p>Arithmetic mean strategy return; requires all paired periods.<dt>Mean_Benchmark<dd><p>Arithmetic mean benchmark return; requires all paired periods.<dt>Mean_Active<dd><p>Arithmetic mean active return; requires all paired periods.<dt>Strategy_Variance<dd><p>Sample strategy return variance (fraction squared).<dt>Benchmark_Variance<dd><p>Sample benchmark return variance (fraction squared).<dt>Covariance<dd><p>Sample covariance of strategy and benchmark (fraction squared).<dt>Active_Variance<dd><p>Sample active return variance (fraction squared).<dt>Correlation<dd><p>Covariance divided by both sample standard deviations; absent if either variance is zero.<dt>Beta<dd><p>Covariance divided by sample benchmark variance; absent if that variance is zero.<dt>Alpha<dd><p>Arithmetic annualized regression intercept at zero risk-free rate; available when Beta is.<dt>Tracking_Error<dd><p>Sample active standard deviation times square root of periods/year.<dt>Information_Ratio<dd><p>Mean active return divided by active standard deviation, times sqrt(periods/year); absent if the active variance is zero.<dt>Upside_Capture<dd><p>Mean strategy return divided by mean benchmark return on positive benchmark periods; absent without such a period.<dt>Downside_Capture<dd><p>Mean strategy return divided by mean benchmark return on negative benchmark periods; absent without such a period.<dt>Periods<dd><p>Explicit annualization factor used by both series.<dt>Scheduled<dd><p>Scheduled releases, including stale or undefined returns.<dt>Defined<dd><p>Releases with both returns available.<dt>Undefined<dd><p>Releases with either return unavailable; breaks both streaks.<dt>Positive_Benchmark<dd><p>Releases with both returns defined and a positive benchmark return.<dt>Negative_Benchmark<dd><p>Releases with both returns defined and a negative benchmark return.<dt>Zero_Benchmark<dd><p>Releases with both returns defined and an exactly zero benchmark return.<dt>Strategy_Wins<dd><p>Strategy wins by exact rational comparison.<dt>Benchmark_Wins<dd><p>Benchmark wins by exact rational comparison.<dt>Ties<dd><p>Equal defined returns by exact rational comparison.<dt>Win_Fraction<dd><p>Strategy_Wins / Defined, unavailable if none are defined.<dt>Longest_Winning<dd><p>Maximum consecutive strategy wins; ties and undefined periods break streaks.<dt>Longest_Losing<dd><p>Maximum consecutive benchmark wins; ties and undefined periods break streaks.<dt>Either_Stale<dd><p>Releases whose strategy or benchmark valuation is stale, each counted once.<dt>Defined_Wealth<dd><p>Count of rows with a defined relative wealth ratio.</dl><h4 id=22247ebe3475d9eb222d943e2b0a00726753884fb5c1d541ff3f188ff3af5a82>Result</h4><pre class=ada-code-snippet><code>type Result (&lt;>) is private;
+</code></pre><p>Owned, copyable result, with one retained row per scheduled release. Cannot be default constructed by callers. Serialize access to each copy.<h4 id=707116b5f05dbe1ec47ec2e60ea81f256b276abce2c98abfb2d169cbb877836d>Summary_Of</h4><pre class=ada-code-snippet><code>function Summary_Of (Item : Result) return Report
+</code></pre><p>Read exact financial evidence and approximate statistics.<h5>Parameters</h5><dl><dt>Item<dd><p>Completed comparison.</dl><h5>Return Value</h5><dl><dd><p>Copy of the analytics and availability diagnostics.</dl>

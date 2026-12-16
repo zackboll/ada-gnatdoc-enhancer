@@ -38,7 +38,12 @@ null` completions, which GNATdoc 26.0.0 never renders, as source-owned
 omissions of an otherwise exact declaration. All other tokens must still
 match. Ambiguous, swapped and otherwise unsupported declarations are still
 rejected. See [declaration markers](docs/declaration-markers-publication-001.md).
-This change is not released.
+
+GNATDOC-PUBLICATION-002 accepts the lone comma lines that GNATdoc 26.0.0
+leaves in an abbreviated enumeration whose literals have comments, if the
+native text is exactly what GNATdoc derives from the source declaration. See
+[abbreviated enumerations](docs/enumeration-commas-publication-002.md).
+Neither change is released.
 
 Offline full-documentation search is available through the versioned opt-in
 `[search]` configuration. See [documentation search](docs/documentation-search.md)

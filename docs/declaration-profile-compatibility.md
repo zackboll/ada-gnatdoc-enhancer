@@ -80,7 +80,9 @@ must be present, comma-separated, balanced, and unique (case-insensitive for
 identifiers; character values retain case). Derived types, discriminants,
 aspects and malformed sequences are not authorized by this projection.
 
-For **more than 10 source literals**, the only accepted native form is:
+For **more than 10 source literals**, the only native form that this rule
+accepts is (a separate rule covers
+[lone comma lines](enumeration-commas-publication-002.md)):
 
 ```text
 type Same_Identifier is (L1, L2, L3, L4, L5, L6, L7, L8, …, Ln);

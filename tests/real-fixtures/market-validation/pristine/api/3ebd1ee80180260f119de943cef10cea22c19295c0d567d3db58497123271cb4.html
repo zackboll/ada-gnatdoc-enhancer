@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html class=main>
+<link rel=stylesheet href=gnatdoc.css><body class=content><h1>Market.Backtest.Allocation</h1><h2>Entities</h2><h3>Exceptions</h3><ul><li><a href=#43f8e1aa55a4d26c7a5bc626c4f7db6a4e9265d9827a160e089a1759ee01d551>Invalid_Request</a></ul><h3>Simple Types</h3><ul><li><a href=#ab922a0b5cfb3517b06f1ea1177ec51c5f1423797aa68948c641303ae85f84f0>Allocation_Plan</a><li><a href=#f84f3d281078f550986209977bdbfdf6f62d6bc1caf5e1101db33ad700fb3e3a>Assessment</a><li><a href=#5fa4c002ea0baaeaef3e4d64a2465e8717d660dd11934b23c01c910b6d54eeb0>Disposition</a><li><a href=#8ed9a161ea29784cf3d471532b0d552e27ae9a25e61f0ba146bfc6c2e7e50dde>Mark_Quality</a><li><a href=#84afc0ee54612fa60136598bfd4cc8ec0b89531f1800cfd8374b5f6c0562a255>Reason</a></ul><h3>Array Types</h3><ul><li><a href=#6e4ca81aa1555ab37ba5d8ee192bb1e2f7b1cf1bd7561c9d92990084fe014537>Reason_Set</a><li><a href=#4d1bbe330dd443efb412c2789c598632dbdbeb50b759534136bf80afba53be4e>Request_List</a></ul><h3>Record Types</h3><ul><li><a href=#8136a4d6362b6e5782ceca4303eeab88982041d491d8223ffd996073ef5a698c>Allocation_Row</a><li><a href=#18f1f578db83451fb25f1d9cbbf2799dcc48d09fb3dd30e193abcf83d163a745>Commitments</a><li><a href=#c1638659b62692cd2fbe1817c3d85a095dbea061cb1ef07dd79e2de4c540d0d4>Concentration</a><li><a href=#669f9b8fc3f98cba666f89f38e728f273c33a226f765c7cc7ae9f05b5031cac6>Configuration</a><li><a href=#c766e033125d1b37884c558b5dd019b3a51e097785acb910d785f488337bfbc8>Position_Risk</a><li><a href=#7b033faf7b5734b2fb03ecda8bbb0d05709300f1e0ca2f56c7b68bd41178d6e4>Request</a><li><a href=#7a114be53aac96f815a1d906979bcdd0d7a1ea24c7323eb0f90f2a13b33529d5>Target_View</a><li><a href=#97b8038043ae20e088604249490788b8b9580e2dc855e9532f39612c1d1db0dd>Totals</a></ul><h3>Subtypes</h3><ul><li><a href=#d2d53bb27e8a8a08c6d5d694517abe1cf161e67c528406d210cb83cdfb6fea69>Priority</a></ul><h3>Subprograms</h3><ul><li><a href=#796f346c358f1aac284f4d3e79c7cc4bc619aea7ca2a0fef7830933030a0a606>Allocation_At</a><li><a href=#70629be3997f6b4ec352ba8c3b96efb0641cf9b0c5515fd2285370675f1b5802>Assess</a><li><a href=#0a7423a2013b1306c0c735a5666f6864a41b34af403b6dcfc467858d5f243c55>Before</a><li><a href=#385c5d20a1286e300253088de18d99c5e82a545956c6bb7b53b1bd53dbe329d5>Information</a><li><a href=#b0082efba015e1ea11f9eb5a47da0a49a1bb0b6846a087d0ad55cb13a335141f>Instrument_Count</a><li><a href=#e8bc4b3caa807cc6520ddac1ce500d0a42fc9f2694a57b18802b18e9819d2f52>Plan</a><li><a href=#174fa352d62c2873b14c5f6baff17b4c4837c09f1312ee3beb1d4f0d4cab69d3>Projected</a><li><a href=#7e27ca74c244b28a54bdb02324e24de2f4620c8315bcd11197b7d2a3b258d3b4>Risk_At</a><li><a href=#6a87f0ded3bd4b508724927b4d334fc11c00010947a44b889b39ac4dc10b2a7f>Summary</a></ul><h2>Description</h2><p>Read-only, long-only planning at a completed release. This package neither stages decisions nor reserves actual cash. All monetary fields are in USD quanta. Independent calls share no mutable planner state.<h4 id=796f346c358f1aac284f4d3e79c7cc4bc619aea7ca2a0fef7830933030a0a606>Allocation_At</h4><pre class=ada-code-snippet><code>function Allocation_At (Item : Allocation_Plan; Slot : Positive) return Allocation_Row
+</code></pre><p>Read one allocation in canonical slot order.<h5>Parameters</h5><dl><dt>Item<dd><p>Plan to inspect.<dt>Slot<dd><p>One-based canonical slot in the originating account.</dl><h5>Return Value</h5><dl><dd><p>Owned decision and diagnostic flags.</dl><h5>Raised exceptions</h5><dl><dt>Constraint_Error<dd><p>Slot is outside the plan.</dl><h4 id=ab922a0b5cfb3517b06f1ea1177ec51c5f1423797aa68948c641303ae85f84f0>Allocation_Plan</h4><pre class=ada-code-snippet><code>type Allocation_Plan (&lt;>) is private;
+</code></pre><p>Owned, copyable results for one release; retains no input reference.<h4 id=8136a4d6362b6e5782ceca4303eeab88982041d491d8223ffd996073ef5a698c>Allocation_Row</h4><pre class=ada-code-snippet><code>type Allocation_Row is record
+   Requested : Target_View;
+   Outcome : Disposition;
+   Publish : Target_View;
+   Final_Target : Target_View;
+   Estimated_Cost : Money.Amount;
+   Reasons : Reason_Set;
+end record;
+</code></pre><p>Decision and diagnostics for one canonical slot in a plan.<h5>Record fields</h5><dl><dt>Requested<dd><p>Original request, absent if omitted.<dt>Outcome<dd><p>Outcome of this slot's request or omission.<dt>Publish<dd><p>Target to pass to Set_Target, absent if no decision is to be published.<dt>Final_Target<dd><p>Publish if present, otherwise the previous desired target (if any).<dt>Estimated_Cost<dd><p>Estimated cost of the final positive buy delta (including retained buys). When its estimate is unavailable this is zero; see Projected.Cost_Known.<dt>Reasons<dd><p>Explanatory flags; not a ranking of constraints.</dl><h4 id=70629be3997f6b4ec352ba8c3b96efb0641cf9b0c5515fd2285370675f1b5802>Assess</h4><pre class=ada-code-snippet><code>function Assess (Account : Portfolios.Account_Snapshot; Settings : Configuration) return Assessment
+</code></pre><p>Assess actual holdings and all outstanding purchases. Retained marks are estimates, not new observations. Cap comparisons sum per-position products rounded up; ledger values and buy costs round as in settlement.<h5>Parameters</h5><dl><dt>Account<dd><p>Causal pre-decision snapshot from the portfolio runner.<dt>Settings<dd><p>Explicit limits and estimated cost assumptions.</dl><h5>Return Value</h5><dl><dd><p>Independent assessment with canonical slot indexing.</dl><h5>Raised exceptions</h5><dl><dt>Invalid_Commission<dd><p>(Market.Backtest.Costs) Invalid fixed fee.</dl><h4 id=f84f3d281078f550986209977bdbfdf6f62d6bc1caf5e1101db33ad700fb3e3a>Assessment</h4><pre class=ada-code-snippet><code>type Assessment (&lt;>) is private;
+</code></pre><p>Owned, copyable assessment of at most Replay.Max_Series slots.<h4 id=0a7423a2013b1306c0c735a5666f6864a41b34af403b6dcfc467858d5f243c55>Before</h4><pre class=ada-code-snippet><code>function Before (Item : Allocation_Plan) return Assessment
+</code></pre><p>Read the before-planning assessment, including replaced pending buys.<h5>Parameters</h5><dl><dt>Item<dd><p>Plan to inspect.</dl><h5>Return Value</h5><dl><dd><p>Owned assessment from the same snapshot and settings.</dl><h4 id=18f1f578db83451fb25f1d9cbbf2799dcc48d09fb3dd30e193abcf83d163a745>Commitments</h4><pre class=ada-code-snippet><code>type Commitments is record
+   Exposure : Money.Amount;
+   Purchase_Cost : Money.Amount;
+   Exposure_Known : Boolean;
+   Cost_Known : Boolean;
+   Uses_Stale_Marks : Boolean;
+   Aggregate_Breach : Boolean;
+   Cash_Breach : Boolean;
+end record;
+</code></pre><p>Sum of actual exposure and projected additional purchases, without any credit for unresolved or newly requested sales.<h5>Record fields</h5><dl><dt>Exposure<dd><p>Sum of each conservatively rounded position with its proposed buy.<dt>Purchase_Cost<dd><p>Sum of estimated costs of positive purchase deltas only.<dt>Exposure_Known<dd><p>False if any positive holding or buy lacks a usable mark.<dt>Cost_Known<dd><p>False if any positive buy lacks a usable execution-price estimate.<dt>Uses_Stale_Marks<dd><p>Positive holdings or buys depend on an older completed close.<dt>Aggregate_Breach<dd><p>Known exposure exceeds the cap. A false flag is inconclusive when Exposure_Known is False; the amounts sum only the known terms.<dt>Cash_Breach<dd><p>Known costs exceed settled cash less required reserve (or cash is already below reserve). A false flag is inconclusive if cost is unknown.</dl><h4 id=c1638659b62692cd2fbe1817c3d85a095dbea061cb1ef07dd79e2de4c540d0d4>Concentration</h4><pre class=ada-code-snippet><code>type Concentration (Defined : Boolean := False) is record
+   case Defined is
+      when True =>
+         Rate : Sizing.Allocation_Rate;
+      when False => null;
+   end case;
+end record;
+</code></pre><p>Optional concentration in whole basis points, rounded down.<h5>Record fields</h5><dl><dt>Defined<dd><p>False by default and when equity or position value is unknown, or equity is zero.<dt>Rate<dd><p>Ledger market value divided by marked equity, in basis points.</dl><h4 id=669f9b8fc3f98cba666f89f38e728f273c33a226f765c7cc7ae9f05b5031cac6>Configuration</h4><pre class=ada-code-snippet><code>type Configuration is record
+   Individual : Sizing.Allocation_Rate;
+   Aggregate : Sizing.Allocation_Rate;
+   Cash_Reserve : Sizing.Allocation_Rate;
+   Ceiling : Strategies.Target_Quantity;
+   Commission : Costs.Commission;
+   Slippage : Costs.Slippage_Rate;
+end record;
+</code></pre><p>Explicit limits and cost estimates; no trading defaults are supplied.<h5>Record fields</h5><dl><dt>Individual<dd><p>Maximum per-instrument exposure in basis points of marked equity.<dt>Aggregate<dd><p>Maximum aggregate long exposure in basis points of marked equity.<dt>Cash_Reserve<dd><p>Minimum settled cash in basis points of marked equity.<dt>Ceiling<dd><p>Maximum target shares; the lower of this and the run ceiling applies.<dt>Commission<dd><p>Estimated fee on each positive purchase delta, including pending buys.<dt>Slippage<dd><p>Estimated adverse buy slippage, applied to the last completed close.</dl><h4 id=5fa4c002ea0baaeaef3e4d64a2465e8717d660dd11934b23c01c910b6d54eeb0>Disposition</h4><pre class=ada-code-snippet><code>type Disposition is (
+   Retained,
+   Accepted,
+   Reduced,
+   Blocked);
+</code></pre><p>Whether and how a request became a target.<h5>Enumeration Literal</h5><dl><dt>Retained<dd><p>Omitted; the previous target, if any, remains in effect.<dt>Accepted<dd><p>An eligible request is published at its requested quantity.<dt>Reduced<dd><p>An eligible request is published at a smaller quantity.<dt>Blocked<dd><p>No replacement is published; see the diagnostic reasons.</dl><h4 id=385c5d20a1286e300253088de18d99c5e82a545956c6bb7b53b1bd53dbe329d5>Information</h4><pre class=ada-code-snippet><code>function Information (Item : Allocation_Plan) return Replay.Release
+</code></pre><p>Read the plan's originating release.<h5>Parameters</h5><dl><dt>Item<dd><p>Plan to inspect.</dl><h5>Return Value</h5><dl><dd><p>Completed release metadata; the plan does not expire or update.</dl><h4 id=b0082efba015e1ea11f9eb5a47da0a49a1bb0b6846a087d0ad55cb13a335141f>Instrument_Count</h4><pre class=ada-code-snippet><code>function Instrument_Count (Item : Allocation_Plan) return Positive
+</code></pre><p>Count rows, including omitted requests and absent instruments.<h5>Parameters</h5><dl><dt>Item<dd><p>Plan to inspect.</dl><h5>Return Value</h5><dl><dd><p>Number of canonical slots, from 1 through Replay.Max_Series.</dl><h4 id=43f8e1aa55a4d26c7a5bc626c4f7db6a4e9265d9827a160e089a1759ee01d551>Invalid_Request</h4><pre class=ada-code-snippet><code>Invalid_Request : exception;
+</code></pre><p>Invalid batch correspondence, request count, slot, key or negative target.<h4 id=8ed9a161ea29784cf3d471532b0d552e27ae9a25e61f0ba146bfc6c2e7e50dde>Mark_Quality</h4><pre class=ada-code-snippet><code>type Mark_Quality is (
+   Unmarked,
+   Current,
+   Stale);
+</code></pre><p>Age or absence of the price available for a slot.<h5>Enumeration Literal</h5><dl><dt>Unmarked<dd><p>No usable positive price.<dt>Current<dd><p>The completed close belongs to this release.<dt>Stale<dd><p>The last usable close belongs to an earlier release.</dl><h4 id=e8bc4b3caa807cc6520ddac1ce500d0a42fc9f2694a57b18802b18e9819d2f52>Plan</h4><pre class=ada-code-snippet><code>function Plan
+  (Account : Portfolios.Account_Snapshot; Batch : Replay.Batch;
+   Settings : Configuration; Requests : Request_List) return Allocation_Plan
+</code></pre><p>Validate and allocate against a single release. Process eligible replacements before reserving cash and exposure for retained buys, then allocate new buys by rank and slot. Never credit unexecuted sales. Zero cap or exhausted headroom forbids increases even on the minimum grids. Nothing is published to the runner; keep or discard the value as needed.<h5>Parameters</h5><dl><dt>Account<dd><p>Pre-decision state supplied by On_Account_Release.<dt>Batch<dd><p>Corresponding batch from that callback. Metadata, keys, current mark presence and prices must agree with Account.<dt>Settings<dd><p>Explicit limits and estimated cost assumptions.<dt>Requests<dd><p>Selected replacements; omission never cancels or sells.</dl><h5>Return Value</h5><dl><dd><p>Independent plan, with one row per canonical slot.</dl><h5>Raised exceptions</h5><dl><dt>Invalid_Request<dd><p>Mismatched batch or invalid/duplicate request.<dt>Invalid_Commission<dd><p>(Market.Backtest.Costs) Invalid fixed fee.</dl><h4 id=c766e033125d1b37884c558b5dd019b3a51e097785acb910d785f488337bfbc8>Position_Risk</h4><pre class=ada-code-snippet><code>type Position_Risk is record
+   Held : Strategies.Target_Quantity;
+   Market_Value : Money.Amount;
+   Weight : Concentration;
+   Mark : Portfolios.Closing_Mark;
+   Quality : Mark_Quality;
+   Desired : Target_View;
+   Pending_Buy : Strategies.Target_Quantity;
+   Held_Exposure : Money.Amount;
+   Committed_Exposure : Money.Amount;
+   Pending_Cost : Money.Amount;
+   Pending_Cost_Known : Boolean;
+   Individual_Breach : Boolean;
+   Committed_Breach : Boolean;
+   Share_Breach : Boolean;
+   Committed_Share_Breach : Boolean;
+end record;
+</code></pre><p>Actual and prospective risk for one canonical slot before planning.<h5>Record fields</h5><dl><dt>Held<dd><p>Settled shares.<dt>Market_Value<dd><p>Ledger market value, distinct from the conservative cap comparison.<dt>Weight<dd><p>Actual concentration, using the ledger valuation convention.<dt>Mark<dd><p>Latest completed close, with original availability, if any.<dt>Quality<dd><p>Usability and age of Mark, even for a flat slot.<dt>Desired<dd><p>Previously accepted target, including fulfilled targets.<dt>Pending_Buy<dd><p>Outstanding increase above Held, or zero.<dt>Held_Exposure<dd><p>Rounded-up exposure of Held, or zero if unavailable.<dt>Committed_Exposure<dd><p>Exposure of Held plus Pending_Buy, or zero if unavailable.<dt>Pending_Cost<dd><p>Estimated cost of the pending delta (no fee if no buy). If unknown, this is zero and Pending_Cost_Known is False.<dt>Pending_Cost_Known<dd><p>False for a pending purchase without a usable execution-price estimate.<dt>Individual_Breach<dd><p>Actual exposure exceeds the individual cap, if valued.<dt>Committed_Breach<dd><p>Actual plus outstanding purchases exceed the individual cap, if valued.<dt>Share_Breach<dd><p>Actual shares exceed the effective ceiling.<dt>Committed_Share_Breach<dd><p>Actual shares plus pending purchases exceed the effective ceiling.</dl><h4 id=d2d53bb27e8a8a08c6d5d694517abe1cf161e67c528406d210cb83cdfb6fea69>Priority</h4><pre class=ada-code-snippet><code>subtype Priority is Natural;
+</code></pre><p>Smaller ranks receive purchase capacity first; ties use canonical slots.<h4 id=174fa352d62c2873b14c5f6baff17b4c4837c09f1312ee3beb1d4f0d4cab69d3>Projected</h4><pre class=ada-code-snippet><code>function Projected (Item : Allocation_Plan) return Commitments
+</code></pre><p>Read actual exposure plus final estimated purchases, after planning.<h5>Parameters</h5><dl><dt>Item<dd><p>Plan to inspect.</dl><h5>Return Value</h5><dl><dd><p>Estimated commitments, including retained pending buys once.</dl><h4 id=84afc0ee54612fa60136598bfd4cc8ec0b89531f1800cfd8374b5f6c0562a255>Reason</h4><pre class=ada-code-snippet><code>type Reason is (
+   Fully_Accepted,
+   Individual_Limit,
+   Aggregate_Limit,
+   Cash_Reserve_Limit,
+   Purchase_Budget,
+   Share_Ceiling,
+   Pending_Commitments,
+   Missing_Observation,
+,
+,
+,
+   …,
+   Warm_Up);
+</code></pre><p>Reasons can coexist. Limit flags identify constraints that reject the desired increase in isolation, not just the tightest constraint.<h5>Enumeration Literal</h5><dl><dt>Fully_Accepted<dd><p>The requested target can be published without reduction.<dt>Individual_Limit<dd><p>Individual exposure headroom is insufficient or exhausted.<dt>Aggregate_Limit<dd><p>Aggregate exposure headroom is insufficient or exhausted.<dt>Cash_Reserve_Limit<dd><p>Ring-fencing the required reserve decreases the cash-only allowance.<dt>Purchase_Budget<dd><p>Estimated cost is unaffordable even before ring-fencing the reserve.<dt>Share_Ceiling<dd><p>The desired increase exceeds the effective target ceiling.<dt>Pending_Commitments<dd><p>Retained buys consume capacity in an exposure or cash dimension that constrains this request, or their cost/valuation is unknown.<dt>Missing_Observation<dd><p>No current observation for the requested slot.<dt>Missing_Valuation<dd><p>A usable mark is missing for the requested buy or a committed position.<dt>Unusable_Execution_Price<dd><p>Slippage-adjusted buy price cannot be represented for this request or for a retained buy; new buys cannot spend an unknown budget.<dt>Existing_Breach<dd><p>Actual position or portfolio breaches a configured limit.<dt>Stale_Valuation<dd><p>A cap or cost estimate uses retained marks for holdings or purchases.<dt>Warm_Up<dd><p>The strategy runner does not accept targets during warm-up.</dl><h4 id=6e4ca81aa1555ab37ba5d8ee192bb1e2f7b1cf1bd7561c9d92990084fe014537>Reason_Set</h4><pre class=ada-code-snippet><code>type Reason_Set is array (Reason) of Boolean;
+</code></pre><p>Set of typed flags indexed by Reason.<h4 id=7b033faf7b5734b2fb03ecda8bbb0d05709300f1e0ca2f56c7b68bd41178d6e4>Request</h4><pre class=ada-code-snippet><code>type Request is record
+   Slot : Integer;
+   Key : Storage.Series;
+   Target : Strategies.Quantity;
+   Rank : Priority;
+end record;
+</code></pre><p>An explicit replacement of an instrument's desired target.<h5>Record fields</h5><dl><dt>Slot<dd><p>One-based canonical slot within the account and batch.<dt>Key<dd><p>Exact seven-field identity of Slot.<dt>Target<dd><p>Desired shares, before clamping; zero explicitly requests flat.<dt>Rank<dd><p>Purchase priority; does not affect execution order.</dl><h4 id=4d1bbe330dd443efb412c2789c598632dbdbeb50b759534136bf80afba53be4e>Request_List</h4><pre class=ada-code-snippet><code>type Request_List is array (Positive range &lt;>) of Request;
+</code></pre><p>Any order or lower bound; at most Replay.Max_Series distinct requests. A null array requests no replacements.<h4 id=7e27ca74c244b28a54bdb02324e24de2f4620c8315bcd11197b7d2a3b258d3b4>Risk_At</h4><pre class=ada-code-snippet><code>function Risk_At (Item : Assessment; Slot : Positive) return Position_Risk
+</code></pre><p>Read the assessment for one slot of the original account.<h5>Parameters</h5><dl><dt>Item<dd><p>Assessment to inspect.<dt>Slot<dd><p>One-based canonical account slot.</dl><h5>Return Value</h5><dl><dd><p>Actual and prospective position information.</dl><h5>Raised exceptions</h5><dl><dt>Constraint_Error<dd><p>Slot exceeds the account's instrument count.</dl><h4 id=6a87f0ded3bd4b508724927b4d334fc11c00010947a44b889b39ac4dc10b2a7f>Summary</h4><pre class=ada-code-snippet><code>function Summary (Item : Assessment) return Totals
+</code></pre><p>Read aggregate assessment values.<h5>Parameters</h5><dl><dt>Item<dd><p>Assessment to inspect.</dl><h5>Return Value</h5><dl><dd><p>Copy of the release totals.</dl><h4 id=7a114be53aac96f815a1d906979bcdd0d7a1ea24c7323eb0f90f2a13b33529d5>Target_View</h4><pre class=ada-code-snippet><code>type Target_View (Present : Boolean := False) is record
+   case Present is
+      when True =>
+         Shares : Strategies.Target_Quantity;
+      when False => null;
+   end case;
+end record;
+</code></pre><p>Optional desired target, independent of actual shares. By default absent.<h5>Record fields</h5><dl><dt>Present<dd><p>Whether a target exists.<dt>Shares<dd><p>Exact target shares, including zero.</dl><h4 id=97b8038043ae20e088604249490788b8b9580e2dc855e9532f39612c1d1db0dd>Totals</h4><pre class=ada-code-snippet><code>type Totals is record
+   Equity : Money.Amount;
+   Cash : Money.Amount;
+   Market_Value : Money.Amount;
+   Required_Reserve : Money.Amount;
+   Individual_Cap : Money.Amount;
+   Aggregate_Cap : Money.Amount;
+   Effective_Ceiling : Strategies.Target_Quantity;
+   Held_Exposure : Money.Amount;
+   Held_Exposure_Known : Boolean;
+   Exposure_Headroom : Money.Amount;
+   Committed_Headroom : Money.Amount;
+   Aggregate_Breach : Boolean;
+   Reserve_Breach : Boolean;
+   Outstanding : Commitments;
+end record;
+</code></pre><p>Read-only release totals with both actual and outstanding-target views.<h5>Record fields</h5><dl><dt>Equity<dd><p>Ledger equity (cash plus marked holdings), before prospective trades.<dt>Cash<dd><p>Settled cash, not net of outstanding targets.<dt>Market_Value<dd><p>Ledger gross invested value, rounded as in portfolio accounting.<dt>Required_Reserve<dd><p>Required reserve, rounded up to a USD quantum.<dt>Individual_Cap<dd><p>Maximum individual exposure, rounded down to a USD quantum.<dt>Aggregate_Cap<dd><p>Maximum aggregate exposure, rounded down to a USD quantum.<dt>Effective_Ceiling<dd><p>Effective per-slot share ceiling.<dt>Held_Exposure<dd><p>Sum of conservatively rounded values of actual holdings (known terms).<dt>Held_Exposure_Known<dd><p>False if a positive holding has no usable mark.<dt>Exposure_Headroom<dd><p>Remaining aggregate capacity before outstanding targets; zero when valuation of actual holdings is incomplete or capacity is exhausted.<dt>Committed_Headroom<dd><p>Remaining aggregate capacity after outstanding buys; zero if unknown or exhausted. Individual and cash limits may be tighter.<dt>Aggregate_Breach<dd><p>Actual conservative exposure exceeds Aggregate_Cap (known terms).<dt>Reserve_Breach<dd><p>Actual cash is below Required_Reserve.<dt>Outstanding<dd><p>Actual plus all currently unresolved buys before any replacements.</dl>

@@ -5,8 +5,10 @@ Writes an abstract GNAT project that `with`s the named projects (optionally
 excluding some from documentation), runs GNATdoc 26.0.0 with the release
 options, writes a minimal enhancer configuration listing exactly the
 packages GNATdoc rendered, audits every source declaration against the
-native sections, and runs `enhance` and `verify` (optionally with schema-2
-source browsing pinned for that output). The engine is selected with
+native sections, and runs `enhance` and `verify` (optionally with schema-1 or
+schema-2 source browsing pinned for that output). If pinning fails, the site
+is enhanced without source browsing: `pin_rc` and `source_view_schema` (the
+schema in effect, or null) say so. The engine is selected with
 `--engine-src` (a `src` directory) or, if omitted, the interpreter's
 installed package.
 
@@ -80,7 +82,8 @@ def main() -> int:
     ap.add_argument('--gnatdoc', required=True)
     ap.add_argument('--python', default=sys.executable)
     ap.add_argument('--engine-src', type=Path, help='enhancer src directory; default: installed package')
-    ap.add_argument('--source-view', action='store_true', help='pin schema-2 evidence and enable source browsing')
+    ap.add_argument('--source-view', type=int, nargs='?', const=2, choices=(1, 2),
+                    help='pin evidence of this schema (default 2) and enable source browsing')
     ap.add_argument('--output', type=Path, required=True)
     a = ap.parse_args()
     root = a.source_root.resolve()
@@ -139,17 +142,20 @@ def main() -> int:
     audit = engine(str(root), str(pristine / 'api'), ','.join(dirs), script=AUDIT)
     record['audit'] = json.loads(audit.stdout) if audit.returncode == 0 else {'error': audit.stderr[-500:]}
     relative = os.path.relpath(probe / 'enhance.toml', root)
+    record['source_view_schema'] = None
     if a.source_view:
         pin = Path(__file__).resolve().parent / 'pin_source_view.py'
         manifest = probe / 'native-bodies.json'
         pinned = subprocess.run([a.python, *flags, str(pin), '--source-root', str(root), '--config', relative,
-                                 '--site', str(pristine), '--output', str(manifest), '--schema-version', '2'],
+                                 '--site', str(pristine), '--output', str(manifest), '--schema-version', str(a.source_view)],
                                 cwd=out, env=clean, capture_output=True, text=True, timeout=3600)
         record['pin_rc'] = pinned.returncode
         if pinned.returncode:
             record['pin_tail'] = (pinned.stdout + pinned.stderr).strip().splitlines()[-1:]
         else:
-            config += ('\n[source_view]\nschema_version = 2\nmode = "public-specifications-and-bodies"\n'
+            mode = 'public-specifications' + ('-and-bodies' if a.source_view == 2 else '')
+            record['source_view_schema'] = a.source_view
+            config += (f'\n[source_view]\nschema_version = {a.source_view}\nmode = "{mode}"\n'
                        f'native_manifest = "{os.path.relpath(manifest, root)}"\n'
                        f'native_manifest_sha256 = "{sha(manifest.read_bytes())}"\n')
             (probe / 'enhance.toml').write_text(config)
@@ -163,7 +169,7 @@ def main() -> int:
         record['verify_rc'] = result.returncode
         record['verify_tail'] = (result.stderr or '').strip().splitlines()[-1:]
         manifest = site / 'api' / 'presentation.json'
-        if result.returncode == 0 and a.source_view and manifest.exists():
+        if result.returncode == 0 and record['source_view_schema'] == 2 and manifest.exists():
             view = json.loads(manifest.read_text(encoding='utf-8')).get('source_view', {})
             omissions = {}
             for unit in view.get('files', []):

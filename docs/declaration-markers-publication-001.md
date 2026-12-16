@@ -181,7 +181,9 @@ documentation build and an official release.
 
 ## Remaining blockers
 
-* **P1 (GNATdoc renderer, new).** For an enumeration with more than ten
+* **P1 (GNATdoc renderer, new).** *Since resolved by
+  [GNATDOC-PUBLICATION-002](enumeration-commas-publication-002.md), which also
+  corrects the comma count given here.* For an enumeration with more than ten
   literals and a comment line before each literal, GNATdoc's abbreviation
   (`code_snippets.adb:153–273`) deletes literals 9 to n − 2 by appending each
   literal line's remainder to the preceding line, which is an emptied comment
