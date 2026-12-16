@@ -172,6 +172,22 @@ If `gnat2022` is set for these configurations, no link changes. Only
 `presentation.json` differs, and in the framework's configuration the five
 example pages that no longer show `Parallel` as a keyword.
 
+## Regression and mutation results
+
+On commit `7ad0fffdc5148c36c20d2452093807512d8ae9fc`:
+
+* **Suite:** 1,036 tests on Python 3.11, 3.12 and 3.13, normal and `-O`. On 3.13
+  none is skipped. On 3.11 and 3.12 the ten opt-in Chromium tests are skipped.
+* **Packages:** the wheel and the wheel rebuilt from the sdist pass 161 installed
+  tests per Python version, normal and `-O`; six Chromium tests are skipped.
+* **Earlier fixtures:** the marker and enumeration qualifications and the layout
+  survey give the same results as in PUBLICATION-002.
+* **Original engine:** four defect-specific tests fail on it and pass on the
+  corrected one. The index of the evidence says what was added to load them.
+* **Mutations:** the unmutated control passes, and all 74 mutations are detected
+  by failed assertions. Three deliberate runner errors are classified as
+  infrastructure errors and not as detections.
+
 ## Independent finding: P2
 
 Framework `main` at `d841ae7` is newer than the retained input `e73e82c`. With

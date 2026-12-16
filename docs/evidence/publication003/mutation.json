@@ -1,0 +1,1128 @@
+{
+ "control": {
+  "assertion_failures": [],
+  "errors": [],
+  "outcome": "survived",
+  "ran": 31,
+  "rc": 0
+ },
+ "control_whole_suite": {
+  "assertion_failures": [],
+  "errors": [],
+  "outcome": "survived",
+  "ran": 1036,
+  "rc": 0
+ },
+ "method": "One exact substitution per copy of the tested tree, run with test_language_modes (Chromium tests skipped). detected: same test count as the passing unmutated control and at least one assertion failure. error-only, survived and infrastructure (no result, import, setup or copy failure, other test count) are reported separately and are not detections. Mutants that are not detected are run again with the whole suite. runner_checks are deliberate faults that must be classified as infrastructure.",
+ "mutants": {
+  "access-definition-checked": {
+   "assertion_failures": [
+    "test_real_syntax_is_not_taken_for_a_name"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "words[i-1:i] in (['access'],)",
+   "old": "words[i-1:i] in (['access'], ['protected'])",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "body-default": {
+   "assertion_failures": [
+    "test_every_mode_that_frees_the_word_publishes_every_body_link",
+    "test_highlighting_follows_the_mode_of_each_file",
+    "test_private_child_evidence",
+    "test_recorded_cases",
+    "test_s1_a_body_that_declares_a_function_named_parallel",
+    "test_types_named_with_the_word_are_linked",
+    "test_verify_rejects_a_changed_mode"
+   ],
+   "errors": [
+    "test_external_dependency_inventory"
+   ],
+   "file": "src/ada_gnatdoc_enhancer/body_sources.py",
+   "new": "unit = parse_unit(text, body=True)",
+   "old": "unit = parse_unit(text, body=True, reserved=reserved)",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "body-header-default": {
+   "assertion_failures": [
+    "test_every_mode_that_frees_the_word_publishes_every_body_link"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/body_sources.py",
+   "new": "key = package_header(text, body=True)",
+   "old": "key = package_header(text, body=True, reserved=reserved)",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "body-names-unchecked": {
+   "assertion_failures": [
+    "test_recorded_cases"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/body_sources.py",
+   "new": "                pass\n",
+   "old": "                check_names(text, reserved, name)\n",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "default-parallel-free": {
+   "assertion_failures": [
+    "test_every_component_uses_the_same_list"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/source_lexer.py",
+   "new": "def tokenize(text, reserved=KEYWORDS - {'parallel'}):",
+   "old": "def tokenize(text, reserved=KEYWORDS):",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "external-default": {
+   "assertion_failures": [
+    "test_external_dependency_inventory"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/external_types.py",
+   "new": "sections[0].code)",
+   "old": "sections[0].code,reserved=pkg.reserved)",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "first-literal-only": {
+   "assertion_failures": [
+    "test_recorded_cases",
+    "test_reserved_words_are_rejected_as_names"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "                    check(at)\n                    break",
+   "old": "                    check(at)\n                    at += 1",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "function-unchecked": {
+   "assertion_failures": [
+    "test_modes_that_reserve_the_word_reject_it",
+    "test_recorded_cases",
+    "test_reserved_words_are_rejected_as_names"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "'package', 'procedure'):",
+   "old": "'package', 'function', 'procedure'):",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "guide-default": {
+   "assertion_failures": [
+    "test_authored_guide_and_landing_example"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/authored.py",
+   "new": "reserved=reserved_words(text, None)",
+   "old": "reserved=reserved_words(text, config.language_mode, identity or 'Ada fence')",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "identifier-accepts-parallel": {
+   "assertion_failures": [
+    "test_a_word_is_marked_once_and_a_lost_mark_rejects",
+    "test_default_keeps_the_complete_ada_2022_list",
+    "test_external_dependency_inventory",
+    "test_instance_references",
+    "test_parallel_syntax_stays_unsupported",
+    "test_private_child_evidence",
+    "test_reconciliation_does_not_leak_between_modes",
+    "test_s1_a_body_that_declares_a_function_named_parallel"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/profiles.py",
+   "new": "token not in RESERVED - {'parallel'}\n",
+   "old": "token not in RESERVED\n",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "identifier-accepts-reserved": {
+   "assertion_failures": [
+    "test_a_word_is_marked_once_and_a_lost_mark_rejects",
+    "test_every_mode_that_frees_the_word_publishes_every_body_link",
+    "test_highlighting_follows_the_mode_of_each_file",
+    "test_instance_references",
+    "test_parallel_syntax_stays_unsupported",
+    "test_private_child_evidence",
+    "test_reconciliation_does_not_leak_between_modes",
+    "test_recorded_cases",
+    "test_s1_a_body_that_declares_a_function_named_parallel",
+    "test_types_named_with_the_word_are_linked",
+    "test_verify_rejects_a_changed_mode"
+   ],
+   "errors": [
+    "test_external_dependency_inventory"
+   ],
+   "file": "src/ada_gnatdoc_enhancer/profiles.py",
+   "new": "IDENTIFIER.fullmatch(token) is not None",
+   "old": "IDENTIFIER.fullmatch(token) is not None and token not in RESERVED",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "identifier-ignores-mark": {
+   "assertion_failures": [
+    "test_a_word_is_marked_once_and_a_lost_mark_rejects",
+    "test_every_mode_that_frees_the_word_publishes_every_body_link",
+    "test_highlighting_follows_the_mode_of_each_file",
+    "test_instance_references",
+    "test_private_child_evidence",
+    "test_reconciliation_does_not_leak_between_modes",
+    "test_recorded_cases",
+    "test_s1_a_body_that_declares_a_function_named_parallel",
+    "test_types_named_with_the_word_are_linked",
+    "test_verify_rejects_a_changed_mode"
+   ],
+   "errors": [
+    "test_external_dependency_inventory"
+   ],
+   "file": "src/ada_gnatdoc_enhancer/profiles.py",
+   "new": "",
+   "old": "isinstance(token,Unreserved) or ",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "instance-default": {
+   "assertion_failures": [
+    "test_instance_references"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/instance_references.py",
+   "new": "reconcile(d.signature, text)",
+   "old": "reconcile(d.signature, text, reserved=pkg.reserved)",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "inventory-no-mode": {
+   "assertion_failures": [
+    "test_every_mode_that_frees_the_word_publishes_every_body_link",
+    "test_highlighting_follows_the_mode_of_each_file",
+    "test_modes_that_reserve_the_word_reject_it",
+    "test_private_child_evidence",
+    "test_recorded_cases",
+    "test_s1_a_body_that_declares_a_function_named_parallel",
+    "test_types_named_with_the_word_are_linked",
+    "test_verify_rejects_a_changed_mode"
+   ],
+   "errors": [
+    "test_external_dependency_inventory"
+   ],
+   "file": "src/ada_gnatdoc_enhancer/inventory.py",
+   "new": "pkg = _one(path)",
+   "old": "pkg = _one(path, config.language_mode)",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "inventory-no-name-check": {
+   "assertion_failures": [
+    "test_modes_that_reserve_the_word_reject_it",
+    "test_recorded_cases"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/inventory.py",
+   "new": "",
+   "old": "    if mode is not None: check_names(source, reserved, path.name)\n",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "landing-default": {
+   "assertion_failures": [
+    "test_authored_guide_and_landing_example"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/authored.py",
+   "new": "reserved=reserved_words(example, None)",
+   "old": "reserved=reserved_words(example, config.language_mode, data['landing_example'])",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "line-number": {
+   "assertion_failures": [
+    "test_modes_that_reserve_the_word_reject_it",
+    "test_recorded_cases",
+    "test_reserved_words_are_rejected_as_names"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "items[at].start)}",
+   "old": "items[at].start)+1}",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "list-2005-parallel-reserved": {
+   "assertion_failures": [
+    "test_modes_are_what_gnat_accepts",
+    "test_s1_a_body_that_declares_a_function_named_parallel"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "RESERVED - {'some'}",
+   "old": "RESERVED - {'some', 'parallel'}",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "list-2005-some-reserved": {
+   "assertion_failures": [
+    "test_every_mode_that_frees_the_word_publishes_every_body_link",
+    "test_modes_are_what_gnat_accepts",
+    "test_reconciliation_does_not_leak_between_modes",
+    "test_recorded_cases"
+   ],
+   "errors": [
+    "test_reserved_words_are_rejected_as_names"
+   ],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "RESERVED - {'parallel'}",
+   "old": "RESERVED - {'some', 'parallel'}",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "list-2012-parallel-reserved": {
+   "assertion_failures": [
+    "test_every_mode_that_frees_the_word_publishes_every_body_link",
+    "test_modes_are_what_gnat_accepts",
+    "test_recorded_cases",
+    "test_s1_a_body_that_declares_a_function_named_parallel"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "'gnat2012': RESERVED",
+   "old": "'gnat2012': RESERVED - {'parallel'}",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "list-2012-some-free": {
+   "assertion_failures": [
+    "test_modes_are_what_gnat_accepts",
+    "test_modes_that_reserve_the_word_reject_it",
+    "test_recorded_cases"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "'gnat2012': RESERVED - {'parallel', 'some'}",
+   "old": "'gnat2012': RESERVED - {'parallel'}",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "list-2022-overriding-free": {
+   "assertion_failures": [
+    "test_modes_are_what_gnat_accepts"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "'gnat2022': RESERVED - {'parallel', 'overriding'}",
+   "old": "'gnat2022': RESERVED - {'parallel'}",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "list-2022-parallel-reserved": {
+   "assertion_failures": [
+    "test_a_word_is_marked_once_and_a_lost_mark_rejects",
+    "test_authored_guide_and_landing_example",
+    "test_code_and_annotation",
+    "test_every_mode_that_frees_the_word_publishes_every_body_link",
+    "test_highlighting_follows_the_mode_of_each_file",
+    "test_modes_are_what_gnat_accepts",
+    "test_private_child_evidence",
+    "test_reconciliation_does_not_leak_between_modes",
+    "test_recorded_cases",
+    "test_s1_a_body_that_declares_a_function_named_parallel",
+    "test_source_listings_and_their_references",
+    "test_types_named_with_the_word_are_linked",
+    "test_verify_rejects_a_changed_mode"
+   ],
+   "errors": [
+    "test_external_dependency_inventory",
+    "test_instance_references",
+    "test_reserved_words_are_rejected_as_names"
+   ],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "'gnat2022': RESERVED",
+   "old": "'gnat2022': RESERVED - {'parallel'}",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "list-2022-some-free": {
+   "assertion_failures": [
+    "test_a_word_is_marked_once_and_a_lost_mark_rejects",
+    "test_modes_are_what_gnat_accepts",
+    "test_modes_that_reserve_the_word_reject_it",
+    "test_reconciliation_does_not_leak_between_modes",
+    "test_recorded_cases",
+    "test_reserved_words_are_rejected_as_names"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "'gnat2022': RESERVED - {'parallel', 'some'}",
+   "old": "'gnat2022': RESERVED - {'parallel'}",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "listing-default": {
+   "assertion_failures": [
+    "test_source_listings_and_their_references"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/source_blocks.py",
+   "new": "reserved_words(value, None)",
+   "old": "reserved_words(value, self.config.language_mode, name)",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "literals-unchecked": {
+   "assertion_failures": [
+    "test_recorded_cases",
+    "test_reserved_words_are_rejected_as_names"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "if False:",
+   "old": "if word == 'type' and words[i+2:i+4] == ['is', '(']:",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "mark-everything": {
+   "assertion_failures": [
+    "test_a_word_is_marked_once_and_a_lost_mark_rejects",
+    "test_every_mode_that_frees_the_word_publishes_every_body_link",
+    "test_highlighting_follows_the_mode_of_each_file",
+    "test_instance_references",
+    "test_parallel_syntax_stays_unsupported",
+    "test_private_child_evidence",
+    "test_reconciliation_does_not_leak_between_modes",
+    "test_recorded_cases",
+    "test_s1_a_body_that_declares_a_function_named_parallel",
+    "test_types_named_with_the_word_are_linked",
+    "test_verify_rejects_a_changed_mode"
+   ],
+   "errors": [
+    "test_external_dependency_inventory"
+   ],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "word in RESERVED",
+   "old": "word in RESERVED and word not in reserved",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "mark-nothing": {
+   "assertion_failures": [
+    "test_a_word_is_marked_once_and_a_lost_mark_rejects",
+    "test_every_mode_that_frees_the_word_publishes_every_body_link",
+    "test_highlighting_follows_the_mode_of_each_file",
+    "test_instance_references",
+    "test_private_child_evidence",
+    "test_reconciliation_does_not_leak_between_modes",
+    "test_recorded_cases",
+    "test_s1_a_body_that_declares_a_function_named_parallel",
+    "test_types_named_with_the_word_are_linked",
+    "test_verify_rejects_a_changed_mode"
+   ],
+   "errors": [
+    "test_external_dependency_inventory"
+   ],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "return str(word) if",
+   "old": "return Unreserved(word) if",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "mark-ordinary-words": {
+   "assertion_failures": [
+    "test_a_word_is_marked_once_and_a_lost_mark_rejects",
+    "test_every_mode_that_frees_the_word_publishes_every_body_link",
+    "test_highlighting_follows_the_mode_of_each_file",
+    "test_private_child_evidence",
+    "test_recorded_cases",
+    "test_types_named_with_the_word_are_linked",
+    "test_verify_rejects_a_changed_mode"
+   ],
+   "errors": [
+    "test_external_dependency_inventory"
+   ],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "word not in reserved",
+   "old": "word in RESERVED and word not in reserved",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "mode-dropped": {
+   "assertion_failures": [
+    "test_every_mode_that_frees_the_word_publishes_every_body_link",
+    "test_highlighting_follows_the_mode_of_each_file",
+    "test_modes_that_reserve_the_word_reject_it",
+    "test_only_supported_modes_are_accepted",
+    "test_private_child_evidence",
+    "test_recorded_cases",
+    "test_s1_a_body_that_declares_a_function_named_parallel",
+    "test_types_named_with_the_word_are_linked",
+    "test_verify_rejects_a_changed_mode"
+   ],
+   "errors": [
+    "test_external_dependency_inventory"
+   ],
+   "file": "src/ada_gnatdoc_enhancer/config.py",
+   "new": "source_view)",
+   "old": "source_view, language_mode)",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "mode-not-recorded": {
+   "assertion_failures": [
+    "test_every_mode_that_frees_the_word_publishes_every_body_link",
+    "test_highlighting_follows_the_mode_of_each_file",
+    "test_private_child_evidence",
+    "test_recorded_cases",
+    "test_s1_a_body_that_declares_a_function_named_parallel",
+    "test_types_named_with_the_word_are_linked",
+    "test_verify_rejects_a_changed_mode"
+   ],
+   "errors": [
+    "test_external_dependency_inventory"
+   ],
+   "file": "src/ada_gnatdoc_enhancer/pipeline.py",
+   "new": "        pass\n",
+   "old": "        result['language_mode'] = config.language_mode\n",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "mode-not-verified": {
+   "assertion_failures": [
+    "test_verify_rejects_a_changed_mode"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/pipeline.py",
+   "new": "require(True,",
+   "old": "require(data['language_mode'] == config.language_mode,",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "mode-unvalidated": {
+   "assertion_failures": [
+    "test_only_supported_modes_are_accepted"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/config.py",
+   "new": "True",
+   "old": "isinstance(language_mode, str) and language_mode in MODES",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "name-list-one-step": {
+   "assertion_failures": [
+    "test_reserved_words_are_rejected_as_names"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "                i -= 2\n                check(i-1)\n                break",
+   "old": "                i -= 2\n                check(i-1)",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "name-list-unchecked": {
+   "assertion_failures": [
+    "test_recorded_cases",
+    "test_reserved_words_are_rejected_as_names"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "while False:",
+   "old": "while i > 2 and words[i-2] == ',':",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "names-before-colon-unchecked": {
+   "assertion_failures": [
+    "test_recorded_cases",
+    "test_reserved_words_are_rejected_as_names"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "if word == ':' and i:\n            pass",
+   "old": "if word == ':' and i:\n            check(i-1)",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "native-default": {
+   "assertion_failures": [
+    "test_every_mode_that_frees_the_word_publishes_every_body_link",
+    "test_highlighting_follows_the_mode_of_each_file",
+    "test_private_child_evidence",
+    "test_recorded_cases",
+    "test_types_named_with_the_word_are_linked",
+    "test_verify_rejects_a_changed_mode"
+   ],
+   "errors": [
+    "test_external_dependency_inventory"
+   ],
+   "file": "src/ada_gnatdoc_enhancer/native_html.py",
+   "new": "section.code,callables)",
+   "old": "section.code,callables,package.reserved)",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "native-tokens-default": {
+   "assertion_failures": [
+    "test_every_mode_that_frees_the_word_publishes_every_body_link",
+    "test_highlighting_follows_the_mode_of_each_file",
+    "test_private_child_evidence",
+    "test_recorded_cases",
+    "test_types_named_with_the_word_are_linked",
+    "test_verify_rejects_a_changed_mode"
+   ],
+   "errors": [
+    "test_external_dependency_inventory"
+   ],
+   "file": "src/ada_gnatdoc_enhancer/profiles.py",
+   "new": "rendered=tokens(native)",
+   "old": "rendered=tokens(native,reserved)",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "package-body-not-skipped": {
+   "assertion_failures": [
+    "test_every_mode_that_frees_the_word_publishes_every_body_link",
+    "test_highlighting_follows_the_mode_of_each_file",
+    "test_private_child_evidence",
+    "test_real_syntax_is_not_taken_for_a_name",
+    "test_recorded_cases",
+    "test_reserved_words_are_rejected_as_names",
+    "test_s1_a_body_that_declares_a_function_named_parallel",
+    "test_types_named_with_the_word_are_linked",
+    "test_verify_rejects_a_changed_mode"
+   ],
+   "errors": [
+    "test_external_dependency_inventory"
+   ],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "at = i+1",
+   "old": "at = i+1 + (words[i:i+2] == ['package', 'body'])",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "package-unchecked": {
+   "assertion_failures": [
+    "test_recorded_cases",
+    "test_reserved_words_are_rejected_as_names"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "'subtype', 'function'",
+   "old": "'subtype', 'package', 'function'",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "pragma-05-ignored": {
+   "assertion_failures": [
+    "test_leading_pragma_overrides_the_mode",
+    "test_recorded_cases"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "",
+   "old": "'ada_05': 'gnat2005', ",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "pragma-12-ignored": {
+   "assertion_failures": [
+    "test_leading_pragma_overrides_the_mode"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "",
+   "old": "'ada_12': 'gnat2012', ",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "pragma-2005-as-2012": {
+   "assertion_failures": [
+    "test_leading_pragma_overrides_the_mode",
+    "test_recorded_cases",
+    "test_the_last_leading_pragma_wins"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "'ada_2005': 'gnat2012'",
+   "old": "'ada_2005': 'gnat2005'",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "pragma-2012-as-2005": {
+   "assertion_failures": [
+    "test_leading_pragma_overrides_the_mode",
+    "test_recorded_cases",
+    "test_the_last_leading_pragma_wins"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "'ada_2012': 'gnat2005'",
+   "old": "'ada_2012': 'gnat2012'",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "pragma-2022-ignored": {
+   "assertion_failures": [
+    "test_leading_pragma_overrides_the_mode"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "}",
+   "old": ", 'ada_2022': 'gnat2022'}",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "pragma-83-ignored": {
+   "assertion_failures": [
+    "test_unsupported_versions_are_rejected"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "",
+   "old": "'ada_83': None, ",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "pragma-95-as-2005": {
+   "assertion_failures": [
+    "test_recorded_cases",
+    "test_unsupported_versions_are_rejected"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "'ada_95': 'gnat2005'",
+   "old": "'ada_95': None",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "pragma-anywhere": {
+   "assertion_failures": [
+    "test_what_is_not_a_version_pragma_of_the_file"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "LEADING_PRAGMA.search(text, position)",
+   "old": "LEADING_PRAGMA.match(text, position)",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "pragma-case-sensitive": {
+   "assertion_failures": [
+    "test_leading_pragma_overrides_the_mode",
+    "test_recorded_cases",
+    "test_the_last_leading_pragma_wins",
+    "test_unsupported_versions_are_rejected"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "version = match[1]",
+   "old": "version = match[1].lower()",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "pragma-comment-not-skipped": {
+   "assertion_failures": [
+    "test_leading_pragma_overrides_the_mode"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "BLANK = r'(?:\\s)*'",
+   "old": "BLANK = r'(?:\\s|' + COMMENT + ')*'",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "pragma-entity-form-accepted": {
+   "assertion_failures": [
+    "test_what_is_not_a_version_pragma_of_the_file"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "version in PRAGMAS",
+   "old": "version in PRAGMAS and re.fullmatch(BLANK, match[2])",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "pragma-first-only": {
+   "assertion_failures": [
+    "test_leading_pragma_overrides_the_mode",
+    "test_recorded_cases",
+    "test_the_last_leading_pragma_wins"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "    if match := LEADING_PRAGMA.match(text, position):\n",
+   "old": "    while match := LEADING_PRAGMA.match(text, position):\n",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "pragma-in-default-mode": {
+   "assertion_failures": [
+    "test_authored_guide_and_landing_example",
+    "test_default_keeps_the_complete_ada_2022_list",
+    "test_external_dependency_inventory",
+    "test_instance_references",
+    "test_private_child_evidence",
+    "test_s1_a_body_that_declares_a_function_named_parallel",
+    "test_source_listings_and_their_references"
+   ],
+   "errors": [
+    "test_the_default_ignores_pragmas"
+   ],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "    mode = mode or 'gnat2022'\n",
+   "old": "    if mode is None:\n        return RESERVED\n",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "pragma-keyword-case-sensitive": {
+   "assertion_failures": [
+    "test_leading_pragma_overrides_the_mode"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "[^;\"-])*);')",
+   "old": "[^;\"-])*);', re.I)",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "pragma-unsupported-allowed": {
+   "assertion_failures": [
+    "test_recorded_cases",
+    "test_unsupported_versions_are_rejected"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "            mode = mode or 'gnat2005'\n            require(mode is not None, f'unsupported",
+   "old": "            require(mode is not None, f'unsupported",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "pragmas-ignored": {
+   "assertion_failures": [
+    "test_leading_pragma_overrides_the_mode",
+    "test_recorded_cases",
+    "test_the_last_leading_pragma_wins"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "            mode = PRAGMAS[version] and mode\n",
+   "old": "            mode = PRAGMAS[version]\n",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "private-claim-default": {
+   "assertion_failures": [
+    "test_private_child_evidence"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/body_sources.py",
+   "new": "private_library_claim(text)",
+   "old": "private_library_claim(text, reserved)",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "private-unit-default": {
+   "assertion_failures": [
+    "test_private_child_evidence"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/body_sources.py",
+   "new": "parse_private_library(text)",
+   "old": "parse_private_library(text, reserved)",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "private-words-late": {
+   "assertion_failures": [
+    "test_private_child_evidence"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/body_sources.py",
+   "new": "                # Unlisted files can veto a competing claim, never supply type facts.\n                if re.search(r'\\bprivate\\b', text, re.I):\n                    reserved = reserved_words(text, config.language_mode, name)\n",
+   "old": "                reserved = reserved_words(text, config.language_mode, name)\n                # Unlisted files can veto a competing claim, never supply type facts.\n                if re.search(r'\\bprivate\\b', text, re.I):\n",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "procedure-unchecked": {
+   "assertion_failures": [
+    "test_reserved_words_are_rejected_as_names"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "'package', 'function'):",
+   "old": "'package', 'function', 'procedure'):",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "reference-default": {
+   "assertion_failures": [
+    "test_source_listings_and_their_references"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/source_references.py",
+   "new": "tokenize(text)",
+   "old": "tokenize(text, reserved_words(text, self.mode, name))",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "renaming-default": {
+   "assertion_failures": [
+    "test_every_mode_that_frees_the_word_publishes_every_body_link",
+    "test_highlighting_follows_the_mode_of_each_file",
+    "test_private_child_evidence",
+    "test_recorded_cases",
+    "test_types_named_with_the_word_are_linked",
+    "test_verify_rejects_a_changed_mode"
+   ],
+   "errors": [
+    "test_external_dependency_inventory"
+   ],
+   "file": "src/ada_gnatdoc_enhancer/profiles.py",
+   "new": "renaming=renaming_profile(owned,declarations)",
+   "old": "renaming=renaming_profile(owned,declarations,reserved)",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "resolve-default": {
+   "assertion_failures": [
+    "test_types_named_with_the_word_are_linked"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/syntax.py",
+   "new": "token in STANDARD or token in RESERVED",
+   "old": "token in STANDARD or token in pkg.reserved",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "selected-names-unchecked": {
+   "assertion_failures": [
+    "test_recorded_cases",
+    "test_reserved_words_are_rejected_as_names"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "                if True:\n",
+   "old": "                if words[at+1:at+2] != ['.']:\n",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "snippet-default": {
+   "assertion_failures": [
+    "test_highlighting_follows_the_mode_of_each_file"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/syntax.py",
+   "new": "raw=highlighted(raw)",
+   "old": "raw=highlighted(raw,pkg.reserved)",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "source-page-default": {
+   "assertion_failures": [
+    "test_highlighting_follows_the_mode_of_each_file"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/source_view.py",
+   "new": "highlighted_lines(text)",
+   "old": "highlighted_lines(text, reserved_words(text, config.language_mode, name))",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "source-tokens-default": {
+   "assertion_failures": [
+    "test_every_mode_that_frees_the_word_publishes_every_body_link",
+    "test_highlighting_follows_the_mode_of_each_file",
+    "test_instance_references",
+    "test_private_child_evidence",
+    "test_reconciliation_does_not_leak_between_modes",
+    "test_recorded_cases",
+    "test_types_named_with_the_word_are_linked",
+    "test_verify_rejects_a_changed_mode"
+   ],
+   "errors": [
+    "test_external_dependency_inventory"
+   ],
+   "file": "src/ada_gnatdoc_enhancer/profiles.py",
+   "new": "owned=tokens(source);rendered",
+   "old": "owned=tokens(source,reserved);rendered",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "spec-header-default": {
+   "assertion_failures": [
+    "test_every_mode_that_frees_the_word_publishes_every_body_link"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/body_sources.py",
+   "new": "package_header(sources[key].source, body=False)",
+   "old": "package_header(sources[key].source, body=False, reserved=sources[key].reserved)",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "specification-default": {
+   "assertion_failures": [
+    "test_every_mode_that_frees_the_word_publishes_every_body_link",
+    "test_recorded_cases",
+    "test_s1_a_body_that_declares_a_function_named_parallel"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/body_sources.py",
+   "new": "parse_unit(pkg.source, body=False)",
+   "old": "parse_unit(pkg.source, body=False, reserved=pkg.reserved)",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "subtype-unchecked": {
+   "assertion_failures": [
+    "test_reserved_words_are_rejected_as_names"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "('type', 'package',",
+   "old": "('type', 'subtype', 'package',",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "template-default": {
+   "assertion_failures": [
+    "test_every_mode_that_frees_the_word_publishes_every_body_link",
+    "test_recorded_cases"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/body_sources.py",
+   "new": "parse_generic_template(pkg.source)",
+   "old": "parse_generic_template(pkg.source, pkg.reserved)",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "type-positions-default": {
+   "assertion_failures": [
+    "test_types_named_with_the_word_are_linked"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/syntax.py",
+   "new": "type_positions(text)",
+   "old": "type_positions(text,pkg.reserved)",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "type-unchecked": {
+   "assertion_failures": [
+    "test_recorded_cases",
+    "test_reserved_words_are_rejected_as_names"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/language.py",
+   "new": "('subtype', 'package', 'function', 'procedure'):",
+   "old": "('type', 'subtype', 'package', 'function', 'procedure'):",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  },
+  "walker-words-unmarked": {
+   "assertion_failures": [
+    "test_every_mode_that_frees_the_word_publishes_every_body_link",
+    "test_highlighting_follows_the_mode_of_each_file",
+    "test_private_child_evidence",
+    "test_recorded_cases",
+    "test_s1_a_body_that_declares_a_function_named_parallel",
+    "test_types_named_with_the_word_are_linked",
+    "test_verify_rejects_a_changed_mode"
+   ],
+   "errors": [
+    "test_external_dependency_inventory"
+   ],
+   "file": "src/ada_gnatdoc_enhancer/body_inventory.py",
+   "new": "token.text.lower())",
+   "old": "lexeme(token.text.lower(), reserved))",
+   "outcome": "detected",
+   "ran": 31,
+   "rc": 1
+  }
+ },
+ "runner_checks": {
+  "mutation that does not apply": "infrastructure",
+  "scripts missing": "infrastructure",
+  "syntax error in the engine": "infrastructure"
+ },
+ "totals": {
+  "detected": 74
+ }
+}
