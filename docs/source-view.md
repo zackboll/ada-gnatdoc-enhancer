@@ -331,5 +331,7 @@ journey. Retained fixtures do not represent a new GNATdoc/compiler execution.
 Absence of `[source_view]` and the schema-1 source/native contract remain
 unchanged. Source navigation is static and relative in both modes.
 See the [BODY-002 qualification record](expression-completion-qualification.md)
-for retained compiler evidence and input-specific consumer coverage, and the
-[v0.1.9 qualification record](release-0.1.9-qualification.md) for release parity.
+for retained compiler evidence and input-specific consumer coverage, the
+[v0.1.9 qualification record](release-0.1.9-qualification.md) for v0.1.9 release
+parity and the [v0.1.10 release record](release-0.1.10-qualification.md) for the
+BODY-004A to BODY-005 extensions and current release parity.

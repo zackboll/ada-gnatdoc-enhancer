@@ -19,7 +19,26 @@ No consumer migrations, source-policy changes, deployment or publication are
 performed by release preparation. Shared-package release is not consumer approval.
 See [release compatibility](release-compatibility.md).
 
-## Upgrade from official 0.1.8 to the 0.1.9 candidate
+## Upgrade from official 0.1.9 to the 0.1.10 candidate
+
+No configuration migration is required: v0.1.9 configurations, schema-1 and
+schema-2 native pins and optional supplemental pins remain valid, and source
+browsing stays off without `[source_view]`. Regenerate from pristine GNATdoc
+26.0.0 output; `verify` rejects a carried-over 0.1.9 presentation manifest.
+Verify distribution, module, CLI and manifest identity `0.1.10`.
+
+With browsing disabled or schema 1, previously accepted inputs change only in
+the version field. Schema 2 may gain compiler-verifiable implementation
+destinations (BODY-004A to BODY-005) with their reciprocal rows, counts and
+hashes; every previously qualified link is preserved. Schema 1 and schema 2
+keep their authorization boundaries: schema 2 still publishes only explicitly
+pinned complete bodies, and supplemental evidence still feeds only the
+aliased-formal rule and never publishes or indexes a private unit. Sources
+with overriding indicators, `is abstract`/`is null` completions or commented
+abbreviated enumerations, which v0.1.9 rejected, now publish. Requalify
+schema-2 consumers; see the [v0.1.10 record](release-0.1.10-qualification.md).
+
+## Historical upgrade from official 0.1.8 to 0.1.9
 
 Regenerate from pristine GNATdoc 26.0.0 output; never carry over the old
 version-bound presentation manifest. Verify distribution, module, CLI, and

@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Replay complete synthetic BODY-002-R1 publications against the release wheel."""
+"""Replay complete synthetic BODY-002-R1 publications against both v0.1.9 authorities.
+
+The official v0.1.9 wheel already publishes the two compiler-qualified overload
+destinations, so against it and against frozen feature-complete main every
+schema is version-only. The historical official-v0.1.8 expression-addition
+gate is retained by running frozen main's own copy of this script (see CI).
+"""
 import argparse
 from dataclasses import replace
 from html import escape
@@ -14,11 +20,11 @@ from ada_gnatdoc_enhancer.pipeline import enhance, verify
 from ada_gnatdoc_enhancer.qualification import hashes
 from ada_gnatdoc_enhancer.source_view import source_navigation
 from ada_gnatdoc_enhancer.util import digest, sorted_json
-from compare_release_018_019 import compare, NEW
+from compare_release_019_0110 import compare, NEW
 from compare_release_016_017 import require
 from pin_source_view import pin
-from qualify_body_navigation import MANIFEST, baseline
-from release_019_authorities import check_frozen
+from qualify_body_navigation import MANIFEST
+from release_0110_authorities import check_frozen, render
 
 
 FIXTURE = Path(__file__).resolve().parents[1]/'tests/fixtures/expression-completions'
@@ -83,7 +89,18 @@ def pristine(workspace):
     return api.parent
 
 
-def mutations(old, frozen, candidate, destinations, workspace):
+def baseline(root, filename, site, options, *, official=None, frozen=None):
+    """Enhance and verify ``site`` with exactly one independently checked v0.1.9 engine."""
+    code = ('\nfrom pathlib import Path; from dataclasses import replace; '
+            'from ada_gnatdoc_enhancer.config import load; '
+            'from ada_gnatdoc_enhancer.pipeline import enhance, verify; '
+            f'c=replace(load(Path({str(root)!r}), {filename!r}), source_view={options!r}, '
+            'search=True, resizable_sidebar=True); '
+            f'p=Path({str(site)!r}); enhance(c,p); verify(c,p)')
+    render(code, site.parent, official=official, frozen=frozen)
+
+
+def mutations(old, frozen, candidate, workspace):
     """Replay resealed forgeries without ever changing the compiler line map."""
     target = workspace/'mutated'
     manifest = candidate/MANIFEST
@@ -148,18 +165,18 @@ def mutations(old, frozen, candidate, destinations, workspace):
         altered['output_sha256'] = {k: v for k, v in hashes(target).items() if k != MANIFEST}
         raw = sorted_json(altered).encode()
         if case == 'wrong_candidate_version':
-            raw = raw.replace(NEW, NEW.replace(b'0.1.9', b'0.1.8'))
+            raw = raw.replace(NEW, NEW.replace(b'0.1.10', b'0.1.9'))
         elif case == 'noncanonical_manifest':
             raw = raw.replace(NEW, NEW.replace(b': ', b':'))
         (target/MANIFEST).write_bytes(raw)
         message = {'add_source_page': 'publication file inventory changed',
                    'remove_source_page': 'publication file inventory changed',
                    'wrong_candidate_version': 'unexpected baseline/candidate version'}.get(
-                       case, 'unclassified v0.1.9 publication delta')
+                       case, 'unclassified v0.1.10 publication delta')
         rejected[case] = {}
-        for authority, engine, oracle in (('official', old, destinations), ('frozen', frozen, None)):
+        for authority, engine in (('official', old), ('frozen', frozen)):
             try:
-                compare(engine, target, authority=authority, schema=2, destinations=oracle)
+                compare(engine, target, authority=authority, schema=2)
             except ValueError as error:
                 require(str(error).startswith(message), f'{case}: rejected for wrong reason: {error}')
                 rejected[case][authority] = str(error)
@@ -212,12 +229,11 @@ type_links = true
             frozen = work/f'frozen-{schema}'
             for site in (old, new, frozen):
                 shutil.copytree(native, site)
-            baseline(None, work, filename, old, options, official=official)
-            baseline(frozen_main, work, filename, frozen, options)
+            baseline(work, filename, old, options, official=official)
+            baseline(work, filename, frozen, options, frozen=frozen_main)
             enhance(settings, new); verify(settings, new)
             modes[str(schema)] = dict(
-                official=compare(old, new, authority='official', schema=schema,
-                                 destinations=destinations if schema == 2 else None),
+                official=compare(old, new, authority='official', schema=schema),
                 frozen=compare(frozen, new, authority='frozen', schema=schema))
         identity = json.loads((new/MANIFEST).read_bytes())['source_view']
         calls = {e['line']: e.get('body_line', e.get('body_omission'))
@@ -232,7 +248,7 @@ type_links = true
         require(first == hashes(new) == hashes(repeat), 'synthetic idempotence/rebuild mismatch')
         results[variant] = dict(gnat=gnat, modes=modes, callables=calls, idempotent=True, rebuild_identical=True)
         if destinations:
-            results[variant]['rejected_mutations'] = mutations(old, frozen, new, destinations, work)
+            results[variant]['rejected_mutations'] = mutations(old, frozen, new, work)
         print(variant, 'schema 0/1/2 changed files by authority:',
               {a: [len(m[a]['changed_files']) for m in modes.values()] for a in ('official', 'frozen')}, flush=True)
     (workspace/'expression-compatibility.json').write_text(sorted_json(results))

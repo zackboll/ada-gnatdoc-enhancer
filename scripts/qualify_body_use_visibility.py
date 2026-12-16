@@ -18,6 +18,7 @@ from compare_body_package_resolution import compare as compare_prior
 from compare_expression_destinations import project_additions
 from compare_release_016_017 import files, require
 from compare_release_017_018 import MANIFEST, manifest
+from compare_release_019_0110 import advance
 from qualify_body_aliased_formals import (BASELINE, calls, expect_rejection, fingerprint, fixture_acquisition,
                                          previous_publications, prior_options, read)
 from qualify_body_package_mel import check_frozen, render, runtime_sources
@@ -200,11 +201,25 @@ def use_at(ali, path, line, written, owner):
     return record
 
 
+def candidate_release():
+    """Whether the in-process candidate engine is the v0.1.10 release (never read from candidate bytes)."""
+    from ada_gnatdoc_enhancer import __version__
+
+    require(__version__ in ('0.1.9', '0.1.10'), 'unexpected candidate engine version')
+    return __version__ == '0.1.10'
+
+
 def compare(baseline, candidate, rows, *, compile_evidence, schema=2):
-    """Project bytes only from independently reconstructed compiler evidence."""
+    """Project bytes only from independently reconstructed compiler evidence.
+
+    Baselines are frozen v0.1.9 engines; the candidate is produced in-process.
+    A v0.1.10 engine additionally carries exactly the release-version line
+    transition, nothing else.
+    """
+    release = candidate_release()
     if schema != 2:
         require(not rows and not compile_evidence, 'E9 is schema 2 only')
-        return compare_prior(baseline, candidate, schema=schema)
+        return compare_prior(baseline, candidate, schema=schema, release=release)
     require(rows == compile_evidence, 'forged E9 visibility or compiler evidence')
     old, new = files(baseline), files(candidate)
     require(old.keys() == new.keys() and MANIFEST in old, 'E9 publication inventory changed')
@@ -229,6 +244,8 @@ def compare(baseline, candidate, rows, *, compile_evidence, schema=2):
                 'E9 destination collides with historical destination')
     projected = project_additions(old, data, schema=2, destinations=proven, omission=reasons,
                                   kinds=('function', 'procedure'))
+    if release:
+        projected[MANIFEST] = advance(projected[MANIFEST])
     changed = sorted(n for n in old if old[n] != new[n])
     wrong = sorted(n for n in projected if projected[n] != new[n])
     require(not wrong, 'unclassified E9 publication delta: '+repr(wrong))
@@ -362,7 +379,8 @@ def replay(work, root, filename, native, historical, predecessors, python, rows,
         report[label] = compare(frozen, candidate, additions, compile_evidence=additions, schema=schema)
         if schema != 2:
             for name, paths in predecessors.items():
-                report[label][name] = compare_prior(paths[schema], candidate, schema=schema)['files']
+                report[label][name] = compare_prior(paths[schema], candidate, schema=schema,
+                                                    release=candidate_release())['files']
     report['negative_controls'] = mutation_controls(work, work/'frozen-c-2', work/'candidate-2', rows)
     return report
 

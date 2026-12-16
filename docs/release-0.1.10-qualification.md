@@ -1,0 +1,180 @@
+# GNATDOC-REL-022 — v0.1.10 release preparation and qualification record
+
+**Status: release candidate under review, not published.** No tag, GitHub
+release, registry upload or downstream change is authorized by this record.
+The candidate provenance keeps `publication_authorized: false`. A separately
+authorized task must rebuild and requalify the final assets from approved
+merged main before publication. Measured results, artifact hashes and
+hosted-run identities belong to the pull request and the external evidence
+store, not to this file (no self-referential evidence).
+
+## Authorities
+
+| Authority | Identity |
+| --- | --- |
+| Official v0.1.9 release (latest published, 2026-12-11) | annotated tag `e48e4b8f02c42ed3467663ec6c54c20ae9a56373`, commit `39198ef71aa15b1b237c26742cd2bcf98d1ba008`, tree `706f983f337fbb53949f264e2bad897f836d0610` |
+| Official v0.1.9 wheel | `62089381b58853a2737c53ad7c3207bc7b6e0e2ff4f006167faa357250e9d811` |
+| Official v0.1.9 sdist | `d1bb5ff9772a7d8493babe14d3b9c828d951ef4c1842c5e2e5651457391535c2` |
+| Official v0.1.9 `release-provenance.json` | `7cce77b011ff627946106a216ad7e96a4274b5ab0c8f828958ca2ca756dfa02f` |
+| Official v0.1.9 `SHA256SUMS` | `4c61110d1348ef06041cdcde407bd5a1fc1d86d6ceff01536af1d1f3b2a5139c` |
+| Frozen feature-complete main (PRs #47–#50) | commit `7a4765c7b1e7ce72c07d7055c7d24bc0ff2aa3a7`, tree `511345ba616a4a814b52d32969b025787ee0c288` |
+
+Acquire the four official assets with `gh release download v0.1.9` and check
+the GitHub asset digests, `SHA256SUMS` and the annotated tag. The candidate's
+runtime tree (`src/ada_gnatdoc_enhancer`, `pyproject.toml`) must equal frozen
+main except the two exact version lines (`release_0110_authorities.check_runtime`).
+
+## Change inventory since v0.1.9
+
+### Production functionality
+
+All navigation additions require the existing explicit schema-2
+`[source_view]` opt-in. They are lexical and conservative: an ambiguous or
+unsupported profile is omitted, never guessed. Source browsing stays off by
+default.
+
+| Change | Stage | What newly works |
+| --- | --- | --- |
+| Expanded profile and default conformance | BODY-004A (PR #43) | String and simple decimal-real defaults; defaults naming `Standard` Boolean literals, directly owned public constants or enumeration literals; class-wide `T'Class` marks; anonymous access-to-subprogram formals with explicit designated profiles (rules E3–E6) |
+| Package prefixes, renamings, instance members | BODY-004B (PR #44) | Type marks abbreviated through an enclosing library unit (E1), through a unique direct package renaming (E2), and member types of a unique public specification-owned generic instance (E8) |
+| Explicitly aliased formals | BODY-004C (PR #46) | `aliased [in\|out\|in out]` takes part in full conformance; a body-only helper overload stops blocking once its type is independently resolved and differs (E7) |
+| Supplemental evidence | BODY-004C (PR #46) | Optional `[source_view.supplemental_evidence]`: a separately reviewed pin that supplies private-child type facts to E7 only. It never publishes, indexes or admits private declarations; the five-field native manifest is unchanged |
+| Conservative USE-package visibility | BODY-005 (PR #47) | Bare subtype marks made visible by an enumerable `use` package clause (E9). Competing direct declarations, `Standard` homonyms, multiple suppliers and opaque implicit declarations block |
+| Declaration-marker compatibility | PUBLICATION-001 (PR #48) | Overriding indicators and `is abstract` / `is null` completions, which GNATdoc 26.0.0 never renders, are source-owned omissions of an otherwise exact declaration |
+| Commented-enumeration compatibility | PUBLICATION-002 (PR #50) | The lone `,` lines GNATdoc 26.0.0 leaves in an abbreviated enumeration with commented literals are accepted when they equal GNATdoc's own abbreviation replayed on the source |
+
+Details: [BODY-004A](body-profile-conformance-004a.md),
+[BODY-004B](body-profile-resolution-004b.md),
+[BODY-004C](body-profile-conformance-004c.md),
+[BODY-005](body-use-visibility-005.md),
+[declaration markers](declaration-markers-publication-001.md),
+[abbreviated enumerations](enumeration-commas-publication-002.md).
+E10 (conformance-based candidate exclusion) is **not** implemented.
+
+### Qualification tooling (no runtime effect)
+
+* BODY-003 (PR #42): research inventory of the 114 v0.1.9 MEL omissions.
+* BROWSER-001 (PR #45): stabilized independent Chromium screenshot captures.
+* BODY-006 (PR #49): independent per-callable GNAT correspondence audit and
+  campaign ledger (`docs/evidence/body006/`), Chromium history-restoration
+  correlation from raw CDP evidence (`scripts/restoration_ledger.py`),
+  deterministic reconstruction of historical inputs
+  (`scripts/reconstruct_campaign.sh`, `scripts/compare_reconstruction.py`) and
+  the [qualification runbook](body-navigation-qualification.md).
+* PUBLICATION-001/002: compiler-backed fixtures, the GNATdoc layout survey,
+  `check_declaration_markers_browser.py` and `probe_publication.py`.
+* REL-022: `release_0110_authorities.py`, `compare_release_019_0110.py`,
+  `qualify_release_019_0110.py`, `tests/test_release_019_0110.py`, and the
+  release-engine transition (`release=True`) of the BODY projections.
+
+The runtime package source changed in `body_destinations.py`,
+`body_inventory.py`, `body_package_resolution.py` (new), `body_profiles.py`,
+`body_sources.py`, `body_use_visibility.py` (new), `config.py`,
+`native_html.py`, `profiles.py`, `source_view.py` and the version literal in
+`__init__.py`. Browser assets (CSS, JavaScript) are byte-identical to v0.1.9.
+The core still has no runtime dependencies; the `guides` extra still pins
+`markdown-it-py==3.0.0` and `mdurl==0.1.2`.
+
+## Permitted publication differences from official v0.1.9
+
+Publication bytes are **not** universally unchanged. With identical inputs:
+
+| Configuration | Permitted difference | Gate |
+| --- | --- | --- |
+| Browsing disabled (no `[source_view]`) | Only the serialized `enhancer_version` line of `api/presentation.json` | `qualify_release_019_0110.py` (every retained profile, both authorities) |
+| Schema 1 | Only `enhancer_version` | `qualify_source_view.py`, `qualify_expression_compatibility.py` |
+| Schema 2 | `enhancer_version`, plus independently compiler-verified BODY-004A–BODY-005 destinations, their native **View body** links, reciprocal operation rows, the corresponding omission transitions, counts and affected output hashes | BODY-004A/B/C/005 projections and the BODY-006 audit |
+| Schema 2 with supplemental evidence | Additionally the two E7 `AMS.MEL.IR.Image.Close` destinations and the `source_view.supplemental_evidence` identity | BODY-006 isolation audit |
+| Input with declaration markers or commented enumerations | v0.1.9 rejected these inputs; v0.1.10 publishes them | PUBLICATION-001/002 fixtures, probes and Chromium checks |
+
+Against frozen main every configuration is version-only. Source-page
+inventories, published source text and line anchors, native anchors, browser
+assets and every previously qualified destination are preserved.
+
+## Measured on pinned inputs (not a general coverage guarantee)
+
+MEL Bridge `e108396b95d3d8515618fd34087cb31632f47a70`, independently
+reconciled against GNAT 16.1.0:
+
+| Gate | Required |
+| --- | ---: |
+| Native-backed MEL callables (470 ordinary, 637 expression, 1 renaming) | 1,108 |
+| Authorized destinations (reviewed supplemental evidence) | 1,107 |
+| Unpinned destinations (no supplemental evidence) | 1,105 |
+| Preserved official v0.1.9 destinations | 994 |
+| Verified additions (46 A / 51 B / 2 C / 14 BODY-005) | 113 |
+| Incorrect destinations in the six audited publications | 0 |
+| Intentional omission (`AMS.MEL.RF.C2.Add_Job_Intervals`, renaming-as-declaration) | 1 |
+| Forged auditor controls rejected | 6 / 6 |
+| Retained MEL / Scheduling overlay / OpenCV.Core destinations | 1,027 / 1,044 / 272 |
+
+The 99.91% (1,107 / 1,108) figure describes this one corpus. Other Ada
+projects using renaming chains, `use all type`, derived-type primitives,
+generic formal packages, separate subunits or real exponent defaults will see
+conservative omissions and possibly much lower coverage. See
+[release readiness](body-navigation-release-readiness.md).
+
+## Qualification gates
+
+The [runbook](body-navigation-qualification.md) reconstructs the immutable
+inputs. For this release, reuse is allowed only after hash verification of the
+retained reconstruction (`RECONSTRUCTION-SHA256SUMS`, `native-SHA256SUMS`,
+`E9-SHA256SUMS`) and of the official assets.
+
+1. **Merged-main integration hold (BODY-006).** On exact `7a4765c`, normal
+   and `-O`: BODY-005 pinned-MEL and retained replays and the correspondence
+   audit, compared with the retained BODY-006 evidence by
+   `compare_reconstruction.py`; the published `callables.json` must equal the
+   tracked ledger byte for byte. Complete unmodified suite with GNAT and
+   Chromium controls enabled.
+2. **Compiler correspondence on the candidate**, normal and `-O`, with
+   byte-identical ledgers and per-callable identity equal to the tracked
+   BODY-006 ledger; retained checkpoints; existing omission and ambiguity
+   safeguards; marker and enumeration compiler fixtures
+   (`qualify_declaration_markers.py`, both fixtures).
+3. **Dual-authority publication parity**: `qualify_release_019_0110.py`,
+   active `qualify_source_view.py` and `qualify_expression_compatibility.py`
+   against official v0.1.9 and frozen main; their frozen-main copies replay the
+   historical v0.1.8 gates unchanged.
+4. **Chromium**: E9 exact-token campaign (112 journeys, 224 defining-token
+   checks, 344 whole-body checks, every cancellation correlated from raw CDP
+   evidence, zero unmatched failures or unexpected network/HTTP/runtime
+   errors; the number of cancellations is timing dependent and not fixed);
+   declaration-marker and commented-enumeration `LiveBrowser` controls;
+   BROWSER-001 150 exact and 8 expected-negative screenshot comparisons.
+5. **Distribution**: 18 cells (Python 3.11/3.12/3.13 × source, canonical
+   wheel, sdist-rebuilt wheel × normal/`-O`) with zero failures, errors or
+   unexplained skips and identical test inventories; strict Twine; archive and
+   RECORD audit; canonical versus rebuilt payload equality; installs outside
+   the checkout with `PYTHONPATH` unset; package, CLI and distribution
+   version `0.1.10`; dependency-free core and exact optional guide pins.
+   Actual test counts are recorded with the run, not assumed.
+6. **Upgrade** from the installed official v0.1.9 wheel (see
+   [migration](migration.md)).
+7. **Artifacts**: wheel, sdist, `release-provenance.json`
+   (`record_candidate_provenance.py --qualification`, `publication_authorized:
+   false`) and `SHA256SUMS`, built from a clean `git archive` of the exact
+   committed candidate. Rebuilt wheels and raw evidence stay separate.
+8. **Hosted**: both exact-head workflows (push and pull_request), synthetic
+   merge tree equal to the candidate tree, artifacts downloaded and audited.
+
+## Upgrading from v0.1.9
+
+No configuration change is required; v0.1.9 configurations, native pins and
+supplemental pins remain valid. Regenerate from pristine GNATdoc 26.0.0 output
+and never carry the old version-bound presentation manifest forward: `verify`
+rejects a 0.1.9 manifest. Consumers using schema 2 must requalify, because
+additional destinations change schema-2 bytes and manifest hashes.
+Supplemental evidence stays optional and must be generated and reviewed
+against the consumer's own current tree, never copied.
+
+## Known limitations
+
+* Lexical, conservative subset of Ada 2022 RM 6.3 and 6.3.1; not name
+  resolution and not a compiler. Qualified against GNATdoc 26.0.0 only.
+* S1 (open, separate task): schema-2 body parsing rejects a package body that
+  declares an identifier spelled `Parallel`, which Ada 2022 reserves but GNAT
+  accepts. Affected sites publish without source browsing or with schema 1.
+* U3 (characterized GNATdoc renderer limitation) is unchanged.
+* Chromium/Linux evidence is not cross-browser or cross-platform
+  certification. Coverage figures describe pinned inputs only.

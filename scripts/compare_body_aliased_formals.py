@@ -1,19 +1,24 @@
-"""Exact BODY-004C projection from independent destinations and input pin."""
+"""Exact BODY-004C projection from independent destinations and input pin.
+
+``release=True`` marks a v0.1.10 release-engine candidate (see
+``compare_body_package_resolution``); baselines are always v0.1.9 engines.
+"""
 import json
 
 from compare_body_package_resolution import compare as compare_package
 from compare_expression_destinations import project_additions
 from compare_release_016_017 import files, require
 from compare_release_017_018 import MANIFEST, manifest, sha
+from compare_release_019_0110 import advance
 
 
 AMBIGUOUS = 'ambiguous-body-candidates'
 
 
-def compare(baseline, candidate, *, schema, authorized=(), supplemental=None):
+def compare(baseline, candidate, *, schema, authorized=(), supplemental=None, release=False):
     require(schema == 2 or supplemental is None, 'supplemental metadata requires schema 2')
     if schema != 2 or (not authorized and supplemental is None):
-        return compare_package(baseline, candidate, schema=schema, authorized=authorized)
+        return compare_package(baseline, candidate, schema=schema, authorized=authorized, release=release)
     old, new = files(baseline), files(candidate)
     require(old.keys() == new.keys() and MANIFEST in old, 'publication file inventory changed')
     data = manifest(old[MANIFEST], '0.1.9')
@@ -53,6 +58,8 @@ def compare(baseline, candidate, *, schema, authorized=(), supplemental=None):
         require('supplemental_evidence' not in view, 'baseline unexpectedly has supplemental evidence')
         view['supplemental_evidence'] = supplemental
         wanted[MANIFEST] = (json.dumps(data, sort_keys=True, ensure_ascii=False, indent=2)+'\n').encode()
+    if release:
+        wanted[MANIFEST] = advance(wanted[MANIFEST])
     differences = sorted(n for n in old if wanted[n] != new[n])
     require(not differences, 'unclassified BODY-004C publication delta: '+repr(differences))
     return dict(schema=schema, files=len(old), additions=len(destinations),

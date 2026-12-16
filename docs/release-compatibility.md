@@ -1,6 +1,20 @@
 # Consumer compatibility and adoption boundary
 
-## Official v0.1.8 → v0.1.9 candidate
+## Official v0.1.9 → v0.1.10 candidate
+
+Two authorities: the independently downloaded official v0.1.9 wheel and frozen
+feature-complete main `7a4765c7b1e7ce72c07d7055c7d24bc0ff2aa3a7`. With browsing
+disabled, every retained profile must match both except the exact serialized
+`enhancer_version` (`compare_release_019_0110.py`); schema 1 likewise.
+Schema-2 differences from official v0.1.9 are limited to independently
+compiler-verified BODY-004A–BODY-005 destinations, their native and
+reciprocal links, omission transitions, counts and hashes, and the optional
+supplemental-evidence identity. Against frozen main every mode is
+version-only. Inputs containing declaration markers or commented abbreviated
+enumerations were rejected by v0.1.9 and now publish. See the
+[v0.1.10 record](release-0.1.10-qualification.md).
+
+## Historical official v0.1.8 → v0.1.9
 
 With browsing disabled or schema 1, only the exact serialized `enhancer_version`
 may change. With schema 2, the only additional differences are independently

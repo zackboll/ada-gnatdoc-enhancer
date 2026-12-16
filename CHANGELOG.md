@@ -1,6 +1,52 @@
 # Changelog
 
-## Unreleased — implementation navigation campaign audit (GNATDOC-BODY-006)
+## 0.1.10 — release preparation (GNATDOC-REL-022; not published)
+
+Candidate built from merged main `7a4765c7b1e7ce72c07d7055c7d24bc0ff2aa3a7`
+(PRs #47 to #50). The only runtime change from that tree is the version
+literal. Publication requires separate authorization. See the
+[release record](docs/release-0.1.10-qualification.md).
+
+### Production functionality
+
+* **Implementation navigation** (explicit schema-2 opt-in only; conservative,
+  lexical, never guessed): string, decimal and name defaults, class-wide marks
+  and anonymous access-to-subprogram formals (BODY-004A); abbreviated library,
+  direct package-renaming and instance-member type marks (BODY-004B);
+  explicitly aliased formals and resolved body-only helper blockers (BODY-004C);
+  bare subtype marks made visible by enumerable `use` package clauses
+  (BODY-005).
+* **Optional supplemental evidence** (`[source_view.supplemental_evidence]`,
+  BODY-004C): a separately reviewed pin that supplies private-child type
+  facts to the aliased-formal rule only. Nothing private is published.
+* **Declaration markers** (PUBLICATION-001): overriding indicators and
+  `is abstract` / `is null` completions, which GNATdoc 26.0.0 never renders,
+  are accepted as source-owned omissions of an otherwise exact declaration.
+* **Commented enumerations** (PUBLICATION-002): the lone comma lines GNATdoc
+  26.0.0 leaves in an abbreviated enumeration with commented literals are
+  accepted when they equal GNATdoc's own abbreviation replayed on the source.
+
+### Qualification tooling (no runtime effect)
+
+* BODY-006 per-callable GNAT correspondence audit and campaign ledger,
+  Chromium history-restoration correlation from raw CDP evidence, and
+  deterministic reconstruction of historical qualification inputs.
+* REL-022 dual-authority comparator (`compare_release_019_0110.py`) and
+  profile replay (`qualify_release_019_0110.py`) against the official v0.1.9
+  wheel and frozen merged main, with fail-closed contract tests.
+
+### Publication differences from official v0.1.9
+
+The presentation manifest's `enhancer_version` is `0.1.10`. Previously
+accepted inputs keep every other byte when browsing is disabled or schema 1 is
+used. Schema 2 may also gain verified destinations, their reciprocal rows and
+the corresponding counts and hashes. Inputs that v0.1.9 rejected (declaration
+markers, commented enumerations) now publish. No configuration change is
+required. See [migration](docs/migration.md).
+
+## Merged development notes since v0.1.9 (now part of 0.1.10)
+
+### Implementation navigation campaign audit (GNATDOC-BODY-006)
 
 * Qualification and test infrastructure only. No runtime module, asset, schema
   or version change. Adds an independent per-callable GNAT correspondence audit
@@ -8,7 +54,7 @@
   rejection controls, deterministic reconstruction of historical qualification
   inputs, and a consolidated runbook. See
   [release readiness](docs/body-navigation-release-readiness.md) and the
-  [proposed v0.1.10 notes](docs/release-0.1.10-proposed-notes.md).
+  [v0.1.10 release record](docs/release-0.1.10-qualification.md).
 * BODY-006-R1 qualification-tool corrections (no runtime change). The hosted
   BODY-006 unittest invocations now use valid `discover` argument order. The
   Chromium restoration classifier requires exactly one valid Back-action window
@@ -17,7 +63,7 @@
   reconstruction comparator rejects absent, empty or malformed evidence. Each
   correction adds negative controls.
 
-## 0.1.9 — release preparation (GNATDOC-REL-021; not published)
+## 0.1.9 — published 2026-12-11 (GNATDOC-REL-021 preparation history)
 
 * Link native-backed public declarations to verified, directly owned expression
   function completions in the corresponding package body. This includes supported
