@@ -1,0 +1,184 @@
+{
+ "cases": {
+  "access-formal": {
+   "against_original": "reject",
+   "against_own_output": "accept",
+   "gnat_legal": true,
+   "kind": "mismatch",
+   "result": "pass"
+  },
+  "aspect": {
+   "against_original": "reject",
+   "against_own_output": "reject",
+   "gnat_legal": true,
+   "kind": "unsupported",
+   "own_reason": "native declaration profile unmatched or swapped: Markers.Open at 28; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)",
+   "result": "pass"
+  },
+  "default": {
+   "against_original": "reject",
+   "against_own_output": "accept",
+   "gnat_legal": true,
+   "kind": "mismatch",
+   "result": "pass"
+  },
+  "function-null": {
+   "against_original": "reject",
+   "gnat_legal": false,
+   "kind": "illegal",
+   "result": "pass"
+  },
+  "hidden-indicator-removed": {
+   "against_original": "accept",
+   "against_own_output": "accept",
+   "gnat_legal": true,
+   "kind": "hidden",
+   "result": "pass"
+  },
+  "hidden-null-to-abstract": {
+   "against_original": "accept",
+   "against_own_output": "accept",
+   "gnat_legal": true,
+   "kind": "hidden",
+   "result": "pass"
+  },
+  "homograph": {
+   "against_original": "reject",
+   "gnat_legal": false,
+   "kind": "ambiguous",
+   "result": "pass"
+  },
+  "misplaced-indicator": {
+   "against_original": "reject",
+   "gnat_legal": false,
+   "kind": "illegal",
+   "result": "pass"
+  },
+  "mode": {
+   "against_original": "reject",
+   "against_own_output": "accept",
+   "gnat_legal": true,
+   "kind": "mismatch",
+   "result": "pass"
+  },
+  "parameter-name": {
+   "against_original": "reject",
+   "against_own_output": "accept",
+   "gnat_legal": true,
+   "kind": "mismatch",
+   "result": "pass"
+  },
+  "renaming-marked-target": {
+   "against_original": "reject",
+   "against_own_output": "reject",
+   "gnat_legal": true,
+   "gnatdoc_reproduces_committed_page": true,
+   "kind": "unsupported",
+   "own_reason": "native declaration profile unmatched or swapped: Markers.Finish at 73; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)",
+   "rejected_declaration": "Markers.Finish",
+   "result": "pass"
+  },
+  "renaming-not-overriding-overload": {
+   "against_original": "reject",
+   "against_own_output": "reject",
+   "gnat_legal": true,
+   "gnatdoc_reproduces_committed_page": true,
+   "kind": "unsupported",
+   "own_reason": "native declaration profile unmatched or swapped: Markers.Finish at 76; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)",
+   "rejected_declaration": "Markers.Finish",
+   "result": "pass"
+  },
+  "renaming-overriding-overload": {
+   "against_original": "reject",
+   "against_own_output": "reject",
+   "gnat_legal": true,
+   "gnatdoc_reproduces_committed_page": true,
+   "kind": "unsupported",
+   "own_reason": "native declaration profile unmatched or swapped: Markers.Finish at 83; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)",
+   "rejected_declaration": "Markers.Finish",
+   "result": "pass"
+  },
+  "renaming-unique-target": {
+   "against_original": "reject",
+   "against_own_output": "accept",
+   "gnat_legal": true,
+   "gnatdoc_reproduces_committed_page": true,
+   "kind": "renaming",
+   "result": "pass"
+  },
+  "return-type": {
+   "against_original": "reject",
+   "against_own_output": "accept",
+   "gnat_legal": true,
+   "kind": "mismatch",
+   "result": "pass"
+  },
+  "swapped-names": {
+   "against_original": "reject",
+   "against_own_output": "accept",
+   "gnat_legal": true,
+   "kind": "swap",
+   "result": "pass"
+  },
+  "swapped-overload-formals": {
+   "against_original": "reject",
+   "against_own_output": "accept",
+   "gnat_legal": true,
+   "kind": "swap",
+   "result": "pass"
+  },
+  "wrong-indicator": {
+   "against_original": "accept",
+   "gnat_legal": false,
+   "kind": "boundary",
+   "result": "pass"
+  }
+ },
+ "failures": [],
+ "fixture_sha256": {
+  "README.md": "c10c3c56b2f3733662825fbd3a85ebad9a4e121a87d49fd47c1816c86d608171",
+  "cases.json": "fe433983edcccce09c7f5a2768350b2d6aa4ef5dec0fd6dde0e96ce50a284f02",
+  "markers/pristine/api/0c72058cb79c9abed9c859cba6e54f8260baeda9dea1cd48620cc3aebee98a97.html": "0cf3146c269af8c758905058958436dbb4a1123ce320ea0eb73e40c8046d1f75",
+  "markers/pristine/api/gnatdoc.css": "e86c483e8a66f80bd653129c7ceeec99e63848ecfc308e98ea9de1693fd32e0e",
+  "markers/pristine/api/index.html": "0936826fcbe9496fbb93ce08766d63c52aaa8f561d8274188b2eb1f6c0bb40e6",
+  "markers/source/src/markers.ads": "bbf6e126c2230bb94b4639ebec967b46e60caabecb80c08cacc8344a79deb3b0",
+  "native/renaming-marked-target.html": "0359bbe6c9e968ade3daccba04a3ab503b65108c1e6d885a87f27241105f3ed2",
+  "native/renaming-not-overriding-overload.html": "0fcac465fa61d22fea65d3c6b953dcdadf406cdafe32522a4cd8db812588c303",
+  "native/renaming-overriding-overload.html": "0536a55628e43a5a50e015403c443aabd28cc809349e534c82b93d931125c538",
+  "native/renaming-unique-target.html": "89705d75973ce80bc0b7bded287b5a0445f9c14f035a3c052556e15d02929cf8",
+  "variants/access-formal.ads": "69457409d9b21c98cd7fa5ff2f5fb2e26607d5389168dc490b8652d4e4fab5c8",
+  "variants/aspect.ads": "eb05808e796f04b7d87ee12e483087c5aa394ca5e25e85550271bcf9d198e374",
+  "variants/default.ads": "e38679d5c92220582717d3e4f552fdc4cfc04b1c26388bc041ef07d861ba46e9",
+  "variants/function-null.ads": "75ca2e62efd4c680324f05b812966167d17ba7b1a3b5f2a935bda8ce106f689b",
+  "variants/hidden-indicator-removed.ads": "a7d53d39a31f5a5697d253937cc4203f6f40a3d9f80c794c65da9e642df5fdcf",
+  "variants/hidden-null-to-abstract.ads": "820abffa17997676326596707830ee7f201bb7caf6446e0ad5efaf23f40ce6fa",
+  "variants/homograph.ads": "0313ae44102faf56e4654d28e983de65ad0693cc55b4b4cd83992e6441fd0d55",
+  "variants/misplaced-indicator.ads": "14973e89b48c4e1d5c95363e52c0500d47738d55d960356ee10af8a0490efb5e",
+  "variants/mode.ads": "e81c2504afdfe42611363ca64b8cf6468d13d52b9553cce4f179a354e44da63b",
+  "variants/parameter-name.ads": "95bd052a33bc1dec4df7f2b719ab1aa48919d5821129b7fbdb2b29e962a359dc",
+  "variants/renaming-marked-target.ads": "fcb3bc02e19c3d167fa31e36add0a45d9ebf218f08f9e54634437e25084a35b9",
+  "variants/renaming-not-overriding-overload.ads": "47fdd5699da6f98610ae1dd5583a6b451134609c43c65196abb02bfd190cbd6c",
+  "variants/renaming-overriding-overload.ads": "8e21051ebb7f9b6ea38d4e0e6b1237f6e57d3bcfc7c50577fc91ec0d36e18c72",
+  "variants/renaming-unique-target.ads": "0366829aa6103db52e4b8d86dc94a8212fbc0fa2360ba80fb42dec2d5dcc5df2",
+  "variants/return-type.ads": "ce5f7ef190051356ba6b663824460efc894729c5ffbbfa307920c6ee3271b171",
+  "variants/swapped-names.ads": "2079b483e4377d619ea16713de4bb73f3d3c918b5795142b3c04a59489bd676f",
+  "variants/swapped-overload-formals.ads": "41a8b309d41b8f5b18554c40837bae433481bf375af4b970f7e44dd60c534f73",
+  "variants/wrong-indicator.ads": "a814eeb4c50632303daffa1a07954357ba7473df9e8c1bc29ade3d71d58b41ce"
+ },
+ "gnat": "gcc (Debian 14.2.0-19) 14.2.0",
+ "gnatdoc": "GNATdoc 26.0.0 (20260415)",
+ "gnatdoc_sha256": "d256f0ece2f181046dfeb3ce490d7aa5c994992550c78da14e9065d453aa52c5",
+ "normal_rc": 0,
+ "optimized_byte_identical": true,
+ "optimized_rc": 0,
+ "positive": {
+  "gnat_legal": true,
+  "gnatdoc_reproduces_committed_output": true,
+  "idempotent": true,
+  "output_sha256": "a494235ff072b7b6d49636b82bfff556231cd72448f0fd90867bb91fb0944ebc",
+  "projections": 16,
+  "second_copy_sha256": "a494235ff072b7b6d49636b82bfff556231cd72448f0fd90867bb91fb0944ebc"
+ },
+ "qualification_json_sha256": "6a0d96bc56a6b0c31f863630a8f10c556dba7ef4d9c3c0550b69c7bfbeafaa8c",
+ "result": "pass"
+}

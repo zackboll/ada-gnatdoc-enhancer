@@ -1,0 +1,56 @@
+{
+ "complete_suite": {
+  "normal": {
+   "failures_or_errors": [],
+   "ran": 919,
+   "rc": 0,
+   "result": "OK",
+   "skipped": []
+  },
+  "optimized": {
+   "failures_or_errors": [],
+   "ran": 919,
+   "rc": 0,
+   "result": "OK",
+   "skipped": []
+  }
+ },
+ "declaration_suites": {
+  "normal": {
+   "failures_or_errors": [],
+   "live_browser": {
+    "test_every_projection_navigates_to_its_native_text": "ok",
+    "test_tampered_pages_fail": "ok"
+   },
+   "ran": 139,
+   "rc": 0,
+   "result": "OK",
+   "skipped": [],
+   "tests_per_module": {
+    "test_declaration_comparison": 9,
+    "test_declaration_markers": 31,
+    "test_declaration_profiles": 44,
+    "test_mel_profiles": 55
+   }
+  },
+  "optimized": {
+   "failures_or_errors": [],
+   "live_browser": {
+    "test_every_projection_navigates_to_its_native_text": "ok",
+    "test_tampered_pages_fail": "ok"
+   },
+   "ran": 139,
+   "rc": 0,
+   "result": "OK",
+   "skipped": [],
+   "tests_per_module": {
+    "test_declaration_comparison": 9,
+    "test_declaration_markers": 31,
+    "test_declaration_profiles": 44,
+    "test_mel_profiles": 55
+   }
+  }
+ },
+ "environment": "PYTHONPATH=src, GNATDOC_CAPTURE_BROWSER_TESTS=1 (live Chromium tests enabled)",
+ "interpreter": "CPython 3.13.16, markdown-it-py 3.0.0, mdurl 0.1.2, Playwright 1.64.0"
+}

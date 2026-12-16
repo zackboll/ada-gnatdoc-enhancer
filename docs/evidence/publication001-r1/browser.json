@@ -1,0 +1,187 @@
+{
+ "browser": "Chromium via Playwright 1.64.0, local HTTP only",
+ "note": "check_metadata_browser.py fails its deep-link check on framework probe sites, as recorded in ../publication001/browser.json: the first package, Market, has no declaration. R1 leaves that checker unchanged.",
+ "qualify_market_storage_rc": 0,
+ "reports": {
+  "markers-metadata": {
+   "checks": 26,
+   "failed_checks": [],
+   "passed": 26,
+   "rc": 0,
+   "status": "pass"
+  },
+  "markers-navigation": {
+   "checks": 98,
+   "failed_checks": [],
+   "passed": 98,
+   "projections": 16,
+   "rc": 0,
+   "rules": {
+    "abstract-subprogram-profile": 5,
+    "expression-function-profile": 1,
+    "null-procedure-profile": 5,
+    "overriding-indicator-profile": 5
+   },
+   "status": "pass"
+  },
+  "market-storage-navigation": {
+   "checks": 158,
+   "failed_checks": [],
+   "passed": 158,
+   "projections": 26,
+   "rc": 0,
+   "rules": {
+    "abstract-subprogram-profile": 13,
+    "overriding-indicator-profile": 13
+   },
+   "status": "pass"
+  },
+  "market-storage-real": {
+   "checks": 48,
+   "failed_checks": [],
+   "passed": 48,
+   "rc": 0,
+   "status": "pass"
+  },
+  "probe-collection-navigation": {
+   "checks": 80,
+   "failed_checks": [],
+   "passed": 80,
+   "projections": 13,
+   "rc": 0,
+   "rules": {
+    "abstract-subprogram-profile": 13
+   },
+   "status": "pass"
+  },
+  "probe-reference-strategies-metadata": {
+   "checks": 368,
+   "failed_checks": [
+    {
+     "check": "deep-linked native declaration keeps its title",
+     "reason": "list index out of range",
+     "status": "fail",
+     "theme": "light",
+     "width": 1280
+    },
+    {
+     "check": "deep-linked native declaration keeps its title",
+     "reason": "list index out of range",
+     "status": "fail",
+     "theme": "dark",
+     "width": 1280
+    },
+    {
+     "check": "deep-linked native declaration keeps its title",
+     "reason": "list index out of range",
+     "status": "fail",
+     "theme": "light",
+     "width": 390
+    },
+    {
+     "check": "deep-linked native declaration keeps its title",
+     "reason": "list index out of range",
+     "status": "fail",
+     "theme": "dark",
+     "width": 390
+    }
+   ],
+   "passed": 364,
+   "rc": 0,
+   "status": "fail"
+  },
+  "probe-reference-strategies-navigation": {
+   "checks": 170,
+   "failed_checks": [],
+   "passed": 170,
+   "projections": 28,
+   "rc": 0,
+   "rules": {
+    "abstract-subprogram-profile": 16,
+    "overriding-indicator-profile": 12
+   },
+   "status": "pass"
+  },
+  "probe-replay-navigation": {
+   "checks": 80,
+   "failed_checks": [],
+   "passed": 80,
+   "projections": 13,
+   "rc": 0,
+   "rules": {
+    "abstract-subprogram-profile": 13
+   },
+   "status": "pass"
+  },
+  "probe-storage-interface-navigation": {
+   "checks": 80,
+   "failed_checks": [],
+   "passed": 80,
+   "projections": 13,
+   "rc": 0,
+   "rules": {
+    "abstract-subprogram-profile": 13
+   },
+   "status": "pass"
+  },
+  "probe-storage-sqlite-metadata": {
+   "checks": 104,
+   "failed_checks": [
+    {
+     "check": "deep-linked native declaration keeps its title",
+     "reason": "list index out of range",
+     "status": "fail",
+     "theme": "light",
+     "width": 1280
+    },
+    {
+     "check": "deep-linked native declaration keeps its title",
+     "reason": "list index out of range",
+     "status": "fail",
+     "theme": "dark",
+     "width": 1280
+    },
+    {
+     "check": "deep-linked native declaration keeps its title",
+     "reason": "list index out of range",
+     "status": "fail",
+     "theme": "light",
+     "width": 390
+    },
+    {
+     "check": "deep-linked native declaration keeps its title",
+     "reason": "list index out of range",
+     "status": "fail",
+     "theme": "dark",
+     "width": 390
+    }
+   ],
+   "passed": 100,
+   "rc": 0,
+   "status": "fail"
+  },
+  "probe-storage-sqlite-navigation": {
+   "checks": 158,
+   "failed_checks": [],
+   "passed": 158,
+   "projections": 26,
+   "rc": 0,
+   "rules": {
+    "abstract-subprogram-profile": 13,
+    "overriding-indicator-profile": 13
+   },
+   "status": "pass"
+  },
+  "probe-strategies-navigation": {
+   "checks": 98,
+   "failed_checks": [],
+   "passed": 98,
+   "projections": 16,
+   "rc": 0,
+   "rules": {
+    "abstract-subprogram-profile": 16
+   },
+   "status": "pass"
+  }
+ }
+}

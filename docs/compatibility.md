@@ -182,8 +182,10 @@ accepted as source-owned omissions (`abstract-subprogram-profile`,
 `null-procedure-profile`, `overriding-indicator-profile`), and an overriding
 expression function also matches without its indicator. All other tokens
 must match exactly; aspects, renamings and other suffixes with markers stay
-rejected. Previously supported Ada Market Framework, OpenCV Core and MEL
-publications are byte-identical. See `docs/declaration-markers-publication-001.md`.
+rejected. A marked declaration counts as an overload of a renaming's target
+name and is not itself a supported target. Previously supported Ada Market
+Framework, OpenCV Core and MEL publications are byte-identical. See
+`docs/declaration-markers-publication-001.md`.
 
 ## GNATDOC-006 generic-instance presentation (historical)
 

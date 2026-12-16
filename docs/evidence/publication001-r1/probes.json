@@ -1,0 +1,410 @@
+{
+ "boundary": "One GNATdoc site per closure of the exported framework revision; not a downstream publication. Backtest, optimization and validation still stop at P1, which R1 does not change.",
+ "probes": {
+  "candidate": {
+   "backtest": {
+    "declarations": 268,
+    "enhance_rc": 2,
+    "equal_to_publication001": {
+     "callable_body_links": true,
+     "declarations": true,
+     "enhance_rc": true,
+     "failures": true,
+     "packages": true,
+     "pin_rc": true,
+     "pristine_sha256": true,
+     "rules": true,
+     "verify_rc": true
+    },
+    "failed_declarations": [
+     "Market.Backtest.Allocation.Reason"
+    ],
+    "packages": 18,
+    "rules": {
+     "abstract-subprogram-profile": 17,
+     "exact": 249,
+     "overriding-indicator-profile": 1
+    },
+    "verify_rc": null
+   },
+   "collection": {
+    "declarations": 80,
+    "enhance_rc": 0,
+    "equal_to_publication001": {
+     "callable_body_links": true,
+     "declarations": true,
+     "enhance_rc": true,
+     "failures": true,
+     "packages": true,
+     "pin_rc": true,
+     "pristine_sha256": true,
+     "rules": true,
+     "verify_rc": true
+    },
+    "failed_declarations": [],
+    "packages": 5,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 67
+    },
+    "verify_rc": 0
+   },
+   "optimization": {
+    "declarations": 365,
+    "enhance_rc": 2,
+    "equal_to_publication001": {
+     "callable_body_links": true,
+     "declarations": true,
+     "enhance_rc": true,
+     "failures": true,
+     "packages": true,
+     "pin_rc": true,
+     "pristine_sha256": true,
+     "rules": true,
+     "verify_rc": true
+    },
+    "failed_declarations": [
+     "Market.Backtest.Allocation.Reason",
+     "Market.Optimization.Analysis.Metric_Name"
+    ],
+    "packages": 22,
+    "rules": {
+     "abstract-subprogram-profile": 17,
+     "exact": 345,
+     "overriding-indicator-profile": 1
+    },
+    "verify_rc": null
+   },
+   "reference-strategies": {
+    "declarations": 192,
+    "enhance_rc": 0,
+    "equal_to_publication001": {
+     "callable_body_links": true,
+     "declarations": true,
+     "enhance_rc": true,
+     "failures": true,
+     "packages": true,
+     "pin_rc": true,
+     "pristine_sha256": true,
+     "rules": true,
+     "verify_rc": true
+    },
+    "failed_declarations": [],
+    "packages": 20,
+    "rules": {
+     "abstract-subprogram-profile": 16,
+     "exact": 164,
+     "overriding-indicator-profile": 12
+    },
+    "verify_rc": 0
+   },
+   "replay": {
+    "declarations": 108,
+    "enhance_rc": 0,
+    "equal_to_publication001": {
+     "callable_body_links": true,
+     "declarations": true,
+     "enhance_rc": true,
+     "failures": true,
+     "packages": true,
+     "pin_rc": true,
+     "pristine_sha256": true,
+     "rules": true,
+     "verify_rc": true
+    },
+    "failed_declarations": [],
+    "packages": 6,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 95
+    },
+    "verify_rc": 0
+   },
+   "storage-interface": {
+    "declarations": 59,
+    "enhance_rc": 0,
+    "equal_to_publication001": {
+     "callable_body_links": true,
+     "declarations": true,
+     "enhance_rc": true,
+     "failures": true,
+     "packages": true,
+     "pin_rc": true,
+     "pristine_sha256": true,
+     "rules": true,
+     "verify_rc": true
+    },
+    "failed_declarations": [],
+    "packages": 4,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 46
+    },
+    "verify_rc": 0
+   },
+   "storage-sqlite": {
+    "declarations": 74,
+    "enhance_rc": 0,
+    "equal_to_publication001": {
+     "callable_body_links": true,
+     "declarations": true,
+     "enhance_rc": true,
+     "failures": true,
+     "packages": true,
+     "pin_rc": true,
+     "pristine_sha256": true,
+     "rules": true,
+     "verify_rc": true
+    },
+    "failed_declarations": [],
+    "packages": 5,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 48,
+     "overriding-indicator-profile": 13
+    },
+    "verify_rc": 0
+   },
+   "strategies": {
+    "declarations": 127,
+    "enhance_rc": 0,
+    "equal_to_publication001": {
+     "callable_body_links": true,
+     "declarations": true,
+     "enhance_rc": true,
+     "failures": true,
+     "packages": true,
+     "pin_rc": true,
+     "pristine_sha256": true,
+     "rules": true,
+     "verify_rc": true
+    },
+    "failed_declarations": [],
+    "packages": 8,
+    "rules": {
+     "abstract-subprogram-profile": 16,
+     "exact": 111
+    },
+    "verify_rc": 0
+   },
+   "validation": {
+    "declarations": 535,
+    "enhance_rc": 2,
+    "equal_to_publication001": {
+     "callable_body_links": true,
+     "declarations": true,
+     "enhance_rc": true,
+     "failures": true,
+     "packages": true,
+     "pin_rc": true,
+     "pristine_sha256": true,
+     "rules": true,
+     "verify_rc": true
+    },
+    "failed_declarations": [
+     "Market.Backtest.Allocation.Reason",
+     "Market.Optimization.Analysis.Metric_Name",
+     "Market.Validation.Statistics.Bootstrap.Statistic"
+    ],
+    "packages": 38,
+    "rules": {
+     "abstract-subprogram-profile": 17,
+     "exact": 514,
+     "overriding-indicator-profile": 1
+    },
+    "verify_rc": null
+   }
+  },
+  "released": {
+   "backtest": {
+    "declarations": 268,
+    "enhance_rc": 2,
+    "equal_to_publication001": {
+     "callable_body_links": true,
+     "declarations": true,
+     "enhance_rc": true,
+     "failures": true,
+     "packages": true,
+     "pin_rc": true,
+     "pristine_sha256": true,
+     "rules": true,
+     "verify_rc": true
+    },
+    "failed_declarations": 19,
+    "packages": 18,
+    "rules": {
+     "exact": 249
+    },
+    "verify_rc": null
+   },
+   "collection": {
+    "declarations": 80,
+    "enhance_rc": 2,
+    "equal_to_publication001": {
+     "callable_body_links": true,
+     "declarations": true,
+     "enhance_rc": true,
+     "failures": true,
+     "packages": true,
+     "pin_rc": true,
+     "pristine_sha256": true,
+     "rules": true,
+     "verify_rc": true
+    },
+    "failed_declarations": 13,
+    "packages": 5,
+    "rules": {
+     "exact": 67
+    },
+    "verify_rc": null
+   },
+   "optimization": {
+    "declarations": 365,
+    "enhance_rc": 2,
+    "equal_to_publication001": {
+     "callable_body_links": true,
+     "declarations": true,
+     "enhance_rc": true,
+     "failures": true,
+     "packages": true,
+     "pin_rc": true,
+     "pristine_sha256": true,
+     "rules": true,
+     "verify_rc": true
+    },
+    "failed_declarations": 20,
+    "packages": 22,
+    "rules": {
+     "exact": 345
+    },
+    "verify_rc": null
+   },
+   "reference-strategies": {
+    "declarations": 192,
+    "enhance_rc": 2,
+    "equal_to_publication001": {
+     "callable_body_links": true,
+     "declarations": true,
+     "enhance_rc": true,
+     "failures": true,
+     "packages": true,
+     "pin_rc": true,
+     "pristine_sha256": true,
+     "rules": true,
+     "verify_rc": true
+    },
+    "failed_declarations": 28,
+    "packages": 20,
+    "rules": {
+     "exact": 164
+    },
+    "verify_rc": null
+   },
+   "replay": {
+    "declarations": 108,
+    "enhance_rc": 2,
+    "equal_to_publication001": {
+     "callable_body_links": true,
+     "declarations": true,
+     "enhance_rc": true,
+     "failures": true,
+     "packages": true,
+     "pin_rc": true,
+     "pristine_sha256": true,
+     "rules": true,
+     "verify_rc": true
+    },
+    "failed_declarations": 13,
+    "packages": 6,
+    "rules": {
+     "exact": 95
+    },
+    "verify_rc": null
+   },
+   "storage-interface": {
+    "declarations": 59,
+    "enhance_rc": 2,
+    "equal_to_publication001": {
+     "callable_body_links": true,
+     "declarations": true,
+     "enhance_rc": true,
+     "failures": true,
+     "packages": true,
+     "pin_rc": true,
+     "pristine_sha256": true,
+     "rules": true,
+     "verify_rc": true
+    },
+    "failed_declarations": 13,
+    "packages": 4,
+    "rules": {
+     "exact": 46
+    },
+    "verify_rc": null
+   },
+   "storage-sqlite": {
+    "declarations": 74,
+    "enhance_rc": 2,
+    "equal_to_publication001": {
+     "callable_body_links": true,
+     "declarations": true,
+     "enhance_rc": true,
+     "failures": true,
+     "packages": true,
+     "pin_rc": true,
+     "pristine_sha256": true,
+     "rules": true,
+     "verify_rc": true
+    },
+    "failed_declarations": 26,
+    "packages": 5,
+    "rules": {
+     "exact": 48
+    },
+    "verify_rc": null
+   },
+   "strategies": {
+    "declarations": 127,
+    "enhance_rc": 2,
+    "equal_to_publication001": {
+     "callable_body_links": true,
+     "declarations": true,
+     "enhance_rc": true,
+     "failures": true,
+     "packages": true,
+     "pin_rc": true,
+     "pristine_sha256": true,
+     "rules": true,
+     "verify_rc": true
+    },
+    "failed_declarations": 16,
+    "packages": 8,
+    "rules": {
+     "exact": 111
+    },
+    "verify_rc": null
+   },
+   "validation": {
+    "declarations": 535,
+    "enhance_rc": 2,
+    "equal_to_publication001": {
+     "callable_body_links": true,
+     "declarations": true,
+     "enhance_rc": true,
+     "failures": true,
+     "packages": true,
+     "pin_rc": true,
+     "pristine_sha256": true,
+     "rules": true,
+     "verify_rc": true
+    },
+    "failed_declarations": 21,
+    "packages": 38,
+    "rules": {
+     "exact": 514
+    },
+    "verify_rc": null
+   }
+  }
+ }
+}

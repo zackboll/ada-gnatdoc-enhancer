@@ -85,6 +85,15 @@ does (the `wrong-indicator` control below), and GNATdoc renders such a
 declaration identically. Hidden completions are protected by the existing
 source pins and fingerprints, not by the projection.
 
+**Renamings (corrected in R1).** The existing `subprogram-renaming-profile`
+needs exactly one direct callable declaration with the target's name. Marked
+declarations now count towards that check, whatever their indicator or
+position, so a renaming of an overloaded name is still rejected even if the
+overloads are distinguishable. A marked declaration is never itself a target:
+the check sees its indicator and completion. A renaming with its own marker
+is not projected either. As before, subprogram instantiations are not part of
+the declaration inventory and so are not counted as overloads.
+
 ## Controls
 
 **Compiler-backed fixture** (`tests/marker-fixtures`, synthetic). The positive
@@ -92,7 +101,9 @@ package contains every supported form. `scripts/qualify_declaration_markers.py`
 compiles it and each variant with GNAT, regenerates the GNATdoc output (it
 must equal the committed bytes), evaluates each variant against the original
 output and each legal variant against its own fresh output, and publishes the
-positive package twice (verify, idempotence, determinism).
+positive package twice (verify, idempotence, determinism). For the renaming
+variants it also compares the fresh page with the committed one and requires
+the rejected declaration to be the renaming.
 
 | Variant | GNAT | Against original | Against its own output |
 | --- | --- | --- | --- |
@@ -100,6 +111,8 @@ positive package twice (verify, idempotence, determinism).
 | `swapped-names`, `swapped-overload-formals` | legal | reject | accept |
 | `hidden-null-to-abstract`, `hidden-indicator-removed` | legal | accept (different omitted tokens / exact) | accept; output identical to original |
 | `aspect` (`with Inline`) | legal | reject | reject; output identical to original |
+| `renaming-overriding-overload`, `renaming-not-overriding-overload`, `renaming-marked-target` | legal | reject | reject (the renaming only) |
+| `renaming-unique-target` | legal | reject | accept |
 | `homograph` | rejected | reject (two declarations, one anchor) | — |
 | `function-null` | rejected | reject | — |
 | `misplaced-indicator` | rejected | reject | — |
@@ -119,11 +132,15 @@ idempotence, anchor/link/asset/source tamper rejection and determinism.
 `market-strategies-excerpts.json` covers the three abstract
 `Market.Strategies` procedures.
 
-**Tests.** `tests/test_declaration_markers.py` (21 offline tests) covers the
+**Tests.** `tests/test_declaration_markers.py` (29 offline tests) covers the
 grammar boundaries, every variant outcome, native tampering (duplicated,
 swapped, removed, rewritten and marker-bearing sections), overload anchors,
-the full publication, and the authentic inputs. Sixteen deliberate mutations
-of the new code were each detected by the profile test modules.
+renaming targets, source integrity of hidden markers, the full publication,
+and the authentic inputs. `tests/test_declaration_comparison.py` (9 tests)
+covers the audits of the comparison script. All 34 deliberate mutations of
+this code (16 original, 18 for R1) are detected by an assertion failure in
+the profile test modules; the same modules pass on unmutated code. This
+supersedes the original mutation claim, which was invalid (see R1 below).
 
 **Browser.** `scripts/check_declaration_markers_browser.py` rebuilds every
 projection of an enhanced site from its pinned native originals and, in
@@ -210,8 +227,9 @@ documentation build and an official release.
 
 `scripts/compare_declaration_markers.py` enhances fresh copies of the same
 pinned GNATdoc output with merged `main` (`74d9b8624f0c3da839714e3f4d1351a7cd9b4c09`)
-and the candidate under one interpreter. Every corpus enhances and verifies
-with both, with identical declaration audits and byte-identical output:
+and the candidate under one interpreter. Both declaration audits must succeed
+and agree. Every corpus enhances and verifies with both, with identical
+declaration audits and byte-identical output:
 
 | Corpus | Configurations | Declarations | Output files |
 | --- | --- | ---: | ---: |
@@ -237,5 +255,40 @@ python -I -B scripts/probe_publication.py --source-root /absolute/framework-expo
   --engine-src /absolute/candidate/src --source-view --output /absolute/new-dir
 ```
 
-Evidence, produced from an exact archive of the implementation commit, is in
-[`evidence/publication001`](evidence/publication001/README.md).
+Evidence for the original revision, produced from an exact archive of its
+implementation commit, is in [`evidence/publication001`](evidence/publication001/README.md).
+It is historical and unchanged. Evidence for the corrections below is in
+[`evidence/publication001-r1`](evidence/publication001-r1/README.md).
+
+## Corrections after independent review (R1)
+
+Independent review of `5eaf316fac5739c8460e58d2bae8da17bcbb0e9a` found two P2
+defects. Both were reproduced on that revision before the correction.
+
+* **Overloaded renaming targets.** `renaming_profile` read the defining name
+  at a fixed token position, so an overload with a leading `overriding` or
+  `not overriding` escaped the unique-target check. On `main` the same
+  assumption was unreachable in a publication, because the marked overload
+  itself was rejected (U1); accepting marked declarations exposed it.
+* **Failed audits compared as equal.** `compare_declaration_markers.py`
+  accepted two failed audits with the same diagnostics as the same audit. It
+  now records `audit_rc` and the diagnostics per engine, and requires two
+  successful, structured results with equal rule counts and row digests. The
+  published comparison was not affected: all 14 of its audits are structured
+  results with equal rule counts and digests, and the corrected script
+  reproduces them.
+
+**Superseded mutation claim.** The original revision stated that sixteen
+deliberate mutations were each detected. That claim is invalid and withdrawn.
+Its runner counted any nonzero exit as a detection, and it failed on unmutated
+code too: one test module could not be imported and the evidence directory was
+missing. The corrected runner first requires an unmutated control to pass,
+counts a mutation as detected only if the same number of tests ran and an
+assertion failed, and reports infrastructure failures separately; three
+deliberate infrastructure faults confirm that. With it, the original tests
+detect 13 of the 16 mutations. They missed an indicator that starts with
+`not` but not `overriding`, an incomplete `renames` clause, and an incomplete
+result subtype. The implementation already rejected all three forms, so these
+were test gaps, not defects; tests for them are now included and all 34
+mutations are detected. The original evidence files never recorded the
+mutation run and are unchanged.
