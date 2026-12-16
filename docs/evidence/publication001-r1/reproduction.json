@@ -1,0 +1,127 @@
+{
+ "corrected_code": {
+  "normal": {
+   "failures_or_errors": [],
+   "ran": 139,
+   "result": "OK"
+  },
+  "optimized": {
+   "failures_or_errors": [],
+   "ran": 139,
+   "result": "OK"
+  }
+ },
+ "direct": {
+  "reviewed": {
+   "audits": {
+    "baseline fails, candidate fails": {
+     "exit_status": 0,
+     "identical_output": true,
+     "result": "pass",
+     "same_audit": true
+    },
+    "baseline fails, candidate succeeds": {
+     "exit_status": 1,
+     "identical_output": true,
+     "result": "fail",
+     "same_audit": false
+    },
+    "baseline succeeds, candidate fails": {
+     "exit_status": 1,
+     "identical_output": true,
+     "result": "fail",
+     "same_audit": false
+    },
+    "baseline succeeds, candidate succeeds": {
+     "exit_status": 0,
+     "identical_output": true,
+     "result": "pass",
+     "same_audit": true
+    }
+   },
+   "renaming": {
+    "not overriding / marked first": "subprogram-renaming-profile",
+    "not overriding / ordinary first": "subprogram-renaming-profile",
+    "not overriding / sole marked target": "rejected",
+    "overriding / marked first": "subprogram-renaming-profile",
+    "overriding / ordinary first": "subprogram-renaming-profile",
+    "overriding / sole marked target": "rejected",
+    "unique ordinary target": "subprogram-renaming-profile"
+   }
+  },
+  "tested": {
+   "audits": {
+    "baseline fails, candidate fails": {
+     "exit_status": 1,
+     "identical_output": true,
+     "result": "fail",
+     "same_audit": false
+    },
+    "baseline fails, candidate succeeds": {
+     "exit_status": 1,
+     "identical_output": true,
+     "result": "fail",
+     "same_audit": false
+    },
+    "baseline succeeds, candidate fails": {
+     "exit_status": 1,
+     "identical_output": true,
+     "result": "fail",
+     "same_audit": false
+    },
+    "baseline succeeds, candidate succeeds": {
+     "exit_status": 0,
+     "identical_output": true,
+     "result": "pass",
+     "same_audit": true
+    }
+   },
+   "renaming": {
+    "not overriding / marked first": "rejected",
+    "not overriding / ordinary first": "rejected",
+    "not overriding / sole marked target": "rejected",
+    "overriding / marked first": "rejected",
+    "overriding / ordinary first": "rejected",
+    "overriding / sole marked target": "rejected",
+    "unique ordinary target": "subprogram-renaming-profile"
+   }
+  }
+ },
+ "method": "Tests of ab7e16a1a07b460d5348a40cbaf60991b6050544 with only profiles.py and compare_declaration_markers.py replaced by those of the reviewed commit. FAIL entries demonstrate the defects (subtests counted separately). ERROR entries only show that the reviewed script lacks the new fields and functions.",
+ "reviewed_code": {
+  "normal": {
+   "ERROR": {
+    "test_differing_successful_audits_fail": 2,
+    "test_invalid_results": 14,
+    "test_matching_audits_pass": 1,
+    "test_one_failed_audit_fails": 2,
+    "test_rule_counts_and_row_digests_must_both_match": 1,
+    "test_status_is_authoritative": 1,
+    "test_valid_result": 1
+   },
+   "FAIL": {
+    "test_identical_failed_audits_fail": 1,
+    "test_marked_overload_is_ambiguous_in_both_orders": 9,
+    "test_missing_audit_results_fail": 1,
+    "test_variant_outcomes_against_own_output": 2
+   }
+  },
+  "optimized": {
+   "ERROR": {
+    "test_differing_successful_audits_fail": 2,
+    "test_invalid_results": 14,
+    "test_matching_audits_pass": 1,
+    "test_one_failed_audit_fails": 2,
+    "test_rule_counts_and_row_digests_must_both_match": 1,
+    "test_status_is_authoritative": 1,
+    "test_valid_result": 1
+   },
+   "FAIL": {
+    "test_identical_failed_audits_fail": 1,
+    "test_marked_overload_is_ambiguous_in_both_orders": 9,
+    "test_missing_audit_results_fail": 1,
+    "test_variant_outcomes_against_own_output": 2
+   }
+  }
+ }
+}

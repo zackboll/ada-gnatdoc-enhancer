@@ -1,0 +1,194 @@
+{
+ "P1": {
+  "declarations": [
+   {
+    "kind": "type",
+    "line": 210,
+    "name": "Reason",
+    "native_candidates": [
+     "type Reason is (\n   Fully_Accepted,\n   Individual_Limit,\n   Aggregate_Limit,\n   Cash_Reserve_Limit,\n   Purchase_Budget,\n   Share_Ceiling,\n   Pending_Commitments,\n   Missing_Observation,\n,\n,\n,\n   …,\n   Warm_Up);\n"
+    ],
+    "package": "Market.Backtest.Allocation",
+    "status": "unmatched"
+   },
+   {
+    "kind": "type",
+    "line": 17,
+    "name": "Metric_Name",
+    "native_candidates": [
+     "type Metric_Name is (\n   Final_Equity,\n   Net_Profit,\n   Commissions,\n   Slippage,\n   Executed_Notional,\n   Buy_Fills,\n   Sell_Fills,\n   Total_Fills,\n,\n,\n,\n,\n,\n,\n,\n   …,\n   Sharpe);\n"
+    ],
+    "package": "Market.Optimization.Analysis",
+    "status": "unmatched"
+   },
+   {
+    "kind": "type",
+    "line": 45,
+    "name": "Statistic",
+    "native_candidates": [
+     "type Statistic is (\n   Terminal_Wealth,\n   Total_Return,\n   Mean_Return,\n   Sample_Variance,\n   Annualized_Volatility,\n   Sharpe,\n   Maximum_Drawdown,\n   Current_Drawdown,\n,\n,\n,\n,\n,\n,\n,\n,\n,\n,\n   …,\n   Relative_Drawdown);\n"
+    ],
+    "package": "Market.Validation.Statistics.Bootstrap",
+    "status": "unmatched"
+   }
+  ],
+  "enhancer_behavior": "fail closed (native declaration profile unmatched)",
+  "owner": "GNATdoc 26.0.0 renderer",
+  "status": "blocks backtest, optimization and validation closures"
+ },
+ "U3": {
+  "enhancer_behavior": "fail closed (missing local target)",
+  "note": "Markers.Shape is the only root tagged record type; its entry names a page GNATdoc does not generate.",
+  "owner": "GNATdoc 26.0.0 renderer",
+  "repro_source": "--  SPDX-License-Identifier: Apache-2.0\n--  Synthetic GNATDOC-PUBLICATION-001 fixture: every declaration form whose\n--  overriding indicator or abstract/null completion GNATdoc 26.0.0 omits.\npackage Markers is\n\n   --  Interface with abstract and null primitives.\n   type Store is limited interface;\n\n   --  Abstract procedure on one line.\n   procedure Open (Item : in out Store) is abstract;\n\n   --  Abstract function.\n   function Count (Item : Store) return Natural is abstract;\n\n   --  Null procedure.\n   procedure Reset (Item : in out Store) is null;\n\n   --  Abstract function with a default expression.\n   function Size (Item : Store; Extra : Natural := 0) return Natural is abstract;\n\n   --  Abstract procedure with an anonymous access-to-subprogram formal.\n   procedure Visit\n     (Item    : Store;\n      Process : not null access procedure (Name : String)) is abstract;\n\n   --  Implementation of the interface.\n   type Child is new Store with null record;\n\n   --  Overriding indicator on the same line.\n   overriding procedure Open (Item : in out Child);\n\n   --  Overriding indicator on its own line.\n   overriding\n   function Count (Item : Child) return Natural;\n\n   --  Not overriding, same line.\n   not overriding procedure Close (Item : in out Child);\n\n   --  Overriding null procedure.\n   overriding procedure Reset (Item : in out Child) is null;\n\n   --  Overriding expression function.\n   overriding function Size (Item : Child; Extra : Natural := 0) return Natural is (Extra);\n\n   --  Overriding with the access formal.\n   overriding procedure Visit\n     (Item    : Child;\n      Process : not null access procedure (Name : String));\n\n   --  Not overriding; formals continue below the indicator line.\n   not overriding procedure Flush (Item  : in out Child;\n                                   Force : Boolean := False);\n\n   --  Abstract tagged root.\n   type Shape is abstract tagged null record;\n\n   --  Not overriding abstract function, indicator on its own line.\n   not overriding\n   function Empty (Item : Shape) return Boolean is abstract;\n\n   --  Null procedure of an abstract type.\n   procedure Clear (Item : in out Shape) is null;\n\n   --  Null overloads that differ only in the formal.\n   procedure Note (Value : Integer) is null;\n\n   --  Second overload.\n   procedure Note (Amount : Float) is null;\n\n   --  Ordinary declaration without markers (exact identity).\n   procedure Plain (Item : Child);\n\nend Markers;\n",
+  "status": "characterized; no probed closure affected",
+  "tagged_types_index_entries": [
+   {
+    "href": "0c72058cb79c9abed9c859cba6e54f8260baeda9dea1cd48620cc3aebee98a97.html#2f27b2aedea90bbe401bc1b603d9e546bc19d4db2f05cfd95ffe6718c04d7139",
+    "label": "Markers.Child"
+   },
+   {
+    "href": "aeba6dbdadd00df2de5f7e6bd642cab503943c2b01859e5cb9537ed471c32413.html",
+    "label": "Markers.Shape"
+   },
+   {
+    "href": "0c72058cb79c9abed9c859cba6e54f8260baeda9dea1cd48620cc3aebee98a97.html#f157afba5fb4f2721e576fbb3675613a5a64ff57cc8eb5cd0c862958cc96bcc4",
+    "label": "Markers.Store"
+   }
+  ]
+ },
+ "inventory": {
+  "generic_library_packages": [
+   "Market.Optimization.Analysis.From_Sweeps",
+   "Market.Optimization.Sweeps",
+   "Market.Validation.Analysis",
+   "Market.Validation.Benchmarks",
+   "Market.Validation.Continuous.Analysis",
+   "Market.Validation.Continuous",
+   "Market.Validation.Sensitivity.Analysis",
+   "Market.Validation.Sensitivity.Runs",
+   "Market.Validation.Statistics.Continuous",
+   "Market.Validation.Walk_Forward"
+  ],
+  "generic_or_instance_packages_with_failures": [],
+  "public_instantiations": [
+   {
+    "generic": "Ada.Containers.Indefinite_Vectors",
+    "instance": "Bar_Vectors",
+    "package": "Market.Fixtures"
+   },
+   {
+    "generic": "Ada.Containers.Vectors",
+    "instance": "Session_Lists",
+    "package": "Market.Collection"
+   },
+   {
+    "generic": "Ada.Containers.Vectors",
+    "instance": "Series_Lists",
+    "package": "Market.Collection"
+   },
+   {
+    "generic": "Ada.Containers.Vectors",
+    "instance": "Window_Lists",
+    "package": "Market.Collection"
+   },
+   {
+    "generic": "Ada.Containers.Vectors",
+    "instance": "Coverage_Lists",
+    "package": "Market.Collection"
+   },
+   {
+    "generic": "Walk_Forward",
+    "instance": "Baseline",
+    "package": "Market.Validation.Sensitivity.Runs"
+   }
+  ],
+  "tagged_type_index_entries": {
+   "backtest": {
+    "entries": 4,
+    "fragment_form": 4,
+    "types": [
+     "Market.Backtest.Portfolios.Account_Strategy",
+     "Market.Storage.Bounded_Reader",
+     "Market.Storage.Database",
+     "Market.Strategies.Strategy"
+    ]
+   },
+   "collection": {
+    "entries": 2,
+    "fragment_form": 2,
+    "types": [
+     "Market.Storage.Bounded_Reader",
+     "Market.Storage.Database"
+    ]
+   },
+   "optimization": {
+    "entries": 4,
+    "fragment_form": 4,
+    "types": [
+     "Market.Backtest.Portfolios.Account_Strategy",
+     "Market.Storage.Bounded_Reader",
+     "Market.Storage.Database",
+     "Market.Strategies.Strategy"
+    ]
+   },
+   "reference-strategies": {
+    "entries": 7,
+    "fragment_form": 7,
+    "types": [
+     "Market.Reference.Buy_Hold.Instance",
+     "Market.Reference.Cash.Instance",
+     "Market.Reference.Dual_SMA.Instance",
+     "Market.Reference.RSI.Instance",
+     "Market.Storage.Bounded_Reader",
+     "Market.Storage.Database",
+     "Market.Strategies.Strategy"
+    ]
+   },
+   "replay": {
+    "entries": 2,
+    "fragment_form": 2,
+    "types": [
+     "Market.Storage.Bounded_Reader",
+     "Market.Storage.Database"
+    ]
+   },
+   "storage-interface": {
+    "entries": 2,
+    "fragment_form": 2,
+    "types": [
+     "Market.Storage.Bounded_Reader",
+     "Market.Storage.Database"
+    ]
+   },
+   "storage-sqlite": {
+    "entries": 3,
+    "fragment_form": 3,
+    "types": [
+     "Market.Storage.Bounded_Reader",
+     "Market.Storage.Database",
+     "Market.Storage.SQLite.Connection"
+    ]
+   },
+   "strategies": {
+    "entries": 3,
+    "fragment_form": 3,
+    "types": [
+     "Market.Storage.Bounded_Reader",
+     "Market.Storage.Database",
+     "Market.Strategies.Strategy"
+    ]
+   },
+   "validation": {
+    "entries": 4,
+    "fragment_form": 4,
+    "types": [
+     "Market.Backtest.Portfolios.Account_Strategy",
+     "Market.Storage.Bounded_Reader",
+     "Market.Storage.Database",
+     "Market.Strategies.Strategy"
+    ]
+   }
+  }
+ }
+}

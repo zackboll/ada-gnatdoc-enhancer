@@ -1,0 +1,158 @@
+{
+ "commands": "python -m build --wheel --sdist; twine check --strict; scripts/check_distributions.py; pip wheel from unpacked sdist; scripts/test_installed.py and conformance from wheel and sdist-rebuilt installs; test_declaration_*.py normal and -O from both installs",
+ "python": {
+  "3.11": {
+   "content_audit": {
+    "compression_byte_identity_required": false,
+    "required_sdist_inputs": 1938,
+    "runtime_dependencies": [],
+    "sdist_files": 1968,
+    "source_wheel_sdist_rebuilt_module_assets_equal": true,
+    "version": "0.1.9",
+    "wheel_and_rebuilt_decompressed_contents_equal": true,
+    "wheel_files": 62,
+    "wheel_record_hashes_and_sizes_verified": true
+   },
+   "declaration_tests": {
+    "sdist": [
+     "Ran 84 tests in 14.017s",
+     "OK (skipped=2)",
+     "Ran 84 tests in 12.238s",
+     "OK (skipped=2)"
+    ],
+    "wheel": [
+     "Ran 84 tests in 12.379s",
+     "OK (skipped=2)",
+     "Ran 84 tests in 14.563s",
+     "OK (skipped=2)"
+    ]
+   },
+   "dist_sha256": {
+    "ada_gnatdoc_enhancer-0.1.9-py3-none-any.whl": "a150565ec1f5be71a03da36975f744599aed95df8712bf862f7e41bcc18aee60",
+    "ada_gnatdoc_enhancer-0.1.9.tar.gz": "f35ebfc39c084a87add445924fafb7df4cf2d66268ce0c6628603eba3b3b05f1"
+   },
+   "installed": {
+    "sdist": {
+     "enhancement": "passed",
+     "help": "passed",
+     "idempotence": "passed",
+     "symlink_source_root_rejection": "passed",
+     "version": "0.1.9"
+    },
+    "wheel": {
+     "enhancement": "passed",
+     "help": "passed",
+     "idempotence": "passed",
+     "symlink_source_root_rejection": "passed",
+     "version": "0.1.9"
+    }
+   },
+   "rc": 0,
+   "sdist_rebuilt_wheel_sha256": {
+    "ada_gnatdoc_enhancer-0.1.9-py3-none-any.whl": "c0f00d194ddcf9673f7e4e7125f3eab0f3df9fd5d7d422671fedd1703bb3fd02"
+   }
+  },
+  "3.12": {
+   "content_audit": {
+    "compression_byte_identity_required": false,
+    "required_sdist_inputs": 1938,
+    "runtime_dependencies": [],
+    "sdist_files": 1968,
+    "source_wheel_sdist_rebuilt_module_assets_equal": true,
+    "version": "0.1.9",
+    "wheel_and_rebuilt_decompressed_contents_equal": true,
+    "wheel_files": 62,
+    "wheel_record_hashes_and_sizes_verified": true
+   },
+   "declaration_tests": {
+    "sdist": [
+     "Ran 84 tests in 11.043s",
+     "OK (skipped=2)",
+     "Ran 84 tests in 11.057s",
+     "OK (skipped=2)"
+    ],
+    "wheel": [
+     "Ran 84 tests in 12.140s",
+     "OK (skipped=2)",
+     "Ran 84 tests in 10.802s",
+     "OK (skipped=2)"
+    ]
+   },
+   "dist_sha256": {
+    "ada_gnatdoc_enhancer-0.1.9-py3-none-any.whl": "3c4bfc0f4ab881de8643d968d7bbeebbe8b999c558a5014b19d84fbef98e49f2",
+    "ada_gnatdoc_enhancer-0.1.9.tar.gz": "503b1cfd4cd03f70eb0cd17aea369b77eaa54a8eea869da3bd7576f5399b59e6"
+   },
+   "installed": {
+    "sdist": {
+     "enhancement": "passed",
+     "help": "passed",
+     "idempotence": "passed",
+     "symlink_source_root_rejection": "passed",
+     "version": "0.1.9"
+    },
+    "wheel": {
+     "enhancement": "passed",
+     "help": "passed",
+     "idempotence": "passed",
+     "symlink_source_root_rejection": "passed",
+     "version": "0.1.9"
+    }
+   },
+   "rc": 0,
+   "sdist_rebuilt_wheel_sha256": {
+    "ada_gnatdoc_enhancer-0.1.9-py3-none-any.whl": "05fff63833b60689c1603e6973072a27fbed2a077265b0523e68b0eb0123ea99"
+   }
+  },
+  "3.13": {
+   "content_audit": {
+    "compression_byte_identity_required": false,
+    "required_sdist_inputs": 1938,
+    "runtime_dependencies": [],
+    "sdist_files": 1968,
+    "source_wheel_sdist_rebuilt_module_assets_equal": true,
+    "version": "0.1.9",
+    "wheel_and_rebuilt_decompressed_contents_equal": true,
+    "wheel_files": 62,
+    "wheel_record_hashes_and_sizes_verified": true
+   },
+   "declaration_tests": {
+    "sdist": [
+     "Ran 84 tests in 12.042s",
+     "OK (skipped=2)",
+     "Ran 84 tests in 12.273s",
+     "OK (skipped=2)"
+    ],
+    "wheel": [
+     "Ran 84 tests in 12.337s",
+     "OK (skipped=2)",
+     "Ran 84 tests in 12.837s",
+     "OK (skipped=2)"
+    ]
+   },
+   "dist_sha256": {
+    "ada_gnatdoc_enhancer-0.1.9-py3-none-any.whl": "12a15a235b1af955f4f52d313445608a50072ca5b64a498c37085a59450ceb68",
+    "ada_gnatdoc_enhancer-0.1.9.tar.gz": "904f542d22ee5b67015ea5fef257723a1a0544adaa682b54448c5246d8b042d5"
+   },
+   "installed": {
+    "sdist": {
+     "enhancement": "passed",
+     "help": "passed",
+     "idempotence": "passed",
+     "symlink_source_root_rejection": "passed",
+     "version": "0.1.9"
+    },
+    "wheel": {
+     "enhancement": "passed",
+     "help": "passed",
+     "idempotence": "passed",
+     "symlink_source_root_rejection": "passed",
+     "version": "0.1.9"
+    }
+   },
+   "rc": 0,
+   "sdist_rebuilt_wheel_sha256": {
+    "ada_gnatdoc_enhancer-0.1.9-py3-none-any.whl": "37866a729380527239e61944b6e369a17c84db1efe8f1596ec9fb8784b91639b"
+   }
+  }
+ }
+}

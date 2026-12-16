@@ -47,10 +47,11 @@ jobs:
           git archive 39198ef71aa15b1b237c26742cd2bcf98d1ba008 src | tar -xf - -C "$RUNNER_TEMP/research-019"
           PYTHONPATH="$RUNNER_TEMP/research-019/src" python -m unittest discover -s research/gnatdoc-body-003/tests -v
           PYTHONPATH="$RUNNER_TEMP/research-019/src" python -O -m unittest discover -s research/gnatdoc-body-003/tests -v
-      - name: Source-verified declaration profiles (authentic excerpts and synthetic mutations)
+      - name: Source-verified declaration profiles and markers (authentic excerpts, compiled fixture, synthetic mutations)
         run: |
           python -m unittest discover -s tests -p test_declaration_profiles.py -v
           python -m unittest discover -s tests -p test_mel_profiles.py -v
+          python -m unittest discover -s tests -p test_declaration_markers.py -v
       - name: Synthetic four-profile conformance
         run: gnatdoc-enhancer conformance --fixtures tests/fixtures
       - name: Pinned external dependency reduced-fixture and adversarial qualification
@@ -63,6 +64,7 @@ jobs:
       - name: Authentic reduced real-site CLI qualification (not full-site certification)
         run: |
           gnatdoc-enhancer qualify --spec tests/real-fixtures/geometry/input.json --source-root tests/real-fixtures/geometry/source --site "$GITHUB_WORKSPACE/tests/real-fixtures/geometry/pristine" --workspace "$RUNNER_TEMP/real-geometry"
+          gnatdoc-enhancer qualify --spec tests/real-fixtures/market-storage/input.json --source-root tests/real-fixtures/market-storage/source --site "$GITHUB_WORKSPACE/tests/real-fixtures/market-storage/pristine" --workspace "$RUNNER_TEMP/real-market-storage"
       - name: Compile and CLI checks
         run: |
           python -m compileall -q src
@@ -342,6 +344,11 @@ jobs:
         run: |
           GNATDOC_CAPTURE_BROWSER_TESTS=1 python -m unittest discover -s tests -p test_browser_capture.py -v
           GNATDOC_CAPTURE_BROWSER_TESTS=1 python -O -m unittest discover -s tests -p test_browser_capture.py -v
+      - name: Declaration-marker Chromium navigation and tamper detection (normal and optimized)
+        run: |
+          GNATDOC_CAPTURE_BROWSER_TESTS=1 python -m unittest -v test_declaration_markers.LiveBrowser
+          GNATDOC_CAPTURE_BROWSER_TESTS=1 python -O -m unittest -v test_declaration_markers.LiveBrowser
+        working-directory: tests
       - name: Acquire independently pinned official baseline (not a publication)
         env:
           GH_TOKEN: ${{ github.token }}

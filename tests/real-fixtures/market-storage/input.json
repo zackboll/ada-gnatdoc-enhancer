@@ -1,0 +1,43 @@
+{
+  "acquisition": "GNATdoc 26.0.0 (20260415), sha256 d256f0ece2f181046dfeb3ce490d7aa5c994992550c78da14e9065d453aa52c5, -P probe.gpr --backend html --generate public --style leading, where probe.gpr is an abstract project that withs gpr/market_storage.gpr and excludes market_filesystem.gpr, sparrow_sqlite.gpr and sparrow_core.gpr through Documentation.Excluded_Project_Files; Sparrow project files from its Alire release on GPR_PROJECT_PATH",
+  "blockers": [
+    "Before GNATDOC-PUBLICATION-001: Market.Storage.Open at 95 (U1, abstract subprograms); Market.Storage.SQLite overriding declarations (U1)."
+  ],
+  "compiler": "GNAT 14.2.0 (Debian); GNATdoc reads sources only",
+  "configuration": "schema_version = 1\nproject = \"Ada Market Framework storage\"\n[gnatdoc]\nversion = \"26.0.0\"\n[sources]\ndirectories = [\"qualification-public\"]\npackages = [\"Market\", \"Market.Bars\", \"Market.Fixtures\", \"Market.Storage\", \"Market.Storage.SQLite\"]\ncomment_style = \"leading\"\n[navigation]\nmode = \"packages\"\n[search]\nschema_version = 1\nmode = \"documentation\"\n[presentation]\ntheme = true\nsyntax_highlighting = true\ntype_links = true\n",
+  "evidence_level": "complete GNATdoc output for the Market.Storage.SQLite closure (five packages); NOT the downstream publication, which needs a released enhancer and the downstream build",
+  "gnatdoc": "GNATdoc 26.0.0 (20260415)",
+  "pristine_sha256": {
+    "api/2d3b2455f01b74d8af30b8f4bd0072db412e263b59d34cd1f9dc5bc9a54638f8.html": "18f23cd585918794b64d59f6bb6319997cc94c860425c928c836255c91a487a6",
+    "api/8b49134e8fb46e713d007b6e6debd1572115f3693da65108626cecaecfc85bd9.html": "fe1f618af9f66521b33e57aa751a30530014b2b2e43e5dababaa945de537b9ab",
+    "api/a014369906069028fea5965ff3c8d7827d77de2ddd9eac7dc641fc177369f7d5.html": "d5c54fbf858c766640f5ea26da350cd1ae264f3bac456ae09de1e5cc5e92dc7e",
+    "api/a40b8b3c5c15928c2eeda53e3d814c27a8f5f87912590c6f24e4cf073ab06468.html": "604dc1bccfbe370ac3475c2041279b99abd405fe662bf31215ea236f3ac1d2cb",
+    "api/e4d693d24e646cb7878426225d90d2607fd40e2e7c82f4cf8246b2cc3e0decb8.html": "430c6ca54ab3fae2dcd6917c9b49ff42adf109969e380cd03d4074e24917be08",
+    "api/gnatdoc.css": "e86c483e8a66f80bd653129c7ceeec99e63848ecfc308e98ea9de1693fd32e0e",
+    "api/index.html": "f0afce0660967a8e3bfb6f7b4418249ee3f7e667f35f4e1b0a0ad2dd17a33354"
+  },
+  "public_packages": [
+    "Market",
+    "Market.Bars",
+    "Market.Fixtures",
+    "Market.Storage",
+    "Market.Storage.SQLite"
+  ],
+  "public_sources": [
+    "src/market.ads",
+    "src/market-bars.ads",
+    "src/market-fixtures.ads",
+    "storage/interface/market-storage.ads",
+    "storage/sqlite/src/market-storage-sqlite.ads"
+  ],
+  "repository": "https://github.com/zackboll/ada-market-framework",
+  "revision": "e73e82ca548cf6b2e2ffc56ad778f72ed68d1cfd",
+  "schema_version": 1,
+  "source_sha256": {
+    "src/market-bars.ads": "6326a7b6d4db7689cb9952a86071c28256978011d1934f933d5ba2dacc0953bf",
+    "src/market-fixtures.ads": "b04582602e4999f29bef94427170642c904108f742648c412c3107aa3c39ca31",
+    "src/market.ads": "aae14cdbcce1d1dcbc674809289fdb567195ae63f339ca578b13be8c40b61641",
+    "storage/interface/market-storage.ads": "451667ac25400e092b279a5ffbec34d4dc92352deed2d868fc4e66ebd1159d2a",
+    "storage/sqlite/src/market-storage-sqlite.ads": "c378d832f961a21a35115b92d89b6ecee4a3e4e5346a8ac1cddc152a04891ed5"
+  }
+}

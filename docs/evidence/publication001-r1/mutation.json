@@ -1,0 +1,747 @@
+{
+ "method": "One exact substitution per copy of the tree, three or four profile test modules. detected: same test count as the passing unmutated control and at least one assertion failure. error-only, survived and infrastructure (no result, import, setup or copy failure, other test count) are reported separately. runner_checks are deliberate infrastructure faults and must not be classified as detected.",
+ "original_tests_on_reviewed_commit": {
+  "control": {
+   "outcome": "survived",
+   "ran": 122,
+   "rc": 0
+  },
+  "mutants": {
+   "accept-not-alone": {
+    "assertion_failures": [
+     "test_unsupported_suffixes_and_forms"
+    ],
+    "errors": [],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "INDICATORS = (('not', 'overriding'), ('overriding',), ('not',))",
+    "old": "INDICATORS = (('not', 'overriding'), ('overriding',))",
+    "outcome": "detected",
+    "ran": 122,
+    "rc": 1
+   },
+   "empty-subtype-ok": {
+    "assertion_failures": [
+     "test_formal_part_and_result_structure"
+    ],
+    "errors": [],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "        pass",
+    "old": "        if not group[colon+1:] or group[colon+1] in (':=', ';', ')'):return False",
+    "outcome": "detected",
+    "ran": 122,
+    "rc": 1
+   },
+   "expression-indicator-any-native": {
+    "assertion_failures": [
+     "test_expression_function_indicator"
+    ],
+    "errors": [
+     "test_hidden_markers_are_recorded_not_inferred",
+     "test_overloads_keep_their_own_anchor",
+     "test_positive_projections",
+     "test_positive_publication_verifies_and_is_idempotent",
+     "test_variant_outcomes_against_original_output"
+    ],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "    if profile is not None and lead and rendered[-3:]==profile[-3:]:",
+    "old": "    if profile is not None and lead and rendered==profile[len(lead):]:",
+    "outcome": "detected",
+    "ran": 122,
+    "rc": 1
+   },
+   "expression-indicator-dropped-evidence": {
+    "assertion_failures": [
+     "test_expression_function_indicator",
+     "test_positive_projections"
+    ],
+    "errors": [],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "        return Projection('expression-function-profile')",
+    "old": "        return Projection('expression-function-profile',omitted_source_tokens=lead)",
+    "outcome": "detected",
+    "ran": 122,
+    "rc": 1
+   },
+   "extra-suffix-renames": {
+    "assertion_failures": [],
+    "errors": [],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "MARKER_SUFFIXES = {(';',): None, ('renames', ';'): None,",
+    "old": "MARKER_SUFFIXES = {(';',): None,",
+    "outcome": "survived",
+    "ran": 122,
+    "rc": 0
+   },
+   "formal-names-unchecked": {
+    "assertion_failures": [
+     "test_formal_part_and_result_structure"
+    ],
+    "errors": [],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "        if False:return False",
+    "old": "        if not names or len(names) % 2 != 1 or not all(\n                identifier(t) if i % 2 == 0 else t == ',' for i, t in enumerate(names)):return False",
+    "outcome": "detected",
+    "ran": 122,
+    "rc": 1
+   },
+   "identifier-unchecked": {
+    "assertion_failures": [
+     "test_formal_part_and_result_structure"
+    ],
+    "errors": [],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "    if len(spec) < 3 or spec[0] not in ('procedure', 'function'):return None",
+    "old": "    if len(spec) < 3 or spec[0] not in ('procedure', 'function') or not identifier(spec[1]):return None",
+    "outcome": "detected",
+    "ran": 122,
+    "rc": 1
+   },
+   "marker-before-exact": {
+    "assertion_failures": [
+     "test_access_formals_and_defaults_compare_token_for_token",
+     "test_formal_part_and_result_structure",
+     "test_native_must_omit_exactly_the_markers",
+     "test_storage_closure_qualifies",
+     "test_storage_overloads_map_to_distinct_sections",
+     "test_strategies_abstract_excerpts",
+     "test_strings_cannot_supply_markers"
+    ],
+    "errors": [
+     "test_hidden_markers_are_recorded_not_inferred",
+     "test_overloads_keep_their_own_anchor",
+     "test_positive_projections",
+     "test_positive_publication_verifies_and_is_idempotent",
+     "test_variant_outcomes_against_original_output"
+    ],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "    marker=marker_profile(owned)\n    if marker is not None and rendered[:2]==marker[1][:2]:",
+    "old": "    marker=marker_profile(owned)\n    if marker is not None and rendered==marker[1]:",
+    "outcome": "detected",
+    "ran": 122,
+    "rc": 1
+   },
+   "no-indicator-prefix-check": {
+    "assertion_failures": [],
+    "errors": [],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "        if items[:1] == candidate[:1]:",
+    "old": "        if items[:len(candidate)] == candidate:",
+    "outcome": "survived",
+    "ran": 122,
+    "rc": 0
+   },
+   "no-omission-ok": {
+    "assertion_failures": [
+     "test_markers_without_omission_stay_exact"
+    ],
+    "errors": [],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "    if kind is False:return None",
+    "old": "    if kind is False or (kind is None and not lead):return None",
+    "outcome": "detected",
+    "ran": 122,
+    "rc": 1
+   },
+   "null-for-functions": {
+    "assertion_failures": [
+     "test_null_completion_is_procedure_only",
+     "test_variant_outcomes_against_original_output"
+    ],
+    "errors": [],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "    pass",
+    "old": "    if kind == 'null' and spec[0] != 'procedure':return None",
+    "outcome": "detected",
+    "ran": 122,
+    "rc": 1
+   },
+   "omit-indicator-in-evidence": {
+    "assertion_failures": [
+     "test_abstract_null_and_indicators",
+     "test_comments_and_case_are_not_identity",
+     "test_positive_projections",
+     "test_storage_closure_qualifies"
+    ],
+    "errors": [],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "    return MARKER_RULES[kind], spec[:at], spec[at:-1]",
+    "old": "    return MARKER_RULES[kind], spec[:at], lead+spec[at:-1]",
+    "outcome": "detected",
+    "ran": 122,
+    "rc": 1
+   },
+   "prefix-only-compare": {
+    "assertion_failures": [
+     "test_formal_part_and_result_structure",
+     "test_native_must_omit_exactly_the_markers",
+     "test_native_tampering_is_rejected",
+     "test_variant_outcomes_against_original_output"
+    ],
+    "errors": [],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "    if marker is not None and rendered[:len(marker[1])-1]==marker[1][:-1]:",
+    "old": "    if marker is not None and rendered==marker[1]:",
+    "outcome": "detected",
+    "ran": 122,
+    "rc": 1
+   },
+   "return-any": {
+    "assertion_failures": [],
+    "errors": [],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "        pass\n    kind",
+    "old": "        if not type_mark(spec[start:at]):return None\n    kind",
+    "outcome": "survived",
+    "ran": 122,
+    "rc": 0
+   },
+   "skip-formal-check": {
+    "assertion_failures": [
+     "test_formal_part_and_result_structure"
+    ],
+    "errors": [],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "        pass",
+    "old": "        if not formal_part(spec[at+1:end]):return None",
+    "outcome": "detected",
+    "ran": 122,
+    "rc": 1
+   },
+   "wrong-rule-name": {
+    "assertion_failures": [
+     "test_abstract_null_and_indicators",
+     "test_positive_projections",
+     "test_storage_closure_qualifies",
+     "test_strategies_abstract_excerpts"
+    ],
+    "errors": [],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "MARKER_RULES = {None: 'overriding-indicator-profile', 'abstract': 'null-procedure-profile',",
+    "old": "MARKER_RULES = {None: 'overriding-indicator-profile', 'abstract': 'abstract-subprogram-profile',",
+    "outcome": "detected",
+    "ran": 122,
+    "rc": 1
+   }
+  },
+  "runner_checks": {
+   "fault outside the code under test (docs missing)": "error-only",
+   "original invocation on unmutated code": "infrastructure",
+   "syntax error in the engine": "infrastructure"
+  },
+  "totals": {
+   "detected": 13,
+   "survived": 3
+  }
+ },
+ "supersedes": "The claim of the original revision (PR description and docs/declaration-markers-publication-001.md) that sixteen deliberate mutations were each detected. That runner counted any nonzero exit as a detection and also failed on unmutated code (test_mel_profiles could not be imported and docs/ was missing), so its result is invalid. No file in ../publication001 recorded it.",
+ "tested_commit": {
+  "control": {
+   "outcome": "survived",
+   "ran": 139,
+   "rc": 0
+  },
+  "mutants": {
+   "accept-not-alone": {
+    "assertion_failures": [
+     "test_unsupported_suffixes_and_forms"
+    ],
+    "errors": [],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "INDICATORS = (('not', 'overriding'), ('overriding',), ('not',))",
+    "old": "INDICATORS = (('not', 'overriding'), ('overriding',))",
+    "outcome": "detected",
+    "ran": 139,
+    "rc": 1
+   },
+   "empty-subtype-ok": {
+    "assertion_failures": [
+     "test_formal_part_and_result_structure"
+    ],
+    "errors": [],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "        pass",
+    "old": "        if not group[colon+1:] or group[colon+1] in (':=', ';', ')'):return False",
+    "outcome": "detected",
+    "ran": 139,
+    "rc": 1
+   },
+   "expression-indicator-any-native": {
+    "assertion_failures": [
+     "test_differing_successful_audits_fail",
+     "test_expression_function_indicator",
+     "test_identical_failed_audits_fail",
+     "test_matching_audits_pass",
+     "test_missing_audit_results_fail",
+     "test_one_failed_audit_fails",
+     "test_variant_outcomes_against_own_output"
+    ],
+    "errors": [
+     "test_hidden_marker_changes_fail_source_integrity",
+     "test_hidden_markers_are_recorded_not_inferred",
+     "test_overloads_keep_their_own_anchor",
+     "test_overloads_of_a_rejected_renaming_are_accepted",
+     "test_positive_projections",
+     "test_positive_publication_verifies_and_is_idempotent",
+     "test_variant_outcomes_against_original_output",
+     "test_variant_outcomes_against_own_output"
+    ],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "    if profile is not None and lead and rendered[-3:]==profile[-3:]:",
+    "old": "    if profile is not None and lead and rendered==profile[len(lead):]:",
+    "outcome": "detected",
+    "ran": 139,
+    "rc": 1
+   },
+   "expression-indicator-dropped-evidence": {
+    "assertion_failures": [
+     "test_expression_function_indicator",
+     "test_positive_projections"
+    ],
+    "errors": [],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "        return Projection('expression-function-profile')",
+    "old": "        return Projection('expression-function-profile',omitted_source_tokens=lead)",
+    "outcome": "detected",
+    "ran": 139,
+    "rc": 1
+   },
+   "extra-suffix-renames": {
+    "assertion_failures": [
+     "test_unsupported_suffixes_and_forms"
+    ],
+    "errors": [],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "MARKER_SUFFIXES = {(';',): None, ('renames', ';'): None,",
+    "old": "MARKER_SUFFIXES = {(';',): None,",
+    "outcome": "detected",
+    "ran": 139,
+    "rc": 1
+   },
+   "formal-names-unchecked": {
+    "assertion_failures": [
+     "test_formal_part_and_result_structure"
+    ],
+    "errors": [],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "        if False:return False",
+    "old": "        if not names or len(names) % 2 != 1 or not all(\n                identifier(t) if i % 2 == 0 else t == ',' for i, t in enumerate(names)):return False",
+    "outcome": "detected",
+    "ran": 139,
+    "rc": 1
+   },
+   "identifier-unchecked": {
+    "assertion_failures": [
+     "test_formal_part_and_result_structure"
+    ],
+    "errors": [],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "    if len(spec) < 3 or spec[0] not in ('procedure', 'function'):return None",
+    "old": "    if len(spec) < 3 or spec[0] not in ('procedure', 'function') or not identifier(spec[1]):return None",
+    "outcome": "detected",
+    "ran": 139,
+    "rc": 1
+   },
+   "marker-before-exact": {
+    "assertion_failures": [
+     "test_access_formals_and_defaults_compare_token_for_token",
+     "test_differing_successful_audits_fail",
+     "test_formal_part_and_result_structure",
+     "test_identical_failed_audits_fail",
+     "test_matching_audits_pass",
+     "test_missing_audit_results_fail",
+     "test_native_must_omit_exactly_the_markers",
+     "test_one_failed_audit_fails",
+     "test_overloads_of_a_rejected_renaming_are_accepted",
+     "test_storage_closure_qualifies",
+     "test_storage_overloads_map_to_distinct_sections",
+     "test_strategies_abstract_excerpts",
+     "test_strings_cannot_supply_markers",
+     "test_variant_outcomes_against_own_output"
+    ],
+    "errors": [
+     "test_hidden_marker_changes_fail_source_integrity",
+     "test_hidden_markers_are_recorded_not_inferred",
+     "test_overloads_keep_their_own_anchor",
+     "test_positive_projections",
+     "test_positive_publication_verifies_and_is_idempotent",
+     "test_variant_outcomes_against_original_output",
+     "test_variant_outcomes_against_own_output"
+    ],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "    marker=marker_profile(owned)\n    if marker is not None and rendered[:2]==marker[1][:2]:",
+    "old": "    marker=marker_profile(owned)\n    if marker is not None and rendered==marker[1]:",
+    "outcome": "detected",
+    "ran": 139,
+    "rc": 1
+   },
+   "no-indicator-prefix-check": {
+    "assertion_failures": [
+     "test_unsupported_suffixes_and_forms"
+    ],
+    "errors": [],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "        if items[:1] == candidate[:1]:",
+    "old": "        if items[:len(candidate)] == candidate:",
+    "outcome": "detected",
+    "ran": 139,
+    "rc": 1
+   },
+   "no-omission-ok": {
+    "assertion_failures": [
+     "test_markers_without_omission_stay_exact"
+    ],
+    "errors": [],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "    if kind is False:return None",
+    "old": "    if kind is False or (kind is None and not lead):return None",
+    "outcome": "detected",
+    "ran": 139,
+    "rc": 1
+   },
+   "null-for-functions": {
+    "assertion_failures": [
+     "test_null_completion_is_procedure_only",
+     "test_variant_outcomes_against_original_output"
+    ],
+    "errors": [],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "    pass",
+    "old": "    if kind == 'null' and spec[0] != 'procedure':return None",
+    "outcome": "detected",
+    "ran": 139,
+    "rc": 1
+   },
+   "omit-indicator-in-evidence": {
+    "assertion_failures": [
+     "test_abstract_null_and_indicators",
+     "test_comments_and_case_are_not_identity",
+     "test_overloads_of_a_rejected_renaming_are_accepted",
+     "test_positive_projections",
+     "test_storage_closure_qualifies"
+    ],
+    "errors": [],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "    return MARKER_RULES[kind], spec[:at], spec[at:-1]",
+    "old": "    return MARKER_RULES[kind], spec[:at], lead+spec[at:-1]",
+    "outcome": "detected",
+    "ran": 139,
+    "rc": 1
+   },
+   "prefix-only-compare": {
+    "assertion_failures": [
+     "test_formal_part_and_result_structure",
+     "test_native_must_omit_exactly_the_markers",
+     "test_native_tampering_is_rejected",
+     "test_variant_outcomes_against_original_output"
+    ],
+    "errors": [],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "    if marker is not None and rendered[:len(marker[1])-1]==marker[1][:-1]:",
+    "old": "    if marker is not None and rendered==marker[1]:",
+    "outcome": "detected",
+    "ran": 139,
+    "rc": 1
+   },
+   "r1-compare-equal-entries": {
+    "assertion_failures": [
+     "test_identical_failed_audits_fail",
+     "test_invalid_results",
+     "test_missing_audit_results_fail",
+     "test_status_is_authoritative"
+    ],
+    "errors": [],
+    "file": "scripts/compare_declaration_markers.py",
+    "new": "    if baseline == candidate:return True\n    if any(entry['audit_rc']",
+    "old": "    if any(entry['audit_rc']",
+    "outcome": "detected",
+    "ran": 139,
+    "rc": 1
+   },
+   "r1-count-any-mention": {
+    "assertion_failures": [
+     "test_unique_ordinary_target"
+    ],
+    "errors": [
+     "test_ambiguous_native_renaming",
+     "test_ambiguous_source_target",
+     "test_duplicate_anchor",
+     "test_generic_package_unsupported",
+     "test_missing_own_anchor",
+     "test_missing_source_target",
+     "test_nested_target_scope_unsupported",
+     "test_no_target_hyperlink_and_immutable_native",
+     "test_renaming_source_mutation_after_enhancement",
+     "test_unique_renamed_anchor_and_source_ownership",
+     "test_variant_outcomes_against_own_output"
+    ],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "if target in owned:candidates.append(owned)",
+    "old": "if owned[name:name+1]==(target,):candidates.append(owned)",
+    "outcome": "detected",
+    "ran": 139,
+    "rc": 1
+   },
+   "r1-drop-diagnostics": {
+    "assertion_failures": [
+     "test_identical_failed_audits_fail",
+     "test_one_failed_audit_fails",
+     "test_status_is_authoritative"
+    ],
+    "errors": [],
+    "file": "scripts/compare_declaration_markers.py",
+    "new": "diagnostics = ''",
+    "old": "diagnostics = (process.stderr or process.stdout)[-DIAGNOSTICS:] or 'audit failed without output'",
+    "outcome": "detected",
+    "ran": 139,
+    "rc": 1
+   },
+   "r1-exit-zero": {
+    "assertion_failures": [
+     "test_differing_successful_audits_fail",
+     "test_identical_failed_audits_fail",
+     "test_missing_audit_results_fail",
+     "test_one_failed_audit_fails"
+    ],
+    "errors": [],
+    "file": "scripts/compare_declaration_markers.py",
+    "new": "    return 0",
+    "old": "    return 1 if failed else 0",
+    "outcome": "detected",
+    "ran": 139,
+    "rc": 1
+   },
+   "r1-first-candidate-wins": {
+    "assertion_failures": [
+     "test_ambiguous_source_target",
+     "test_ambiguous_target",
+     "test_distinguishable_target_overload_still_unsupported",
+     "test_marked_overload_is_ambiguous_in_both_orders",
+     "test_ordinary_overloads_stay_ambiguous",
+     "test_variant_outcomes_against_own_output"
+    ],
+    "errors": [],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "    if not candidates:return None\n    owned=candidates[0]",
+    "old": "    if len(candidates)!=1:return None\n    owned=candidates[0]",
+    "outcome": "detected",
+    "ran": 139,
+    "rc": 1
+   },
+   "r1-fixed-name-index": {
+    "assertion_failures": [
+     "test_marked_overload_is_ambiguous_in_both_orders",
+     "test_variant_outcomes_against_own_output"
+    ],
+    "errors": [],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "name=1",
+    "old": "name=len(overriding_indicator(owned))+1",
+    "outcome": "detected",
+    "ran": 139,
+    "rc": 1
+   },
+   "r1-ignore-status": {
+    "assertion_failures": [
+     "test_status_is_authoritative"
+    ],
+    "errors": [],
+    "file": "scripts/compare_declaration_markers.py",
+    "new": "    if False:",
+    "old": "    if process.returncode != 0:",
+    "outcome": "detected",
+    "ran": 139,
+    "rc": 1
+   },
+   "r1-last-candidate-wins": {
+    "assertion_failures": [
+     "test_ambiguous_source_target",
+     "test_ambiguous_target",
+     "test_marked_overload_is_ambiguous_in_both_orders",
+     "test_ordinary_overloads_stay_ambiguous",
+     "test_variant_outcomes_against_own_output"
+    ],
+    "errors": [],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "    if not candidates:return None\n    owned=candidates[-1]",
+    "old": "    if len(candidates)!=1:return None\n    owned=candidates[0]",
+    "outcome": "detected",
+    "ran": 139,
+    "rc": 1
+   },
+   "r1-no-rows": {
+    "assertion_failures": [
+     "test_differing_successful_audits_fail",
+     "test_rule_counts_and_row_digests_must_both_match"
+    ],
+    "errors": [],
+    "file": "scripts/compare_declaration_markers.py",
+    "new": "for key in ('rules',))",
+    "old": "for key in ('rules', 'rows_sha256'))",
+    "outcome": "detected",
+    "ran": 139,
+    "rc": 1
+   },
+   "r1-no-rules": {
+    "assertion_failures": [
+     "test_rule_counts_and_row_digests_must_both_match"
+    ],
+    "errors": [],
+    "file": "scripts/compare_declaration_markers.py",
+    "new": "for key in ('rows_sha256',))",
+    "old": "for key in ('rules', 'rows_sha256'))",
+    "outcome": "detected",
+    "ran": 139,
+    "rc": 1
+   },
+   "r1-no-structure": {
+    "assertion_failures": [
+     "test_invalid_results"
+    ],
+    "errors": [],
+    "file": "scripts/compare_declaration_markers.py",
+    "new": "            result = json.loads(process.stdout)",
+    "old": "            result = structured_audit(json.loads(process.stdout))",
+    "outcome": "detected",
+    "ran": 139,
+    "rc": 1
+   },
+   "r1-one-token-indicator-only": {
+    "assertion_failures": [
+     "test_marked_overload_is_ambiguous_in_both_orders",
+     "test_variant_outcomes_against_own_output"
+    ],
+    "errors": [],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "name=1+(owned[:1]==('overriding',))",
+    "old": "name=len(overriding_indicator(owned))+1",
+    "outcome": "detected",
+    "ran": 139,
+    "rc": 1
+   },
+   "r1-only-baseline": {
+    "assertion_failures": [
+     "test_one_failed_audit_fails"
+    ],
+    "errors": [],
+    "file": "scripts/compare_declaration_markers.py",
+    "new": "for entry in (baseline,)):",
+    "old": "for entry in (baseline, candidate)):",
+    "outcome": "detected",
+    "ran": 139,
+    "rc": 1
+   },
+   "r1-only-candidate": {
+    "assertion_failures": [
+     "test_one_failed_audit_fails"
+    ],
+    "errors": [],
+    "file": "scripts/compare_declaration_markers.py",
+    "new": "for entry in (candidate,)):",
+    "old": "for entry in (baseline, candidate)):",
+    "outcome": "detected",
+    "ran": 139,
+    "rc": 1
+   },
+   "r1-result-ignores-audit": {
+    "assertion_failures": [
+     "test_differing_successful_audits_fail",
+     "test_identical_failed_audits_fail",
+     "test_missing_audit_results_fail",
+     "test_one_failed_audit_fails"
+    ],
+    "errors": [],
+    "file": "scripts/compare_declaration_markers.py",
+    "new": "        ok = (same and",
+    "old": "        ok = (same and entry['same_audit'] and",
+    "outcome": "detected",
+    "ran": 139,
+    "rc": 1
+   },
+   "r1-same-ignores-status": {
+    "assertion_failures": [
+     "test_status_is_authoritative"
+    ],
+    "errors": [],
+    "file": "scripts/compare_declaration_markers.py",
+    "new": "entry['audit'] is None",
+    "old": "entry['audit_rc'] != 0 or entry['audit'] is None",
+    "outcome": "detected",
+    "ran": 139,
+    "rc": 1
+   },
+   "r1-strip-indicator-from-target": {
+    "assertion_failures": [
+     "test_sole_marked_target_is_unsupported",
+     "test_variant_outcomes_against_own_output"
+    ],
+    "errors": [],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "if owned[name:name+1]==(target,):candidates.append(owned[name-1:])",
+    "old": "if owned[name:name+1]==(target,):candidates.append(owned)",
+    "outcome": "detected",
+    "ran": 139,
+    "rc": 1
+   },
+   "r1-two-token-indicator-only": {
+    "assertion_failures": [
+     "test_marked_overload_is_ambiguous_in_both_orders",
+     "test_variant_outcomes_against_own_output"
+    ],
+    "errors": [],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "name=1+2*(owned[:2]==('not','overriding'))",
+    "old": "name=len(overriding_indicator(owned))+1",
+    "outcome": "detected",
+    "ran": 139,
+    "rc": 1
+   },
+   "return-any": {
+    "assertion_failures": [
+     "test_formal_part_and_result_structure"
+    ],
+    "errors": [],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "        pass\n    kind",
+    "old": "        if not type_mark(spec[start:at]):return None\n    kind",
+    "outcome": "detected",
+    "ran": 139,
+    "rc": 1
+   },
+   "skip-formal-check": {
+    "assertion_failures": [
+     "test_formal_part_and_result_structure"
+    ],
+    "errors": [],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "        pass",
+    "old": "        if not formal_part(spec[at+1:end]):return None",
+    "outcome": "detected",
+    "ran": 139,
+    "rc": 1
+   },
+   "wrong-rule-name": {
+    "assertion_failures": [
+     "test_abstract_null_and_indicators",
+     "test_positive_projections",
+     "test_storage_closure_qualifies",
+     "test_strategies_abstract_excerpts"
+    ],
+    "errors": [],
+    "file": "src/ada_gnatdoc_enhancer/profiles.py",
+    "new": "MARKER_RULES = {None: 'overriding-indicator-profile', 'abstract': 'null-procedure-profile',",
+    "old": "MARKER_RULES = {None: 'overriding-indicator-profile', 'abstract': 'abstract-subprogram-profile',",
+    "outcome": "detected",
+    "ran": 139,
+    "rc": 1
+   }
+  },
+  "runner_checks": {
+   "fault outside the code under test (docs missing)": "error-only",
+   "original invocation on unmutated code": "infrastructure",
+   "syntax error in the engine": "infrastructure"
+  },
+  "totals": {
+   "detected": 34
+  }
+ }
+}

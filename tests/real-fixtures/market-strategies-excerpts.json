@@ -1,0 +1,47 @@
+[
+  {
+    "line": 54,
+    "name": "Start",
+    "native_excerpt": "<h4 id=a9b6e725e52aa9bb61a36f89f39f04ec9ea6c80e8bd565e7d97a7af204b4581c>Start</h4><pre class=ada-code-snippet><code>procedure Start (Self : in out Strategy)\n</code></pre>",
+    "native_excerpt_sha256": "8f471549ce8690d9ee1f98a50615e6c508c202f82614452c1006787ab6617b64",
+    "native_page_sha256": "421312b76b5131272ee79db0b7293a6d181bccdd4ba5170dd1e986ec66f9821b",
+    "native_path": "api/fd5478704aac2657f3bc3d76ccac429f9b8c2e61424113bb23d5a40529539aa7.html",
+    "package": "Market.Strategies",
+    "profile": "abstract-subprogram-profile",
+    "repository": "https://github.com/zackboll/ada-market-framework",
+    "revision": "e73e82ca548cf6b2e2ffc56ad778f72ed68d1cfd",
+    "source_path": "strategies/src/market-strategies.ads",
+    "source_sha256": "71a86a35f0d6cd114860138d8547eb413523d3e0ea2c47adeaf5c10b8d80fd9b",
+    "source_signature": "--  Initialize all run state from the instance's configuration, including\n   --  when reusing an instance after failure. See Runner.Run for sequencing.\n   --  @param Self Instance whose configuration supplies the initial state.\n   procedure Start (Self : in out Strategy) is abstract;"
+  },
+  {
+    "line": 59,
+    "name": "On_Release",
+    "native_excerpt": "<h4 id=98a0b669917fa7db36b0db41fbe54e0b999b06b8a81fb3534c35f7967f2b5d49>On_Release</h4><pre class=ada-code-snippet><code>procedure On_Release\n  (Self : in out Strategy; Batch : Replay.Batch;\n   Decisions : in out Decision_Set)\n</code></pre>",
+    "native_excerpt_sha256": "b8378534de433db1862d6af208e9676121cf5b00f61c3e07d83db2926c6565b3",
+    "native_page_sha256": "421312b76b5131272ee79db0b7293a6d181bccdd4ba5170dd1e986ec66f9821b",
+    "native_path": "api/fd5478704aac2657f3bc3d76ccac429f9b8c2e61424113bb23d5a40529539aa7.html",
+    "package": "Market.Strategies",
+    "profile": "abstract-subprogram-profile",
+    "repository": "https://github.com/zackboll/ada-market-framework",
+    "revision": "e73e82ca548cf6b2e2ffc56ad778f72ed68d1cfd",
+    "source_path": "strategies/src/market-strategies.ads",
+    "source_sha256": "71a86a35f0d6cd114860138d8547eb413523d3e0ea2c47adeaf5c10b8d80fd9b",
+    "source_signature": "--  Called once per entire chronological batch, even if all observations\n   --  are absent. Read availability before accessing a bar. Use warm-up to\n   --  update state only; the runner rejects any warm-up proposal and does not\n   --  reseed at evaluation. Batch has no future observations or cursor. This\n   --  is an API causality boundary, not a sandbox for arbitrary Ada code.\n   --  @param Self Instance receiving the release and owning any retained state.\n   --  @param Batch Current release with stable full-key slots, original bars\n   --  and labels, presence flags, sequence, UTC availability and phase.\n   --  @param Decisions Empty set scoped to this callback; use Set_Target.\n   procedure On_Release\n     (Self : in out Strategy; Batch : Replay.Batch;\n      Decisions : in out Decision_Set) is abstract;"
+  },
+  {
+    "line": 79,
+    "name": "Finish",
+    "native_excerpt": "<h4 id=35c8983cb21663510ae562e2ae25487c706483d9a60383bac3a1e61605796252>Finish</h4><pre class=ada-code-snippet><code>procedure Finish (Self : in out Strategy; Outcome : Run_Outcome)\n</code></pre>",
+    "native_excerpt_sha256": "ba5e451029c356adcae8f9900046763acec70bd6ece167f31d4d56e468721d0a",
+    "native_page_sha256": "421312b76b5131272ee79db0b7293a6d181bccdd4ba5170dd1e986ec66f9821b",
+    "native_path": "api/fd5478704aac2657f3bc3d76ccac429f9b8c2e61424113bb23d5a40529539aa7.html",
+    "package": "Market.Strategies",
+    "profile": "abstract-subprogram-profile",
+    "repository": "https://github.com/zackboll/ada-market-framework",
+    "revision": "e73e82ca548cf6b2e2ffc56ad778f72ed68d1cfd",
+    "source_path": "strategies/src/market-strategies.ads",
+    "source_sha256": "71a86a35f0d6cd114860138d8547eb413523d3e0ea2c47adeaf5c10b8d80fd9b",
+    "source_signature": "--  Called once per attempted Start, even if Start itself raised; cleanup\n   --  must tolerate partially initialized state. On failure this hook cannot\n   --  mask the original exception. No rollback or callback retry is implied.\n   --  @param Self Instance to clean up or complete.\n   --  @param Outcome Result before this final callback.\n   procedure Finish (Self : in out Strategy; Outcome : Run_Outcome) is abstract;"
+  }
+]
