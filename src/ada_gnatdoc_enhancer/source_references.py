@@ -11,6 +11,7 @@ from collections import defaultdict
 
 from .destinations import source_destinations
 from .inventory import HEADER, TYPE, SUBPROGRAM, mask_ada, packages, visible_prefix
+from .language import reserved_words
 from .source_lexer import tokenize, chains
 
 
@@ -57,6 +58,7 @@ def direct_lines(package):
 class References:
     def __init__(self, config, native):
         source = packages(config)
+        self.mode = config.language_mode
         self.root_name = config.default_package.split('.')[0].lower()
         self.packages = {key: '../api/' + p.path.name for key, p in native.pages.items()}
         self.package_sources = {key: p.path.relative_to(config.root).as_posix() for key, p in source.items()}
@@ -70,7 +72,8 @@ class References:
                 self.declarations[key].append(destination)
 
     def occurrences(self, text, name):
-        tokens = [t for t in tokenize(text) if t.kind not in {"space", "comment"}]
+        tokens = [t for t in tokenize(text, reserved_words(text, self.mode, name))
+                  if t.kind not in {"space", "comment"}]
         words = [t.text.lower() for t in tokens]
         imports, packages, aliases = set(), [], {}
         # Only ordinary context clauses before the compilation unit header.

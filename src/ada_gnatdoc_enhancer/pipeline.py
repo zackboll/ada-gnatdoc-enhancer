@@ -171,6 +171,8 @@ def _presentation(config:Config,site:Path,raw:dict,values:dict,counts:dict,sourc
     identity = theme_identity(config)
     if identity is not None:
         result['theme_source'] = identity
+    if config.language_mode is not None:
+        result['language_mode'] = config.language_mode
     if config.external_symbol_bookmarks:
         result['external_symbol_bookmarks'] = config.external_symbol_bookmarks
     blocks = source_block_identity(config)
@@ -254,12 +256,15 @@ def verify(config:Config,site:Path):
     require(set(data)=={'schema_version','enhancer_version','gnatdoc_version','project',
                         'original_api_html','native_css_sha256','source_sha256','output_sha256','counts'} |
                         ({'theme_source'} if identity is not None else set()) |
+                        ({'language_mode'} if config.language_mode is not None else set()) |
                         ({'external_symbol_bookmarks'} if config.external_symbol_bookmarks else set()) |
                         ({'authored_source_blocks'} if blocks is not None else set()) |
                         ({'source_view'} if config.source_view else set()),
             'unexpected presentation manifest fields')
     if identity is not None:
         require(data['theme_source'] == identity, 'custom theme source/configuration identity changed')
+    if config.language_mode is not None:
+        require(data['language_mode'] == config.language_mode, 'source language mode changed')
     if config.external_symbol_bookmarks:
         require(data['external_symbol_bookmarks'] == config.external_symbol_bookmarks,
                 'external bookmark qualification/selection changed')

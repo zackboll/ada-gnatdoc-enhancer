@@ -47,7 +47,13 @@ GNATDOC-PUBLICATION-002 accepts the lone comma lines that GNATdoc 26.0.0
 leaves in an abbreviated enumeration whose literals have comments, if the
 native text is exactly what GNATdoc derives from the source declaration. See
 [abbreviated enumerations](docs/enumeration-commas-publication-002.md).
-Neither change is released.
+
+GNATDOC-PUBLICATION-003 adds the optional `sources.language_mode`. It states the
+GNAT mode a project is compiled with, so that a word that only another Ada
+version reserves, such as `Parallel`, can be a name. Without it the complete
+Ada 2022 list applies, as before. See
+[language modes](docs/language-modes-publication-003.md).
+None of these changes is released.
 
 Offline full-documentation search is available through the versioned opt-in
 `[search]` configuration. See [documentation search](docs/documentation-search.md)

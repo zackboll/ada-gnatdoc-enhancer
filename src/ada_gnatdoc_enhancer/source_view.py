@@ -16,6 +16,7 @@ from pathlib import Path
 from .destinations import source_destinations
 from .errors import EnhancementError
 from .inventory import HEADER, mask_ada
+from .language import RESERVED, reserved_words
 from .metadata import guide_title
 from .source_lexer import tokenize
 from .theme import asset
@@ -144,14 +145,14 @@ def escaped(text):
     return html.escape(text).replace('\r', '&#13;').replace('{', '&#123;').replace('}', '&#125;')
 
 
-def highlighted_lines(text):
+def highlighted_lines(text, reserved=RESERVED):
     """One display-only lexical pass; tokens never cross a line wrapper.
 
     Validate the lexer partition before serialization, not just its joined text.
     Only fixed lexical classes and escaped source may enter the generated HTML.
     """
     lines = [[]]; cursor = 0
-    for token in tokenize(text):
+    for token in tokenize(text, reserved):
         require(token.start == cursor and token.end > token.start and
                 token.text == text[token.start:token.end] and
                 token.kind in TOKEN_KINDS | {'space', 'identifier', 'plain'},
@@ -183,7 +184,7 @@ def render(config, name, raw, *, navigation=''):
     lines = text.split('\n') if text else []
     if text:
         lines = [part + '\n' for part in lines[:-1]] + ([lines[-1]] if lines[-1] else [])
-    lines = highlighted_lines(text) if config.highlight else [escaped(line) for line in lines]
+    lines = highlighted_lines(text, reserved_words(text, config.language_mode, name)) if config.highlight else [escaped(line) for line in lines]
     title = guide_title(name, config.project)
     css = posixpath.relpath(CSS, posixpath.dirname('api/source/' + name + '.html'))
     code = ''.join('<span class="source-line" id="L' + str(i) + '">' +

@@ -14,6 +14,7 @@ from html.parser import HTMLParser
 
 from .destinations import source_destinations
 from .inventory import mask_ada, packages
+from .language import RESERVED
 from .syntax import LEXEME, external_visible, highlighted
 from .util import IDENT, QNAME, require
 
@@ -111,17 +112,17 @@ class Resolver:
             yield match.start(), match.end(), destination.href
 
 
-def code(text, resolver=None, *, landing=False, source=None):
+def code(text, resolver=None, *, landing=False, source=None, reserved=RESERVED):
     """Escape once and reuse the declaration lexer; retain every source character."""
     positions = list(resolver.positions(text, source, landing=landing)) if resolver else []
     parts, end = [], 0
     for start, stop, destination in positions:
-        parts.append(highlighted(html.escape(text[end:start], quote=False)))
+        parts.append(highlighted(html.escape(text[end:start], quote=False), reserved))
         prefix = 'api/' if landing else '../api/'
         parts.append('<a class="ada-api-reference" href="' + html.escape(prefix + destination, quote=True) + '">' +
-                     highlighted(html.escape(text[start:stop], quote=False)) + '</a>')
+                     highlighted(html.escape(text[start:stop], quote=False), reserved) + '</a>')
         end = stop
-    parts.append(highlighted(html.escape(text[end:], quote=False)))
+    parts.append(highlighted(html.escape(text[end:], quote=False), reserved))
     if text.endswith('\n'):
         # Chromium otherwise omits the final LF from native selection/clipboard
         # in preformatted blocks. An empty line box preserves it without adding
@@ -130,7 +131,7 @@ def code(text, resolver=None, *, landing=False, source=None):
     return ''.join(parts)
 
 
-def landing(home, text, resolver=None, *, source=None):
+def landing(home, text, resolver=None, *, source=None, reserved=RESERVED):
     """Replace exactly one plain pre's contents, not arbitrary consumer markup.
 
     HTMLParser supplies decoded text and original source offsets. Nested tags,
@@ -189,7 +190,7 @@ def landing(home, text, resolver=None, *, source=None):
     require(parser.active is None and len(parser.matches) == 1,
             'landing example requires exactly one authoritative plain pre')
     start, _, end = parser.matches[0]
-    return home[:start] + '<pre class="ada-example" tabindex="0">' + code(expected, resolver, landing=True, source=source) + home[end:]
+    return home[:start] + '<pre class="ada-example" tabindex="0">' + code(expected, resolver, landing=True, source=source, reserved=reserved) + home[end:]
 
 
 def stylesheet_link(page, *, landing=False):
