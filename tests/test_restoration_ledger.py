@@ -175,5 +175,71 @@ class RestorationLedgerTests(unittest.TestCase):
             self.account(pages=[dict(events=self.events, windows=[self.window, second])])
 
 
+def quiet():
+    """A cancellation-free page: the same raw events without the aborted request."""
+    rows = [e for e in events() if e.get('requestId') != 'A']
+    return [dict(e, seq=i) for i, e in enumerate(rows)]
+
+
+OTHER = dict(JOURNEY, width=1280)
+
+
+class BackActionCorrespondenceTests(unittest.TestCase):
+    """Exactly one valid Back-action window for every completed searched journey."""
+
+    def setUp(self):
+        self.events = quiet()
+
+    def account(self, pages, journeys):
+        return ledger.account(pages, journeys, [])
+
+    def reject(self, message, pages, journeys):
+        with self.assertRaisesRegex(ledger.RestorationError, message):
+            self.account(pages, journeys)
+
+    def test_positive_one_window_per_journey_across_pages(self):
+        other = window(width=1280, start=0, stop=5, playwright_aborted=0)
+        result = self.account([dict(events=self.events, windows=[window(stop=5, playwright_aborted=0)]),
+                               dict(events=quiet(), windows=[other])], [JOURNEY, OTHER])
+        self.assertEqual((result['back_actions'], result['observed_failures'], result['correlated_cancellations'],
+                          result['unmatched_failures']), (2, 0, 0, 0))
+
+    def test_rejects_duplicate_windows_concealing_missing_journey(self):
+        # Independent review: two disjoint, cancellation-free windows for one completed journey
+        # must not stand in for the missing window of another completed journey.
+        first, second = (window(start=start, stop=stop, playwright_aborted=0) for start, stop in ((0, 2), (2, 5)))
+        self.reject('duplicate Back action', [dict(events=self.events, windows=[first, second])], [JOURNEY, OTHER])
+
+    def test_rejects_duplicate_windows_on_different_pages(self):
+        pages = [dict(events=self.events, windows=[window(stop=5, playwright_aborted=0)]),
+                 dict(events=quiet(), windows=[window(start=0, stop=5, playwright_aborted=0)])]
+        self.reject('duplicate Back action', pages, [JOURNEY, OTHER])
+
+    def test_rejects_missing_journey_window(self):
+        pages = [dict(events=self.events, windows=[window(stop=5, playwright_aborted=0)])]
+        self.reject('not every completed searched journey has a recorded Back action', pages, [JOURNEY, OTHER])
+
+    def test_rejects_page_without_any_window(self):
+        self.reject('not every completed searched journey has a recorded Back action',
+                    [dict(events=self.events, windows=[])], [JOURNEY])
+
+    def test_rejects_duplicate_completed_journey(self):
+        pages = [dict(events=self.events, windows=[window(stop=5, playwright_aborted=0)])]
+        self.reject('duplicate completed searched journey', pages, [JOURNEY, dict(JOURNEY)])
+
+    def test_rejects_invalid_window_boundaries(self):
+        length = len(self.events)
+        for start, stop in ((3, 3), (4, 2), (-1, 2), (0, length+1), (length, length+1), (None, 2), (0, None),
+                            (1.0, 5), (True, 5), ('1', 5)):
+            with self.subTest(start=start, stop=stop):
+                pages = [dict(events=self.events, windows=[window(start=start, stop=stop, playwright_aborted=0)])]
+                self.reject('invalid Back action observation window', pages, [JOURNEY])
+
+    def test_rejects_window_without_boundaries(self):
+        bare = window(playwright_aborted=0)
+        del bare['start'], bare['stop']
+        self.reject('invalid Back action observation window', [dict(events=self.events, windows=[bare])], [JOURNEY])
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -44,7 +44,7 @@ STAGE_NAMES = dict(official='v0.1.9', a='BODY-004A', b='BODY-004B', c='BODY-004C
 STAGE_RULES = dict(a={'E3', 'E4', 'E5', 'E6'}, b={'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E8'},
                    c={'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'E8'},
                    body005={'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'E8', 'E9'})
-EXPECTED = dict(callables=1108, ordinary=470, expression=637, verified=1107, omissions=1,
+EXPECTED = dict(callables=1108, ordinary=470, expression=637, verified=1107, omissions=1, implementations=1107,
                 official=994, a=1040, b=1091, c=1093, body005=1107, unpinned=1105)
 
 
@@ -193,15 +193,20 @@ def components(audit):
     return out
 
 
-def published(site):
+def published(label, site):
+    """Published callable declarations by native anchor; each anchor must be declared exactly once."""
     data = read(site/MANIFEST)['source_view']
-    return {e['anchor']: dict(e, source=f['source']) for f in data['files'] for e in f['declarations']
-            if e['kind'] in ('function', 'procedure')}
+    entries = [dict(e, source=f['source']) for f in data['files'] for e in f['declarations']
+               if e['kind'] in ('function', 'procedure')]
+    # Reject duplicates before keying: a later entry must never mask conflicting evidence in an earlier one.
+    duplicates = sorted(a for a, n in Counter(e['anchor'] for e in entries).items() if n > 1)
+    require(not duplicates, label+': duplicate published callable anchors: '+repr(duplicates[:5]))
+    return {e['anchor']: e for e in entries}
 
 
 def audit_publication(label, site, ledger):
     """Every published destination equals GNAT; every omission is explained."""
-    entries = published(site)
+    entries = published(label, site)
     require(set(entries) == {r['anchor'] for r in ledger}, label+': callable inventory differs from native pages')
     linked, omissions, incorrect = {}, {}, []
     for row in ledger:
@@ -332,6 +337,22 @@ def attribute(ledger, stages, research):
     return ledger
 
 
+def distinct_identities(ledger):
+    """Distinct compiler identities, not merely row counts, for the pinned MEL corpus.
+
+    Every native anchor and specification defining token occurs once, and every
+    implementation defining token belongs to exactly one callable.
+    """
+    identities = dict(anchors=len({r['anchor'] for r in ledger}),
+                      specifications=len({tuple(r['specification']) for r in ledger}),
+                      implementations=len({tuple(r['implementation']) for r in ledger if r['implementation']}))
+    require(len(ledger) == EXPECTED['callables'] and
+            identities == dict(anchors=EXPECTED['callables'], specifications=EXPECTED['callables'],
+                               implementations=EXPECTED['implementations']),
+            'callable identities are not distinct: '+repr(dict(identities, rows=len(ledger))))
+    return identities
+
+
 def summarize(ledger, stages, unpinned):
     count = Counter(r['classification'] for r in ledger)
     introduced = Counter(r['introduced'] for r in ledger)
@@ -353,6 +374,7 @@ def summarize(ledger, stages, unpinned):
     expected = dict(callables=EXPECTED['callables'], ordinary=EXPECTED['ordinary'], expression=EXPECTED['expression'],
                     verified=EXPECTED['verified'], omissions=EXPECTED['omissions'], unpinned=EXPECTED['unpinned'])
     require({k: result[k] for k in expected} == expected, 'unexpected immutable MEL coverage: '+repr(result))
+    distinct_identities(ledger)
     require({k: len(stages[k][0]) for k in STAGES} == {k: EXPECTED[k] for k in STAGES}, 'unexpected stage coverage')
     close = sorted(a for a, reason in unpinned[1].items() if reason == 'ambiguous-body-candidates')
     require(len(close) == 2 and all(next(r for r in ledger if r['anchor'] == a)['name'] == 'Close' for a in close) and
@@ -399,9 +421,16 @@ def negative_controls(site, ledger, linked, work):
         for f in data['source_view']['files']:
             f['declarations'] = [e for e in f['declarations'] if e['anchor'] != ordinary]
 
+    def duplicated(entries, data):
+        # A forged earlier entry followed by the authentic one must not be masked by keying on the anchor.
+        authentic = entries[ordinary]
+        owner, = [f for f in data['source_view']['files'] if any(e is authentic for e in f['declarations'])]
+        at = next(i for i, e in enumerate(owner['declarations']) if e is authentic)
+        owner['declarations'].insert(at, dict(authentic, body_line=authentic['body_line']+1))
+
     results = {name: manifest(name, change) for name, change in
                (('shifted-destination', shift), ('linked-renaming', renamed), ('swapped-overloads', swap),
-                ('dropped-callable', dropped))}
+                ('dropped-callable', dropped), ('duplicate-callable', duplicated))}
     target = work/'control-navigation'; shutil.copytree(site, target)
     row = rows[ordinary]
     page = target/row['page']
@@ -417,7 +446,7 @@ def negative_controls(site, ledger, linked, work):
         raise ValueError('auditor accepted a forged native body link')
     for path in work.glob('control-*'):
         shutil.rmtree(path)
-    require(len(pair) == 2 and len(results) == 5, 'incomplete auditor negative controls')
+    require(len(pair) == 2 and len(results) == 6, 'incomplete auditor negative controls')
     return results
 
 

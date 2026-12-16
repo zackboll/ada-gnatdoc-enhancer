@@ -90,8 +90,11 @@ python scripts/compare_reconstruction.py --fresh "$EVIDENCE/body005-mel-normal" 
 
 Publications must be byte-identical. JSON ledgers may differ only in GNAT ALI
 digests and installation `origin` paths, and ALI files only in the workspace
-path and dependency timestamps. Any other difference is a finding. The
-comparison never replaces running the historical gates.
+path and dependency timestamps. Any other difference is a finding. Absent
+evidence is never equal evidence. At least one comparison must be requested.
+Each requested publication must be a nonempty directory on both sides, each
+compiled directory must contain ALI files, and each ledger must be a nonempty
+JSON object or array. The comparison never replaces running the historical gates.
 
 ## Historical gates
 
@@ -124,21 +127,31 @@ and unpinned) to equal GNAT's completion. It audits all formal and result
 types at both profile sites, the exact native **View body** and
 **View specification** links, the reciprocal operation rows and the published
 source text and line anchors. It also checks the supplemental-evidence isolation.
-Five forged controls (shifted destination, linked renaming, swapped overloads,
-dropped callable and forged native link) must be rejected.
+Each publication must declare every callable anchor exactly once. Duplicates are
+rejected before any lookup, so a later entry cannot mask conflicting evidence.
+The ledger must hold 1,108 distinct native anchors, 1,108 distinct specification
+defining tokens and 1,107 distinct implementation defining tokens.
+Six forged controls must be rejected: shifted destination, linked renaming,
+swapped overloads, dropped callable, a duplicate callable whose first entry has
+a conflicting destination, and a forged native link.
 
 `--publish` writes the compact per-callable ledger `callables.json`. Normal and
 `-O` runs must produce byte-identical ledgers. The tracked copy in
 `docs/evidence/body006/` and `campaign-ledger.json` ship in the sdist, and
 `tests/test_campaign_ledger.py` checks them against each other in every
-distribution. A missing ledger is a failure, never a skip.
+distribution. It requires the distinct identities above and the pinned callable
+inventory digest. Every non-released callable must match its frozen BODY-003
+research record, and the classification, stage, omission and summary totals
+must reconcile. Forged ledgers that keep the row count, including a duplicated
+record, a missing callable identity or a shared implementation token, are
+mandatory rejection controls. A missing ledger is a failure, never a skip.
 
 ## Chromium qualification
 
 ```sh
 python -O scripts/check_body_use_browser.py --candidate "$EVIDENCE/body005-mel-normal" \
   --workspace "$EVIDENCE/body005-browser"
-python -m unittest discover -s tests -p test_restoration_ledger.py -v   # also with -O
+python -m unittest discover -v -s tests -p test_restoration_ledger.py   # also with -O
 ```
 
 Normal and `-O` reconstructions publish byte-identical sites, so either

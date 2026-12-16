@@ -263,10 +263,10 @@ jobs:
           done
       - name: BODY-006 history-restoration correlation controls and campaign ledger (normal and optimized)
         run: |
-          python -m unittest -v discover -s tests -p 'test_restoration_ledger.py'
-          python -O -m unittest -v discover -s tests -p 'test_restoration_ledger.py'
-          python -m unittest -v discover -s tests -p 'test_campaign_ledger.py'
-          python -O -m unittest -v discover -s tests -p 'test_campaign_ledger.py'
+          python -m unittest discover -v -s tests -p 'test_restoration_ledger.py'
+          python -O -m unittest discover -v -s tests -p 'test_restoration_ledger.py'
+          python -m unittest discover -v -s tests -p 'test_campaign_ledger.py'
+          python -O -m unittest discover -v -s tests -p 'test_campaign_ledger.py'
       - name: Official-wheel expression collision and omission publication parity
         run: |
           args=(--official-python "$RUNNER_TEMP/body-baseline-env/bin/python" --frozen-main "$RUNNER_TEMP/source-feature-main")

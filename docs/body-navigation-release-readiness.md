@@ -160,9 +160,12 @@ following hold for the same Back action:
 * The exact declaration anchor is restored before Forward.
 * Playwright observed the same single cancellation.
 
-Every observed request failure must be accounted for. A failure outside a
-recorded Back action is unmatched. The cancellation count is timing dependent
-and zero is acceptable. `restoration-events.json` and `restoration-ledger.json`
+Every completed searched journey must have exactly one recorded Back action,
+with a valid, nonempty, in-range observation window. Back-action keys must be
+unique across all recorded pages and must equal the completed searched journey
+keys exactly. Every observed request failure must be accounted for. A failure
+outside a recorded Back action is unmatched. The cancellation count is timing
+dependent and zero is acceptable. `restoration-events.json` and `restoration-ledger.json`
 are retained with `body-browser.json`. `tests/test_restoration_ledger.py`
 covers positive controls (one replaced restoration; no cancellation) and these
 mandatory rejections:
@@ -177,7 +180,12 @@ mandatory rejections:
 
 It also covers non-2xx replacement, shared loader, wrong document, non-cancel
 failure, unaccounted failure, Playwright/CDP disagreement, journey membership
-and overlapping actions. BROWSER-001 capture tooling and the shipping browser
+and overlapping actions. Back-action correspondence controls reject two windows
+for one journey, on the same page or on different pages, including disjoint,
+cancellation-free windows that would hide another journey's missing window.
+They also reject a missing journey window, a page with no window, duplicate
+completed journeys, and empty, reversed, negative, out-of-range, missing or
+non-integer window boundaries. BROWSER-001 capture tooling and the shipping browser
 assets are unchanged.
 
 ## Compatibility guarantees

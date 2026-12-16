@@ -17,11 +17,14 @@ establish all of the following inside the same Back action:
 * the iframe shows the exact expected declaration anchor before Forward;
 * the Back action belongs to a completed searched navigation journey.
 
-Every observed request failure must be accounted for. A failure outside a
-recorded Back action, or one that does not meet every condition, is an
-unmatched failure and rejects the campaign. The number of cancellations is
-timing dependent and zero is acceptable. This is qualification tooling only;
-it does not change shipping browser assets or the BROWSER-001 screenshot gate.
+Every completed searched journey must have exactly one recorded Back action
+with a valid, nonempty observation window, and every recorded Back action must
+belong to a distinct completed searched journey. Every observed request
+failure must be accounted for. A failure outside a recorded Back action, or one
+that does not meet every condition, is an unmatched failure and rejects the
+campaign. The number of cancellations is timing dependent and zero is
+acceptable. This is qualification tooling only; it does not change shipping
+browser assets or the BROWSER-001 screenshot gate.
 """
 import json
 from urllib.parse import urldefrag
@@ -49,6 +52,13 @@ def document(url):
 
 def inside(window, event):
     return window['start'] <= event['seq'] < window['stop']
+
+
+def bounded(window, length):
+    """A Back action observes a nonempty half-open range of its page's events."""
+    start, stop = window.get('start'), window.get('stop')
+    integral = all(isinstance(value, int) and not isinstance(value, bool) for value in (start, stop))
+    return integral and 0 <= start < stop <= length
 
 
 def classify(events, window):
@@ -116,11 +126,16 @@ def account(pages, journeys, playwright_replacements):
     ``journeys`` the completed journeys and ``playwright_replacements`` the
     replacements classified by the unchanged Playwright evidence.
     """
-    completed = {key(j) for j in journeys if j.get('search')}
-    pairs, observed, windows = [], 0, 0
+    searched = [key(j) for j in journeys if j.get('search')]
+    completed = set(searched)
+    require(len(completed) == len(searched), 'duplicate completed searched journey')
+    pairs, observed, recorded = [], 0, set()
     for page in pages:
         events = page['events']
         require([e['seq'] for e in events] == list(range(len(events))), 'raw CDP observations are not contiguous')
+        for window in page['windows']:
+            require(bounded(window, len(events)), 'invalid Back action observation window: ' +
+                    json.dumps({name: window.get(name) for name in ('start', 'stop')}, sort_keys=True))
         ordered = sorted(page['windows'], key=lambda w: w['start'])
         for left, right in zip(ordered, ordered[1:]):
             require(left['stop'] <= right['start'], 'overlapping Back actions')
@@ -129,8 +144,9 @@ def account(pages, journeys, playwright_replacements):
             require(any(inside(w, event) for w in ordered),
                     'request failure outside a recorded Back action: '+json.dumps(event, sort_keys=True))
         for window in ordered:
-            windows += 1
             require(key(window) in completed, 'Back action does not belong to a completed searched journey')
+            require(key(window) not in recorded, 'duplicate Back action for one completed searched journey')
+            recorded.add(key(window))
             pair = classify(events, window)
             require(bool(pair) == bool(window['playwright_aborted']),
                     'Playwright and CDP disagree about a cancellation')
@@ -143,8 +159,8 @@ def account(pages, journeys, playwright_replacements):
     expected = {key(r) for r in playwright_replacements}
     require(len(expected) == len(playwright_replacements) and expected == {key(p) for p in pairs},
             'Playwright replacement summaries differ from the CDP pair ledger')
-    require(windows == len(completed), 'not every completed searched journey has a recorded Back action')
-    return dict(back_actions=windows, observed_failures=observed, correlated_cancellations=len(pairs),
+    require(recorded == completed, 'not every completed searched journey has a recorded Back action')
+    return dict(back_actions=len(recorded), observed_failures=observed, correlated_cancellations=len(pairs),
                 unmatched_failures=0, pairs=pairs)
 
 

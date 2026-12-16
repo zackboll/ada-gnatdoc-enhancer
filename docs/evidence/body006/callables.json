@@ -10,9 +10,10 @@
   "identity",
   "definition"
  ],
- "full_ledger_sha256": "175556e49785d1fb8b24e0dbb7f15e47b982c3e7fcd3cb0d528138a2c491e399",
+ "full_ledger_sha256": "fe1587921125abbdb6829b854224b53c99f10df4c3d047b4fc1ce0f3cf89aef6",
  "negative_controls": {
   "dropped-callable": "callable inventory differs from native pages",
+  "duplicate-callable": "duplicate published callable anchors: ['1aaae6f1049a1afbfc2c6ef1d82e4811fe074950",
   "forged-native-body-link": "native implementation/specification navigation differs: 1aaae6f1049a1afbfc2c6ef1",
   "linked-renaming": "incorrect implementation destinations: ['d7b837564e2f584656d3feabae350fd2ebfe358",
   "shifted-destination": "incorrect implementation destinations: ['1aaae6f1049a1afbfc2c6ef1d82e4811fe07495",
