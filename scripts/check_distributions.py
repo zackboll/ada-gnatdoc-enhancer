@@ -153,6 +153,8 @@ def audit(source, wheel, sdist, rebuilt):
                 'CHANGELOG.md', 'CONTRIBUTING.md', 'Makefile', '.gitattributes', '.gitignore',
                 'docs/evidence/gnatdoc003/provenance.json',
                 'docs/evidence/gnatdoc004/provenance.json',
+                'docs/evidence/body006/campaign-ledger.json', 'docs/evidence/body006/callables.json',
+                'scripts/restoration_ledger.py', 'tests/test_restoration_ledger.py', 'tests/test_campaign_ledger.py',
                 'docs/body-profile-conformance-004a.md', 'scripts/body_profile_compiler.py',
                 'docs/body-profile-conformance-004c.md', 'tests/test_body_aliased_formals.py',
                 'scripts/compare_body_aliased_formals.py', 'scripts/qualify_body_aliased_formals.py',
@@ -182,7 +184,8 @@ def audit(source, wheel, sdist, rebuilt):
     for name in required:
         require(packaged.get(name) == (source/name).read_bytes(), 'missing/changed sdist input: '+name)
     allowed_evidence = {'docs/evidence/gnatdoc003/provenance.json',
-                        'docs/evidence/gnatdoc004/provenance.json'}
+                        'docs/evidence/gnatdoc004/provenance.json',
+                        'docs/evidence/body006/campaign-ledger.json', 'docs/evidence/body006/callables.json'}
     require({n for n in packaged if n.startswith('docs/evidence/')} == allowed_evidence,
             'historical evidence unnecessarily bundled')
     generated = {'PKG-INFO', 'setup.cfg'} | {'src/ada_gnatdoc_enhancer.egg-info/'+n for n in (

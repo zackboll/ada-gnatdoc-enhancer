@@ -43,6 +43,12 @@ def run(candidate, work):
             'a history replacement was not corroborated by a completed search journey')
     require(not any(output[k] for k in ('runtime_errors', 'external_requests', 'http_errors', 'failed_requests')),
             'E9 browser recorded failed/unexpected requests or runtime errors')
+    ledger = read(work/'restoration-ledger.json')
+    require(ledger['back_actions'] == sum(j['search'] for j in output['journeys']) and
+            ledger['unmatched_failures'] == 0 and
+            ledger['observed_failures'] == ledger['correlated_cancellations'] == len(replacements),
+            'every observed history-restoration cancellation must be correlated by raw CDP evidence')
+    return ledger
 
 
 if __name__ == '__main__':

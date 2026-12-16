@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased — implementation navigation campaign audit (GNATDOC-BODY-006)
+
+* Qualification and test infrastructure only. No runtime module, asset, schema
+  or version change. Adds an independent per-callable GNAT correspondence audit
+  and campaign ledger, maintained Chromium history-restoration correlation with
+  rejection controls, deterministic reconstruction of historical qualification
+  inputs, and a consolidated runbook. See
+  [release readiness](docs/body-navigation-release-readiness.md) and the
+  [proposed v0.1.10 notes](docs/release-0.1.10-proposed-notes.md).
+* BODY-006-R1 qualification-tool corrections (no runtime change). The hosted
+  BODY-006 unittest invocations now use valid `discover` argument order. The
+  Chromium restoration classifier requires exactly one valid Back-action window
+  for each completed searched journey. The correspondence auditor and campaign
+  ledger tests reject duplicate or missing callable identities. The
+  reconstruction comparator rejects absent, empty or malformed evidence. Each
+  correction adds negative controls.
+
 ## 0.1.9 — release preparation (GNATDOC-REL-021; not published)
 
 * Link native-backed public declarations to verified, directly owned expression

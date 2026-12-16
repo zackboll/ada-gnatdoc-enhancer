@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "campaign": "GNATDOC-BODY-001..006 implementation navigation",
+  "scope": "Schema-2 public specification/body navigation. Measurements are specific to the pinned inputs below and are not a general Ada coverage guarantee.",
+  "authorities": {
+    "release": {"tag": "v0.1.9", "commit": "39198ef71aa15b1b237c26742cd2bcf98d1ba008", "tree": "706f983f337fbb53949f264e2bad897f836d0610",
+                "wheel_sha256": "62089381b58853a2737c53ad7c3207bc7b6e0e2ff4f006167faa357250e9d811"},
+    "frozen": {
+      "BODY-004A": {"commit": "662a5787944408d2f447213f1128cb26ee38c448", "tree": "6161a0794e05f7b4d48cc7b4a3ecda61447774d3", "pull_request": 43},
+      "BODY-004B": {"commit": "efbb7cf5f2cc5eda535327968171beb1fb4a4114", "tree": "12aa9459d18bb030f24832727fec54ae3d7d11f9", "pull_request": 44},
+      "BODY-004C": {"commit": "6b0781e35548fe05b3ca73c923533b8eed578a88", "tree": "682c2d0c65fcabb8e5ee040476f187b0c2544436", "pull_request": 46},
+      "BODY-005": {"commit": "74d9b8624f0c3da839714e3f4d1351a7cd9b4c09", "tree": "602ae2fd10aa897aef5fcfff6093a5082e414daa", "pull_request": 47,
+                   "qualified_head": "341dcba5684b30ddde670cee699fec981dd404cb"}
+    },
+    "research": {"BODY-003": {"commit": "3824e89075919b7e88ce8ce86e7b573fbad337fb", "tree": "816b864faa589ef4ffb16890e289d76638550753",
+                              "omissions_sha256": "9f55cf9d0b87ae87ae4b81b91c1967dc6c067574e9a45577824d30310828f04e"}},
+    "immutable_mel": {"repository": "zackboll/ams-gra-mel-bridge", "commit": "e108396b95d3d8515618fd34087cb31632f47a70",
+                      "tree": "6c2f9dcff1ee1cbb22827cc8644b9854ac7cb027"}
+  },
+  "historical_behavior": [
+    {"id": "ordinary-body", "introduced": "v0.1.8", "description": "Direct same-package ordinary body with full lexical profile conformance: kind, defining name, formal names, order, modes, supported subtype and result identities and defaults."},
+    {"id": "expression-function", "introduced": "v0.1.9 (BODY-002)", "description": "Directly owned, bounded expression function completion in an authorized package body. Ordinary destinations and their reserved lines keep priority; expression-only collisions are omitted. Released omission reasons stay stable."}
+  ],
+  "rules": [
+    {"id": "E1", "status": "supported", "stage": "BODY-004B", "construct": "Selected type mark abbreviated through an enclosing library unit",
+     "requires": "Nonlimited visible WITH path, exactly one eligible root, uniquely owned public type/subtype in the parsed inventory",
+     "identity": "compiler-verified-type-identity on MEL"},
+    {"id": "E2", "status": "supported", "stage": "BODY-004B", "construct": "Selected type mark through a unique direct package renaming",
+     "requires": "Unique earlier public-spec or direct body `package R renames P;` with P a directly established library package; no chains, private, nested or instance targets",
+     "identity": "compiler-verified-type-identity on MEL"},
+    {"id": "E3", "status": "supported", "stage": "BODY-004A", "construct": "Unchanged string or simple decimal real default token",
+     "requires": "Case-sensitive string token or numeral.numeral real; exponent notation excluded",
+     "identity": "token equality (not expression evaluation)"},
+    {"id": "E4", "status": "supported", "stage": "BODY-004A", "construct": "Name default: Standard Boolean literal, directly owned public constant or enumeration literal",
+     "requires": "Independent selection; potentially use-visible homographs and later potential shadows block",
+     "identity": "compiler-verified on fixtures; Standard Boolean by descriptor"},
+    {"id": "E5", "status": "supported", "stage": "BODY-004A", "construct": "Class-wide subtype mark T'Class",
+     "requires": "Existing type resolution of T; class-wide identity kept separate; no other attributes",
+     "identity": "compiler-verified-type-identity on MEL"},
+    {"id": "E6", "status": "supported", "stage": "BODY-004A", "construct": "Anonymous access-to-subprogram formal",
+     "requires": "Explicit designated profile; no anonymous access-to-object, nested anonymous access or nested defaults",
+     "identity": "anonymous-access-to-subprogram (structural, each nested mark separately audited)"},
+    {"id": "E7", "status": "supported", "stage": "BODY-004C", "construct": "Explicitly aliased formal as part of mode identity; resolves body-only helper blockers",
+     "requires": "Prior competitor unparsed, then fully resolved with a conflicting subtype identity; private-child type facts only through an authorized supplemental pin",
+     "identity": "compiler-verified-type-identity on MEL",
+     "evidence_dependency": "supplemental_evidence for the two MEL Image Close overloads"},
+    {"id": "E8", "status": "supported", "stage": "BODY-004B", "construct": "Member type of a unique public specification-owned generic instance",
+     "requires": "Parsed template's own public type, or RM-defined Vector of Ada.Containers.(Indefinite_)Vectors with full generic path bound",
+     "identity": "compiler-verified-type-identity on MEL"},
+    {"id": "E9", "status": "supported", "stage": "BODY-005", "construct": "Bare subtype mark made visible by an enumerable USE package clause",
+     "requires": "Clause bound at declaration site; all suppliers inventoried public specifications; competing direct, Standard, child/library, multiple-supplier or opaque implicit declarations block; no use all type, renamed USE target, instance or generic used package",
+     "identity": "compiler-verified-type-identity on MEL",
+     "evidence_dependency": "native evidence only; cannot use supplemental evidence"},
+    {"id": "E10", "status": "unsupported", "stage": null, "construct": "Conformance-based candidate exclusion (drop a parsed candidate whose formal names or modes differ)",
+     "requires": "Not enabled. Names, modes and aliasing affect full conformance but never independently prove disjointness.",
+     "identity": null}
+  ],
+  "identity_classes": {
+    "compiler-verified-type-identity": "GNAT records the same type definition at both profile sites (exact occurrence coordinates).",
+    "standard-descriptor-and-spelling-equivalence": "GNAT does not emit an occurrence for many Standard types. Identity rests on the specification entity's typed descriptor, identical Standard spelling at both sites and GNAT's full-conformance completion. This is spelling equivalence corroborated by the compiler, not an occurrence-level identity proof.",
+    "anonymous-access-to-subprogram": "Structural designated-profile comparison; nested marks are audited with the two classes above."
+  },
+  "evidence_dependencies": {
+    "native_manifest": {"fields": ["schema_version", "mode", "files", "sources", "bodies"], "role": "Historical five-field schema-2 pin; authorizes publication of complete specifications and eligible bodies and binds all E1-E9 project declarations."},
+    "supplemental_evidence": {"fields": ["schema_version", "native_manifest_sha256", "private_children"], "role": "Separate schema-2 pin; private-child type facts for E7 only. Cannot authorize source publication, search indexing, native declaration admission or E9 evidence."}
+  },
+  "conservative_rejections": [
+    "Unparsed or unresolved candidate profile remains a possible overload and blocks a unique match.",
+    "Partial E9 profile cannot rule out an overload.",
+    "No new rule displaces a previously qualified destination or reserved ordinary-body line, including reverse collisions.",
+    "Raw results that change only the omission reason do not change the published reason.",
+    "Real exponent defaults (e.g. 1.0E-12) are not admitted (Core Solve_Linear_Program).",
+    "Package renaming chains, private/nested aliases and instance renamings are not followed.",
+    "use all type, ordinary use type identifiers, renamed or generic USE targets are not enumerated.",
+    "Standard.Long_Long_Long_Integer and every other Standard homonym hides a use-visible type (Ada RM 8.4); E9 never supplies a Standard identity.",
+    "Implicit declarations from unknown derivations block a new identity (only Ada.Finalization.Limited_Controlled Initialize/Finalize are named).",
+    "A stale or mismatched native or supplemental pin fails enhance and verify closed."
+  ],
+  "coverage": {
+    "immutable_mel": {
+      "callables": 1108, "ordinary": 470, "expression": 637, "renaming_as_declaration": 1,
+      "stages": {"v0.1.8": 403, "v0.1.9": 994, "BODY-004A": 1040, "BODY-004B": 1091, "BODY-004C": 1093, "BODY-005": 1107},
+      "introduced": {"v0.1.9": 994, "BODY-004A": 46, "BODY-004B": 51, "BODY-004C": 2, "BODY-005": 14},
+      "authorized_supplemental": 1107, "unpinned": 1105, "percent_authorized": 99.91
+    },
+    "retained": {"MEL": 1027, "Scheduling overlay": 1044, "OpenCV.Core": 272}
+  },
+  "omissions": {
+    "intentional": [
+      {"callable": "AMS.MEL.RF.C2.Add_Job_Intervals", "reason": "specification-renaming", "classification": "renaming-as-declaration", "note": "No independently implemented subprogram body exists."}
+    ],
+    "configuration_dependent": [
+      {"callable": "AMS.MEL.IR.Image.Close (Frame : in out Frame_Lease)", "unpinned_reason": "ambiguous-body-candidates", "requires": "E7 + reviewed supplemental pin for ada/src/ams-mel_c_api.ads"},
+      {"callable": "AMS.MEL.IR.Image.Close (Request : in out Navigation_Request)", "unpinned_reason": "ambiguous-body-candidates", "requires": "E7 + reviewed supplemental pin for ada/src/ams-mel_c_api.ads"}
+    ],
+    "unsupported_on_retained_inputs": [
+      {"callable": "OpenCV.Core.Solve_Linear_Program", "reason": "unsupported-or-unresolved-profile", "cause": "Real exponent default 1.0E-12 (E3 excludes exponent notation)"}
+    ]
+  }
+}
