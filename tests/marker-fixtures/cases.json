@@ -206,5 +206,76 @@
   "gnat_legal": false,
   "against_original": "accept",
   "note": "GNAT rejects the indicator; the enhancer does not check overriding semantics and GNATdoc renders the same specification"
+ },
+ {
+  "id": "renaming-overriding-overload",
+  "kind": "unsupported",
+  "file": "variants/renaming-overriding-overload.ads",
+  "native": "native/renaming-overriding-overload.html",
+  "substitutions": [
+   {
+    "old": "package Markers is\n",
+    "new": "with Ada.Finalization;\npackage Markers is\n"
+   },
+   {
+    "old": "   procedure Plain (Item : Child);\n",
+    "new": "   procedure Plain (Item : Child);\n\n   --  Controlled type; its parent operation is declared in another package.\n   type Guard is new Ada.Finalization.Limited_Controlled with null record;\n\n   --  Overriding overload, declared first.\n   overriding procedure Finalize (Object : in out Guard);\n\n   --  Ordinary overload.\n   procedure Finalize (Value : Integer);\n\n   --  Renaming of an overloaded name.\n   procedure Finish (Value : Integer) renames Finalize;\n"
+   }
+  ],
+  "gnat_legal": true,
+  "against_original": "reject",
+  "note": "the renamed name also has an overriding overload, declared before the ordinary one",
+  "own_rejection": "Markers.Finish"
+ },
+ {
+  "id": "renaming-not-overriding-overload",
+  "kind": "unsupported",
+  "file": "variants/renaming-not-overriding-overload.ads",
+  "native": "native/renaming-not-overriding-overload.html",
+  "substitutions": [
+   {
+    "old": "   --  Not overriding, same line.\n",
+    "new": "   --  Ordinary overload, declared first.\n   procedure Close (Value : Integer);\n\n   --  Not overriding, same line.\n"
+   },
+   {
+    "old": "   procedure Plain (Item : Child);\n",
+    "new": "   procedure Plain (Item : Child);\n\n   --  Renaming of an overloaded name.\n   procedure Finish (Value : Integer) renames Close;\n"
+   }
+  ],
+  "gnat_legal": true,
+  "against_original": "reject",
+  "note": "the renamed name also has a not overriding overload, declared after the ordinary one",
+  "own_rejection": "Markers.Finish"
+ },
+ {
+  "id": "renaming-marked-target",
+  "kind": "unsupported",
+  "file": "variants/renaming-marked-target.ads",
+  "native": "native/renaming-marked-target.html",
+  "substitutions": [
+   {
+    "old": "   procedure Plain (Item : Child);\n",
+    "new": "   procedure Plain (Item : Child);\n\n   --  Renaming whose only target has an overriding indicator.\n   procedure Finish (Item : in out Child) renames Close;\n"
+   }
+  ],
+  "gnat_legal": true,
+  "against_original": "reject",
+  "note": "the only target is a marked declaration",
+  "own_rejection": "Markers.Finish"
+ },
+ {
+  "id": "renaming-unique-target",
+  "kind": "renaming",
+  "file": "variants/renaming-unique-target.ads",
+  "native": "native/renaming-unique-target.html",
+  "substitutions": [
+   {
+    "old": "   procedure Plain (Item : Child);\n",
+    "new": "   procedure Plain (Item : Child);\n\n   --  Renaming of a unique ordinary declaration.\n   procedure Finish (Item : Child) renames Plain;\n"
+   }
+  ],
+  "gnat_legal": true,
+  "against_original": "reject",
+  "note": "the only target is an ordinary declaration with the same profile"
  }
 ]

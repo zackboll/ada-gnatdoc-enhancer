@@ -22,10 +22,11 @@ from pathlib import Path
 
 from ada_gnatdoc_enhancer.config import load
 from ada_gnatdoc_enhancer.errors import EnhancementError
+from ada_gnatdoc_enhancer.inventory import public_declarations
 from ada_gnatdoc_enhancer.native_html import SECTION, snapshot
 from ada_gnatdoc_enhancer.pipeline import enhance, verify
 from ada_gnatdoc_enhancer.profiles import marker_profile, reconcile, tokens
-from ada_gnatdoc_enhancer.qualification import run as qualify
+from ada_gnatdoc_enhancer.qualification import check_snapshot, run as qualify
 
 ROOT = Path(__file__).resolve().parent
 FIXTURES = ROOT / 'marker-fixtures'
@@ -136,6 +137,7 @@ class MarkerGrammar(unittest.TestCase):
                        'procedure P (X : T) is separate;', 'overriding procedure P (X : T) is new G;',
                        'procedure P (X : T) is abstract', 'overriding overriding procedure P (X : T);',
                        'not procedure P (X : T) is null;', 'procedure overriding P (X : T);',
+                       'not abstract procedure P (X : T) is null;', 'overriding procedure P (X : T) renames;',
                        'overriding procedure P (X : T) is null; procedure R;', 'abstract procedure P (X : T);'):
             with self.subTest(source=source):
                 self.assertIsNone(reconcile(source, native))
@@ -151,6 +153,8 @@ class MarkerGrammar(unittest.TestCase):
                                ('procedure P (: T) is null;', 'procedure P (: T)'),
                                ('procedure P (X, : T) is null;', 'procedure P (X, : T)'),
                                ('function F return access T is abstract;', 'function F return access T'),
+                               ('function F return is abstract;', 'function F return'),
+                               ('function F return T. is abstract;', 'function F return T.'),
                                ('function F return T range 1 .. 2 is abstract;', 'function F return T range 1 .. 2'),
                                ('function "=" (L, R : T) return Boolean is abstract;', 'function "=" (L, R : T) return Boolean'),
                                ('procedure P is abstract;', 'procedure P is')):
@@ -178,6 +182,62 @@ class MarkerGrammar(unittest.TestCase):
                          ('expression-function-profile', ()))
         self.assertIsNone(reconcile(source, 'not overriding function F (X : T) return U'))
         self.assertIsNone(reconcile('function F (X : T) return U is (X.Y);', 'overriding function F (X : T) return U'))
+
+
+class RenamingTargets(unittest.TestCase):
+    """A marked overload counts as an overload and is never itself a target."""
+
+    SOURCE = 'procedure Finish (Value : Integer) renames Close;'
+    NATIVE = 'procedure Finish (Value : Integer)'
+    ORDINARY = 'procedure Close (Value : Integer);'
+    MARKED = ('overriding procedure Close (Item : in out Child);',
+              'not overriding procedure Close (Item : in out Child);',
+              '--  Comment.\n   OVERRIDING  -- note\n   Procedure CLOSE (Item : in out Child);',
+              'overriding procedure Close (Item : in out Child) is null;',
+              'not overriding procedure Close (Item : Child) is abstract;',
+              'overriding procedure Close (Item : in out Child) with Inline;',
+              'overriding procedure Close (Item : in out Child) renames Shut;',
+              'overriding function Close (Item : Child) return Integer;',
+              'not overriding function Close (Item : Child) return Integer is (1);')
+
+    def rule(self, *targets):
+        result = reconcile(self.SOURCE, self.NATIVE, targets)
+        return None if result is None else (result.rule, result.target_name, result.omitted_source_tokens)
+
+    def test_unique_ordinary_target(self):
+        accepted = ('subprogram-renaming-profile', 'close', ('renames', 'close', ';'))
+        self.assertEqual(self.rule(self.ORDINARY), accepted)
+        # Marked declarations with another defining name do not compete, even
+        # when the target name occurs elsewhere in them.
+        for other in ('overriding procedure Open (Item : in out Child);',
+                      'not overriding procedure Open (Close : Integer);',
+                      'overriding procedure Open (Item : Child) renames Close;'):
+            with self.subTest(other=other):
+                self.assertEqual(self.rule(self.ORDINARY, other), accepted)
+                self.assertEqual(self.rule(other, self.ORDINARY), accepted)
+
+    def test_marked_overload_is_ambiguous_in_both_orders(self):
+        for marked in self.MARKED:
+            with self.subTest(marked=marked):
+                self.assertIsNone(self.rule(self.ORDINARY, marked))
+                self.assertIsNone(self.rule(marked, self.ORDINARY))
+
+    def test_marked_overloads_without_an_ordinary_one(self):
+        for first in self.MARKED:
+            for second in self.MARKED:
+                with self.subTest(first=first, second=second):
+                    self.assertIsNone(self.rule(first, second))
+
+    def test_sole_marked_target_is_unsupported(self):
+        for target in ('overriding procedure Close (Value : Integer);', 'not overriding procedure Close (Value : Integer);',
+                       'procedure Close (Value : Integer) is abstract;', 'procedure Close (Value : Integer) is null;',
+                       'overriding procedure Close (Value : Integer) is null;'):
+            with self.subTest(target=target):
+                self.assertIsNone(self.rule(target))
+
+    def test_ordinary_overloads_stay_ambiguous(self):
+        self.assertIsNone(self.rule(self.ORDINARY, 'procedure Close (Item : in out Child);'))
+        self.assertIsNone(self.rule(self.ORDINARY, self.ORDINARY))
 
 
 class CompiledFixture(unittest.TestCase):
@@ -223,6 +283,69 @@ class CompiledFixture(unittest.TestCase):
                         evaluate(source)
                 else:
                     self.assertTrue(evaluate(source).profile_matches)
+
+    def test_variant_outcomes_against_own_output(self):
+        # GNATdoc's own page for each renaming variant: only the recorded
+        # declaration is rejected, so the snapshot failure is the renaming's.
+        cases = [case for case in CASES if 'native' in case]
+        self.assertEqual(len(cases), 4)
+        for case in cases:
+            with self.subTest(case=case['id']):
+                source = (FIXTURES / case['file']).read_text(encoding='utf-8')
+                page = (FIXTURES / case['native']).read_text(encoding='utf-8')
+                if 'own_rejection' in case:
+                    with self.assertRaisesRegex(EnhancementError, f"unmatched or swapped: {case['own_rejection']} at "):
+                        evaluate(source, mutate=lambda _: page)
+                else:
+                    matches = {m['name']: m for m in evaluate(source, mutate=lambda _: page).profile_matches}
+                    self.assertEqual((matches['Finish']['rule'], matches['Finish']['source_target']),
+                                     ('subprogram-renaming-profile', 'Markers.plain'))
+
+    def test_overloads_of_a_rejected_renaming_are_accepted(self):
+        for case, name, formal, indicator in (
+                ('renaming-overriding-overload', 'Finalize', 'Object : in out Guard', ['overriding']),
+                ('renaming-not-overriding-overload', 'Close', 'Item : in out Child', ['not', 'overriding'])):
+            with self.subTest(case=case):
+                source = (FIXTURES / f'variants/{case}.ads').read_text(encoding='utf-8')
+                page = (FIXTURES / f'native/{case}.html').read_text(encoding='utf-8')
+                sections = {html.unescape(m[4]).strip(): m for m in SECTION.finditer(page)}
+                # Every overload reconciles with exactly its own section.
+                for decl in public_declarations(source):
+                    if decl.name == name:
+                        found = [code for code, m in sections.items() if m[3] == name and reconcile(decl.signature, code)]
+                        self.assertEqual(len(found), 1, decl.signature)
+                # Without the renaming (source and section) the snapshot is accepted.
+                clause = f'   procedure Finish (Value : Integer) renames {name};\n'
+                section = sections['procedure Finish (Value : Integer)'][0]
+                self.assertEqual((source.count(clause), page.count(section)), (1, 1))
+                native = evaluate(source.replace(clause, ''), mutate=lambda _: page.replace(section, ''))
+                marked = [m for m in native.profile_matches if m['name'] == name]
+                self.assertEqual([(m['rule'], m['omitted_source_tokens'], m['anchor']) for m in marked],
+                                 [('overriding-indicator-profile', indicator,
+                                   sections[f'procedure {name} ({formal})'][1] or sections[f'procedure {name} ({formal})'][2])])
+
+    def test_hidden_marker_changes_fail_source_integrity(self):
+        # The rendering is identical, so only the source fingerprint and the
+        # acquisition pin can detect these changes.
+        for case in ('hidden-null-to-abstract', 'hidden-indicator-removed'):
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp) / 'root'
+                (root / 'src').mkdir(parents=True)
+                spec = root / 'src/markers.ads'
+                spec.write_text(POSITIVE, encoding='utf-8')
+                (root / 'enhance.toml').write_text(CONFIG, encoding='utf-8')
+                pin = {'src/markers.ads': hashlib.sha256(spec.read_bytes()).hexdigest()}
+                site = Path(tmp) / 'site'
+                shutil.copytree(PRISTINE, site)
+                config = load(root, 'enhance.toml')
+                enhance(config, site)
+                verify(config, site)
+                check_snapshot(root, pin)
+                spec.write_text((FIXTURES / f'variants/{case}.ads').read_text(encoding='utf-8'), encoding='utf-8')
+                with self.assertRaisesRegex(EnhancementError, 'source'):
+                    verify(config, site)
+                with self.assertRaisesRegex(EnhancementError, 'pinned source mismatch'):
+                    check_snapshot(root, pin)
 
     def test_hidden_markers_are_recorded_not_inferred(self):
         original = {(m['name'], m['line']): m for m in evaluate(POSITIVE).profile_matches}
@@ -310,7 +433,6 @@ class AuthenticMarketFramework(unittest.TestCase):
         page = (MARKET / 'pristine/api/a40b8b3c5c15928c2eeda53e3d814c27a8f5f87912590c6f24e4cf073ab06468.html'
                 ).read_text(encoding='utf-8')
         sections = [(m[3], html.unescape(m[4])) for m in SECTION.finditer(page)]
-        from ada_gnatdoc_enhancer.inventory import public_declarations
         for decl in public_declarations(source):
             if decl.name not in ('List_Series', 'List_Symbols', 'Query'):
                 continue

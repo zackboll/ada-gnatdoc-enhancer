@@ -220,7 +220,9 @@ def renaming_profile(items, declarations):
     """Only a unique direct, non-renaming target in a verified flat package.
 
     Reject even distinguishable overloads and renaming chains for now. This also
-    excludes cycles, cross-package names, generic and operator renamings.
+    excludes cycles, cross-package names, generic and operator renamings. An
+    overload with a leading overriding indicator counts like any other, but
+    such a declaration is not itself an eligible target.
     """
     at=callable_profile(items)
     if at is None or len(items)!=at+3 or items[at]!='renames' or items[-1]!=';':return None
@@ -228,8 +230,9 @@ def renaming_profile(items, declarations):
     if not identifier(target) or target==items[1]:return None
     candidates=[]
     for declaration in declarations:
-        owned=tokens(declaration)
-        if len(owned)>1 and owned[1]==target:candidates.append(owned)
+        owned=tokens(declaration);name=len(overriding_indicator(owned))+1
+        # Keep the indicator: the eligibility check below must still see it.
+        if owned[name:name+1]==(target,):candidates.append(owned)
     if len(candidates)!=1:return None
     owned=candidates[0];end=callable_profile(owned)
     if end is None or owned[end:]!=(';',):return None

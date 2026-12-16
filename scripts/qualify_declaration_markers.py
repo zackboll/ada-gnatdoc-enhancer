@@ -11,7 +11,9 @@ authorities for `tests/marker-fixtures`:
 3. The enhancer evaluates each variant against the committed original output
    and must reach the recorded outcome (accept or reject), and each legal
    variant against its own fresh GNATdoc output (accept, except unsupported
-   forms, which must still be rejected).
+   forms, which must still be rejected). A case may also pin its own GNATdoc
+   page (`native`) and the declaration that must be rejected
+   (`own_rejection`).
 4. The positive package runs through enhance, verify, idempotence and a
    second-copy determinism check.
 
@@ -41,6 +43,9 @@ CONFIG = ('schema_version = 1\nproject = "Markers"\n[gnatdoc]\nversion = "26.0.0
           '[navigation]\nmode = "packages"\n[search]\nschema_version = 1\nmode = "documentation"\n'
           '[presentation]\ntheme = true\nsyntax_highlighting = true\ntype_links = true\n')
 GPR = 'project Markers_Fixture is\n   for Source_Dirs use ("src");\n   for Object_Dir use "obj";\nend Markers_Fixture;\n'
+
+
+PAGE = '0c72058cb79c9abed9c859cba6e54f8260baeda9dea1cd48620cc3aebee98a97.html'
 
 
 def sha(data: bytes) -> str:
@@ -158,6 +163,13 @@ def main() -> int:
             expected_own = 'reject' if case['kind'] == 'unsupported' else 'accept'
             ok = ok and entry['against_own_output']['outcome'] == expected_own
             entry['own_output_equals_original'] = tree(own) == tree(pristine)
+            if 'native' in case:
+                entry['gnatdoc_reproduces_committed_page'] = (
+                    (own / 'api' / PAGE).read_bytes() == (FIXTURES / case['native']).read_bytes())
+                ok = ok and entry['gnatdoc_reproduces_committed_page']
+            if 'own_rejection' in case:
+                entry['rejected_declaration'] = case['own_rejection']
+                ok = ok and f": {case['own_rejection']} at " in entry['against_own_output'].get('reason', '')
         entry['result'] = 'pass' if ok else 'fail'
         if not ok:
             failures.append(case['id'])

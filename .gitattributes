@@ -16,3 +16,4 @@ tests/real-fixtures/body-navigation/**/*.html -whitespace
 # GNATDOC-PUBLICATION-001 pinned Ada sources and GNATdoc 26.0.0 output (byte evidence).
 tests/real-fixtures/market-storage/** -text -whitespace
 tests/marker-fixtures/markers/pristine/** -text -whitespace
+tests/marker-fixtures/native/** -text -whitespace

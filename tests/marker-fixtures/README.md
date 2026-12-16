@@ -22,3 +22,11 @@ source, regenerates the native output (it must equal these bytes), checks
 each legal variant against its own fresh GNATdoc output, and checks the
 outcomes; `tests/test_declaration_markers.py` replays the enhancer half
 without GNAT.
+
+`native/*.html` is the unmodified GNATdoc page of each `renaming-*` variant,
+from the same command (GNATDOC-PUBLICATION-001-R1). These variants rename a
+name that also has an `overriding` or a `not overriding` overload, rename a
+sole marked declaration, and rename a unique ordinary declaration. All four
+are legal Ada; only the last renaming is projected. `own_rejection` names the
+one declaration that must be rejected against the variant's own page. The
+qualification script also regenerates these pages and compares their bytes.
