@@ -145,11 +145,33 @@ evidence are in `core-audit.json`, `mel-audit.json`, and the associated logs
 and screenshots in the evidence directory. None of the consumer trees or
 official release assets was modified.
 
+Source-disabled Core (210 files) and authentic MEL (64 files) are
+byte-identical across all three engines. The independently inventoried
+retained profiles likewise have no candidate delta with source view disabled:
+
+| Retained input | Schema 1 verified (each of plain and highlighted) | Schema 2 specifications | Schema 2 bodies | Schema 2 verified |
+| --- | ---: | ---: | ---: | ---: |
+| Core | 195 / 195 | 195 | 1 | 196 / 196 |
+| MEL | 42 / 42 | 42 | 39 | 81 / 81 |
+| MEL Scheduling Commands | 46 / 46 | 46 | 40 | 86 / 86 |
+
+All profiles preserved the complete inventories. In enabled modes, the
+candidate changed one file per source page plus the presentation manifest,
+and no other bytes. No invalid or missing links remained. The six enabled
+highlighted profiles passed 48 offline Chromium scenario groups. Separate
+Chromium runs verified the `OpenCV.Core.Float16_Vec2` generic instance and
+direct `file:` navigation from both the `OpenCV.Core` spec and body with
+JavaScript and network access disabled.
+
 ## Local verification and delivery gate
 
 - All 47 source-view tests passed in both normal and optimized Python 3.13,
   including GNAT-backed controls and the new dual-schema tests. The focused
   tests also passed against the installed canonical wheel.
+- The complete suite passed in all 18 distribution cells: Python 3.11,
+  3.12 and 3.13, normal and optimized, from the checkout, installed wheel,
+  and installed wheel rebuilt from the sdist. Each cell passed 1,008 tests,
+  with GNAT and live Chromium controls enabled and zero skips.
 - Python 3.11, 3.12 and 3.13 built canonical wheels and sdists. Strict Twine
   checks, archive/member checks, wheel RECORD verification, reconstruction
   from each sdist and installed CLI conformance passed. The version remains
@@ -158,17 +180,24 @@ official release assets was modified.
   files. Authentic MEL likewise passed fresh-build and repeat verification.
 - Core search, synthetic Chromium, authored-source-block (308 checks),
   verified-example (8 cases), example presentation (24 browser cases and
-  24 visual comparisons) and capture reproducibility (134 comparisons)
-  passed locally. The retained source-view profiles and remaining local
-  suite results are recorded separately as they finish.
+  24 visual comparisons), capture reproducibility (134 comparisons),
+  resizable sidebar (60 checks), MEL search (348 native navigations), and
+  predecessor source browsing (1,944 source checks) passed locally.
+- Historical compiler-backed BODY-004A, BODY-004B, BODY-004C and BODY-005
+  qualification ran against their original pinned authorities; normal and
+  optimized compiler ledgers agreed where required. The authentic MEL E9
+  Chromium replay passed 112 journeys and 344 body checks. The released
+  body-browsing replay passed 56 journeys and 640 body checks. Historical
+  release comparison replayed 17 source-disabled profiles with only the
+  expected historical version change.
 
 Runtime and test implementation was committed at
 `9a1c9302fe5b07a92b64d3ae7cb70d70c0cea633` (tree
 `d137734e4f7d27d9c968b2c4fa4c263bead24fe8`). The qualification log directory
-records the exact tested tree for every distribution cell. This record is
-not a certificate that the complete matrix has passed. Do not push or open
-a review PR until all required local gates have terminal evidence and
-`origin/main` has been rechecked. No hosted CI result is claimed here.
+records the exact tested tree for every distribution cell. PR metadata
+should identify the delivered commit and tree (including this record) and
+the separate hosted CI result. No hosted result or independent approval is
+claimed by this record.
 
 ## Release follow-up
 
