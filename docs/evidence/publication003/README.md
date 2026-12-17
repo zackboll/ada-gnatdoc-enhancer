@@ -1,5 +1,14 @@
 # GNATDOC-PUBLICATION-003 evidence
 
+> **Superseded by [`../publication003-r1`](../publication003-r1/README.md).** This is the
+> evidence of the revision that independent review found incomplete (`689311e`).
+> Its results were measured as stated, but its fixtures had no qualified
+> character literal, so they did not show the defect. In `comparison.json`,
+> `candidate_engine_sha256` also covers bytecode files and is not reproducible.
+> The correct value is
+> `b4a7001200a9f8582fff8b41c228f52e0a6d66d54f1d08fdd7a1f37ae3f528bf`. The data files
+> are unchanged.
+
 Produced on 2026-12-16 from `git archive` of the implementation commit
 `7ad0fffdc5148c36c20d2452093807512d8ae9fc` (tree
 `52aabff491bd745ab451cf32311a3f897a03182a`), not from a working tree. The

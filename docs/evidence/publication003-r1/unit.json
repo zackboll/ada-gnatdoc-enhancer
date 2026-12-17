@@ -1,0 +1,149 @@
+{
+ "complete_suite": {
+  "3.11": {
+   "failures_or_errors": [],
+   "ran": 1044,
+   "rc": 0,
+   "result": "OK (skipped=10)",
+   "skipped": 10,
+   "source_view_and_implementation_navigation_modules": {
+    "test_body_aliased_formals": 7,
+    "test_body_package_resolution": 8,
+    "test_body_profile_conformance": 8,
+    "test_body_use_visibility": 2,
+    "test_declaration_comparison": 10,
+    "test_declaration_enumerations": 31,
+    "test_declaration_markers": 31,
+    "test_declaration_profiles": 44,
+    "test_language_modes": 38,
+    "test_navigation_history": 38,
+    "test_operation_navigation": 20,
+    "test_source_blocks": 19,
+    "test_source_view": 21,
+    "test_source_view_bodies": 21,
+    "test_source_view_private_evidence": 2
+   }
+  },
+  "3.11-O": {
+   "failures_or_errors": [],
+   "ran": 1044,
+   "rc": 0,
+   "result": "OK (skipped=10)",
+   "skipped": 10,
+   "source_view_and_implementation_navigation_modules": {
+    "test_body_aliased_formals": 7,
+    "test_body_package_resolution": 8,
+    "test_body_profile_conformance": 8,
+    "test_body_use_visibility": 2,
+    "test_declaration_comparison": 10,
+    "test_declaration_enumerations": 31,
+    "test_declaration_markers": 31,
+    "test_declaration_profiles": 44,
+    "test_language_modes": 38,
+    "test_navigation_history": 38,
+    "test_operation_navigation": 20,
+    "test_source_blocks": 19,
+    "test_source_view": 21,
+    "test_source_view_bodies": 21,
+    "test_source_view_private_evidence": 2
+   }
+  },
+  "3.12": {
+   "failures_or_errors": [],
+   "ran": 1044,
+   "rc": 0,
+   "result": "OK (skipped=10)",
+   "skipped": 10,
+   "source_view_and_implementation_navigation_modules": {
+    "test_body_aliased_formals": 7,
+    "test_body_package_resolution": 8,
+    "test_body_profile_conformance": 8,
+    "test_body_use_visibility": 2,
+    "test_declaration_comparison": 10,
+    "test_declaration_enumerations": 31,
+    "test_declaration_markers": 31,
+    "test_declaration_profiles": 44,
+    "test_language_modes": 38,
+    "test_navigation_history": 38,
+    "test_operation_navigation": 20,
+    "test_source_blocks": 19,
+    "test_source_view": 21,
+    "test_source_view_bodies": 21,
+    "test_source_view_private_evidence": 2
+   }
+  },
+  "3.12-O": {
+   "failures_or_errors": [],
+   "ran": 1044,
+   "rc": 0,
+   "result": "OK (skipped=10)",
+   "skipped": 10,
+   "source_view_and_implementation_navigation_modules": {
+    "test_body_aliased_formals": 7,
+    "test_body_package_resolution": 8,
+    "test_body_profile_conformance": 8,
+    "test_body_use_visibility": 2,
+    "test_declaration_comparison": 10,
+    "test_declaration_enumerations": 31,
+    "test_declaration_markers": 31,
+    "test_declaration_profiles": 44,
+    "test_language_modes": 38,
+    "test_navigation_history": 38,
+    "test_operation_navigation": 20,
+    "test_source_blocks": 19,
+    "test_source_view": 21,
+    "test_source_view_bodies": 21,
+    "test_source_view_private_evidence": 2
+   }
+  },
+  "3.13": {
+   "failures_or_errors": [],
+   "ran": 1044,
+   "rc": 0,
+   "result": "OK",
+   "skipped": 0,
+   "source_view_and_implementation_navigation_modules": {
+    "test_body_aliased_formals": 7,
+    "test_body_package_resolution": 8,
+    "test_body_profile_conformance": 8,
+    "test_body_use_visibility": 2,
+    "test_declaration_comparison": 10,
+    "test_declaration_enumerations": 31,
+    "test_declaration_markers": 31,
+    "test_declaration_profiles": 44,
+    "test_language_modes": 38,
+    "test_navigation_history": 38,
+    "test_operation_navigation": 20,
+    "test_source_blocks": 19,
+    "test_source_view": 21,
+    "test_source_view_bodies": 21,
+    "test_source_view_private_evidence": 2
+   }
+  },
+  "3.13-O": {
+   "failures_or_errors": [],
+   "ran": 1044,
+   "rc": 0,
+   "result": "OK",
+   "skipped": 0,
+   "source_view_and_implementation_navigation_modules": {
+    "test_body_aliased_formals": 7,
+    "test_body_package_resolution": 8,
+    "test_body_profile_conformance": 8,
+    "test_body_use_visibility": 2,
+    "test_declaration_comparison": 10,
+    "test_declaration_enumerations": 31,
+    "test_declaration_markers": 31,
+    "test_declaration_profiles": 44,
+    "test_language_modes": 38,
+    "test_navigation_history": 38,
+    "test_operation_navigation": 20,
+    "test_source_blocks": 19,
+    "test_source_view": 21,
+    "test_source_view_bodies": 21,
+    "test_source_view_private_evidence": 2
+   }
+  }
+ },
+ "environment": "PYTHONPATH=src; live Chromium tests enabled on 3.13 (Playwright 1.64.0), skipped on 3.11 and 3.12"
+}

@@ -178,6 +178,26 @@ If `gnat2022` is set for these configurations, no link changes. Only
 `presentation.json` differs, and in the framework's configuration the five
 example pages that no longer show `Parallel` as a keyword.
 
+## Regression and mutation results
+
+On commit `42281fc0f53d35fe7c8514550232dd91d9d90109`:
+
+* **Suite:** 1,044 tests on Python 3.11, 3.12 and 3.13, normal and `-O`. On 3.13
+  none is skipped. On 3.11 and 3.12 the ten opt-in Chromium tests are skipped.
+* **Packages:** the wheel and the wheel rebuilt from the sdist pass 169 installed
+  tests per Python version, normal and `-O`; six Chromium tests are skipped.
+* **Earlier fixtures:** the marker and enumeration qualifications and the layout
+  survey give the same results as in PUBLICATION-002.
+* **Reviewed revision:** 12 of the 38 language-mode tests fail on it by assertion.
+  It refuses 64 of the 147 uses that GNAT accepts, the corrected engine none. All
+  nine closures have the same output with both.
+* **Engine of `main`:** four defect-specific tests fail on it and pass on the
+  corrected one. The index of the evidence says what was added to load them.
+* **Mutations:** the unmutated control passes, and all 80 mutations are detected
+  by failed assertions. One of them changes no behavior and is detected only by
+  the check of the engine's calls. Three deliberate runner errors are classified
+  as infrastructure errors and not as detections.
+
 ## Correction after independent review (R1)
 
 The reviewed revision `689311e` passed the mode to the parser of package bodies

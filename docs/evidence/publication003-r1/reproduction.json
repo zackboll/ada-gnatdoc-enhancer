@@ -1,0 +1,300 @@
+{
+ "boundary": "The review finding on the reviewed and the corrected src. Tests, scripts and fixtures are those of the tested commit in both cases. Compilers: the five of language-modes.json, which agree on every row. FAIL entries demonstrate the defect.",
+ "ordinary_body": "package body P is\n   function Get return {} is begin return {}'('A'); end Get;\nend P;\n",
+ "qualifier": {
+  "corrected": {
+   "failures": [],
+   "rc": 0,
+   "result": "pass",
+   "sites": {
+    "parallel-gnat2012": "published",
+    "parallel-gnat2022": "published",
+    "some-gnat2005": "published"
+   },
+   "uses": {
+    "accepted_though_illegal": [],
+    "checked": 441,
+    "gnat_accepts": 147,
+    "refused_though_legal": 0,
+    "refused_uses": [],
+    "refused_words_and_modes": []
+   }
+  },
+  "reviewed": {
+   "failures": [
+    "uses",
+    "sites: parallel-gnat2012",
+    "sites: parallel-gnat2022",
+    "sites: some-gnat2005",
+    "cases: quotes-body-pragma-frees",
+    "cases: quotes-unbalanced",
+    "cases: pragma-2005",
+    "cases: pragma-short",
+    "cases: pragma-last-wins",
+    "cases: parallel-loop",
+    "cases: parallel-block",
+    "cases: nonconforming-body",
+    "cases: named-number-default"
+   ],
+   "rc": 1,
+   "result": "fail",
+   "sites": {
+    "parallel-gnat2012": "unsupported package body boundary: src/letters.adb",
+    "parallel-gnat2022": "unsupported package body boundary: src/letters.adb",
+    "some-gnat2005": "unsupported package body boundary: src/quotes.adb"
+   },
+   "uses": {
+    "accepted_though_illegal": [],
+    "checked": 441,
+    "gnat_accepts": 147,
+    "refused_though_legal": 64,
+    "refused_uses": [
+     "allocator",
+     "attribute",
+     "conversion",
+     "default-value",
+     "qualified-after-comment",
+     "qualified-aggregate",
+     "qualified-apostrophe",
+     "qualified-choices",
+     "qualified-close-parenthesis",
+     "qualified-letter",
+     "qualified-next-line",
+     "qualified-quotation-mark",
+     "qualified-range",
+     "qualified-selected",
+     "qualified-semicolon",
+     "qualified-space"
+    ],
+    "refused_words_and_modes": [
+     "parallel gnat2005",
+     "parallel gnat2012",
+     "parallel gnat2022",
+     "some gnat2005"
+    ]
+   }
+  }
+ },
+ "rc": 0,
+ "reported_package": {
+  "p.adb": "package body P is\n   function Get return {} is ({}'('A'));\nend P;\n",
+  "p.ads": "package P is\n   type {} is ('A', 'B');\n   function Get return {};\nend P;\n"
+ },
+ "rows": [
+  {
+   "compilers": 5,
+   "corrected_body_parsed": true,
+   "first_error": null,
+   "form": "expression function",
+   "gnat_accepts": true,
+   "mode": "gnat2012",
+   "reviewed_body_parsed": false,
+   "word": "Parallel"
+  },
+  {
+   "compilers": 5,
+   "corrected_body_parsed": true,
+   "first_error": null,
+   "form": "expression function",
+   "gnat_accepts": true,
+   "mode": "gnat2022",
+   "reviewed_body_parsed": false,
+   "word": "Parallel"
+  },
+  {
+   "compilers": 5,
+   "corrected_body_parsed": true,
+   "first_error": null,
+   "form": "expression function",
+   "gnat_accepts": true,
+   "mode": "gnat2012",
+   "reviewed_body_parsed": true,
+   "word": "Parallax"
+  },
+  {
+   "compilers": 5,
+   "corrected_body_parsed": true,
+   "first_error": null,
+   "form": "expression function",
+   "gnat_accepts": true,
+   "mode": "gnat2022",
+   "reviewed_body_parsed": true,
+   "word": "Parallax"
+  },
+  {
+   "compilers": 5,
+   "corrected_body_parsed": false,
+   "first_error": "p.adb:2:24: error: reserved word \"some\" cannot be used as identifier",
+   "form": "expression function",
+   "gnat_accepts": false,
+   "mode": "gnat2012",
+   "reviewed_body_parsed": false,
+   "word": "Some"
+  },
+  {
+   "compilers": 5,
+   "corrected_body_parsed": false,
+   "first_error": "p.adb:2:24: error: reserved word \"some\" cannot be used as identifier",
+   "form": "expression function",
+   "gnat_accepts": false,
+   "mode": "gnat2022",
+   "reviewed_body_parsed": false,
+   "word": "Some"
+  },
+  {
+   "compilers": 5,
+   "corrected_body_parsed": true,
+   "first_error": null,
+   "form": "ordinary body",
+   "gnat_accepts": true,
+   "mode": "gnat2005",
+   "reviewed_body_parsed": false,
+   "word": "Parallel"
+  },
+  {
+   "compilers": 5,
+   "corrected_body_parsed": true,
+   "first_error": null,
+   "form": "ordinary body",
+   "gnat_accepts": true,
+   "mode": "gnat2012",
+   "reviewed_body_parsed": false,
+   "word": "Parallel"
+  },
+  {
+   "compilers": 5,
+   "corrected_body_parsed": true,
+   "first_error": null,
+   "form": "ordinary body",
+   "gnat_accepts": true,
+   "mode": "gnat2022",
+   "reviewed_body_parsed": false,
+   "word": "Parallel"
+  },
+  {
+   "compilers": 5,
+   "corrected_body_parsed": true,
+   "first_error": null,
+   "form": "ordinary body",
+   "gnat_accepts": true,
+   "mode": "gnat2005",
+   "reviewed_body_parsed": true,
+   "word": "Parallax"
+  },
+  {
+   "compilers": 5,
+   "corrected_body_parsed": true,
+   "first_error": null,
+   "form": "ordinary body",
+   "gnat_accepts": true,
+   "mode": "gnat2012",
+   "reviewed_body_parsed": true,
+   "word": "Parallax"
+  },
+  {
+   "compilers": 5,
+   "corrected_body_parsed": true,
+   "first_error": null,
+   "form": "ordinary body",
+   "gnat_accepts": true,
+   "mode": "gnat2022",
+   "reviewed_body_parsed": true,
+   "word": "Parallax"
+  },
+  {
+   "compilers": 5,
+   "corrected_body_parsed": true,
+   "first_error": null,
+   "form": "ordinary body",
+   "gnat_accepts": true,
+   "mode": "gnat2005",
+   "reviewed_body_parsed": false,
+   "word": "Some"
+  },
+  {
+   "compilers": 5,
+   "corrected_body_parsed": false,
+   "first_error": "p.adb:2:24: error: reserved word \"some\" cannot be used as identifier",
+   "form": "ordinary body",
+   "gnat_accepts": false,
+   "mode": "gnat2012",
+   "reviewed_body_parsed": false,
+   "word": "Some"
+  },
+  {
+   "compilers": 5,
+   "corrected_body_parsed": false,
+   "first_error": "p.adb:2:24: error: reserved word \"some\" cannot be used as identifier",
+   "form": "ordinary body",
+   "gnat_accepts": false,
+   "mode": "gnat2022",
+   "reviewed_body_parsed": false,
+   "word": "Some"
+  },
+  {
+   "compilers": 5,
+   "corrected_body_parsed": true,
+   "first_error": null,
+   "form": "ordinary body",
+   "gnat_accepts": true,
+   "mode": "gnat2005",
+   "reviewed_body_parsed": true,
+   "word": "Sort"
+  },
+  {
+   "compilers": 5,
+   "corrected_body_parsed": true,
+   "first_error": null,
+   "form": "ordinary body",
+   "gnat_accepts": true,
+   "mode": "gnat2012",
+   "reviewed_body_parsed": true,
+   "word": "Sort"
+  },
+  {
+   "compilers": 5,
+   "corrected_body_parsed": true,
+   "first_error": null,
+   "form": "ordinary body",
+   "gnat_accepts": true,
+   "mode": "gnat2022",
+   "reviewed_body_parsed": true,
+   "word": "Sort"
+  }
+ ],
+ "tests": {
+  "corrected": {
+   "errors": [],
+   "failed_assertions": {},
+   "missing_arguments": [],
+   "ran": 38,
+   "rc": 0,
+   "result": "OK (skipped=2)"
+  },
+  "reviewed": {
+   "errors": [],
+   "failed_assertions": {
+    "test_a_freed_word_is_read_like_an_ordinary_name": 228,
+    "test_every_engine_call_passes_the_reserved_words": 1,
+    "test_every_mode_that_frees_the_word_publishes_every_body_link": 3,
+    "test_external_dependency_inventory": 1,
+    "test_highlighting_follows_the_mode_of_each_file": 1,
+    "test_mutation_control_the_walker_passes_its_words_to_the_lexer": 1,
+    "test_private_child_evidence": 1,
+    "test_qualified_character_literals": 6,
+    "test_recorded_cases": 9,
+    "test_source_references_see_a_nested_scope_behind_a_literal": 2,
+    "test_types_named_with_the_word_are_linked": 1,
+    "test_verify_rejects_a_changed_mode": 1
+   },
+   "missing_arguments": [
+    "body_inventory.py:112: tokenize",
+    "source_references.py:133: tokenize",
+    "source_references.py:27: tokenize"
+   ],
+   "ran": 38,
+   "rc": 1,
+   "result": "FAILED (failures=255, skipped=2)"
+  }
+ }
+}

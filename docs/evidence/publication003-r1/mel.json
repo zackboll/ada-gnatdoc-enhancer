@@ -1,0 +1,34 @@
+{
+ "boundary": "MEL Bridge e108396b95d3d8515618fd34087cb31632f47a70 with schema-2 source browsing and its approved private-child evidence, from the retained BODY-005 inputs, which were only read.",
+ "runs": {
+  "default": {
+   "body_links": 1107,
+   "callables": 1108,
+   "destinations_sha256": "fd4ab6ec13694d7f6232b623f18bf7a0f917e2fbcce1a1a97e5537bce9f4a6ae",
+   "differs_from_retained_body005_publication": [],
+   "files": 154,
+   "mode": null,
+   "output_sha256": "3de02bb55e396165f38a711c4a0fdb01b7b465f90f7cf4ee064b048a11b3e56f"
+  },
+  "main": {
+   "body_links": 1107,
+   "callables": 1108,
+   "destinations_sha256": "fd4ab6ec13694d7f6232b623f18bf7a0f917e2fbcce1a1a97e5537bce9f4a6ae",
+   "differs_from_retained_body005_publication": [],
+   "files": 154,
+   "mode": null,
+   "output_sha256": "3de02bb55e396165f38a711c4a0fdb01b7b465f90f7cf4ee064b048a11b3e56f"
+  },
+  "mode": {
+   "body_links": 1107,
+   "callables": 1108,
+   "destinations_sha256": "fd4ab6ec13694d7f6232b623f18bf7a0f917e2fbcce1a1a97e5537bce9f4a6ae",
+   "differs_from_retained_body005_publication": [
+    "api/presentation.json"
+   ],
+   "files": 154,
+   "mode": "gnat2022",
+   "output_sha256": "30d61148f03329ca32ad67458f5b23927a15dc654b32653c20b984463e129322"
+  }
+ }
+}
