@@ -11,6 +11,9 @@ positions  the version-dependent words, an ordinary name and a word reserved
            in every mode, in each naming position: what GNAT accepts the
            engine must accept, and the engine may accept nothing that GNAT
            rejects except in the positions listed as unchecked
+uses       the same words after their declaration, mainly before a tick, where
+           the lexer must know a name to tell a qualified expression from a
+           character literal
 sites      both fixture sites, in each mode that permits them: GNATdoc
            reproduces the committed pages, the site is pinned (schema 2),
            enhanced and verified twice with equal bytes, GNAT confirms every
@@ -84,6 +87,33 @@ POSITIONS = {
     'task': 'task {}; task body {} is begin null; end {};',
     'entry': 'task T is entry {}; end T; task body T is begin accept {}; end T;',
 }
+# The word after its declaration. A tick after a name is never the start of a
+# character literal; after a reserved word it is. Most of these depend on it.
+USES = {
+    'qualified-letter': "type {} is ('A', 'B'); X : {} := {}'('A');",
+    'qualified-open-parenthesis': "type {} is ('(', ')'); X : {} := {}'('(');",
+    'qualified-close-parenthesis': "type {} is ('(', ')'); X : {} := {}'(')');",
+    'qualified-semicolon': "type {} is (';', ','); X : {} := {}'(';');",
+    'qualified-quotation-mark': "type {} is ('\"', 'A'); X : {} := {}'('\"'); S : String := \"A\";",
+    'qualified-apostrophe': "type {} is (''', 'A'); X : {} := {}'(''');",
+    'qualified-space': "type {} is (' ', 'A'); X : {} := {}'(' ');",
+    'qualified-name': "type {} is (A, B); X : {} := {}'(A);",
+    'qualified-aggregate': "type {} is array (1 .. 2) of Character; X : {} := {}'('A', 'B');",
+    'qualified-string': "type {} is array (Positive range <>) of Character; X : {} (1 .. 2) := {}'(\"A'\");",
+    'qualified-selected': "type {} is ('A', 'B'); X : {} := Probe.{}'('A');",
+    'qualified-next-line': "type {} is ('A', 'B'); X : {} := {}\n   '('A');",
+    'qualified-after-comment': "type {} is ('A', 'B'); X : {} := {} --  it's\n   '('A');",
+    'qualified-choices': "type {} is ('A', 'B'); procedure P (X : {}) is begin case X is when {}'('A') | {}'('B') => null; "
+                         'end case; end P;',
+    'qualified-range': "type {} is ('A', 'B'); subtype S is {} range {}'('A') .. {}'('B');",
+    'allocator': "type {} is ('A', 'B'); type Ref is access {}; X : Ref := new {}'('A');",
+    'attribute': "type {} is ('A', 'B'); X : {} := {}'First; N : Integer := {}'Pos ({}'('B'));",
+    'attribute-function': "type {} is ('A', 'B'); function F (X : {}) return {} is begin return {}'Succ (X); end F;",
+    'conversion': "type {} is ('A', 'B'); type T is new {}; X : T := T ({}'('A'));",
+    'default-value': "type {} is ('A', 'B'); procedure P (X : {} := {}'('A')) is begin null; end P;",
+    'call': 'function {} (X : Character) return Character is begin return X; end {}; '
+            "function F return Character is begin return {} ('A'); end F;",
+}
 
 
 def sha(data: bytes) -> str:
@@ -130,11 +160,11 @@ def words(gcc: str, work: Path) -> dict[str, list[str]]:
     return {mode: [w for m, w, ok in results if m == mode and ok and w != 'ordinary'] for mode in COMPILER_MODES}
 
 
-def positions(gcc: str, work: Path) -> dict:
-    """GNAT and engine decisions for each word, naming position and mode."""
+def positions(gcc: str, work: Path, fragments: dict[str, str]) -> dict:
+    """GNAT and engine decisions for each word, place in a package body and mode."""
     def probe(job):
         mode, word, position = job
-        text = 'package body Probe is\n   ' + POSITIONS[position].replace('{}', word) + '\nend Probe;\n'
+        text = 'package body Probe is\n   ' + fragments[position].replace('{}', word) + '\nend Probe;\n'
         folder = work / mode / position / word
         folder.mkdir(parents=True)
         (folder / 'probe.ads').write_text('package Probe is\n   pragma Elaborate_Body;\nend Probe;\n')
@@ -149,7 +179,7 @@ def positions(gcc: str, work: Path) -> dict:
         return job, legal, accepted
     names = ('ordinary', 'parallel', 'some', 'interface', 'overriding', 'synchronized', 'begin')
     with ThreadPoolExecutor(16) as pool:
-        results = list(pool.map(probe, product(sorted(MODES), names, POSITIONS)))
+        results = list(pool.map(probe, product(sorted(MODES), names, fragments)))
     if not all(legal for (_, word, _), legal, _ in results if word == 'ordinary'):
         raise SystemExit('a position is illegal for an ordinary name')
     # What the engine does not support for any name is not about this word.
@@ -372,10 +402,13 @@ def main() -> int:
         report['words'][compiler(gcc)] = {'accepted_as_names': found, 'equals_engine_lists': engine, 'result': 'pass' if ok else 'fail'}
         if not ok:
             failures.append('words: ' + compiler(gcc))
-    report['positions'] = positions(args.gcc, work / 'positions')
+    report['positions'] = positions(args.gcc, work / 'positions', POSITIONS)
+    report['uses'] = positions(args.gcc, work / 'uses', USES)
     unchecked = {'loop-parameter'}
     if report['positions']['refused_though_legal'] or {p for _, _, p in report['positions']['accepted_though_illegal']} - unchecked:
         failures.append('positions')
+    if any(report['uses'][k] for k in ('unsupported_for_every_name', 'refused_though_legal', 'accepted_though_illegal')):
+        failures.append('uses')
     qualifier = Qualifier(args.gcc, args.gnatdoc, work)
     for name, modes in SITES.items():
         for mode in modes:
@@ -391,7 +424,7 @@ def main() -> int:
     (work / 'qualification.json').write_text(json.dumps(report, indent=1, sort_keys=True) + '\n', encoding='utf-8')
     print(json.dumps({'result': report['result'], 'failures': failures, 'gnatdoc': report['gnatdoc'],
                       'words': {k: v['result'] for k, v in report['words'].items()},
-                      'positions': report['positions'],
+                      'positions': report['positions'], 'uses': report['uses'],
                       **{part: {k: v['result'] for k, v in report[part].items()} for part in ('sites', 'reserved', 'cases')}}, indent=1))
     return 1 if failures else 0
 

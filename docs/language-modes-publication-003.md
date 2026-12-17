@@ -36,7 +36,7 @@ Measured with GNAT 13.2, 14.2, 15.3 and 16.1, which agree on every word
 
 The qualifier repeats the measurement for the five numbered modes. The results
 for `-gnatX`, `-gnatX0` and no switch are in
-[`compiler.json`](evidence/publication003/compiler.json).
+[`compiler.json`](evidence/publication003-r1/compiler.json).
 
 * **No tested GNAT reserves `parallel`, in any mode.** It also does not
   implement `parallel for` and `parallel do`; both are syntax errors. The
@@ -91,7 +91,9 @@ There is no rule for a package or for a particular name.
 
 * This is not a legality check. A reserved word as a loop parameter is not
   rejected, for example; the survey below shows that this is the only such
-  position among 25. Compile the project with the stated mode.
+  position among 25. A reserved word that a body only uses is rejected if the
+  text cannot be read without it as a name, such as `Some'('A')`, and not
+  otherwise. Compile the project with the stated mode.
 * `-gnatX` and `-gnatX0` reserve the same words as `-gnat2022`. Other compilers
   were not tested.
 * `parallel for` and `parallel do` stay unsupported in every mode: the body is
@@ -110,7 +112,8 @@ with `some` (Ada 2005). They cover functions, procedures and overloads whose
 bodies are in another order, a child package, types, components, literals,
 formals, defaults, renamings in both directions, a generic formal and its
 instance, expression functions, primitive operations, loop and block names,
-mixed case, and the words in comments, strings and character literals.
+qualified expressions and attributes, mixed case, and the words in comments,
+strings and character literals.
 
 `scripts/qualify_language_modes.py` checks, with GNAT and the pinned GNATdoc:
 
@@ -120,13 +123,16 @@ mixed case, and the words in comments, strings and character literals.
   compilations). The engine refuses no name that GNAT accepts. It accepts nothing
   that GNAT rejects, except a loop parameter. A task entry is unsupported for
   every name.
+* **Uses:** the same words in 21 places after their declaration (441
+  compilations), mainly qualified expressions with a character literal. GNAT and
+  the engine agree on all of them. This part was added in R1.
 * **Sites:** GNATdoc reproduces the committed pages; two builds are equal;
   repeating `enhance` changes nothing; GNAT's cross-reference confirms every
   body link; and a copy with an ordinary name in the same places, published
   without the setting, has the same links and omissions.
 * **Rejections:** both sites without the setting, and `some` in Ada 2012 and
   2022, where GNAT rejects it as well.
-* **Cases:** 19 changes in `cases.json` with GNAT's decision and the engine's,
+* **Cases:** 23 changes in `cases.json` with GNAT's decision and the engine's,
   such as version pragmas in both directions, a pragma missing in the body, the
   two Ada 2022 parallel constructs, a wrong closing name, and reserved words as
   names. They differ by design in three of them: `pragma Ada_95` is legal but not
@@ -172,23 +178,49 @@ If `gnat2022` is set for these configurations, no link changes. Only
 `presentation.json` differs, and in the framework's configuration the five
 example pages that no longer show `Parallel` as a keyword.
 
-## Regression and mutation results
+## Correction after independent review (R1)
 
-On commit `7ad0fffdc5148c36c20d2452093807512d8ae9fc`:
+The reviewed revision `689311e` passed the mode to the parser of package bodies
+but not to the lexer inside it (`Walker` in `body_inventory.py`). The lexer needs
+it too. A tick after a name belongs to a qualified expression or an attribute; a
+tick after a reserved word may start a character literal. So with `gnat2022` the
+text `Parallel'('A')` was read as the literal `'('`, the name `A`, a tick and a
+parenthesis too many, and the body was rejected:
 
-* **Suite:** 1,036 tests on Python 3.11, 3.12 and 3.13, normal and `-O`. On 3.13
-  none is skipped. On 3.11 and 3.12 the ten opt-in Chromium tests are skipped.
-* **Packages:** the wheel and the wheel rebuilt from the sdist pass 161 installed
-  tests per Python version, normal and `-O`; six Chromium tests are skipped.
-* **Earlier fixtures:** the marker and enumeration qualifications and the layout
-  survey give the same results as in PUBLICATION-002.
-* **Original engine:** four defect-specific tests fail on it and pass on the
-  corrected one. The index of the evidence says what was added to load them.
-* **Mutations:** the unmutated control passes, and all 74 mutations are detected
-  by failed assertions. Three deliberate runner errors are classified as
-  infrastructure errors and not as detections.
+```ada
+function Get return Parallel is (Parallel'('A'));
+```
 
-## Independent finding: P2
+GNAT accepts this with `-gnat2012` and `-gnat2022`. The same code with `Parallax`
+was published. `Some'('A')` had the same fault with `gnat2005`. The statement
+above that the lexer's decision reaches body ownership was wrong for that
+revision. The framework and the retained configurations do not contain such an
+expression, so their results were not affected.
+
+All places that read Ada text were compared with an ordinary name of the same
+length. Two depended on the mode without receiving it:
+
+* the lexer of `Walker`, as reported;
+* `direct_lines` in `source_references.py`, which decides what a guide listing may
+  link to. It could overlook the header of a nested package behind the literal
+  `'"'`.
+
+Both now use the words of their file, and so does a third call in
+`source_references.py` whose result cannot depend on them. A test requires
+every call in the engine to state the words, since the omitted argument silently
+meant the default list.
+
+The position survey had never tested a word before a tick. While the feature was
+written, a mutation had shown that no test noticed the missing argument. It was
+then taken for redundant, which was the wrong conclusion.
+
+The recorded digest of the tested engine was also not reproducible. It covered
+bytecode files that a test run had left in the export. The comparison script now
+hashes source files only.
+
+## Independent findings
+
+### P2: renaming of another package's subprogram
 
 Framework `main` at `d841ae7` is newer than the retained input `e73e82c`. With
 the setting, eight of its nine closures publish with schema 2, Optimization
@@ -198,6 +230,16 @@ either:
 `Ada.Strings.Unbounded.To_Unbounded_String`. The enhancer accepts renamings only
 of a subprogram of the same package. P2 is a separate matter and is not changed
 here.
+
+### P3: qualified character literals in a specification
+
+A public declaration such as `procedure Show (Item : Character := Character'('A'))`
+makes the declaration inventory lose a parenthesis. The inventory then returns no
+declarations for that package. The package is still published, but without source
+links and search entries for its declarations, and without a message. This
+happens with `main`, with every mode and with every type name, and not in bodies.
+No link is invented. The specifications of the framework do not contain such an
+expression. P3 is not changed here either.
 
 ## Reproduction
 
@@ -213,4 +255,5 @@ python -B scripts/check_source_navigation_browser.py --source-root /absolute/roo
 `scripts/probe_publication.py` takes `--language-mode`. The other commands are
 those of [PUBLICATION-001](declaration-markers-publication-001.md#reproduction)
 and [PUBLICATION-002](enumeration-commas-publication-002.md#reproduction). Results
-are in [`evidence/publication003`](evidence/publication003/README.md).
+are in [`evidence/publication003-r1`](evidence/publication003-r1/README.md). Those of the
+reviewed revision stay in [`evidence/publication003`](evidence/publication003/README.md).

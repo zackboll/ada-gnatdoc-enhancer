@@ -109,7 +109,7 @@ class Walker:
         self.with_clauses = []
         self.context_uses = []
         line = 1; stack = []; self.balanced = True
-        for token in tokenize(text):
+        for token in tokenize(text, reserved):
             if token.kind not in ('space', 'comment'):
                 word = (token.text if token.kind in ('string', 'character') else
                         lexeme(token.text.lower(), reserved))

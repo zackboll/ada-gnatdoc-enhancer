@@ -7,6 +7,10 @@ strings and character literals. It is legal with `-gnat2012` and `-gnat2022`.
 the Ada 2012 expression functions. It is legal with `-gnat2005` only. The two
 must stay equal up to the word.
 
+`quotes` uses a character type named with the word in qualified expressions,
+such as `Parallel'('A')`. `letters` is the smallest such package, with an
+expression function, so it exists only in `parallel`.
+
 `*/pristine/api` is the unmodified output of GNATdoc 26.0.0 (20260415), SHA-256
 `d256f0ece2f181046dfeb3ce490d7aa5c994992550c78da14e9065d453aa52c5`,
 `--backend html --generate public --style leading`.

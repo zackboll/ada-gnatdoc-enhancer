@@ -8,9 +8,11 @@ neither tool.
 """
 from __future__ import annotations
 
+import ast
 import html
 import importlib.util
 import json
+import math
 import os
 import re
 import shutil
@@ -18,9 +20,11 @@ import tempfile
 import unittest
 from dataclasses import replace
 from pathlib import Path
+from unittest import mock
 
-from ada_gnatdoc_enhancer import authored, external_types, instance_references, profiles, source_lexer, syntax
-from ada_gnatdoc_enhancer.body_inventory import parse_unit
+from ada_gnatdoc_enhancer import (authored, body_inventory as walker, external_types, instance_references, profiles, source_lexer,
+                                  source_references, source_view, syntax)
+from ada_gnatdoc_enhancer.body_inventory import Walker, parse_unit
 from ada_gnatdoc_enhancer.body_sources import inventory as body_inventory
 from ada_gnatdoc_enhancer.config import load
 from ada_gnatdoc_enhancer.errors import EnhancementError
@@ -49,9 +53,12 @@ LINKS = [
     ('Lanes.{}.Count', 11, 4, NONE), ('Lanes.Users.Widen', 10, 6, NONE), ('Modes.Choose', 10, 6, NONE),
     ('Planner.{}', 19, 19, NONE), ('Planner.{}', 25, 10, NONE), ('Planner.{upper}', 29, 5, NONE),
     ('Planner.Start', 34, 24, NONE), ('Planner.Is_{}', 39, 32, NONE), ('Planner.Finish', 42, 38, NONE),
+    ('Quotes.First', 13, 31, NONE), ('Quotes.Next', 18, 23, NONE), ('Quotes.Next', 24, 14, NONE),
+    ('Quotes.Is_Delimiter', 29, 5, NONE), ('Quotes.Image', 34, 47, NONE), ('Quotes.Both', 38, 41, NONE),
+    ('Quotes.Reset', 42, 36, NONE),
 ]
 EXPRESSIONS = [('Expressions.{}', 8, 4, NONE), ('Expressions.Any_{}', 13, NONE, 'specification-expression'),
-               ('Expressions.Checked', 19, 6, NONE)]
+               ('Expressions.Checked', 19, 6, NONE), ('Letters.Get', 10, 4, NONE)]
 
 
 def script(name):
@@ -154,15 +161,15 @@ class Publication(unittest.TestCase):
         links = re.findall(r'<a class="type-reference" href="[^"]+" data-type="kinds\.parallel">([^<]+)</a>', pages)
         self.assertEqual(links, ['Parallel'] * 3)
 
-    def reduced(self, package):
+    def reduced(self, package, site='parallel'):
         """The sources and native pages of one fixture package on its own."""
-        source, pages = self.temp / 'reduced/source', self.temp / 'reduced/pages'
+        source, pages = self.temp / site / package / 'source', self.temp / site / package / 'pages'
         source.mkdir(parents=True)
         (pages / 'api').mkdir(parents=True)
-        for path in (FIXTURES / 'parallel/source/src').glob(package.lower() + '.ad?'):
+        for path in (FIXTURES / site / 'source/src').glob(package.lower() + '.ad?'):
             shutil.copy(path, source)
-        index = (FIXTURES / 'parallel/pristine/api/index.html').read_text(encoding='utf-8')
-        for path in (FIXTURES / 'parallel/pristine/api').iterdir():
+        index = (FIXTURES / site / 'pristine/api/index.html').read_text(encoding='utf-8')
+        for path in (FIXTURES / site / 'pristine/api').iterdir():
             if path.suffix != '.html' or f'<h1>{package}</h1>' in path.read_text(encoding='utf-8'):
                 shutil.copy(path, pages / 'api')
             elif path.name != 'index.html':
@@ -180,6 +187,34 @@ class Publication(unittest.TestCase):
                 result = QUALIFIER.publish(source, pages, mode, self.temp / mode)
                 self.assertEqual(result['outcome'], 'accept', result.get('reason'))
                 self.assertEqual(links(result), [row for row in expected_links('Parallel') if row[0].startswith('Planner.')])
+
+    def test_qualified_character_literals(self):
+        # R1: the tick after PARALLEL or SOME was read as the start of a character literal.
+        boundary, name = 'unsupported package body boundary: src/{}.adb', 'reserved word used as a name: quotes.ads:6: Some'
+        for site, package, accepted, rejected in (
+                ('parallel', 'Letters', ('gnat2012', 'gnat2022'), {None: boundary.format('letters')}),
+                ('parallel', 'Quotes', ('gnat2005', 'gnat2012', 'gnat2022'), {None: boundary.format('quotes')}),
+                ('some', 'Quotes', ('gnat2005',), {None: boundary.format('quotes'), 'gnat2012': name, 'gnat2022': name})):
+            source, pages = self.reduced(package, site)
+            expected = [row for row in expected_links(site.capitalize()) if row[0].startswith(package + '.')]
+            for mode in accepted:
+                with self.subTest(site=site, package=package, mode=mode):
+                    result = QUALIFIER.publish(source, pages, mode, self.temp / f'{site}-{package}-{mode}')
+                    self.assertEqual(result['outcome'], 'accept', result.get('reason'))
+                    self.assertEqual(links(result), expected)
+                    self.assertTrue(all(row[2] for row in expected))
+            for mode, reason in rejected.items():
+                with self.subTest(site=site, package=package, mode=mode):
+                    result = QUALIFIER.publish(source, pages, mode, self.temp / f'{site}-{package}-{mode}')
+                    self.assertEqual((result['outcome'], result.get('reason')), ('reject', reason))
+
+    def test_mutation_control_the_walker_passes_its_words_to_the_lexer(self):
+        # Without the argument the reported rejection returns, so the test above detects its loss.
+        source, pages = self.reduced('Letters')
+        with mock.patch.object(walker, 'tokenize', lambda text, *_: source_lexer.tokenize(text)):
+            result = QUALIFIER.publish(source, pages, 'gnat2022', self.temp / 'mutant')
+        self.assertEqual((result['outcome'], result.get('reason')), ('reject', 'unsupported package body boundary: src/letters.adb'))
+        self.assertEqual(QUALIFIER.publish(source, pages, 'gnat2022', self.temp / 'control')['outcome'], 'accept')
 
 
 class WordLists(unittest.TestCase):
@@ -219,6 +254,100 @@ class WordLists(unittest.TestCase):
         some = source.replace('Parallel', 'Some'), native.replace('Parallel', 'Some')
         self.assertIsNone(reconcile(*some, reserved=MODES['gnat2022']))
         self.assertIsNotNone(reconcile(*some, reserved=MODES['gnat2005']))
+
+
+class Ticks(unittest.TestCase):
+    """A tick after a name is never the start of a character literal."""
+
+    REPORTED = {'function Get return {} is ({}\'(\'A\'));', 'function Get return {} is begin return {}\'(\'A\'); end Get;'}
+    NAMES = (('Parallel', 'Parallax', tuple(MODES)), ('Some', 'Sort', ('gnat2005',)))
+
+    @staticmethod
+    def readers(text, reserved):
+        unit, body = f'package P is\n{text}\nend P;\n', f'package body P is\n{text}\nend P;\n'
+        state = Walker(body, reserved)
+        return {
+            'lexer': [(t.kind, t.text) for t in source_lexer.tokenize(unit, reserved)],
+            'walker': (state.words, state.lines, state.pairs, state.balanced),
+            'body': str(parse_unit(body, body=True, reserved=reserved)),
+            'specification': str(parse_unit(unit, body=False, reserved=reserved)),
+            'names': failure(check_names, body, reserved, 'p.adb'),
+            'listing': source_lexer.annotate(unit, (), reserved),
+            'snippet': syntax.highlighted(html.escape(text, quote=False), reserved),
+            'source page': source_view.highlighted_lines(unit, reserved),
+            'type links': syntax.type_positions(text, reserved),
+        }
+
+    def test_a_freed_word_is_read_like_an_ordinary_name(self):
+        for word, ordinary, modes in self.NAMES:
+            for mode in modes:
+                for use in (*QUALIFIER.USES.values(), *self.REPORTED):
+                    for case in (str, str.upper, str.lower):
+                        with self.subTest(word=case(word), mode=mode, use=use):
+                            found = self.readers(use.replace('{}', case(word)), MODES[mode])
+                            control = self.readers(use.replace('{}', case(ordinary)), MODES[mode])
+                            self.assertTrue(control['walker'][3])
+                            self.assertNotEqual(control['body'], 'None')
+                            for reader, value in control.items():
+                                self.assertEqual(str(found[reader]).lower(),
+                                                 str(value).lower().replace(ordinary.lower(), word.lower()), reader)
+
+    def test_a_reserved_word_is_still_not_a_name(self):
+        for word, reserved in (('Parallel', RESERVED), ('Some', RESERVED), ('Some', MODES['gnat2012']), ('Some', MODES['gnat2022'])):
+            for use in self.REPORTED:
+                with self.subTest(word=word, use=use):
+                    body = f'package body P is\n{use}\nend P;\n'
+                    self.assertIsNone(parse_unit(body.replace('{}', word), body=True, reserved=reserved))
+                    self.assertIsNotNone(parse_unit(body.replace('{}', 'Sort'), body=True, reserved=reserved))
+
+    def test_a_character_literal_still_follows_a_reserved_word(self):
+        unit = "package body P is\nfunction F return Character is begin return '('; end F;\nend P;\n"
+        for mode, reserved in MODES.items():
+            with self.subTest(mode=mode):
+                self.assertIn("'('", Walker(unit, reserved).words)
+                self.assertIsNotNone(parse_unit(unit, body=True, reserved=reserved))
+
+    def test_source_references_see_a_nested_scope_behind_a_literal(self):
+        # A misread quotation mark would hide the header of Inner and admit Hidden.
+        text = ("package P is\n   type {} is ('\"', 'A');\n   procedure Shown;\nend P;\n",
+                "package P is\n   X : {} := {}'('\"'); package Inner is -- \"\n   procedure Hidden;\n   end Inner;\n"
+                '   procedure Shown;\nend P;\n')
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / 'p.ads'
+            for word, mode in (('Parallax', None), ('Parallel', 'gnat2022'), ('Some', 'gnat2005')):
+                path.write_text(text[0].replace('{}', word), encoding='utf-8')
+                package = replace(_one(path, mode), source=text[1].replace('{}', word))
+                with self.subTest(word=word):
+                    self.assertEqual(source_references.direct_lines(package), {5})
+
+    def test_every_engine_call_passes_the_reserved_words(self):
+        # A forgotten argument silently means the default list. This was the cause of R1.
+        trees = {p.name: ast.parse(p.read_text(encoding='utf-8')) for p in sorted(Path(walker.__file__).parent.glob('*.py'))}
+        takes = {}  # callable name -> position of its parameter `reserved`, if it has one
+        for node in (node for tree in trees.values() for node in ast.walk(tree)):
+            if isinstance(node, ast.FunctionDef) and node.name != '__init__':
+                name, names = node.name, [a.arg for a in node.args.args]
+                if 'reserved' in [a.arg for a in node.args.kwonlyargs]:
+                    takes[name] = math.inf
+            elif isinstance(node, ast.ClassDef):
+                init = next((f for f in node.body if isinstance(f, ast.FunctionDef) and f.name == '__init__'), None)
+                name, names = node.name, [a.arg for a in init.args.args[1:]] if init else []
+            else:
+                continue
+            if 'reserved' in names:
+                takes[name] = names.index('reserved')
+        self.assertLessEqual({'tokenize', 'annotate', 'tokens', 'reconcile', 'highlighted', 'highlighted_lines', 'type_positions',
+                              'Walker', 'parse_unit', 'package_header', 'code', 'landing'}, set(takes))
+        missing, seen = [], 0
+        for file, tree in trees.items():
+            for node in ast.walk(tree):
+                name = getattr(node.func, 'id', getattr(node.func, 'attr', None)) if isinstance(node, ast.Call) else None
+                if name in takes:
+                    seen += 1
+                    if len(node.args) <= takes[name] and all(k.arg != 'reserved' for k in node.keywords):
+                        missing.append(f'{file}:{node.lineno}: {name}')
+        self.assertGreater(seen, 25)
+        self.assertEqual(missing, [])
 
 
 class VersionPragmas(unittest.TestCase):
@@ -413,6 +542,7 @@ class OtherReaders(unittest.TestCase):
         shutil.copytree(FIXTURES / 'parallel/source/src', source / 'src')
         shutil.copytree(FIXTURES / 'parallel/pristine', site)
         result = QUALIFIER.publish(source / 'src', site, 'gnat2022', self.temp / 'site')
+        self.assertEqual(result['outcome'], 'accept', result.get('reason'))
         names = [entry[1] for entry in result['destinations'] if entry[0] == 'package']
         text = QUALIFIER.configuration(names, 'gnat2022').replace('["src"]', '["qualification-public"]')
         spec = {'schema_version': 1, 'revision': '0' * 40, 'repository': 'https://github.com/example/fixture',

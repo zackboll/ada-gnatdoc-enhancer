@@ -24,7 +24,7 @@ def direct_lines(package):
     """
     header = HEADER.search(mask_ada(package.source))
     public = visible_prefix(package.source, header.end())
-    tokens = [t for t in tokenize(public) if t.kind not in {'space', 'comment'}]
+    tokens = [t for t in tokenize(public, package.reserved) if t.kind not in {'space', 'comment'}]
     words = [t.text.lower() for t in tokens]
     blocked, scopes, pending = [], [], None
     for i, word in enumerate(words):
@@ -72,7 +72,8 @@ class References:
                 self.declarations[key].append(destination)
 
     def occurrences(self, text, name):
-        tokens = [t for t in tokenize(text, reserved_words(text, self.mode, name))
+        reserved = reserved_words(text, self.mode, name)
+        tokens = [t for t in tokenize(text, reserved)
                   if t.kind not in {"space", "comment"}]
         words = [t.text.lower() for t in tokens]
         imports, packages, aliases = set(), [], {}
@@ -130,7 +131,7 @@ class References:
         def record(start, stop, identity, context, href, declaration=None, alias=None, qualification=None):
             first, last = tokens[start], tokens[stop - 1]
             if any(t.kind in {"comment", "string", "character"}
-                   for t in tokenize(text[first.start:last.end])):
+                   for t in tokenize(text[first.start:last.end], reserved)):
                 return
             owner = identity if context == "context-package" else identity.rpartition(".")[0]
             output.append({"source": name, "source_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
