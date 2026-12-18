@@ -1,0 +1,373 @@
+{
+ "boundary": "Compiler experiments made before the implementation; the qualifier repeats the five numbered modes. Accepted words include the ordinary control name.",
+ "results": {
+  "all_compilers_equal": true,
+  "compilers": 5,
+  "outcomes": [
+   "-gnat2005 par_for.adb rc=1 par_for.adb:4:12: error: missing \":\"",
+   "-gnat2005 par_do.adb rc=1 par_do.adb:3:12: error: missing \":=\"",
+   "-gnat2005 ident.adb rc=0 ",
+   "-gnat2005 a12.ads rc=1 a12.ads:3:13: error: reserved word \"some\" cannot be used as identifier",
+   "-gnat2005 a05.ads rc=0 a05.ads:3:13: warning: \"Some\" is a reserved word in Ada 2012 [-gnatwy]",
+   "-gnat2005 a05s.ads rc=0 a05s.ads:3:13: warning: \"Some\" is a reserved word in Ada 2012 [-gnatwy]",
+   "-gnat2005 a95.ads rc=0 a95.ads:3:13: warning: \"Interface\" is a reserved word in Ada 2005 [-gnatwy]",
+   "-gnat2005 a22.ads rc=0 ",
+   "-gnat2005 two.ads rc=1 two.ads:4:13: error: reserved word \"some\" cannot be used as identifier",
+   "-gnat2005 owt.ads rc=0 owt.ads:4:13: warning: \"Some\" is a reserved word in Ada 2012 [-gnatwy]",
+   "-gnat2005 late.ads rc=1 late.ads:2:01: error: incorrect placement for configuration pragma \"Ada_2005\"",
+   "-gnat2005 inside.ads rc=1 inside.ads:2:04: error: incorrect placement for configuration pragma \"Ada_2005\"",
+   "-gnat2005 arg.ads rc=0 ",
+   "-gnat2005 noctx.ads rc=0 noctx.ads:2:13: warning: \"Some\" is a reserved word in Ada 2012 [-gnatwy]",
+   "-gnat2012 par_for.adb rc=1 par_for.adb:4:12: error: missing \":\"",
+   "-gnat2012 par_do.adb rc=1 par_do.adb:3:12: error: missing \":=\"",
+   "-gnat2012 ident.adb rc=0 ",
+   "-gnat2012 a12.ads rc=1 a12.ads:3:13: error: reserved word \"some\" cannot be used as identifier",
+   "-gnat2012 a05.ads rc=0 a05.ads:3:13: warning: \"Some\" is a reserved word in Ada 2012 [-gnatwy]",
+   "-gnat2012 a05s.ads rc=0 a05s.ads:3:13: warning: \"Some\" is a reserved word in Ada 2012 [-gnatwy]",
+   "-gnat2012 a95.ads rc=0 a95.ads:3:13: warning: \"Interface\" is a reserved word in Ada 2005 [-gnatwy]",
+   "-gnat2012 a22.ads rc=0 ",
+   "-gnat2012 two.ads rc=1 two.ads:4:13: error: reserved word \"some\" cannot be used as identifier",
+   "-gnat2012 owt.ads rc=0 owt.ads:4:13: warning: \"Some\" is a reserved word in Ada 2012 [-gnatwy]",
+   "-gnat2012 late.ads rc=1 late.ads:2:01: error: incorrect placement for configuration pragma \"Ada_2005\"",
+   "-gnat2012 inside.ads rc=1 inside.ads:2:04: error: incorrect placement for configuration pragma \"Ada_2005\"",
+   "-gnat2012 arg.ads rc=0 ",
+   "-gnat2012 noctx.ads rc=1 noctx.ads:2:13: error: reserved word \"some\" cannot be used as identifier",
+   "-gnat2022 par_for.adb rc=1 par_for.adb:4:12: error: missing \":\"",
+   "-gnat2022 par_do.adb rc=1 par_do.adb:3:12: error: missing \":=\"",
+   "-gnat2022 ident.adb rc=0 ",
+   "-gnat2022 a12.ads rc=1 a12.ads:3:13: error: reserved word \"some\" cannot be used as identifier",
+   "-gnat2022 a05.ads rc=0 a05.ads:3:13: warning: \"Some\" is a reserved word in Ada 2012 [-gnatwy]",
+   "-gnat2022 a05s.ads rc=0 a05s.ads:3:13: warning: \"Some\" is a reserved word in Ada 2012 [-gnatwy]",
+   "-gnat2022 a95.ads rc=0 a95.ads:3:13: warning: \"Interface\" is a reserved word in Ada 2005 [-gnatwy]",
+   "-gnat2022 a22.ads rc=0 ",
+   "-gnat2022 two.ads rc=1 two.ads:4:13: error: reserved word \"some\" cannot be used as identifier",
+   "-gnat2022 owt.ads rc=0 owt.ads:4:13: warning: \"Some\" is a reserved word in Ada 2012 [-gnatwy]",
+   "-gnat2022 late.ads rc=1 late.ads:2:01: error: incorrect placement for configuration pragma \"Ada_2005\"",
+   "-gnat2022 inside.ads rc=1 inside.ads:2:04: error: incorrect placement for configuration pragma \"Ada_2005\"",
+   "-gnat2022 arg.ads rc=0 ",
+   "-gnat2022 noctx.ads rc=1 noctx.ads:2:13: error: reserved word \"some\" cannot be used as identifier",
+   "-gnatX0 par_for.adb rc=1 par_for.adb:4:12: error: missing \":\"",
+   "-gnatX0 par_do.adb rc=1 par_do.adb:3:12: error: missing \":=\"",
+   "-gnatX0 ident.adb rc=0 ",
+   "-gnatX0 a12.ads rc=1 a12.ads:3:13: error: reserved word \"some\" cannot be used as identifier",
+   "-gnatX0 a05.ads rc=0 a05.ads:3:13: warning: \"Some\" is a reserved word in Ada 2012 [-gnatwy]",
+   "-gnatX0 a05s.ads rc=0 a05s.ads:3:13: warning: \"Some\" is a reserved word in Ada 2012 [-gnatwy]",
+   "-gnatX0 a95.ads rc=0 a95.ads:3:13: warning: \"Interface\" is a reserved word in Ada 2005 [-gnatwy]",
+   "-gnatX0 a22.ads rc=0 ",
+   "-gnatX0 two.ads rc=1 two.ads:4:13: error: reserved word \"some\" cannot be used as identifier",
+   "-gnatX0 owt.ads rc=0 owt.ads:4:13: warning: \"Some\" is a reserved word in Ada 2012 [-gnatwy]",
+   "-gnatX0 late.ads rc=1 late.ads:2:01: error: incorrect placement for configuration pragma \"Ada_2005\"",
+   "-gnatX0 inside.ads rc=1 inside.ads:2:04: error: incorrect placement for configuration pragma \"Ada_2005\"",
+   "-gnatX0 arg.ads rc=0 ",
+   "-gnatX0 noctx.ads rc=1 noctx.ads:2:13: error: reserved word \"some\" cannot be used as identifier"
+  ]
+ },
+ "sources": {
+  "a05.ads": "pragma Ada_2005;\npackage A05 is\n   function Some return Integer;\nend A05;\n",
+  "a05s.ads": "pragma Ada_05;\npackage A05s is\n   function Some return Integer;\nend A05s;\n",
+  "a12.ads": "pragma Ada_2012;\npackage A12 is\n   function Some return Integer;\nend A12;\n",
+  "a22.ads": "pragma Ada_2022;\npackage A22 is\n   function Parallel return Integer;\nend A22;\n",
+  "a95.ads": "pragma Ada_95;\npackage A95 is\n   function Interface return Integer;\nend A95;\n",
+  "arg.ads": "package Arg is\n   function Other return Integer;\n   pragma Ada_2005 (Other);\nend Arg;\n",
+  "ident.adb": "procedure Ident is\n   Parallel : Integer := 0;\nbegin\n   Parallel := Parallel + 1;\nend Ident;\n",
+  "inside.ads": "package Inside is\n   pragma Ada_2005;\n   function Some return Integer;\nend Inside;\n",
+  "late.ads": "with Ada.Text_IO;\npragma Ada_2005;\npackage Late is\n   function Some return Integer;\nend Late;\n",
+  "noctx.ads": "package Noctx is\n   function Some return Integer;\nend Noctx;\n",
+  "owt.ads": "pragma Ada_2012;\npragma Ada_2005;\npackage Owt is\n   function Some return Integer;\nend Owt;\n",
+  "par_do.adb": "procedure Par_Do is\nbegin\n   parallel do\n      null;\n   and\n      null;\n   end do;\nend Par_Do;\n",
+  "par_for.adb": "procedure Par_For is\n   Total : Integer := 0;\nbegin\n   parallel for I in 1 .. 3 loop\n      Total := Total + I;\n   end loop;\nend Par_For;\n",
+  "two.ads": "pragma Ada_2005;\npragma Ada_2012;\npackage Two is\n   function Some return Integer;\nend Two;\n"
+ },
+ "words_accepted_as_function_name": {
+  "gcc (Debian 14.2.0-19) 14.2.0": {
+   "(none)": [
+    "ordinary",
+    "parallel"
+   ],
+   "-gnat05": [
+    "ordinary",
+    "parallel",
+    "some"
+   ],
+   "-gnat12": [
+    "ordinary",
+    "parallel"
+   ],
+   "-gnat2005": [
+    "ordinary",
+    "parallel",
+    "some"
+   ],
+   "-gnat2012": [
+    "ordinary",
+    "parallel"
+   ],
+   "-gnat2022": [
+    "ordinary",
+    "parallel"
+   ],
+   "-gnat83": [
+    "abstract",
+    "aliased",
+    "interface",
+    "ordinary",
+    "overriding",
+    "parallel",
+    "protected",
+    "requeue",
+    "some",
+    "synchronized",
+    "tagged",
+    "until"
+   ],
+   "-gnat95": [
+    "interface",
+    "ordinary",
+    "overriding",
+    "parallel",
+    "some",
+    "synchronized"
+   ],
+   "-gnatX": [
+    "ordinary",
+    "parallel"
+   ],
+   "-gnatX0": [
+    "ordinary",
+    "parallel"
+   ]
+  },
+  "gcc (GCC) 13.2.0 (Alire gnat_native 13.2.1)": {
+   "(none)": [
+    "ordinary",
+    "parallel"
+   ],
+   "-gnat05": [
+    "ordinary",
+    "parallel",
+    "some"
+   ],
+   "-gnat12": [
+    "ordinary",
+    "parallel"
+   ],
+   "-gnat2005": [
+    "ordinary",
+    "parallel",
+    "some"
+   ],
+   "-gnat2012": [
+    "ordinary",
+    "parallel"
+   ],
+   "-gnat2022": [
+    "ordinary",
+    "parallel"
+   ],
+   "-gnat83": [
+    "abstract",
+    "aliased",
+    "interface",
+    "ordinary",
+    "overriding",
+    "parallel",
+    "protected",
+    "requeue",
+    "some",
+    "synchronized",
+    "tagged",
+    "until"
+   ],
+   "-gnat95": [
+    "interface",
+    "ordinary",
+    "overriding",
+    "parallel",
+    "some",
+    "synchronized"
+   ],
+   "-gnatX": [
+    "ordinary",
+    "parallel"
+   ],
+   "-gnatX0": [
+    "ordinary",
+    "parallel"
+   ]
+  },
+  "gcc (GCC) 14.2.0 (Alire gnat_native 14.2.1)": {
+   "(none)": [
+    "ordinary",
+    "parallel"
+   ],
+   "-gnat05": [
+    "ordinary",
+    "parallel",
+    "some"
+   ],
+   "-gnat12": [
+    "ordinary",
+    "parallel"
+   ],
+   "-gnat2005": [
+    "ordinary",
+    "parallel",
+    "some"
+   ],
+   "-gnat2012": [
+    "ordinary",
+    "parallel"
+   ],
+   "-gnat2022": [
+    "ordinary",
+    "parallel"
+   ],
+   "-gnat83": [
+    "abstract",
+    "aliased",
+    "interface",
+    "ordinary",
+    "overriding",
+    "parallel",
+    "protected",
+    "requeue",
+    "some",
+    "synchronized",
+    "tagged",
+    "until"
+   ],
+   "-gnat95": [
+    "interface",
+    "ordinary",
+    "overriding",
+    "parallel",
+    "some",
+    "synchronized"
+   ],
+   "-gnatX": [
+    "ordinary",
+    "parallel"
+   ],
+   "-gnatX0": [
+    "ordinary",
+    "parallel"
+   ]
+  },
+  "gcc (GNAT-FSF-builds) 15.3.0": {
+   "(none)": [
+    "ordinary",
+    "parallel"
+   ],
+   "-gnat05": [
+    "ordinary",
+    "parallel",
+    "some"
+   ],
+   "-gnat12": [
+    "ordinary",
+    "parallel"
+   ],
+   "-gnat2005": [
+    "ordinary",
+    "parallel",
+    "some"
+   ],
+   "-gnat2012": [
+    "ordinary",
+    "parallel"
+   ],
+   "-gnat2022": [
+    "ordinary",
+    "parallel"
+   ],
+   "-gnat83": [
+    "abstract",
+    "aliased",
+    "interface",
+    "ordinary",
+    "overriding",
+    "parallel",
+    "protected",
+    "requeue",
+    "some",
+    "synchronized",
+    "tagged",
+    "until"
+   ],
+   "-gnat95": [
+    "interface",
+    "ordinary",
+    "overriding",
+    "parallel",
+    "some",
+    "synchronized"
+   ],
+   "-gnatX": [
+    "ordinary",
+    "parallel"
+   ],
+   "-gnatX0": [
+    "ordinary",
+    "parallel"
+   ]
+  },
+  "gcc (GNAT-FSF-builds) 16.1.0": {
+   "(none)": [
+    "ordinary",
+    "parallel"
+   ],
+   "-gnat05": [
+    "ordinary",
+    "parallel",
+    "some"
+   ],
+   "-gnat12": [
+    "ordinary",
+    "parallel"
+   ],
+   "-gnat2005": [
+    "ordinary",
+    "parallel",
+    "some"
+   ],
+   "-gnat2012": [
+    "ordinary",
+    "parallel"
+   ],
+   "-gnat2022": [
+    "ordinary",
+    "parallel"
+   ],
+   "-gnat83": [
+    "abstract",
+    "aliased",
+    "interface",
+    "ordinary",
+    "overriding",
+    "parallel",
+    "protected",
+    "requeue",
+    "some",
+    "synchronized",
+    "tagged",
+    "until"
+   ],
+   "-gnat95": [
+    "interface",
+    "ordinary",
+    "overriding",
+    "parallel",
+    "some",
+    "synchronized"
+   ],
+   "-gnatX": [
+    "ordinary",
+    "parallel"
+   ],
+   "-gnatX0": [
+    "ordinary",
+    "parallel"
+   ]
+  }
+ }
+}

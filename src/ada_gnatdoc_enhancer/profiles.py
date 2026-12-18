@@ -11,6 +11,7 @@ from functools import lru_cache
 
 from .errors import EnhancementError
 from .inventory import mask_ada, normalized
+from .language import RESERVED, Unreserved, lexeme
 
 TOKEN = re.compile(
     r'(?P<space>\s+)|(?P<comment>--[^\n]*)|'
@@ -19,16 +20,9 @@ TOKEN = re.compile(
     r'[0-9][0-9_]*(?:\#[0-9A-Fa-f_.]+\#|\.(?!\.)[0-9_]+)?(?:[Ee][+-]?[0-9_]+)?|'
     r':=|=>|\.\.|\*\*|/=|<=|>=|<>|[&+*/=<>:;,.()|\-\']|…')
 IDENTIFIER = re.compile(r'[a-z](?:[a-z0-9]|_[a-z0-9])*\Z')
-# Reserved words cannot stand in for a name or enumeration literal.
-RESERVED = frozenset('''abort abs abstract accept access aliased all and array at begin body
-case constant declare delay delta digits do else elsif end entry exception exit for
-function generic goto if in interface is limited loop mod new not null of or others
-out overriding package parallel pragma private procedure protected raise range record
-rem renames requeue return reverse select separate some subtype synchronized tagged
-task terminate then type until use when while with xor'''.split())
 
 
-def tokens(text: str) -> tuple[str, ...]:
+def tokens(text: str, reserved: frozenset[str] = RESERVED) -> tuple[str, ...]:
     result=[];pos=0;depth=0
     while pos<len(text):
         match=TOKEN.match(text,pos)
@@ -37,7 +31,7 @@ def tokens(text: str) -> tuple[str, ...]:
         pos=match.end()
         if match.lastgroup in ('space','comment'):continue
         token=match[0]
-        if match.lastgroup not in ('string','character'):token=token.lower()
+        if match.lastgroup not in ('string','character'):token=lexeme(token.lower(),reserved)
         if token=='(':depth+=1
         elif token==')':
             depth-=1
@@ -48,7 +42,8 @@ def tokens(text: str) -> tuple[str, ...]:
 
 
 def identifier(token):
-    return IDENTIFIER.fullmatch(token) is not None and token not in RESERVED
+    """Reserved words cannot stand in for a name or enumeration literal."""
+    return isinstance(token,Unreserved) or IDENTIFIER.fullmatch(token) is not None and token not in RESERVED
 
 
 def closing(items, start):
@@ -271,7 +266,7 @@ def marker_profile(items):
     return MARKER_RULES[kind], spec[:at], lead+spec[at:-1]
 
 
-def renaming_profile(items, declarations):
+def renaming_profile(items, declarations, reserved=RESERVED):
     """Only a unique direct, non-renaming target in a verified flat package.
 
     Reject even distinguishable overloads and renaming chains for now. This also
@@ -285,7 +280,7 @@ def renaming_profile(items, declarations):
     if not identifier(target) or target==items[1]:return None
     candidates=[]
     for declaration in declarations:
-        owned=tokens(declaration);name=len(overriding_indicator(owned))+1
+        owned=tokens(declaration,reserved);name=len(overriding_indicator(owned))+1
         # Keep the indicator: the eligibility check below must still see it.
         if owned[name:name+1]==(target,):candidates.append(owned)
     if len(candidates)!=1:return None
@@ -329,7 +324,8 @@ class Projection:
 
 
 @lru_cache(maxsize=8192)
-def reconcile(source: str, native: str, declarations: tuple[str, ...] = ()) -> Projection | None:
+def reconcile(source: str, native: str, declarations: tuple[str, ...] = (),
+              reserved: frozenset[str] = RESERVED) -> Projection | None:
     """Exact identity stays the default. No arbitrary prefixes or wildcards."""
     expected=normalized(source).removesuffix(' ;').strip()
     # Preserve the existing supported aspect omissions, but ONLY at top level.
@@ -343,11 +339,11 @@ def reconcile(source: str, native: str, declarations: tuple[str, ...] = ()) -> P
     if cut is not None:expected=normalized(source[:cut]).strip()
     if normalized(native).removesuffix(' ;').strip()==expected:return Projection('exact')
     try:
-        owned=tokens(source);rendered=tokens(native)
+        owned=tokens(source,reserved);rendered=tokens(native,reserved)
     except EnhancementError:
         return None
     try:
-        renaming=renaming_profile(owned,declarations)
+        renaming=renaming_profile(owned,declarations,reserved)
     except EnhancementError:
         renaming=None
     if renaming is not None and rendered==renaming[0]:

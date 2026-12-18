@@ -1,0 +1,42 @@
+{
+ "compilers": [
+  "gcc (Debian 14.2.0-19) 14.2.0",
+  "gcc (GCC) 13.2.0",
+  "gcc (GCC) 14.2.0",
+  "gcc (GNAT-FSF-builds) 15.3.0",
+  "gcc (GNAT-FSF-builds) 16.1.0"
+ ],
+ "command": "gcc -c -gnatc -<mode> probe.ads, with the word as the name of a function",
+ "accepted_as_names": {
+  "gnat83": [
+   "abstract",
+   "aliased",
+   "interface",
+   "overriding",
+   "parallel",
+   "protected",
+   "requeue",
+   "some",
+   "synchronized",
+   "tagged",
+   "until"
+  ],
+  "gnat95": [
+   "interface",
+   "overriding",
+   "parallel",
+   "some",
+   "synchronized"
+  ],
+  "gnat2005": [
+   "parallel",
+   "some"
+  ],
+  "gnat2012": [
+   "parallel"
+  ],
+  "gnat2022": [
+   "parallel"
+  ]
+ }
+}

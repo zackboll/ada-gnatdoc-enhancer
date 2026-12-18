@@ -184,6 +184,19 @@ Full contracts and proof boundaries are documented in
 The Markdown documentation-only extra remains pinned to
 `markdown-it-py==3.0.0` and `mdurl==0.1.2`.
 
+## Ada language mode (GNATDOC-PUBLICATION-003, unreleased opt-in)
+
+`sources.language_mode` is `gnat2005`, `gnat2012` or `gnat2022`: the GNAT switch the
+project is compiled with. It decides which words are reserved, for matching,
+source browsing and highlighting. A leading `pragma Ada_2005`, `Ada_2012` or
+`Ada_2022` (also `Ada_05`, `Ada_12`) overrides it for its own file. Other values,
+and files with `pragma Ada_83` or `Ada_95`, are rejected.
+
+Absent, which is the default, the complete Ada 2022 list applies to every file
+and version pragmas are ignored. Set it if a source uses a word as a name that
+Ada 2022 reserves; with GNAT that includes `Parallel` even under `-gnat2022`. See
+[language modes](language-modes-publication-003.md).
+
 # TOML configuration
 
 Configuration is scoped to a consuming repository root. Paths are relative to
@@ -198,6 +211,7 @@ version = "26.0.0"
 directories = ["src"]
 packages = ["MyAdaLibrary"]
 comment_style = "leading"  # or trailing
+# language_mode = "gnat2022"  # gnat2005 | gnat2012 | gnat2022, see below
 [navigation]
 mode = "packages"          # packages | operations | none
 # categories = "docs/api-categories.json"  # operation mode

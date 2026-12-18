@@ -298,7 +298,7 @@ def browser(workspace, inventory):
         for final in ('', ending):
             raw = (hostile.replace('\n', ending) + final).encode()
             filename = str(len(browser_fixtures))+'.html'
-            value, count = render(SimpleNamespace(project='Browser controls', highlight=True), 'x.ads', raw)
+            value, count = render(SimpleNamespace(project='Browser controls', highlight=True, language_mode=None), 'x.ads', raw)
             (fixtures/'api/source'/filename).write_bytes(value)
             browser_fixtures.append((filename, raw, count))
     server = ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=str(workspace)))

@@ -96,7 +96,7 @@ def inventory(spec, source, pristine):
                     unsupported.append(identity);continue
                 page,anchor=targets[identity]
                 sections=[s for s in native.pages[key].sections if s.anchor==anchor]
-                require(len(sections)==1 and reconcile(decl.signature,sections[0].code) is not None,
+                require(len(sections)==1 and reconcile(decl.signature,sections[0].code,reserved=pkg.reserved) is not None,
                         'external source/native declaration identity mismatch')
                 evidence=independent['api/'+page.name]
                 require(evidence['ids'].count(anchor)==1 and

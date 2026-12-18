@@ -1,0 +1,1321 @@
+{
+ "boundary": "One GNATdoc site per closure of the exported framework revision; not a downstream publication.",
+ "comparison_with_main": {
+  "backtest": {
+   "default_byte_identical_to_main": true,
+   "files_changed_by_the_setting": [
+    "api/presentation.json"
+   ]
+  },
+  "collection": {
+   "default_byte_identical_to_main": true,
+   "files_changed_by_the_setting": [
+    "api/presentation.json"
+   ]
+  },
+  "optimization": {
+   "default_byte_identical_to_main": true,
+   "files_changed_by_the_setting": "main has no schema-2 site"
+  },
+  "reference-strategies": {
+   "default_byte_identical_to_main": true,
+   "files_changed_by_the_setting": [
+    "api/presentation.json"
+   ]
+  },
+  "replay": {
+   "default_byte_identical_to_main": true,
+   "files_changed_by_the_setting": [
+    "api/presentation.json"
+   ]
+  },
+  "storage-interface": {
+   "default_byte_identical_to_main": true,
+   "files_changed_by_the_setting": [
+    "api/presentation.json"
+   ]
+  },
+  "storage-sqlite": {
+   "default_byte_identical_to_main": true,
+   "files_changed_by_the_setting": [
+    "api/presentation.json"
+   ]
+  },
+  "strategies": {
+   "default_byte_identical_to_main": true,
+   "files_changed_by_the_setting": [
+    "api/presentation.json"
+   ]
+  },
+  "validation": {
+   "default_byte_identical_to_main": true,
+   "files_changed_by_the_setting": "main has no schema-2 site"
+  }
+ },
+ "output_equal_to_publication003": {
+  "current": {
+   "backtest": true,
+   "collection": true,
+   "optimization": true,
+   "reference-strategies": true,
+   "replay": true,
+   "storage-interface": true,
+   "storage-sqlite": true,
+   "strategies": true,
+   "validation": true
+  },
+  "default": {
+   "backtest": true,
+   "collection": true,
+   "optimization": true,
+   "reference-strategies": true,
+   "replay": true,
+   "storage-interface": true,
+   "storage-sqlite": true,
+   "strategies": true,
+   "validation": true
+  },
+  "main": {
+   "backtest": true,
+   "collection": true,
+   "optimization": true,
+   "reference-strategies": true,
+   "replay": true,
+   "storage-interface": true,
+   "storage-sqlite": true,
+   "strategies": true,
+   "validation": true
+  },
+  "mode": {
+   "backtest": true,
+   "collection": true,
+   "optimization": true,
+   "reference-strategies": true,
+   "replay": true,
+   "storage-interface": true,
+   "storage-sqlite": true,
+   "strategies": true,
+   "validation": true
+  }
+ },
+ "probes": {
+  "current": {
+   "backtest": {
+    "callable_body_links": {
+     "linked": 126,
+     "specification-abstract": 17,
+     "unsupported-or-unresolved-profile": 10
+    },
+    "declarations": 269,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 126,
+     "bodies": 17,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 126,
+     "omitted": {
+      "specification-abstract": 17,
+      "unsupported-or-unresolved-profile": 10
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "output_files": 61,
+    "output_sha256": "d05fd0dc4905acf0dd2347d51330bdd94dde207271aa391c8f39a7fb7d87ac2a",
+    "packages": 18,
+    "pin_rc": 0,
+    "resolved": 269,
+    "rules": {
+     "abstract-subprogram-profile": 17,
+     "enumeration-first-eight-last-lone-commas": 1,
+     "exact": 250,
+     "overriding-indicator-profile": 1
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "collection": {
+    "callable_body_links": {
+     "linked": 36,
+     "specification-abstract": 13,
+     "unsupported-or-unresolved-profile": 2
+    },
+    "declarations": 80,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 36,
+     "bodies": 4,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 36,
+     "omitted": {
+      "specification-abstract": 13,
+      "unsupported-or-unresolved-profile": 2
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "output_files": 22,
+    "output_sha256": "259b9e58e24a167f09abebb1a5e15a01c38e47935830ace5c05d57a845c66039",
+    "packages": 5,
+    "pin_rc": 0,
+    "resolved": 80,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 67
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "optimization": {
+    "browser": {
+     "body_links": 326,
+     "checks": 5092,
+     "chromium": "156.0.8078.4",
+     "declarations": 794,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 652,
+     "searches": 376,
+     "specification_links": 794,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 163,
+     "no-qualified-package-body": 28,
+     "specification-abstract": 17,
+     "unsupported-or-unresolved-profile": 11
+    },
+    "declarations": 376,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 163,
+     "bodies": 19,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 163,
+     "omitted": {
+      "no-qualified-package-body": 28,
+      "specification-abstract": 17,
+      "unsupported-or-unresolved-profile": 11
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "output_files": 71,
+    "output_sha256": "df66e4587a2e781f4658df07e312eac4f8106f0ee533ea57fd70d0f795d84f16",
+    "packages": 22,
+    "pin_rc": 0,
+    "resolved": 376,
+    "rules": {
+     "abstract-subprogram-profile": 17,
+     "enumeration-first-eight-last-lone-commas": 2,
+     "exact": 356,
+     "overriding-indicator-profile": 1
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "reference-strategies": {
+    "callable_body_links": {
+     "linked": 108,
+     "specification-abstract": 16,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "declarations": 192,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 108,
+     "bodies": 18,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 108,
+     "omitted": {
+      "specification-abstract": 16,
+      "unsupported-or-unresolved-profile": 4
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "output_files": 66,
+    "output_sha256": "bb663560dc339d4a8b25e60bf72646fe8332a30ff66d16a17fd72118bf86bd56",
+    "packages": 20,
+    "pin_rc": 0,
+    "resolved": 192,
+    "rules": {
+     "abstract-subprogram-profile": 16,
+     "exact": 164,
+     "overriding-indicator-profile": 12
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "replay": {
+    "callable_body_links": {
+     "linked": 53,
+     "specification-abstract": 13,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "declarations": 108,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 53,
+     "bodies": 5,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 53,
+     "omitted": {
+      "specification-abstract": 13,
+      "unsupported-or-unresolved-profile": 4
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "output_files": 25,
+    "output_sha256": "05299c03d77e655887d129412a267171a7bcd24ff73feeb3f87be3bc39cef068",
+    "packages": 6,
+    "pin_rc": 0,
+    "resolved": 108,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 95
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "storage-interface": {
+    "callable_body_links": {
+     "linked": 26,
+     "specification-abstract": 13
+    },
+    "declarations": 59,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 26,
+     "bodies": 3,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 26,
+     "omitted": {
+      "specification-abstract": 13
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "output_files": 19,
+    "output_sha256": "d10b269b205428ae4180a9a62d913d5b99d1e2c3109ae9dc1ad357befb3842bb",
+    "packages": 4,
+    "pin_rc": 0,
+    "resolved": 59,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 46
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "storage-sqlite": {
+    "callable_body_links": {
+     "linked": 37,
+     "specification-abstract": 13,
+     "unsupported-or-unresolved-profile": 3
+    },
+    "declarations": 74,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 37,
+     "bodies": 4,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 37,
+     "omitted": {
+      "specification-abstract": 13,
+      "unsupported-or-unresolved-profile": 3
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "output_files": 22,
+    "output_sha256": "376135147a28f418bdebd2f94f7195fbb12f0f3a98ae4089e4d9848603dd8ec7",
+    "packages": 5,
+    "pin_rc": 0,
+    "resolved": 74,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 48,
+     "overriding-indicator-profile": 13
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "strategies": {
+    "callable_body_links": {
+     "linked": 62,
+     "specification-abstract": 16,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "declarations": 127,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 62,
+     "bodies": 7,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 62,
+     "omitted": {
+      "specification-abstract": 16,
+      "unsupported-or-unresolved-profile": 4
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "output_files": 31,
+    "output_sha256": "2ad8ebb754471ba7d132933988685696597f1a3c7cfa7d6c11edaf7a55492324",
+    "packages": 8,
+    "pin_rc": 0,
+    "resolved": 127,
+    "rules": {
+     "abstract-subprogram-profile": 16,
+     "exact": 111
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "validation": {
+    "callable_body_links": null,
+    "declarations": 677,
+    "enhance_error": [
+     "gnatdoc-enhancer: native declaration profile unmatched or swapped: Market.Validation.Statistics.Trials.Own at 17; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)"
+    ],
+    "enhance_rc": 2,
+    "language_mode": "gnat2022",
+    "packages": 49,
+    "pin_error": [
+     "ada_gnatdoc_enhancer.errors.EnhancementError: native declaration profile unmatched or swapped: Market.Validation.Statistics.Trials.Own at 17; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)"
+    ],
+    "pin_rc": 1,
+    "resolved": 676,
+    "rules": {
+     "abstract-subprogram-profile": 17,
+     "enumeration-first-eight-last-lone-commas": 3,
+     "exact": 655,
+     "overriding-indicator-profile": 1
+    },
+    "source_view_schema": null,
+    "unresolved": [
+     "Market.Validation.Statistics.Trials.Own"
+    ],
+    "verify_rc": null
+   }
+  },
+  "default": {
+   "backtest": {
+    "callable_body_links": {
+     "linked": 125,
+     "specification-abstract": 17,
+     "unsupported-or-unresolved-profile": 10
+    },
+    "declarations": 268,
+    "enhance_rc": 0,
+    "language_mode": null,
+    "output_files": 61,
+    "output_sha256": "1d5b446dda5dc125a8027a57155402a75b1198e2e4a9fd47eeb85621d16b4fc7",
+    "packages": 18,
+    "pin_rc": 0,
+    "resolved": 268,
+    "rules": {
+     "abstract-subprogram-profile": 17,
+     "enumeration-first-eight-last-lone-commas": 1,
+     "exact": 249,
+     "overriding-indicator-profile": 1
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "collection": {
+    "callable_body_links": {
+     "linked": 36,
+     "specification-abstract": 13,
+     "unsupported-or-unresolved-profile": 2
+    },
+    "declarations": 80,
+    "enhance_rc": 0,
+    "language_mode": null,
+    "output_files": 22,
+    "output_sha256": "ce598f390d7d3429dc00dcdfeadedc126e5eb210ad20a70c98e74f3797111cc4",
+    "packages": 5,
+    "pin_rc": 0,
+    "resolved": 80,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 67
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "optimization": {
+    "callable_body_links": null,
+    "declarations": 365,
+    "enhance_rc": 0,
+    "language_mode": null,
+    "output_files": 29,
+    "output_sha256": "52a70d6a24b8411adade72b0470da35ebb5aea01ef75c06ea94925e5ea74dfa1",
+    "packages": 22,
+    "pin_error": [
+     "ada_gnatdoc_enhancer.errors.EnhancementError: unsupported package body boundary: optimization/src/market-optimization.adb"
+    ],
+    "pin_rc": 1,
+    "resolved": 365,
+    "rules": {
+     "abstract-subprogram-profile": 17,
+     "enumeration-first-eight-last-lone-commas": 2,
+     "exact": 345,
+     "overriding-indicator-profile": 1
+    },
+    "source_view_schema": null,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "reference-strategies": {
+    "callable_body_links": {
+     "linked": 108,
+     "specification-abstract": 16,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "declarations": 192,
+    "enhance_rc": 0,
+    "language_mode": null,
+    "output_files": 66,
+    "output_sha256": "081450b5759483a83a1b01231ff833f3d049eccf2ae413cedb45a77dcd0300a0",
+    "packages": 20,
+    "pin_rc": 0,
+    "resolved": 192,
+    "rules": {
+     "abstract-subprogram-profile": 16,
+     "exact": 164,
+     "overriding-indicator-profile": 12
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "replay": {
+    "callable_body_links": {
+     "linked": 53,
+     "specification-abstract": 13,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "declarations": 108,
+    "enhance_rc": 0,
+    "language_mode": null,
+    "output_files": 25,
+    "output_sha256": "12bc309fcf64ab826aa958b5a0fe6a588d509d1aa2c960b7d398a3bcdf3e5106",
+    "packages": 6,
+    "pin_rc": 0,
+    "resolved": 108,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 95
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "storage-interface": {
+    "callable_body_links": {
+     "linked": 26,
+     "specification-abstract": 13
+    },
+    "declarations": 59,
+    "enhance_rc": 0,
+    "language_mode": null,
+    "output_files": 19,
+    "output_sha256": "c22f6738992846c58e57c2ca95aae9254f1faefc8ac366c827c98a817508c168",
+    "packages": 4,
+    "pin_rc": 0,
+    "resolved": 59,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 46
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "storage-sqlite": {
+    "callable_body_links": {
+     "linked": 37,
+     "specification-abstract": 13,
+     "unsupported-or-unresolved-profile": 3
+    },
+    "declarations": 74,
+    "enhance_rc": 0,
+    "language_mode": null,
+    "output_files": 22,
+    "output_sha256": "9da742bb039a8459952e2836c84d28c144f1ae4ef4e615e98b0a9ad43d69bd7c",
+    "packages": 5,
+    "pin_rc": 0,
+    "resolved": 74,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 48,
+     "overriding-indicator-profile": 13
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "strategies": {
+    "callable_body_links": {
+     "linked": 62,
+     "specification-abstract": 16,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "declarations": 127,
+    "enhance_rc": 0,
+    "language_mode": null,
+    "output_files": 31,
+    "output_sha256": "72ae0252ec03889df158a6bc0b73d21c3c2b9bff5e27e1d0310af221d5d4de5a",
+    "packages": 8,
+    "pin_rc": 0,
+    "resolved": 127,
+    "rules": {
+     "abstract-subprogram-profile": 16,
+     "exact": 111
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "validation": {
+    "callable_body_links": null,
+    "declarations": 535,
+    "enhance_rc": 0,
+    "language_mode": null,
+    "output_files": 45,
+    "output_sha256": "78481c0c51cb49d261464ce2ed47cac84b1cf5bd2b094b41167bb83d776335bf",
+    "packages": 38,
+    "pin_error": [
+     "ada_gnatdoc_enhancer.errors.EnhancementError: unsupported package body boundary: optimization/src/market-optimization.adb"
+    ],
+    "pin_rc": 1,
+    "resolved": 535,
+    "rules": {
+     "abstract-subprogram-profile": 17,
+     "enumeration-first-eight-last-lone-commas": 3,
+     "exact": 514,
+     "overriding-indicator-profile": 1
+    },
+    "source_view_schema": null,
+    "unresolved": [],
+    "verify_rc": 0
+   }
+  },
+  "main": {
+   "backtest": {
+    "callable_body_links": {
+     "linked": 125,
+     "specification-abstract": 17,
+     "unsupported-or-unresolved-profile": 10
+    },
+    "declarations": 268,
+    "enhance_rc": 0,
+    "language_mode": null,
+    "output_files": 61,
+    "output_sha256": "1d5b446dda5dc125a8027a57155402a75b1198e2e4a9fd47eeb85621d16b4fc7",
+    "packages": 18,
+    "pin_rc": 0,
+    "resolved": 268,
+    "rules": {
+     "abstract-subprogram-profile": 17,
+     "enumeration-first-eight-last-lone-commas": 1,
+     "exact": 249,
+     "overriding-indicator-profile": 1
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "collection": {
+    "callable_body_links": {
+     "linked": 36,
+     "specification-abstract": 13,
+     "unsupported-or-unresolved-profile": 2
+    },
+    "declarations": 80,
+    "enhance_rc": 0,
+    "language_mode": null,
+    "output_files": 22,
+    "output_sha256": "ce598f390d7d3429dc00dcdfeadedc126e5eb210ad20a70c98e74f3797111cc4",
+    "packages": 5,
+    "pin_rc": 0,
+    "resolved": 80,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 67
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "optimization": {
+    "callable_body_links": null,
+    "declarations": 365,
+    "enhance_rc": 0,
+    "language_mode": null,
+    "output_files": 29,
+    "output_sha256": "52a70d6a24b8411adade72b0470da35ebb5aea01ef75c06ea94925e5ea74dfa1",
+    "packages": 22,
+    "pin_error": [
+     "ada_gnatdoc_enhancer.errors.EnhancementError: unsupported package body boundary: optimization/src/market-optimization.adb"
+    ],
+    "pin_rc": 1,
+    "resolved": 365,
+    "rules": {
+     "abstract-subprogram-profile": 17,
+     "enumeration-first-eight-last-lone-commas": 2,
+     "exact": 345,
+     "overriding-indicator-profile": 1
+    },
+    "source_view_schema": null,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "reference-strategies": {
+    "callable_body_links": {
+     "linked": 108,
+     "specification-abstract": 16,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "declarations": 192,
+    "enhance_rc": 0,
+    "language_mode": null,
+    "output_files": 66,
+    "output_sha256": "081450b5759483a83a1b01231ff833f3d049eccf2ae413cedb45a77dcd0300a0",
+    "packages": 20,
+    "pin_rc": 0,
+    "resolved": 192,
+    "rules": {
+     "abstract-subprogram-profile": 16,
+     "exact": 164,
+     "overriding-indicator-profile": 12
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "replay": {
+    "callable_body_links": {
+     "linked": 53,
+     "specification-abstract": 13,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "declarations": 108,
+    "enhance_rc": 0,
+    "language_mode": null,
+    "output_files": 25,
+    "output_sha256": "12bc309fcf64ab826aa958b5a0fe6a588d509d1aa2c960b7d398a3bcdf3e5106",
+    "packages": 6,
+    "pin_rc": 0,
+    "resolved": 108,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 95
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "storage-interface": {
+    "callable_body_links": {
+     "linked": 26,
+     "specification-abstract": 13
+    },
+    "declarations": 59,
+    "enhance_rc": 0,
+    "language_mode": null,
+    "output_files": 19,
+    "output_sha256": "c22f6738992846c58e57c2ca95aae9254f1faefc8ac366c827c98a817508c168",
+    "packages": 4,
+    "pin_rc": 0,
+    "resolved": 59,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 46
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "storage-sqlite": {
+    "callable_body_links": {
+     "linked": 37,
+     "specification-abstract": 13,
+     "unsupported-or-unresolved-profile": 3
+    },
+    "declarations": 74,
+    "enhance_rc": 0,
+    "language_mode": null,
+    "output_files": 22,
+    "output_sha256": "9da742bb039a8459952e2836c84d28c144f1ae4ef4e615e98b0a9ad43d69bd7c",
+    "packages": 5,
+    "pin_rc": 0,
+    "resolved": 74,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 48,
+     "overriding-indicator-profile": 13
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "strategies": {
+    "callable_body_links": {
+     "linked": 62,
+     "specification-abstract": 16,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "declarations": 127,
+    "enhance_rc": 0,
+    "language_mode": null,
+    "output_files": 31,
+    "output_sha256": "72ae0252ec03889df158a6bc0b73d21c3c2b9bff5e27e1d0310af221d5d4de5a",
+    "packages": 8,
+    "pin_rc": 0,
+    "resolved": 127,
+    "rules": {
+     "abstract-subprogram-profile": 16,
+     "exact": 111
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "validation": {
+    "callable_body_links": null,
+    "declarations": 535,
+    "enhance_rc": 0,
+    "language_mode": null,
+    "output_files": 45,
+    "output_sha256": "78481c0c51cb49d261464ce2ed47cac84b1cf5bd2b094b41167bb83d776335bf",
+    "packages": 38,
+    "pin_error": [
+     "ada_gnatdoc_enhancer.errors.EnhancementError: unsupported package body boundary: optimization/src/market-optimization.adb"
+    ],
+    "pin_rc": 1,
+    "resolved": 535,
+    "rules": {
+     "abstract-subprogram-profile": 17,
+     "enumeration-first-eight-last-lone-commas": 3,
+     "exact": 514,
+     "overriding-indicator-profile": 1
+    },
+    "source_view_schema": null,
+    "unresolved": [],
+    "verify_rc": 0
+   }
+  },
+  "mode": {
+   "backtest": {
+    "browser": {
+     "body_links": 250,
+     "checks": 3718,
+     "chromium": "156.0.8078.4",
+     "declarations": 560,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 500,
+     "searches": 268,
+     "specification_links": 560,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 125,
+     "specification-abstract": 17,
+     "unsupported-or-unresolved-profile": 10
+    },
+    "declarations": 268,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 125,
+     "bodies": 17,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 125,
+     "omitted": {
+      "specification-abstract": 17,
+      "unsupported-or-unresolved-profile": 10
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "output_files": 61,
+    "output_sha256": "8380b8f99f9ede3599b345129be1b347cc1925d820b11465ade38fe6ed16bbff",
+    "packages": 18,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 128,
+     "failures": 0,
+     "projections": 19,
+     "rc": 0,
+     "status": "pass"
+    },
+    "resolved": 268,
+    "rules": {
+     "abstract-subprogram-profile": 17,
+     "enumeration-first-eight-last-lone-commas": 1,
+     "exact": 249,
+     "overriding-indicator-profile": 1
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "collection": {
+    "browser": {
+     "body_links": 72,
+     "checks": 1080,
+     "chromium": "156.0.8078.4",
+     "declarations": 162,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 144,
+     "searches": 80,
+     "specification_links": 162,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 36,
+     "specification-abstract": 13,
+     "unsupported-or-unresolved-profile": 2
+    },
+    "declarations": 80,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 36,
+     "bodies": 4,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 36,
+     "omitted": {
+      "specification-abstract": 13,
+      "unsupported-or-unresolved-profile": 2
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "output_files": 22,
+    "output_sha256": "259b9e58e24a167f09abebb1a5e15a01c38e47935830ace5c05d57a845c66039",
+    "packages": 5,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 80,
+     "failures": 0,
+     "projections": 13,
+     "rc": 0,
+     "status": "pass"
+    },
+    "resolved": 80,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 67
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "optimization": {
+    "browser": {
+     "body_links": 318,
+     "checks": 4956,
+     "chromium": "156.0.8078.4",
+     "declarations": 772,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 636,
+     "searches": 365,
+     "specification_links": 772,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 159,
+     "no-qualified-package-body": 23,
+     "specification-abstract": 17,
+     "unsupported-or-unresolved-profile": 11
+    },
+    "declarations": 365,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 159,
+     "bodies": 19,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 159,
+     "omitted": {
+      "no-qualified-package-body": 23,
+      "specification-abstract": 17,
+      "unsupported-or-unresolved-profile": 11
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "output_files": 71,
+    "output_sha256": "e6e08e9380f6dee87337d35c809f0b78cfb644d53d66c188f5aa8507f0768583",
+    "packages": 22,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 154,
+     "failures": 0,
+     "projections": 20,
+     "rc": 0,
+     "status": "pass"
+    },
+    "resolved": 365,
+    "rules": {
+     "abstract-subprogram-profile": 17,
+     "enumeration-first-eight-last-lone-commas": 2,
+     "exact": 345,
+     "overriding-indicator-profile": 1
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "reference-strategies": {
+    "browser": {
+     "body_links": 216,
+     "checks": 2864,
+     "chromium": "156.0.8078.4",
+     "declarations": 394,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 432,
+     "searches": 192,
+     "specification_links": 394,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 108,
+     "specification-abstract": 16,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "declarations": 192,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 108,
+     "bodies": 18,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 108,
+     "omitted": {
+      "specification-abstract": 16,
+      "unsupported-or-unresolved-profile": 4
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "output_files": 66,
+    "output_sha256": "bb663560dc339d4a8b25e60bf72646fe8332a30ff66d16a17fd72118bf86bd56",
+    "packages": 20,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 170,
+     "failures": 0,
+     "projections": 28,
+     "rc": 0,
+     "status": "pass"
+    },
+    "resolved": 192,
+    "rules": {
+     "abstract-subprogram-profile": 16,
+     "exact": 164,
+     "overriding-indicator-profile": 12
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "replay": {
+    "browser": {
+     "body_links": 106,
+     "checks": 1526,
+     "chromium": "156.0.8078.4",
+     "declarations": 224,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 212,
+     "searches": 108,
+     "specification_links": 224,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 53,
+     "specification-abstract": 13,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "declarations": 108,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 53,
+     "bodies": 5,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 53,
+     "omitted": {
+      "specification-abstract": 13,
+      "unsupported-or-unresolved-profile": 4
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "output_files": 25,
+    "output_sha256": "05299c03d77e655887d129412a267171a7bcd24ff73feeb3f87be3bc39cef068",
+    "packages": 6,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 80,
+     "failures": 0,
+     "projections": 13,
+     "rc": 0,
+     "status": "pass"
+    },
+    "resolved": 108,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 95
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "storage-interface": {
+    "browser": {
+     "body_links": 52,
+     "checks": 792,
+     "chromium": "156.0.8078.4",
+     "declarations": 120,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 104,
+     "searches": 59,
+     "specification_links": 120,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 26,
+     "specification-abstract": 13
+    },
+    "declarations": 59,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 26,
+     "bodies": 3,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 26,
+     "omitted": {
+      "specification-abstract": 13
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "output_files": 19,
+    "output_sha256": "d10b269b205428ae4180a9a62d913d5b99d1e2c3109ae9dc1ad357befb3842bb",
+    "packages": 4,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 80,
+     "failures": 0,
+     "projections": 13,
+     "rc": 0,
+     "status": "pass"
+    },
+    "resolved": 59,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 46
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "storage-sqlite": {
+    "browser": {
+     "body_links": 74,
+     "checks": 1044,
+     "chromium": "156.0.8078.4",
+     "declarations": 150,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 148,
+     "searches": 74,
+     "specification_links": 150,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 37,
+     "specification-abstract": 13,
+     "unsupported-or-unresolved-profile": 3
+    },
+    "declarations": 74,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 37,
+     "bodies": 4,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 37,
+     "omitted": {
+      "specification-abstract": 13,
+      "unsupported-or-unresolved-profile": 3
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "output_files": 22,
+    "output_sha256": "376135147a28f418bdebd2f94f7195fbb12f0f3a98ae4089e4d9848603dd8ec7",
+    "packages": 5,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 158,
+     "failures": 0,
+     "projections": 26,
+     "rc": 0,
+     "status": "pass"
+    },
+    "resolved": 74,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 48,
+     "overriding-indicator-profile": 13
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "strategies": {
+    "browser": {
+     "body_links": 124,
+     "checks": 1792,
+     "chromium": "156.0.8078.4",
+     "declarations": 264,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 248,
+     "searches": 127,
+     "specification_links": 264,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 62,
+     "specification-abstract": 16,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "declarations": 127,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 62,
+     "bodies": 7,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 62,
+     "omitted": {
+      "specification-abstract": 16,
+      "unsupported-or-unresolved-profile": 4
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "output_files": 31,
+    "output_sha256": "2ad8ebb754471ba7d132933988685696597f1a3c7cfa7d6c11edaf7a55492324",
+    "packages": 8,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 98,
+     "failures": 0,
+     "projections": 16,
+     "rc": 0,
+     "status": "pass"
+    },
+    "resolved": 127,
+    "rules": {
+     "abstract-subprogram-profile": 16,
+     "exact": 111
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "validation": {
+    "browser": {
+     "body_links": 390,
+     "checks": 6772,
+     "chromium": "156.0.8078.4",
+     "declarations": 1120,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 780,
+     "searches": 535,
+     "specification_links": 1120,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 195,
+     "no-qualified-package-body": 74,
+     "specification-abstract": 17,
+     "unsupported-or-unresolved-profile": 14
+    },
+    "declarations": 535,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 195,
+     "bodies": 26,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 195,
+     "omitted": {
+      "no-qualified-package-body": 74,
+      "specification-abstract": 17,
+      "unsupported-or-unresolved-profile": 14
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "output_files": 110,
+    "output_sha256": "f1634155d9e62e5457f47d4e450b2548cefb237e01ea7e403bb35a6296e50ffe",
+    "packages": 38,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 186,
+     "failures": 0,
+     "projections": 21,
+     "rc": 0,
+     "status": "pass"
+    },
+    "resolved": 535,
+    "rules": {
+     "abstract-subprogram-profile": 17,
+     "enumeration-first-eight-last-lone-commas": 3,
+     "exact": 514,
+     "overriding-indicator-profile": 1
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   }
+  }
+ },
+ "runs": "main: base commit, schema-2 source browsing. default: tested commit without language_mode. mode: tested commit with language_mode gnat2022. current: the same on the newer framework commit. If pinning fails, the site is enhanced without source browsing (source_view_schema null); such a row does not count as schema 2."
+}

@@ -4,6 +4,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
+from .language import check_names, reserved_words
 from .body_inventory import package_header, parse_generic_template, parse_private_library, parse_unit, private_library_claim, Unit
 from .source_view import owned, supplemental_evidence
 from .util import digest, inside, require
@@ -65,13 +66,14 @@ def inventory(config, sources):
                 if entry is not None:
                     require(digest(raw) == entry['sha256'], 'supplemental private-child source hash mismatch: ' + name)
                 text = raw.decode('utf-8')
+                reserved = reserved_words(text, config.language_mode, name)
                 # Unlisted files can veto a competing claim, never supply type facts.
                 if re.search(r'\bprivate\b', text, re.I):
-                    claim = private_library_claim(text)
+                    claim = private_library_claim(text, reserved)
                     require(claim not in private_owners or private_owners[claim] == name,
                             'duplicate supplemental private library claim: ' + name)
                 if entry is not None:
-                    unit = parse_private_library(text)
+                    unit = parse_private_library(text, reserved)
                     require(unit is not None and unit.name == entry['package'] and unit.name not in sources,
                             'incorrect supplemental private library ownership: ' + name)
                     units.private_libraries[unit.name] = unit
@@ -83,7 +85,8 @@ def inventory(config, sources):
         require(raw.decode('utf-8').replace('\r\n', '\n') == pkg.source,
                 'source changed while constructing source view')
         specs[name] = dict(package=pkg.name, sha256=digest(raw))
-        units[key] = parse_unit(pkg.source, body=False) or parse_generic_template(pkg.source)
+        units[key] = (parse_unit(pkg.source, body=False, reserved=pkg.reserved) or
+                      parse_generic_template(pkg.source, pkg.reserved))
         if units[key] is not None:
             require(units[key].name == key, 'conflicting specification library identity')
     require(units.private_libraries.keys() == private_owners.keys(),
@@ -95,16 +98,19 @@ def inventory(config, sources):
             name = p.relative_to(config.root).as_posix()
             raw = owned(config.root, name).read_bytes()
             text = raw.decode('utf-8')
-            key = package_header(text, body=True)
+            reserved = reserved_words(text, config.language_mode, name)
+            key = package_header(text, body=True, reserved=reserved)
             if key not in sources:
                 continue
             # The legacy specification inventory also accepts certain generic
             # units and renamings. They do not establish ordinary body ownership.
-            if package_header(sources[key].source, body=False) != key:
+            if package_header(sources[key].source, body=False, reserved=sources[key].reserved) != key:
                 continue
             require(owners[key] == directory, 'package body/specification directory ownership conflict')
             require(key not in bodies, 'duplicate Ada package body identity: ' + key)
-            unit = parse_unit(text, body=True)
+            if config.language_mode is not None:
+                check_names(text, reserved, name)
+            unit = parse_unit(text, body=True, reserved=reserved)
             require(unit is not None and unit.name == key, 'unsupported package body boundary: ' + name)
             bodies[key] = Body(name, raw, unit)
     return specs, bodies, units

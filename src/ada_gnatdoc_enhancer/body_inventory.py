@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from .language import RESERVED, lexeme
 from .profiles import enumeration, identifier, type_mark
 from .source_lexer import tokenize
 
@@ -102,15 +103,16 @@ class Unit:
 
 
 class Walker:
-    def __init__(self, text):
+    def __init__(self, text, reserved=RESERVED):
         self.words = []; self.lines = []; self.pairs = {}
         self.with_names = set(); self.public_withs = set()
         self.with_clauses = []
         self.context_uses = []
         line = 1; stack = []; self.balanced = True
-        for token in tokenize(text):
+        for token in tokenize(text, reserved):
             if token.kind not in ('space', 'comment'):
-                word = token.text if token.kind in ('string', 'character') else token.text.lower()
+                word = (token.text if token.kind in ('string', 'character') else
+                        lexeme(token.text.lower(), reserved))
                 i = len(self.words)
                 if word in ('(', '['):
                     stack.append((word, i))
@@ -573,10 +575,10 @@ class Walker:
                 self.statement()
 
 
-def package_header(text, *, body):
+def package_header(text, *, body, reserved=RESERVED):
     """Recognize the first library declaration, not any subsequent text match."""
     try:
-        walker = Walker(text)
+        walker = Walker(text, reserved)
         walker.context()
         walker.expect('package')
         if body:
@@ -595,33 +597,33 @@ def package_header(text, *, body):
         return None
 
 
-def parse_unit(text, *, body):
+def parse_unit(text, *, body, reserved=RESERVED):
     try:
-        return Walker(text).unit(body)
+        return Walker(text, reserved).unit(body)
     except (Unsupported, RecursionError):
         return None
 
 
-def parse_generic_template(text):
+def parse_generic_template(text, reserved=RESERVED):
     """Supplemental member evidence only; never admit a generic unit as a body owner."""
     try:
-        return Walker(text).unit(False, generic_template=True)
+        return Walker(text, reserved).unit(False, generic_template=True)
     except (Unsupported, RecursionError):
         return None
 
 
-def parse_private_library(text):
+def parse_private_library(text, reserved=RESERVED):
     """Supplemental type evidence only; never an owner of published sources."""
     try:
-        return Walker(text).unit(False, private_library=True)
+        return Walker(text, reserved).unit(False, private_library=True)
     except (Unsupported, RecursionError):
         return None
 
 
-def private_library_claim(text):
+def private_library_claim(text, reserved=RESERVED):
     """Recognize competing private library names even with unsupported tails."""
     try:
-        walker = Walker(text)
+        walker = Walker(text, reserved)
         walker.context()
         walker.expect('private')
         if walker.take('generic'):

@@ -53,6 +53,7 @@ jobs:
           python -m unittest discover -s tests -p test_mel_profiles.py -v
           python -m unittest discover -s tests -p test_declaration_markers.py -v
           python -m unittest discover -s tests -p test_declaration_enumerations.py -v
+          python -m unittest discover -s tests -p test_language_modes.py -v
       - name: Synthetic four-profile conformance
         run: gnatdoc-enhancer conformance --fixtures tests/fixtures
       - name: Pinned external dependency reduced-fixture and adversarial qualification
@@ -219,6 +220,11 @@ jobs:
           PYTHONPATH=tests python -m unittest -v test_source_view_bodies.CompilerExpressionControls
           PYTHONPATH=tests python -O -m unittest -v test_source_view_bodies.CompilerExpressionControls
           (cd research/gnatdoc-body-003 && "$RUNNER_TEMP/body-019-env/bin/python" fixtures.py --compiler && "$RUNNER_TEMP/body-019-env/bin/python" -O fixtures.py --compiler)
+      - name: Language-mode words, positions, rejections and body links against GNAT (normal and optimized; GNATdoc not run)
+        run: |
+          python scripts/qualify_language_modes.py --workspace "$RUNNER_TEMP/language-modes"
+          python -O scripts/qualify_language_modes.py --workspace "$RUNNER_TEMP/language-modes-optimized"
+          cmp "$RUNNER_TEMP"/language-modes{,-optimized}/qualification.json
       - name: Frozen BODY-004A exact release projection, compiler evidence and mutation controls
         run: |
           args=(--official-python "$RUNNER_TEMP/body-019-env/bin/python")
@@ -359,8 +365,8 @@ jobs:
           GNATDOC_CAPTURE_BROWSER_TESTS=1 python -O -m unittest discover -s tests -p test_browser_capture.py -v
       - name: Declaration-projection Chromium navigation and tamper detection (normal and optimized)
         run: |
-          GNATDOC_CAPTURE_BROWSER_TESTS=1 python -m unittest -v test_declaration_markers.LiveBrowser test_declaration_enumerations.LiveBrowser
-          GNATDOC_CAPTURE_BROWSER_TESTS=1 python -O -m unittest -v test_declaration_markers.LiveBrowser test_declaration_enumerations.LiveBrowser
+          GNATDOC_CAPTURE_BROWSER_TESTS=1 python -m unittest -v test_declaration_markers.LiveBrowser test_declaration_enumerations.LiveBrowser test_language_modes.LiveBrowser
+          GNATDOC_CAPTURE_BROWSER_TESTS=1 python -O -m unittest -v test_declaration_markers.LiveBrowser test_declaration_enumerations.LiveBrowser test_language_modes.LiveBrowser
         working-directory: tests
       - name: Acquire independently pinned official baseline (not a publication)
         env:

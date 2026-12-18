@@ -16,6 +16,9 @@ Everything is written under `--output` and `<source-root>/build/probes`,
 which must be an ignored build directory of a disposable export: the probe
 never modifies tracked consumer files. A probe is evidence of what one
 engine does with one rendering, not a publication of the consumer.
+
+`--language-mode` states the GNAT mode the consumer compiles with, as
+`sources.language_mode`. Engines before GNATDOC-PUBLICATION-003 reject it.
 """
 from __future__ import annotations
 
@@ -37,11 +40,11 @@ from ada_gnatdoc_enhancer import __file__ as module, __version__
 from ada_gnatdoc_enhancer.inventory import _one, direct_callables
 from ada_gnatdoc_enhancer.native_html import HEADING, SECTION
 from ada_gnatdoc_enhancer.profiles import reconcile
-root, api, dirs = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3].split(',')
+root, api, dirs, mode = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3].split(','), sys.argv[4:]
 source = {}
 for d in dirs:
     for p in sorted((root / d).rglob('*.ads')):
-        pkg = _one(p)
+        pkg = _one(p, *mode)
         if pkg: source[pkg.name.lower()] = pkg
 packages = {}
 for page in sorted(api.glob('*.html')):
@@ -55,7 +58,7 @@ for page in sorted(api.glob('*.html')):
     rules, failures = {}, []
     for decl in pkg.declarations:
         found = [(a, p.rule) for a, n, c in sections if n.lower() == decl.name.lower()
-                 for p in [reconcile(decl.signature, c, direct_callables(pkg))] if p]
+                 for p in [reconcile(decl.signature, c, direct_callables(pkg), *([pkg.reserved] if mode else []))] if p]
         if len(found) == 1:
             rules[found[0][1]] = rules.get(found[0][1], 0) + 1
         else:
@@ -84,6 +87,7 @@ def main() -> int:
     ap.add_argument('--engine-src', type=Path, help='enhancer src directory; default: installed package')
     ap.add_argument('--source-view', type=int, nargs='?', const=2, choices=(1, 2),
                     help='pin evidence of this schema (default 2) and enable source browsing')
+    ap.add_argument('--language-mode', help='sources.language_mode of the configuration, for example gnat2022')
     ap.add_argument('--output', type=Path, required=True)
     a = ap.parse_args()
     root = a.source_root.resolve()
@@ -126,7 +130,8 @@ def main() -> int:
                    p.stem.replace('-', '.').lower() in wanted})
     record.update(packages=packages, source_dirs=dirs)
     config = (f'schema_version = 1\nproject = "Probe {a.name}"\n\n[gnatdoc]\nversion = "26.0.0"\n\n[sources]\n'
-              f'directories = {json.dumps(dirs)}\npackages = {json.dumps(packages)}\ncomment_style = "leading"\n\n'
+              f'directories = {json.dumps(dirs)}\npackages = {json.dumps(packages)}\ncomment_style = "leading"\n'
+              + (f'language_mode = {json.dumps(a.language_mode)}\n' if a.language_mode else '') + '\n'
               '[navigation]\nmode = "packages"\n\n[search]\nschema_version = 1\nmode = "documentation"\n\n'
               '[presentation]\ntheme = true\nsyntax_highlighting = true\ntype_links = true\n')
     (probe / 'enhance.toml').write_text(config)
@@ -139,10 +144,12 @@ def main() -> int:
         command = [a.python, *flags, *(['-c', script] if script else ['-m', 'ada_gnatdoc_enhancer']), *args]
         return subprocess.run(command, cwd=out, env=clean, capture_output=True, text=True, timeout=3600)
 
-    audit = engine(str(root), str(pristine / 'api'), ','.join(dirs), script=AUDIT)
+    audit = engine(str(root), str(pristine / 'api'), ','.join(dirs), *([a.language_mode] if a.language_mode else []),
+                   script=AUDIT)
     record['audit'] = json.loads(audit.stdout) if audit.returncode == 0 else {'error': audit.stderr[-500:]}
     relative = os.path.relpath(probe / 'enhance.toml', root)
     record['source_view_schema'] = None
+    record['language_mode'] = a.language_mode
     if a.source_view:
         pin = Path(__file__).resolve().parent / 'pin_source_view.py'
         manifest = probe / 'native-bodies.json'
