@@ -1,0 +1,30 @@
+{
+ "enumerations": {
+  "cases": 19,
+  "equal_to_publication002": true,
+  "failures": [],
+  "qualification_json_sha256": "80cb1e7c2752d304dcc150e8f97e4287423953452f48cfbcc2c30f54f2e258d7",
+  "rc": 0,
+  "result": "pass"
+ },
+ "markers": {
+  "cases": 18,
+  "equal_to_publication002": true,
+  "failures": [],
+  "qualification_json_sha256": "6a0d96bc56a6b0c31f863630a8f10c556dba7ef4d9c3c0550b69c7bfbeafaa8c",
+  "rc": 0,
+  "result": "pass"
+ },
+ "source_view_browser": {
+  "checks": 1944,
+  "command": "qualify_source_view.py --browser with the official 0.1.8 wheel as baseline",
+  "external_requests": 0,
+  "navigation": 20,
+  "rc": 0,
+  "runtime_errors": 0
+ },
+ "survey": {
+  "equal_to_publication002": true,
+  "rc": 0
+ }
+}

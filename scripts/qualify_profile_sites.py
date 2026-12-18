@@ -36,8 +36,8 @@ def audit(workspace, pristine):
                   for m in SECTION.finditer(page.read_text(encoding='utf-8'))]
         for decl in pkg.declarations:
             candidates=[s for s in sections if s[0].lower()==decl.name.lower()]
-            found=[(s,reconcile(decl.signature,s[1],callables)) for s in candidates
-                   if reconcile(decl.signature,s[1],callables) is not None]
+            found=[(s,reconcile(decl.signature,s[1],callables,owner=pkg.name)) for s in candidates
+                   if reconcile(decl.signature,s[1],callables,owner=pkg.name) is not None]
             identity={'package':pkg.name,'name':decl.name,'line':decl.line,
                       'source_path':pkg.path.relative_to(config.root/'qualification-public').as_posix(),
                       'source_file_sha256':digest(pkg.path.read_bytes()),

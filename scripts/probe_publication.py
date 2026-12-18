@@ -40,6 +40,8 @@ from ada_gnatdoc_enhancer import __file__ as module, __version__
 from ada_gnatdoc_enhancer.inventory import _one, direct_callables
 from ada_gnatdoc_enhancer.native_html import HEADING, SECTION
 from ada_gnatdoc_enhancer.profiles import reconcile
+# Engines before GNATDOC-PUBLICATION-004 do not take the declaring package.
+owner = 'owner' in __import__('inspect').signature(reconcile).parameters
 root, api, dirs, mode = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3].split(','), sys.argv[4:]
 source = {}
 for d in dirs:
@@ -58,7 +60,8 @@ for page in sorted(api.glob('*.html')):
     rules, failures = {}, []
     for decl in pkg.declarations:
         found = [(a, p.rule) for a, n, c in sections if n.lower() == decl.name.lower()
-                 for p in [reconcile(decl.signature, c, direct_callables(pkg), *([pkg.reserved] if mode else []))] if p]
+                 for p in [reconcile(decl.signature, c, direct_callables(pkg), *([pkg.reserved] if mode else []),
+                                   **({'owner': pkg.name} if owner else {}))] if p]
         if len(found) == 1:
             rules[found[0][1]] = rules.get(found[0][1], 0) + 1
         else:

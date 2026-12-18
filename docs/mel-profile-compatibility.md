@@ -87,6 +87,9 @@ renaming or expression/body/generic declaration. Even distinguishable target
 overloads, chains, cycles, cross-package names, operator names, generic scopes,
 nested packages and executable scopes are declined. Anonymous access formals,
 complex subtype syntax and overriding renamings are not newly supported.
+(Since GNATDOC-PUBLICATION-004 an expanded name of another package is reconciled
+with the rule `cross-package-subprogram-renaming-profile`, which claims no target;
+see `docs/cross-package-renamings-publication-004.md`.)
 
 The renamed declaration still needs its **own unique observed native anchor**;
 the target's anchor cannot substitute for it. Source target identity and omitted

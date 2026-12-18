@@ -90,7 +90,7 @@ def snapshot(config: Config, site: Path) -> NativeSite:
             found=[]
             for section in page.sections:
                 if section.name.lower()!=decl.name.lower():continue
-                projection=reconcile(decl.signature,section.code,callables,package.reserved)
+                projection=reconcile(decl.signature,section.code,callables,package.reserved,package.name)
                 if projection is not None:found.append((section,projection))
             require(len(found)==1,
                     f"native declaration profile unmatched or swapped: {package.name}.{decl.name} at {decl.line}; "

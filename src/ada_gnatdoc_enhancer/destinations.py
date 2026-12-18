@@ -61,7 +61,7 @@ def source_destinations(config, native, source=None):
         result[key] = []
         for decl in declarations:
             found = [s for s in page.sections if s.name.lower() == decl.name.lower() and
-                     reconcile(decl.signature, s.code, callables, pkg.reserved) is not None]
+                     reconcile(decl.signature, s.code, callables, pkg.reserved, pkg.name) is not None]
             require(len(found) == 1,
                     f'API declaration lacks unique source identity: {pkg.name}.{decl.name} at {decl.line}')
             section = found[0]
