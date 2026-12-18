@@ -316,9 +316,12 @@ class CompiledFixture(unittest.TestCase):
                         self.assertEqual(len(found), 1, decl.signature)
                 # Without the renaming (source and section) the snapshot is accepted.
                 clause = f'   procedure Finish (Value : Integer) renames {name};\n'
-                section = sections['procedure Finish (Value : Integer)'][0]
-                self.assertEqual((source.count(clause), page.count(section)), (1, 1))
-                native = evaluate(source.replace(clause, ''), mutate=lambda _: page.replace(section, ''))
+                found = sections['procedure Finish (Value : Integer)']
+                section, entry = found[0], f'<li><a href=#{found[1] or found[2]}>Finish</a>'
+                # GNATdoc lists every section in its entity list: both go.
+                self.assertEqual((source.count(clause), page.count(section), page.count(entry)), (1, 1, 1))
+                native = evaluate(source.replace(clause, ''),
+                                  mutate=lambda _: page.replace(section, '').replace(entry, ''))
                 marked = [m for m in native.profile_matches if m['name'] == name]
                 self.assertEqual([(m['rule'], m['omitted_source_tokens'], m['anchor']) for m in marked],
                                  [('overriding-indicator-profile', indicator,

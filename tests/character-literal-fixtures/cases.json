@@ -1,0 +1,254 @@
+[
+ {
+  "id": "tick-separated-by-spaces",
+  "note": "Spaces after the tick and inside the parentheses: still a qualified expression.",
+  "edits": [
+   {
+    "file": "qualified_literals.ads",
+    "old": "procedure Put_Comma (Value : Character := Character'(','));",
+    "new": "procedure Put_Comma (Value : Character := Character' ( ',' ));"
+   }
+  ],
+  "gnat": "accept",
+  "enhancer": "accept"
+ },
+ {
+  "id": "comment-between-tick-and-parenthesis",
+  "note": "A comment between the tick and the parenthesis; the following declarations move down a line.",
+  "edits": [
+   {
+    "file": "qualified_literals.ads",
+    "old": "procedure Put_Semicolon (Value : Character := Character'(';'));",
+    "new": "procedure Put_Semicolon (Value : Character := Character' -- the tick\n     (';'));"
+   }
+  ],
+  "gnat": "accept",
+  "enhancer": "accept"
+ },
+ {
+  "id": "incomplete-qualified-expression",
+  "note": "The closing parenthesis of the profile is missing.",
+  "edits": [
+   {
+    "file": "character_defaults.ads",
+    "old": "(Value : Character := Character'('A'));",
+    "new": "(Value : Character := Character'('A');"
+   }
+  ],
+  "gnat": "reject",
+  "enhancer": "reject",
+  "reason": "declaration boundaries not established"
+ },
+ {
+  "id": "malformed-character-literal",
+  "note": "Two characters between apostrophes.",
+  "edits": [
+   {
+    "file": "qualified_literals.ads",
+    "old": "procedure Put_Letter (Value : Character := Character'('A'));",
+    "new": "procedure Put_Letter (Value : Character := Character'('AB'));"
+   }
+  ],
+  "gnat": "reject",
+  "enhancer": "reject",
+  "reason": "malformed Ada lexical element: qualified_literals.ads:5: apostrophe is neither a character literal nor a tick"
+ },
+ {
+  "id": "unbalanced-delimiter",
+  "note": "The parenthesis literal is quoted, the profile's closing parenthesis is missing.",
+  "edits": [
+   {
+    "file": "qualified_literals.ads",
+    "old": "procedure Put_Close (Value : Character := Character'(')'));",
+    "new": "procedure Put_Close (Value : Character := Character'(')');"
+   }
+  ],
+  "gnat": "reject",
+  "enhancer": "reject",
+  "reason": "declaration boundaries not established"
+ },
+ {
+  "id": "unterminated-string",
+  "note": "A string literal without its closing quotation mark.",
+  "edits": [
+   {
+    "file": "qualified_literals.ads",
+    "old": "Default : constant Character := Character'(')');",
+    "new": "Default : constant String := \"(;"
+   }
+  ],
+  "gnat": "reject",
+  "enhancer": "reject",
+  "reason": "malformed Ada lexical element: qualified_literals.ads:39: unterminated string literal"
+ },
+ {
+  "id": "some-reserved-without-pragma",
+  "note": "Without its pragma, Some is a reserved word in GNAT 2022 mode.",
+  "edits": [
+   {
+    "file": "some_literals.ads",
+    "old": "pragma Ada_2005;\n\n",
+    "new": ""
+   },
+   {
+    "file": "some_literals.adb",
+    "old": "pragma Ada_2005;\n\n",
+    "new": ""
+   }
+  ],
+  "gnat": "reject",
+  "enhancer": "reject",
+  "reason": "reserved word used as a name: some_literals.ads:4: Some"
+ },
+ {
+  "id": "swapped-entity-list",
+  "note": "GNATdoc's entity list names each other's anchors.",
+  "pages": [
+   {
+    "package": "Qualified_Literals",
+    "old": "<li><a href=#35f4d61aed70cfe6ddf295d76e512c0df23e7f2281262a1151c0cc31ce542031>Put_Open</a>",
+    "new": "<li><a href=#c585c6fcaa53666e15dc61851bfccf5639c90db7efe98023a49afaf053922d6d>Put_Open</a>"
+   },
+   {
+    "package": "Qualified_Literals",
+    "old": "<li><a href=#c585c6fcaa53666e15dc61851bfccf5639c90db7efe98023a49afaf053922d6d>Put_Close</a>",
+    "new": "<li><a href=#35f4d61aed70cfe6ddf295d76e512c0df23e7f2281262a1151c0cc31ce542031>Put_Close</a>"
+   }
+  ],
+  "gnat": "accept",
+  "enhancer": "reject",
+  "reason": "native entity list differs from the page's declarations"
+ },
+ {
+  "id": "duplicate-entity",
+  "note": "One declaration listed twice.",
+  "pages": [
+   {
+    "package": "Qualified_Literals",
+    "old": "<li><a href=#35f4d61aed70cfe6ddf295d76e512c0df23e7f2281262a1151c0cc31ce542031>Put_Open</a>",
+    "new": "<li><a href=#35f4d61aed70cfe6ddf295d76e512c0df23e7f2281262a1151c0cc31ce542031>Put_Open</a><li><a href=#35f4d61aed70cfe6ddf295d76e512c0df23e7f2281262a1151c0cc31ce542031>Put_Open</a>"
+   }
+  ],
+  "gnat": "accept",
+  "enhancer": "reject",
+  "reason": "native entity list differs from the page's declarations"
+ },
+ {
+  "id": "unknown-entity-category",
+  "note": "A category GNATdoc 26 does not write.",
+  "pages": [
+   {
+    "package": "Qualified_Literals",
+    "old": "<h3>Subprograms</h3>",
+    "new": "<h3>Routines</h3>"
+   }
+  ],
+  "gnat": "accept",
+  "enhancer": "reject",
+  "reason": "unknown native entity category"
+ },
+ {
+  "id": "declaration-missing-from-entity-list",
+  "note": "A documented declaration that the entity list leaves out.",
+  "pages": [
+   {
+    "package": "Qualified_Literals",
+    "old": "<li><a href=#4461722585b40467a797ab357898876d839f4335d3ce540641c26f8c134e73df>Put_Space</a>",
+    "new": ""
+   }
+  ],
+  "gnat": "accept",
+  "enhancer": "reject",
+  "reason": "native declaration missing from the entity list"
+ },
+ {
+  "id": "documented-declaration-not-in-source",
+  "note": "GNATdoc documents a procedure that the source inventory lacks.",
+  "pages": [
+   {
+    "package": "Qualified_Literals",
+    "old": "<li><a href=#4461722585b40467a797ab357898876d839f4335d3ce540641c26f8c134e73df>Put_Space</a>",
+    "new": "<li><a href=#4461722585b40467a797ab357898876d839f4335d3ce540641c26f8c134e73df>Put_Space</a><li><a href=#eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee>Put_Extra</a>"
+   },
+   {
+    "package": "Qualified_Literals",
+    "old": "<h4 id=4461722585b40467a797ab357898876d839f4335d3ce540641c26f8c134e73df>Put_Space</h4><pre class=ada-code-snippet><code>procedure Put_Space (Value : Character := Character'(' '))\n</code></pre>",
+    "new": "<h4 id=4461722585b40467a797ab357898876d839f4335d3ce540641c26f8c134e73df>Put_Space</h4><pre class=ada-code-snippet><code>procedure Put_Space (Value : Character := Character'(' '))\n</code></pre><h4 id=eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee>Put_Extra</h4><pre class=ada-code-snippet><code>procedure Put_Extra (Value : Character := Character'('x'))\n</code></pre>"
+   }
+  ],
+  "gnat": "accept",
+  "enhancer": "reject",
+  "reason": "public declarations documented by GNATdoc are missing from the source inventory"
+ },
+ {
+  "id": "source-declaration-not-documented",
+  "note": "The source declares a procedure that GNATdoc does not document.",
+  "pages": [
+   {
+    "package": "Qualified_Literals",
+    "old": "<li><a href=#4461722585b40467a797ab357898876d839f4335d3ce540641c26f8c134e73df>Put_Space</a>",
+    "new": ""
+   },
+   {
+    "package": "Qualified_Literals",
+    "old": "<h4 id=4461722585b40467a797ab357898876d839f4335d3ce540641c26f8c134e73df>Put_Space</h4><pre class=ada-code-snippet><code>procedure Put_Space (Value : Character := Character'(' '))\n</code></pre>",
+    "new": ""
+   }
+  ],
+  "gnat": "accept",
+  "enhancer": "reject",
+  "reason": "native declaration profile unmatched or swapped: Qualified_Literals.Put_Space"
+ },
+ {
+  "id": "incorrect-signature",
+  "note": "The rendered default is '[' instead of '('.",
+  "pages": [
+   {
+    "package": "Qualified_Literals",
+    "old": "procedure Put_Open (Value : Character := Character'('('))",
+    "new": "procedure Put_Open (Value : Character := Character'('['))"
+   }
+  ],
+  "gnat": "accept",
+  "enhancer": "reject",
+  "reason": "native declaration profile unmatched or swapped: Qualified_Literals.Put_Open"
+ },
+ {
+  "id": "swapped-sections",
+  "note": "Two declarations swap their rendered code.",
+  "pages": [
+   {
+    "package": "Qualified_Literals",
+    "old": "<h4 id=35f4d61aed70cfe6ddf295d76e512c0df23e7f2281262a1151c0cc31ce542031>Put_Open</h4><pre class=ada-code-snippet><code>procedure Put_Open (Value : Character := Character'('('))\n</code></pre>",
+    "new": "<h4 id=35f4d61aed70cfe6ddf295d76e512c0df23e7f2281262a1151c0cc31ce542031>Put_Open</h4><pre class=ada-code-snippet><code>procedure Put_Close (Value : Character := Character'(')'))\n</code></pre>"
+   },
+   {
+    "package": "Qualified_Literals",
+    "old": "<h4 id=c585c6fcaa53666e15dc61851bfccf5639c90db7efe98023a49afaf053922d6d>Put_Close</h4><pre class=ada-code-snippet><code>procedure Put_Close (Value : Character := Character'(')'))\n</code></pre>",
+    "new": "<h4 id=c585c6fcaa53666e15dc61851bfccf5639c90db7efe98023a49afaf053922d6d>Put_Close</h4><pre class=ada-code-snippet><code>procedure Put_Open (Value : Character := Character'('('))\n</code></pre>"
+   }
+  ],
+  "gnat": "accept",
+  "enhancer": "reject",
+  "reason": "native declaration profile unmatched or swapped: Qualified_Literals.Put_"
+ },
+ {
+  "id": "ambiguous-identity",
+  "note": "Two sections render the same declaration.",
+  "pages": [
+   {
+    "package": "Qualified_Literals",
+    "old": "<li><a href=#35f4d61aed70cfe6ddf295d76e512c0df23e7f2281262a1151c0cc31ce542031>Put_Open</a>",
+    "new": "<li><a href=#35f4d61aed70cfe6ddf295d76e512c0df23e7f2281262a1151c0cc31ce542031>Put_Open</a><li><a href=#dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd>Put_Open</a>"
+   },
+   {
+    "package": "Qualified_Literals",
+    "old": "<h4 id=35f4d61aed70cfe6ddf295d76e512c0df23e7f2281262a1151c0cc31ce542031>Put_Open</h4><pre class=ada-code-snippet><code>procedure Put_Open (Value : Character := Character'('('))\n</code></pre>",
+    "new": "<h4 id=35f4d61aed70cfe6ddf295d76e512c0df23e7f2281262a1151c0cc31ce542031>Put_Open</h4><pre class=ada-code-snippet><code>procedure Put_Open (Value : Character := Character'('('))\n</code></pre><h4 id=dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd>Put_Open</h4><pre class=ada-code-snippet><code>procedure Put_Open (Value : Character := Character'('('))\n</code></pre>"
+   }
+  ],
+  "gnat": "accept",
+  "enhancer": "reject",
+  "reason": "native declaration profile unmatched or swapped: Qualified_Literals.Put_Open"
+ }
+]

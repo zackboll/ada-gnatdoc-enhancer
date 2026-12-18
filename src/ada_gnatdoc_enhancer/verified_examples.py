@@ -9,6 +9,7 @@ import json
 import re
 
 from .inventory import direct_callables, mask_ada, normalized
+from .language import reserved_words
 from .errors import EnhancementError
 from .util import digest, inside, regular, require, sorted_json
 
@@ -44,7 +45,7 @@ def native_identity(native):
 def defining_location(package, declaration):
     """Locate the defining token of an already inventoried complete declaration."""
     pattern = re.compile(r'\b(?:function|procedure)\s+(' + re.escape(declaration.name) + r')\b', re.I)
-    masked = mask_ada(package.source)
+    masked = mask_ada(package.source, reserved=package.reserved)
     found = []
     for match in pattern.finditer(masked):
         # Inventory lines may include preceding whitespace; complete normalized
@@ -79,7 +80,7 @@ def destination_for(selected, identity, profile, config, source, symbols):
             if (pkg.path.name != path.name or digest(pkg.path.read_bytes()) != selected['sha256'] or
                     decl.kind not in {'function', 'procedure'}):
                 continue
-            if normalized(decl.signature) != normalized(profile):
+            if normalized(decl.signature, pkg.reserved) != normalized(profile, pkg.reserved):
                 continue
             require(decl.signature in direct_callables(pkg), 'unsupported nested/generic public declaration')
             if defining_location(pkg, decl) != (selected['line'], selected['column']):
@@ -143,7 +144,7 @@ class VerifiedExamples:
                     line > 0 and column > 0 and 0 <= start < end <= len(text), 'invalid exact call span')
             require(text[start:end] == occurrence['text'] and re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*', text[start:end]),
                     'call span is not an exact callee token')
-            require(mask_ada(text)[start:end] == text[start:end] and
+            require(mask_ada(text, reserved=reserved_words(text, config.language_mode, name))[start:end] == text[start:end] and
                     (not start or not re.match(r'[A-Za-z0-9_]', text[start - 1])) and
                     (end == len(text) or not re.match(r'[A-Za-z0-9_]', text[end])), 'call span cuts a token')
             require(text.count('\n', 0, start) + 1 == line and

@@ -1,0 +1,1016 @@
+{
+ "Character_Defaults": [
+  {
+   "body": [
+    "character_defaults.adb",
+    5
+   ],
+   "category": "subprogram",
+   "column": 14,
+   "expected": true,
+   "keyword": "procedure",
+   "kind": "procedure",
+   "letter": "U",
+   "line": 3,
+   "name": "Put"
+  },
+  {
+   "body": [
+    "character_defaults.adb",
+    11
+   ],
+   "category": "subprogram",
+   "column": 13,
+   "expected": true,
+   "keyword": "function",
+   "kind": "function",
+   "letter": "V",
+   "line": 6,
+   "name": "Get"
+  }
+ ],
+ "Entity_Kinds": [
+  {
+   "body": null,
+   "category": "exception",
+   "column": 4,
+   "expected": false,
+   "letter": "X",
+   "line": 7,
+   "name": "Failure"
+  },
+  {
+   "body": null,
+   "category": "constant",
+   "column": 4,
+   "expected": true,
+   "kind": "constant",
+   "letter": "e",
+   "line": 10,
+   "name": "Limit"
+  },
+  {
+   "body": null,
+   "category": "variable",
+   "column": 4,
+   "expected": false,
+   "kind": "constant",
+   "letter": "e",
+   "line": 11,
+   "name": "Current"
+  },
+  {
+   "body": null,
+   "category": "type",
+   "column": 9,
+   "expected": true,
+   "keyword": "type",
+   "kind": "type",
+   "letter": "I",
+   "line": 14,
+   "name": "Count"
+  },
+  {
+   "body": null,
+   "category": "type",
+   "column": 9,
+   "expected": true,
+   "keyword": "type",
+   "kind": "type",
+   "letter": "A",
+   "line": 15,
+   "name": "Codes"
+  },
+  {
+   "body": null,
+   "category": "type",
+   "column": 9,
+   "expected": true,
+   "keyword": "type",
+   "kind": "type",
+   "letter": "R",
+   "line": 16,
+   "name": "Cell"
+  },
+  {
+   "body": null,
+   "category": "type",
+   "column": 9,
+   "expected": true,
+   "keyword": "type",
+   "kind": "type",
+   "letter": "R",
+   "line": 19,
+   "name": "Shape"
+  },
+  {
+   "body": null,
+   "category": "type",
+   "column": 9,
+   "expected": true,
+   "keyword": "type",
+   "kind": "type",
+   "letter": "h",
+   "line": 20,
+   "name": "Drawable"
+  },
+  {
+   "body": null,
+   "category": "type",
+   "column": 9,
+   "expected": true,
+   "keyword": "type",
+   "kind": "type",
+   "letter": "P",
+   "line": 21,
+   "name": "Cell_Access"
+  },
+  {
+   "body": null,
+   "category": "subtype",
+   "column": 12,
+   "expected": true,
+   "keyword": "subtype",
+   "kind": "subtype",
+   "letter": "I",
+   "line": 22,
+   "name": "Small"
+  },
+  {
+   "body": [
+    "entity_kinds.adb",
+    3
+   ],
+   "category": "subprogram",
+   "column": 14,
+   "expected": true,
+   "keyword": "procedure",
+   "kind": "procedure",
+   "letter": "U",
+   "line": 25,
+   "name": "Draw"
+  },
+  {
+   "body": [
+    "entity_kinds.adb",
+    8
+   ],
+   "category": "operator",
+   "column": 14,
+   "expected": false,
+   "letter": "V",
+   "line": 26,
+   "name": "\"+\""
+  },
+  {
+   "body": null,
+   "category": "subprogram",
+   "column": 14,
+   "expected": true,
+   "keyword": "procedure",
+   "kind": "procedure",
+   "letter": "U",
+   "line": 27,
+   "name": "Reset"
+  },
+  {
+   "body": null,
+   "category": "abstract",
+   "column": 14,
+   "expected": true,
+   "keyword": "procedure",
+   "kind": "procedure",
+   "letter": "x",
+   "line": 28,
+   "name": "Paint"
+  },
+  {
+   "body": null,
+   "category": "subprogram",
+   "column": 13,
+   "expected": true,
+   "keyword": "function",
+   "kind": "function",
+   "letter": "V",
+   "line": 29,
+   "name": "Twice"
+  },
+  {
+   "body": [
+    "entity_kinds.adb",
+    13
+   ],
+   "category": "generic subprogram",
+   "column": 14,
+   "expected": false,
+   "letter": "u",
+   "line": 34,
+   "name": "Swap"
+  },
+  {
+   "body": null,
+   "category": "generic instance",
+   "column": 14,
+   "expected": false,
+   "letter": "U",
+   "line": 35,
+   "name": "Free"
+  },
+  {
+   "body": [
+    "entity_kinds.adb",
+    20
+   ],
+   "category": "subprogram",
+   "column": 13,
+   "expected": true,
+   "keyword": "function",
+   "kind": "function",
+   "letter": "V",
+   "line": 38,
+   "name": "Last"
+  }
+ ],
+ "Identifier_Controls": [
+  {
+   "body": null,
+   "category": "constant",
+   "column": 4,
+   "expected": true,
+   "kind": "constant",
+   "letter": "e",
+   "line": 4,
+   "name": "Letter"
+  },
+  {
+   "body": null,
+   "category": "constant",
+   "column": 4,
+   "expected": true,
+   "kind": "constant",
+   "letter": "e",
+   "line": 5,
+   "name": "Open"
+  },
+  {
+   "body": null,
+   "category": "constant",
+   "column": 4,
+   "expected": true,
+   "kind": "constant",
+   "letter": "e",
+   "line": 6,
+   "name": "Close"
+  },
+  {
+   "body": [
+    "identifier_controls.adb",
+    5
+   ],
+   "category": "subprogram",
+   "column": 14,
+   "expected": true,
+   "keyword": "procedure",
+   "kind": "procedure",
+   "letter": "U",
+   "line": 9,
+   "name": "Put_Letter"
+  },
+  {
+   "body": [
+    "identifier_controls.adb",
+    10
+   ],
+   "category": "subprogram",
+   "column": 14,
+   "expected": true,
+   "keyword": "procedure",
+   "kind": "procedure",
+   "letter": "U",
+   "line": 10,
+   "name": "Put_Open"
+  },
+  {
+   "body": [
+    "identifier_controls.adb",
+    15
+   ],
+   "category": "subprogram",
+   "column": 14,
+   "expected": true,
+   "keyword": "procedure",
+   "kind": "procedure",
+   "letter": "U",
+   "line": 11,
+   "name": "Put_Close"
+  },
+  {
+   "body": [
+    "identifier_controls.adb",
+    20
+   ],
+   "category": "subprogram",
+   "column": 14,
+   "expected": true,
+   "keyword": "procedure",
+   "kind": "procedure",
+   "letter": "U",
+   "line": 14,
+   "name": "Put_Standard"
+  },
+  {
+   "body": [
+    "identifier_controls.adb",
+    25
+   ],
+   "category": "subprogram",
+   "column": 14,
+   "expected": true,
+   "keyword": "procedure",
+   "kind": "procedure",
+   "letter": "U",
+   "line": 17,
+   "name": "Put_Lines"
+  },
+  {
+   "body": null,
+   "category": "subprogram",
+   "column": 13,
+   "expected": true,
+   "keyword": "function",
+   "kind": "function",
+   "letter": "V",
+   "line": 23,
+   "name": "Position"
+  },
+  {
+   "body": null,
+   "category": "subtype",
+   "column": 12,
+   "expected": true,
+   "keyword": "subtype",
+   "kind": "subtype",
+   "letter": "E",
+   "line": 26,
+   "name": "Bracket"
+  },
+  {
+   "body": null,
+   "category": "type",
+   "column": 9,
+   "expected": true,
+   "keyword": "type",
+   "kind": "type",
+   "letter": "A",
+   "line": 29,
+   "name": "Pair"
+  },
+  {
+   "body": null,
+   "category": "subprogram",
+   "column": 13,
+   "expected": true,
+   "keyword": "function",
+   "kind": "function",
+   "letter": "V",
+   "line": 30,
+   "name": "Make"
+  },
+  {
+   "body": [
+    "identifier_controls.adb",
+    33
+   ],
+   "category": "subprogram",
+   "column": 14,
+   "expected": true,
+   "keyword": "procedure",
+   "kind": "procedure",
+   "letter": "U",
+   "line": 33,
+   "name": "Mark"
+  },
+  {
+   "body": [
+    "identifier_controls.adb",
+    38
+   ],
+   "category": "subprogram",
+   "column": 14,
+   "expected": true,
+   "keyword": "procedure",
+   "kind": "procedure",
+   "letter": "U",
+   "line": 34,
+   "name": "Mark"
+  },
+  {
+   "body": [
+    "identifier_controls.adb",
+    43
+   ],
+   "category": "subprogram",
+   "column": 13,
+   "expected": true,
+   "keyword": "function",
+   "kind": "function",
+   "letter": "V",
+   "line": 37,
+   "name": "Last"
+  }
+ ],
+ "Literal_Users": [
+  {
+   "body": [
+    "literal_users.adb",
+    7
+   ],
+   "category": "subprogram",
+   "column": 14,
+   "expected": true,
+   "keyword": "procedure",
+   "kind": "procedure",
+   "letter": "U",
+   "line": 6,
+   "name": "Use_Symbol"
+  },
+  {
+   "body": [
+    "literal_users.adb",
+    12
+   ],
+   "category": "subprogram",
+   "column": 13,
+   "expected": true,
+   "keyword": "function",
+   "kind": "function",
+   "letter": "V",
+   "line": 8,
+   "name": "Close"
+  },
+  {
+   "body": null,
+   "category": "subprogram",
+   "column": 13,
+   "expected": true,
+   "keyword": "function",
+   "kind": "function",
+   "letter": "V",
+   "line": 10,
+   "name": "Pair_Of"
+  }
+ ],
+ "Parallel_Literals": [
+  {
+   "body": null,
+   "category": "type",
+   "column": 9,
+   "expected": true,
+   "keyword": "type",
+   "kind": "type",
+   "letter": "E",
+   "line": 4,
+   "name": "Parallel"
+  },
+  {
+   "body": null,
+   "category": "enumeration literal",
+   "column": 22,
+   "expected": false,
+   "letter": "n",
+   "line": 4,
+   "name": "'"
+  },
+  {
+   "body": null,
+   "category": "enumeration literal",
+   "column": 27,
+   "expected": false,
+   "letter": "n",
+   "line": 4,
+   "name": "')'"
+  },
+  {
+   "body": null,
+   "category": "enumeration literal",
+   "column": 32,
+   "expected": false,
+   "letter": "n",
+   "line": 4,
+   "name": "';'"
+  },
+  {
+   "body": [
+    "parallel_literals.adb",
+    5
+   ],
+   "category": "subprogram",
+   "column": 14,
+   "expected": true,
+   "keyword": "procedure",
+   "kind": "procedure",
+   "letter": "U",
+   "line": 6,
+   "name": "Put"
+  },
+  {
+   "body": [
+    "parallel_literals.adb",
+    10
+   ],
+   "category": "subprogram",
+   "column": 13,
+   "expected": true,
+   "keyword": "function",
+   "kind": "function",
+   "letter": "V",
+   "line": 8,
+   "name": "Get"
+  }
+ ],
+ "Qualified_Literals": [
+  {
+   "body": [
+    "qualified_literals.adb",
+    5
+   ],
+   "category": "subprogram",
+   "column": 14,
+   "expected": true,
+   "keyword": "procedure",
+   "kind": "procedure",
+   "letter": "U",
+   "line": 5,
+   "name": "Put_Letter"
+  },
+  {
+   "body": [
+    "qualified_literals.adb",
+    10
+   ],
+   "category": "subprogram",
+   "column": 14,
+   "expected": true,
+   "keyword": "procedure",
+   "kind": "procedure",
+   "letter": "U",
+   "line": 8,
+   "name": "Put_Open"
+  },
+  {
+   "body": [
+    "qualified_literals.adb",
+    15
+   ],
+   "category": "subprogram",
+   "column": 14,
+   "expected": true,
+   "keyword": "procedure",
+   "kind": "procedure",
+   "letter": "U",
+   "line": 9,
+   "name": "Put_Close"
+  },
+  {
+   "body": [
+    "qualified_literals.adb",
+    20
+   ],
+   "category": "subprogram",
+   "column": 14,
+   "expected": true,
+   "keyword": "procedure",
+   "kind": "procedure",
+   "letter": "U",
+   "line": 10,
+   "name": "Put_Semicolon"
+  },
+  {
+   "body": [
+    "qualified_literals.adb",
+    25
+   ],
+   "category": "subprogram",
+   "column": 14,
+   "expected": true,
+   "keyword": "procedure",
+   "kind": "procedure",
+   "letter": "U",
+   "line": 11,
+   "name": "Put_Comma"
+  },
+  {
+   "body": [
+    "qualified_literals.adb",
+    30
+   ],
+   "category": "subprogram",
+   "column": 14,
+   "expected": true,
+   "keyword": "procedure",
+   "kind": "procedure",
+   "letter": "U",
+   "line": 12,
+   "name": "Put_Space"
+  },
+  {
+   "body": [
+    "qualified_literals.adb",
+    35
+   ],
+   "category": "subprogram",
+   "column": 14,
+   "expected": true,
+   "keyword": "procedure",
+   "kind": "procedure",
+   "letter": "U",
+   "line": 15,
+   "name": "Put_Apostrophe"
+  },
+  {
+   "body": [
+    "qualified_literals.adb",
+    40
+   ],
+   "category": "subprogram",
+   "column": 14,
+   "expected": true,
+   "keyword": "procedure",
+   "kind": "procedure",
+   "letter": "U",
+   "line": 16,
+   "name": "Put_Quotation"
+  },
+  {
+   "body": [
+    "qualified_literals.adb",
+    45
+   ],
+   "category": "subprogram",
+   "column": 14,
+   "expected": true,
+   "keyword": "procedure",
+   "kind": "procedure",
+   "letter": "U",
+   "line": 19,
+   "name": "Put_Standard"
+  },
+  {
+   "body": [
+    "qualified_literals.adb",
+    50
+   ],
+   "category": "subprogram",
+   "column": 14,
+   "expected": true,
+   "keyword": "procedure",
+   "kind": "procedure",
+   "letter": "U",
+   "line": 22,
+   "name": "Put_Lines"
+  },
+  {
+   "body": [
+    "qualified_literals.adb",
+    58
+   ],
+   "category": "subprogram",
+   "column": 14,
+   "expected": true,
+   "keyword": "procedure",
+   "kind": "procedure",
+   "letter": "U",
+   "line": 28,
+   "name": "Put_Split"
+  },
+  {
+   "body": null,
+   "category": "subprogram",
+   "column": 13,
+   "expected": true,
+   "keyword": "function",
+   "kind": "function",
+   "letter": "V",
+   "line": 33,
+   "name": "Position"
+  },
+  {
+   "body": null,
+   "category": "subprogram",
+   "column": 13,
+   "expected": true,
+   "keyword": "function",
+   "kind": "function",
+   "letter": "V",
+   "line": 34,
+   "name": "Following"
+  },
+  {
+   "body": null,
+   "category": "subprogram",
+   "column": 13,
+   "expected": true,
+   "keyword": "function",
+   "kind": "function",
+   "letter": "V",
+   "line": 35,
+   "name": "From_Code"
+  },
+  {
+   "body": null,
+   "category": "constant",
+   "column": 4,
+   "expected": true,
+   "kind": "constant",
+   "letter": "e",
+   "line": 39,
+   "name": "Default"
+  },
+  {
+   "body": [
+    "qualified_literals.adb",
+    65
+   ],
+   "category": "subprogram",
+   "column": 13,
+   "expected": true,
+   "keyword": "function",
+   "kind": "function",
+   "letter": "V",
+   "line": 40,
+   "name": "Get"
+  },
+  {
+   "body": null,
+   "category": "subtype",
+   "column": 12,
+   "expected": true,
+   "keyword": "subtype",
+   "kind": "subtype",
+   "letter": "E",
+   "line": 43,
+   "name": "Bracket"
+  },
+  {
+   "body": null,
+   "category": "type",
+   "column": 9,
+   "expected": true,
+   "keyword": "type",
+   "kind": "type",
+   "letter": "A",
+   "line": 46,
+   "name": "Pair"
+  },
+  {
+   "body": null,
+   "category": "constant",
+   "column": 4,
+   "expected": true,
+   "kind": "constant",
+   "letter": "a",
+   "line": 47,
+   "name": "Parentheses"
+  },
+  {
+   "body": null,
+   "category": "subprogram",
+   "column": 13,
+   "expected": true,
+   "keyword": "function",
+   "kind": "function",
+   "letter": "V",
+   "line": 48,
+   "name": "Make"
+  },
+  {
+   "body": null,
+   "category": "type",
+   "column": 9,
+   "expected": true,
+   "keyword": "type",
+   "kind": "type",
+   "letter": "E",
+   "line": 52,
+   "name": "Symbol"
+  },
+  {
+   "body": null,
+   "category": "enumeration literal",
+   "column": 20,
+   "expected": false,
+   "letter": "n",
+   "line": 52,
+   "name": "'"
+  },
+  {
+   "body": null,
+   "category": "enumeration literal",
+   "column": 25,
+   "expected": false,
+   "letter": "n",
+   "line": 52,
+   "name": "')'"
+  },
+  {
+   "body": null,
+   "category": "enumeration literal",
+   "column": 30,
+   "expected": false,
+   "letter": "n",
+   "line": 52,
+   "name": "';'"
+  },
+  {
+   "body": null,
+   "category": "enumeration literal",
+   "column": 35,
+   "expected": false,
+   "letter": "n",
+   "line": 52,
+   "name": "','"
+  },
+  {
+   "body": null,
+   "category": "enumeration literal",
+   "column": 40,
+   "expected": false,
+   "letter": "n",
+   "line": 52,
+   "name": "'''"
+  },
+  {
+   "body": null,
+   "category": "enumeration literal",
+   "column": 45,
+   "expected": false,
+   "letter": "n",
+   "line": 52,
+   "name": "'\"'"
+  },
+  {
+   "body": null,
+   "category": "enumeration literal",
+   "column": 50,
+   "expected": false,
+   "letter": "n",
+   "line": 52,
+   "name": "'"
+  },
+  {
+   "body": null,
+   "category": "enumeration literal",
+   "column": 55,
+   "expected": false,
+   "letter": "n",
+   "line": 52,
+   "name": "Other"
+  },
+  {
+   "body": null,
+   "category": "subprogram",
+   "column": 13,
+   "expected": true,
+   "keyword": "function",
+   "kind": "function",
+   "letter": "V",
+   "line": 53,
+   "name": "First_Symbol"
+  },
+  {
+   "body": [
+    "qualified_literals.adb",
+    70
+   ],
+   "category": "subprogram",
+   "column": 14,
+   "expected": true,
+   "keyword": "procedure",
+   "kind": "procedure",
+   "letter": "U",
+   "line": 56,
+   "name": "Mark"
+  },
+  {
+   "body": [
+    "qualified_literals.adb",
+    75
+   ],
+   "category": "subprogram",
+   "column": 14,
+   "expected": true,
+   "keyword": "procedure",
+   "kind": "procedure",
+   "letter": "U",
+   "line": 57,
+   "name": "Mark"
+  },
+  {
+   "body": [
+    "qualified_literals.adb",
+    80
+   ],
+   "category": "subprogram",
+   "column": 14,
+   "expected": true,
+   "keyword": "procedure",
+   "kind": "procedure",
+   "letter": "U",
+   "line": 58,
+   "name": "Mark"
+  },
+  {
+   "body": null,
+   "category": "renaming",
+   "column": 14,
+   "expected": true,
+   "keyword": "procedure",
+   "kind": "procedure",
+   "letter": "U",
+   "line": 61,
+   "name": "Put_Again"
+  },
+  {
+   "body": [
+    "qualified_literals.adb",
+    85
+   ],
+   "category": "subprogram",
+   "column": 13,
+   "expected": true,
+   "keyword": "function",
+   "kind": "function",
+   "letter": "V",
+   "line": 64,
+   "name": "Last"
+  }
+ ],
+ "Some_Literals": [
+  {
+   "body": null,
+   "category": "type",
+   "column": 9,
+   "expected": true,
+   "keyword": "type",
+   "kind": "type",
+   "letter": "E",
+   "line": 6,
+   "name": "Some"
+  },
+  {
+   "body": null,
+   "category": "enumeration literal",
+   "column": 18,
+   "expected": false,
+   "letter": "n",
+   "line": 6,
+   "name": "'"
+  },
+  {
+   "body": null,
+   "category": "enumeration literal",
+   "column": 23,
+   "expected": false,
+   "letter": "n",
+   "line": 6,
+   "name": "')'"
+  },
+  {
+   "body": null,
+   "category": "enumeration literal",
+   "column": 28,
+   "expected": false,
+   "letter": "n",
+   "line": 6,
+   "name": "';'"
+  },
+  {
+   "body": [
+    "some_literals.adb",
+    7
+   ],
+   "category": "subprogram",
+   "column": 14,
+   "expected": true,
+   "keyword": "procedure",
+   "kind": "procedure",
+   "letter": "U",
+   "line": 8,
+   "name": "Put"
+  },
+  {
+   "body": [
+    "some_literals.adb",
+    12
+   ],
+   "category": "subprogram",
+   "column": 13,
+   "expected": true,
+   "keyword": "function",
+   "kind": "function",
+   "letter": "V",
+   "line": 10,
+   "name": "Get"
+  }
+ ]
+}

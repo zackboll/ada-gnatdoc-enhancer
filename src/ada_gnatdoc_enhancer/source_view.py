@@ -249,9 +249,10 @@ def build(config, native, source):
         page = 'api/source/' + name + '.html'
         inside(config.root, page)
         require(page not in values, 'duplicate source-page destination')
-        header = HEADER.search(mask_ada(pkg.source))
+        masked = mask_ada(pkg.source, reserved=pkg.reserved)
+        header = HEADER.search(masked)
         require(header is not None and not header[1], 'private source-view ownership')
-        start = re.search(r'\bpackage\b', mask_ada(pkg.source)[header.start():header.end()], re.I)
+        start = re.search(r'\bpackage\b', masked[header.start():header.end()], re.I)
         line = pkg.source.count('\n', 0, header.start() + start.start()) + 1
         entries = [dict(kind='package', name=pkg.name, anchor=None, line=line)]
         entries.extend(dict(kind=d.declaration.kind, name=pkg.name + '.' + d.declaration.name,
@@ -266,6 +267,9 @@ def build(config, native, source):
             matches = reconcile(pkg, destinations[key], units[key], body.unit if body else None, units)
             for entry in entries[1:]:
                 if entry['anchor'] not in matches:
+                    # A callable has a body link or an explicit omission reason.
+                    require(entry['kind'] not in ('function', 'procedure'),
+                            f"callable has neither a body link nor an omission reason: {entry['name']}")
                     continue
                 line_match, reason = matches[entry['anchor']]
                 if reason is None:

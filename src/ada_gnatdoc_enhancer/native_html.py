@@ -15,6 +15,18 @@ from .util import PAGE_NAME, require, regular
 HEADING = re.compile(r'<h1>([^<]+)</h1>')
 SECTION = re.compile(r'<h4 id=(?:"([a-f0-9]{64})"|([a-f0-9]{64}))>([^<]+)</h4>\s*<pre class=ada-code-snippet><code>(.*?)</code></pre>', re.S)
 NATIVE_ITEM = re.compile(r'<a href=(?:"([a-f0-9]{64}\.html)"|([a-f0-9]{64}\.html)) target=document-content>([^<]+)</a>')
+ENTITIES = re.compile(r'<h3>([^<]+)</h3><ul>((?:<li><a href=(?:"[^"<>]+"|[^\s"<>]+)>[^<]+</a>)*)</ul>')
+ENTITY = re.compile(r'<li><a href=(?:"([^"<>]+)"|([^\s"<>]+))>([^<]+)</a>')
+# GNATdoc 26.0.0 `unit.xhtml` lists every documented entity of a package
+# under one of these headings. A callable, type or subtype is one that the
+# source inventory supports and must reconcile; the others are not inventoried.
+SUPPORTED_CATEGORIES = frozenset(('Simple Types', 'Array Types', 'Record Types', 'Interface Types',
+                                  'Tagged Types', 'Access Types', 'Subtypes', 'Subprograms'))
+OTHER_CATEGORIES = frozenset(('Generic formal parameters', 'Exceptions', 'Task Types and Tasks',
+                              'Protected Types and Protected Objects', 'Constants', 'Variables',
+                              'Entries', 'Generic Instantiations'))
+# An identifier: an operator such as "+" is documented but not inventoried.
+NAME = re.compile(r'[A-Za-z](?:_?[A-Za-z0-9])*\Z')
 
 
 @dataclass(frozen=True)
@@ -40,6 +52,44 @@ class NativeSite:
     pages: dict[str, NativePage]
     nav_entries: list[tuple[str, str]]
     profile_matches: list[dict]
+
+
+def native_declarations(page: NativePage) -> dict[str, str] | None:
+    """The callables, types and subtypes GNATdoc documents: anchor to category.
+
+    This is native evidence, independent of the source inventory: GNATdoc's
+    own entity list, checked against the page's declarations. Operators and
+    generic declarations are not inventoried and are left out. None for a
+    page without GNATdoc 26's entity list, such as a synthetic fixture.
+    """
+    sections = {s.anchor: s for s in page.sections}
+    text = page.original
+    if '<h2>Entities</h2>' not in text:
+        return None
+    require(text.count('<h2>Entities</h2>') == 1 and text.count('<h2>Description</h2>') == 1 and
+            text.index('<h2>Entities</h2>') < text.index('<h2>Description</h2>'),
+            f"unsupported native entity list: {page.package}")
+    region = text[text.index('<h2>Entities</h2>') + len('<h2>Entities</h2>'):text.index('<h2>Description</h2>')]
+    blocks = list(ENTITIES.finditer(region))
+    require(''.join(m[0] for m in blocks) == region, f"unsupported native entity list: {page.package}")
+    listed = {}
+    for block in blocks:
+        category = html.unescape(block[1])
+        require(category in SUPPORTED_CATEGORIES | OTHER_CATEGORIES,
+                f"unknown native entity category: {page.package}: {category}")
+        for item in ENTITY.finditer(block[2]):
+            href, name = html.unescape(item[1] or item[2]), html.unescape(item[3])
+            if PAGE_NAME.fullmatch(href) and category in ('Task Types and Tasks',
+                                                          'Protected Types and Protected Objects'):
+                continue  # Documented on a page of its own; not inventoried.
+            anchor = href[1:]
+            require(re.fullmatch(r'#[a-f0-9]{64}', href) and anchor not in listed and anchor in sections and
+                    sections[anchor].name == name,
+                    f"native entity list differs from the page's declarations: {page.package}.{name}")
+            listed[anchor] = category
+    require(set(listed) == set(sections), f"native declaration missing from the entity list: {page.package}")
+    return {anchor: category for anchor, category in listed.items() if category in SUPPORTED_CATEGORIES and
+            NAME.match(sections[anchor].name) and not re.match(r'\s*generic\b', sections[anchor].code, re.I)}
 
 
 def snapshot(config: Config, site: Path) -> NativeSite:
@@ -109,6 +159,20 @@ def snapshot(config: Config, site: Path) -> NativeSite:
                 if projection.lone_commas:
                     # Rendered by GNATdoc, absent from the source, left as they are.
                     profile_matches[-1]['renderer_lone_comma_lines']=projection.lone_commas
+        # The converse: no callable, type or subtype that GNATdoc documents is
+        # silently absent from the source inventory, and so from source links
+        # and search. Neither side is derived from the other.
+        documented=native_declarations(page)
+        lost=[s.name for s in page.sections
+              if documented is not None and s.anchor in documented and s.anchor not in used]
+        require(not lost,
+                f"public declarations documented by GNATdoc are missing from the source inventory: "
+                f"{package.name}: {', '.join(lost)}" +
+                (f" (declaration boundaries not established: {package.inventory_error})"
+                 if package.inventory_error else ''))
+        # A failed inventory is never published as an empty one, whatever the page lists.
+        require(package.inventory_error is None or not page.sections,
+                f"declaration boundaries not established: {package.name}: {package.inventory_error}")
     return NativeSite(api, index, (api / 'gnatdoc.css').read_bytes(), records, nav_items, profile_matches)
 
 

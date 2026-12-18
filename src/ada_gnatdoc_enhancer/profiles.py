@@ -31,7 +31,10 @@ def tokens(text: str, reserved: frozenset[str] = RESERVED) -> tuple[str, ...]:
         pos=match.end()
         if match.lastgroup in ('space','comment'):continue
         token=match[0]
-        if match.lastgroup not in ('string','character'):token=lexeme(token.lower(),reserved)
+        if match.lastgroup=='character' and result and tick_after(result[-1]):
+            # The tick of Character'('A'), by the source lexer's rule.
+            token="'";pos=match.start()+1
+        elif match.lastgroup not in ('string','character'):token=lexeme(token.lower(),reserved)
         if token=='(':depth+=1
         elif token==')':
             depth-=1
@@ -39,6 +42,11 @@ def tokens(text: str, reserved: frozenset[str] = RESERVED) -> tuple[str, ...]:
         result.append(token)
     if depth:raise EnhancementError('unbalanced declaration-profile parentheses')
     return tuple(result)
+
+
+def tick_after(token):
+    """A name, a literal or a closing bracket: an apostrophe after it is a tick."""
+    return identifier(token) or token[0].isdigit() or len(token)>1 and token[0] in '"\'' or token in (')',']')
 
 
 def identifier(token):
@@ -362,17 +370,17 @@ def reconcile(source: str, native: str, declarations: tuple[str, ...] = (),
     if it is not flat; `owner` is its full name. Without `owner` a renaming
     of another package's subprogram is not reconciled.
     """
-    expected=normalized(source).removesuffix(' ;').strip()
+    expected=normalized(source,reserved).removesuffix(' ;').strip()
     # Preserve the existing supported aspect omissions, but ONLY at top level.
     # Strings/default expressions containing WITH PRE are not aspect clauses.
-    masked=mask_ada(source)
+    masked=mask_ada(source,reserved=reserved)
     depth=0;cut=None
     for match in re.finditer(r'\(|\)|\bwith\s+(?:pre|post|global|depends)\b',masked,re.I):
         if match[0]=='(':depth+=1
         elif match[0]==')':depth-=1
         elif depth==0:cut=match.start();break
-    if cut is not None:expected=normalized(source[:cut]).strip()
-    if normalized(native).removesuffix(' ;').strip()==expected:return Projection('exact')
+    if cut is not None:expected=normalized(source[:cut],reserved).strip()
+    if normalized(native,reserved).removesuffix(' ;').strip()==expected:return Projection('exact')
     try:
         owned=tokens(source,reserved);rendered=tokens(native,reserved)
     except EnhancementError:

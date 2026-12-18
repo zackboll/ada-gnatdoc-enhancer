@@ -1,0 +1,268 @@
+# Qualified character literals in specifications (GNATDOC-PUBLICATION-005)
+
+Finding [P3 of PUBLICATION-003](language-modes-publication-003.md#p3-qualified-character-literals-in-a-specification)
+is resolved. A public declaration such as
+
+```ada
+procedure Put (Value : Character := Character'('A'));
+```
+
+no longer takes the other declarations of its package out of the source view and
+the search index. Publication also no longer succeeds when GNATdoc documents a
+declaration that the source inventory lacks.
+
+## Reproduction on `main`
+
+`tests/character-literal-fixtures/site/source/src/character_defaults.ads` is the
+reported package, with a legal body:
+
+```ada
+package Character_Defaults is
+
+   procedure Put
+     (Value : Character := Character'('A'));
+
+   function Get return Character;
+
+end Character_Defaults;
+```
+
+GNAT 14.2 accepts both units. GNATdoc 26.0.0 documents `Put` and `Get`, each
+under its own heading and in its entity list. With the engine of `main` at
+`ece4ffc4b4739a7dd8d4d484b56878c8c06690c6`, schema-2 source browsing and
+`language_mode = "gnat2022"`, `pin`, `enhance` and `verify` all succeed, and:
+
+| What | Result on `main` |
+| --- | --- |
+| Package inventory | `Character_Defaults`, with no declarations |
+| Declaration discovery and boundaries | none: the boundary walk fails and the failure is discarded |
+| Native/source reconciliation | not attempted: there is no declaration to reconcile |
+| Specification links | the package heading only; none for `Put` and `Get` |
+| Body links | none |
+| Search | the package only |
+| Syntax highlighting | `Character'('A')` highlighted as `Character` `'('` `A'` |
+| Reported result | success, no message |
+
+The three inventories disagree:
+
+| Source of evidence | Public callables of `Character_Defaults` |
+| --- | --- |
+| GNAT (cross-reference of `gcc -c -gnatc -gnat2022`) | `Put` (line 3), `Get` (line 6) |
+| GNATdoc 26.0.0 (entity list and sections) | `Put`, `Get` |
+| Enhancer inventory on `main` | none |
+
+The declarations disappear in `inventory.mask_ada`. It blanked any apostrophe
+whose next-but-one character is also an apostrophe, so in `Character'('A')` it
+blanked the tick, the parenthesis and the apostrophe of the literal:
+
+```text
+(Value : Character := Character'('A'));   source
+(Value : Character := Character   A'));   masked on main: two ")" and one "("
+```
+
+The boundary walker then met an unbalanced parenthesis, raised
+`unsupported or unbalanced Ada declaration scope`, and `public_declarations`
+returned an empty list ("no recovery guesses"). An empty list is also what a
+package without declarations has, so nothing downstream could tell them apart.
+`Get` is lost although it contains no literal. Replacing the default by `'A'`
+gives `Put` and `Get`.
+
+The whole fixture site shows the scale. With the engine of `main`, its seven
+packages are published, in both modes, without any error. Of the 66 declarations
+that GNAT reports and the enhancer should publish, 18 are published: those of
+`Identifier_Controls`, which has no literal, and `Some_Literals`, whose
+`Some'('(')` happens to stay balanced under the old masking. The other five
+packages lose every declaration. Of 16 recorded cases, 15 have the wrong outcome.
+See [the evidence](evidence/publication005/README.md).
+
+## Root cause
+
+RM 2.2(7) needs no separator in `Character'('A')`. The text after an apostrophe
+cannot tell a tick from a character literal, but the token before it can. GNAT's
+scanner decides by the previous token. After an identifier, an attribute, a
+literal or a closing bracket, the apostrophe is a tick. Anywhere else it starts a
+character literal.
+
+Only `source_lexer.tokenize`, which reads bodies and source pages, applied that
+rule. That is why P3 never appeared in bodies. Four other readers of Ada text
+had their own literal rule:
+
+| Reader | Used for | Fault on `main` |
+| --- | --- | --- |
+| `inventory.mask_ada` | declaration boundaries, headers, context clauses, type links | `'('` after a tick was blanked with its parenthesis |
+| `inventory.normalized` | the identity of a declaration (source against rendering) | `Character'('A')` became `character '(' a ' )`, and `'A'` was lowercased, so `Character'('A')` and `Character'('a')` had one identity |
+| `profiles.tokens` | profile projections | `'('` taken as a literal: "unbalanced declaration-profile parentheses" |
+| `syntax.highlighted` | highlighting of native snippets | `'('` highlighted as a character literal |
+
+## Lexical rule
+
+All of them now share the source lexer's decision (`source_lexer.tick_after`):
+
+* `mask_ada` blanks exactly the string, character-literal and comment tokens of
+  `tokenize`. Offsets, newlines and every other character are kept. In
+  `Character'('A')` only `'A'` is blanked.
+* `normalized` reads comments from `tokenize`. A three-character `'x'` after a
+  name, a literal or a closing bracket is a tick followed by `x`. Character
+  literals keep their case.
+* `profiles.tokens` and `syntax.highlighted` apply the same look-behind. In the
+  highlighter it also holds across a type link: `Character` in
+  `Character'('A')` may be a link, and the tick after it is still a tick.
+
+| Text | Tokens |
+| --- | --- |
+| `Character'('A')` | name, tick, `(`, literal `'A'`, `)` |
+| `Character'(''')` | name, tick, `(`, literal `'''`, `)` |
+| `Character'Pos (')')` | name, attribute `'Pos`, `(`, literal `')'`, `)` |
+| `F ('(', ')')` | name, `(`, literal `'('`, `,`, literal `')'`, `)` |
+| `Character -- c` + newline + `'(';')` | name, comment, tick, `(`, literal `';'`, `)` |
+
+Whether a word is a name depends on the language version, so every reader is
+given the reserved words of the file. That is the configured
+`sources.language_mode`, or the file's leading version pragma, as in
+[PUBLICATION-003](language-modes-publication-003.md). `Parallel'(')')` is a
+qualified expression in every GNAT mode. `Some'('(')` is one with `gnat2005`, or
+under `pragma Ada_2005;`. In the default mode `parallel` is reserved, as before,
+so `Parallel'(')')` cannot be read, and the file is rejected (see below).
+
+A specification is now also checked for lexical elements that no rule explains
+(`source_lexer.malformed`): an unterminated string, an apostrophe that is
+neither a literal nor a tick, and a tick followed by neither a parenthesis nor an
+attribute designator. Such a file is rejected with its line,
+`malformed Ada lexical element: qualified_literals.ads:5: …`. If a literal
+directly follows `parallel` or `some`, the message says so:
+`… the character literal at offset 190 follows 'Parallel', a reserved word in this language mode`.
+This is not a legality check; the compiler remains the authority.
+
+No identifier, type name or package is special-cased. The parser is not
+redesigned: the boundary walker is unchanged and reads the corrected masking.
+
+## Silent omissions
+
+The empty inventory was accepted because nothing compared it with evidence that
+does not come from the inventory. GNATdoc 26.0.0 writes an entity list on every
+package page: one heading per category, one link per entity to its section.
+`native_html.native_declarations` reads it strictly. The list must lie between
+`Entities` and `Description` and consist only of known categories. Each link
+must name a section of the page with the same name, exactly once. Every section
+must be listed. Task and protected types, which GNATdoc documents on pages of
+their own, are the only links to other pages.
+
+`snapshot` then requires, per package:
+
+* every callable, type and subtype that GNATdoc lists is reconciled with a
+  public source declaration. Otherwise:
+  `public declarations documented by GNATdoc are missing from the source inventory: Character_Defaults: Put, Get`,
+  with the reason if the declaration boundaries could not be established;
+* a package whose declaration boundaries could not be established is not
+  published as a package without declarations, whatever its page lists:
+  `declaration boundaries not established: …`.
+
+The search index requires each indexed declaration to be a proven public
+declaration. Before, such an entry was skipped. In schema 2, each callable needs
+a body link or an omission reason. Neither check changes any output that was
+accepted before.
+
+| Declaration | Treatment |
+| --- | --- |
+| Callable, type or subtype in GNATdoc's list | must be published: own anchor, specification link, search entry |
+| Callable with a body found | body link |
+| Abstract, null, expression function, renaming | specification link; `specification-abstract`, `-null`, `-expression`, `-renaming` |
+| Callable whose body is not resolved | specification link and search entry stay; `unsupported-or-unresolved-profile` |
+| Constant | published in a flat package, as before; never indexed |
+| Generic subprogram, instance, operator, exception, variable, generic formal | not inventoried; listed by GNATdoc, not required |
+| Documented callable, type or subtype not in the inventory | rejected |
+| Package whose boundaries are unknown | rejected |
+
+An unsupported body destination therefore never takes away the specification
+link or the search entry. For example, `Put`'s character-literal default is not
+resolved by the body profile resolver, an older limit. `Put` has
+`unsupported-or-unresolved-profile`, its own specification link and its own
+search entry.
+
+Pages without an entity list are not GNATdoc 26 output; only synthetic test
+pages lack one. For them only the second check applies.
+
+## Results on the fixtures
+
+`scripts/qualify_character_literals.py` compiles every unit with each GNAT, as
+Ada 2022 and Ada 2012 (and the Ada 2005 subset as Ada 2005). It reads GNAT's
+public declarations from the cross-reference and renders the pages with
+GNATdoc. It publishes the site in every applicable mode, and compares each
+declaration with the published source view, pages and search index. It also
+checks body links with GNAT, runs Chromium and decides 16 cases.
+
+| Package | GNAT public | Expected | Published before | Published after | Body links | Explicit omissions |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Character_Defaults | 2 | 2 | 0 | 2 | 1 | 1 unresolved profile |
+| Entity_Kinds | 18 | 13 | 0 | 12 | 1 | 1 constant outside a flat package; abstract, null, expression, unresolved profile 1 each |
+| Identifier_Controls | 15 | 15 | 15 | 15 | 1 | 7 unresolved profile, 2 expression |
+| Literal_Users | 3 | 3 | 0 | 3 | 1 | 1 unresolved profile, 1 expression |
+| Parallel_Literals | 6 | 3 | 0 | 3 | 1 | 1 unresolved profile |
+| Qualified_Literals | 35 | 27 | 0 | 27 | 2 | 14 unresolved profile, 5 expression, 1 renaming |
+| Some_Literals | 6 | 3 | 3 | 3 | 1 | 1 unresolved profile |
+
+"GNAT public" counts enumeration literals, exceptions, variables, the operator,
+the generic and the instance, which are not inventoried. After the change, 65 of
+66 expected declarations are published. The one that is not is the constant of
+`Entity_Kinds`, a package that is not flat, where constants are not published
+(an existing limit). Every published declaration has its own anchor, its
+specification link to GNAT's line, and a search entry unless it is a constant.
+Every callable has a body link that GNAT confirms or an omission reason. GNAT
+and GNATdoc list the same names in every package. Declarations after a qualified
+literal keep their lines; the case `comment-between-tick-and-parenthesis` moves
+them down one line and they follow.
+
+`gnat2022` and `gnat2012` give the same destinations. The Ada 2005 subset gives
+the same destinations in `gnat2005`, `gnat2012` and `gnat2022`. In the default
+mode, `Parallel'(')')` is rejected with the hint above. On `main` it is rejected
+only later, in the body.
+
+Cases, all with the recorded outcome:
+
+| Case | GNAT | Enhancer |
+| --- | --- | --- |
+| `tick-separated-by-spaces`: `Character' ( ',' )` | accepts | publishes, all declarations |
+| `comment-between-tick-and-parenthesis` | accepts | publishes, following lines moved |
+| `incomplete-qualified-expression`: profile without `)` | rejects | rejects: boundaries not established |
+| `malformed-character-literal`: `'AB'` | rejects | rejects: malformed lexical element |
+| `unbalanced-delimiter` | rejects | rejects: boundaries not established |
+| `unterminated-string` | rejects | rejects: unterminated string literal |
+| `some-reserved-without-pragma` | rejects | rejects: reserved word used as a name |
+| `swapped-entity-list`, `duplicate-entity` | (pages) | rejects: entity list differs |
+| `unknown-entity-category` | (pages) | rejects |
+| `declaration-missing-from-entity-list` | (pages) | rejects |
+| `documented-declaration-not-in-source` | (pages) | rejects: missing from the source inventory |
+| `source-declaration-not-documented` | (pages) | rejects: profile unmatched |
+| `incorrect-signature`, `swapped-sections`, `ambiguous-identity` | (pages) | rejects: profile unmatched |
+
+Page edits are synthetic, not GNATdoc output. Changing published output
+afterwards fails verification: a removed search entry, a removed or moved
+specification link, a moved body link, or a declaration removed from the source
+view.
+
+## Limits
+
+* The entity-list check needs GNATdoc 26's page layout. A page without the list
+  gets only the inventory-failure check. A page with the list removed looks like
+  one without; a pinned native manifest (schema 2) binds the pages' bytes.
+* Generic subprograms, instances, operators, exceptions, variables and generic
+  formals are not inventoried, as before. Constants are published only in flat
+  packages and are not indexed, as before.
+* The body profile resolver does not resolve character-literal defaults,
+  qualified or not. Such callables keep `unsupported-or-unresolved-profile`.
+* With the default mode, `parallel` is reserved, as before: a file that uses
+  `Parallel` as a name needs `language_mode`.
+* Character literals outside Latin-1, brackets notation, and qualified
+  expressions in generic formal parts and aspects are not qualified.
+* Only GNAT and GNATdoc 26.0.0 were tested.
+
+## Reproduction
+
+```sh
+PYTHONPATH=src python -B scripts/qualify_character_literals.py \
+  --gnatdoc /absolute/gnatdoc-26.0.0-20260415 --gcc gcc --also-gcc /absolute/other/gcc \
+  --browser --workspace /absolute/new-dir     # --browser needs Playwright
+```
+
+Results are recorded separately from the implementation, in
+[`evidence/publication005`](evidence/publication005/README.md).

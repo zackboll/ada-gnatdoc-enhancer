@@ -13,6 +13,7 @@ from pathlib import Path
 from .config import Config
 from .errors import EnhancementError
 from .language import RESERVED, check_names, reserved_words
+from .source_lexer import malformed, tokenize
 from .util import IDENT, QNAME, require
 
 HEADER = re.compile(r"(?im)^\s*(private\s+)?package\s+(" + QNAME + r")\s+(is\b|renames\b)")
@@ -20,56 +21,42 @@ SUBPROGRAM = re.compile(r"(?im)^\s*(?:overriding\s+|not\s+overriding\s+)?(functi
 TYPE = re.compile(r"(?im)^\s*(type|subtype)\s+(" + IDENT + r")\b")
 
 
-def mask_ada(text: str, comments=True) -> str:
-    """Mask quoted literals and comments while preserving offsets and newlines."""
+def mask_ada(text: str, comments=True, reserved=RESERVED) -> str:
+    """Mask quoted literals and comments while preserving offsets and newlines.
+
+    Literals are those of the source lexer, so the tick of an attribute or a
+    qualified expression never starts a character literal: in
+    Character'('A') only 'A' is masked. `reserved` is the file's own list.
+    """
     out = list(text)
-    i = 0
-    while i < len(text):
-        if text[i:i+2] == '--':
-            end = text.find('\n', i)
-            if end < 0:
-                end = len(text)
-            if comments:
-                for j in range(i, end): out[j] = ' '
-            i = end
-        elif text[i] == '"':
-            start = i
-            i += 1
-            while i < len(text):
-                if text[i] == '"':
-                    if text[i:i+2] == '""': i += 2; continue
-                    i += 1
-                    break
-                i += 1
-            for j in range(start, i):
-                if text[j] != '\n': out[j] = ' '
-        elif text[i] == "'" and i+2 < len(text) and text[i+2] == "'":
-            for j in range(i, i+3): out[j] = ' '
-            i += 3
-        else:
-            i += 1
+    for token in tokenize(text, reserved):
+        if token.kind in ('string', 'character') or comments and token.kind == 'comment':
+            out[token.start:token.end] = ' ' * (token.end - token.start)
     return ''.join(out)
 
 
-def normalized(text: str) -> str:
+TERM = re.compile(r'"(?:""|[^"])*"|\'[^\n]\'|[A-Za-z][A-Za-z0-9_]*|[0-9][A-Za-z0-9_#.]*(?:[Ee][+-]?[0-9]+)?|'
+                  r':=|=>|/=|<=|>=|\.\.|\S')
+
+
+def normalized(text: str, reserved=RESERVED) -> str:
     """Stable Ada identity with string/character literal bytes preserved."""
     # Strip comments without losing literals or differences in actual values.
-    result=[];i=0;quoted=False
-    while i<len(text):
-        c=text[i]
-        if c=='"':
-            result.append(c)
-            if quoted and i+1<len(text) and text[i+1]=='"':
-                result.append('"');i+=2;continue
-            quoted=not quoted;i+=1;continue
-        if not quoted and text[i:i+2]=='--':
-            end=text.find('\n',i)
-            if end<0:break
-            result.append(' ');i=end;continue
-        result.append(c);i+=1
-    code=''.join(result)
-    terms=re.findall(r'"(?:""|[^"])*"|\'[^\n]\'|[A-Za-z][A-Za-z0-9_]*|[0-9][A-Za-z0-9_#.]*(?:[Ee][+-]?[0-9]+)?|:=|=>|/=|<=|>=|\.\.|\S',code)
+    code=''.join(' ' if t.kind=='comment' else t.text for t in tokenize(text,reserved))
+    terms=[];pos=0
+    while match:=TERM.search(code,pos):
+        term=match[0];pos=match.end()
+        if len(term)==3 and term[0]=="'" and terms and _tick_after_term(terms[-1],reserved):
+            # The tick of Character'('A'), with the same rule as the lexer.
+            term="'";pos=match.start()+1
+        terms.append(term)
     return ' '.join(t if t.startswith(('"',"'")) else t.lower() for t in terms)
+
+
+def _tick_after_term(term: str, reserved) -> bool:
+    if term[0].isalpha():
+        return term.lower() not in reserved
+    return term[0].isdigit() or len(term) > 1 and term[0] in '"\'' or term in (')', ']')
 
 
 def last_semicolon(masked: str, start: int) -> int:
@@ -93,14 +80,18 @@ def last_semicolon(masked: str, start: int) -> int:
     raise EnhancementError('incomplete Ada declaration')
 
 
-def visible_prefix(raw: str, start: int) -> str:
+def visible_prefix(raw: str, start: int, reserved=RESERVED) -> str:
     text = raw[start:]
-    masked = mask_ada(text)
+    masked = mask_ada(text, reserved=reserved)
     cut = re.search(r"(?im)^\s*private\s*$", masked)
     return text[:cut.start()] if cut else text
 
 
-def public_declarations(raw: str) -> list[Declaration]:
+def public_declarations(raw: str, reserved=RESERVED) -> list[Declaration]:
+    return declaration_inventory(raw, reserved)[0]
+
+
+def declaration_inventory(raw: str, reserved=RESERVED) -> tuple[list[Declaration], str | None]:
     """Inventory direct visible declarations, never descendants of a scope.
 
     This is a declaration-boundary walker, not an Ada parser/name resolver.
@@ -109,16 +100,18 @@ def public_declarations(raw: str) -> list[Declaration]:
     and bodies are never promoted to the enclosing package. Unknown executable
     structure is rejected, not recovered by searching for a convenient END.
     Native profile reconciliation remains a separate, mandatory authority.
+    Also returns why no declaration is known when the walk fails; whoever
+    publishes must then not treat the empty list as the package's API.
     """
-    masked = mask_ada(raw)
+    masked = mask_ada(raw, reserved=reserved)
     header = HEADER.search(masked)
     body_header = re.search(r'(?im)^\s*(?:package\s+body|separate\b)', masked)
     if body_header and (header is None or body_header.start() < header.start()):
-        return []
+        return [], None
     if header is None or header[3].lower() != 'is':
-        return []
+        return [], None
     if re.match(r'\s*new\b', masked[header.end():], re.I):
-        return []
+        return [], None
     lex = list(re.finditer(r'[A-Za-z][A-Za-z0-9_]*|:=|=>|<>|\S', masked))
     words = [m[0].lower() for m in lex]
     size = len(words)
@@ -265,11 +258,11 @@ def public_declarations(raw: str) -> list[Declaration]:
     try:
         end = region(start, header[2], True)
         need(end == size)
-    except EnhancementError:
+    except EnhancementError as error:
         # No recovery guesses: even declarations collected before an ambiguous
         # boundary cannot authorize links from this unit.
-        return []
-    return result
+        return [], str(error)
+    return result, None
 
 
 @dataclass(frozen=True)
@@ -290,7 +283,8 @@ class Declaration:
         """
         if self.token_line is not None:
             return self.token_line
-        masked = mask_ada(self.signature)
+        # Only comments are skipped: the first token never depends on the mode.
+        masked = mask_ada(self.signature, reserved=RESERVED)
         token = re.search(r'\S', masked)
         require(token is not None, 'declaration lacks a source token')
         return self.line + self.signature.count('\n', 0, token.start())
@@ -306,11 +300,15 @@ class Package:
     declarations: list[Declaration]
     source: str
     reserved: frozenset[str] = RESERVED
+    # Why the declaration boundaries could not be established, if they could not.
+    inventory_error: str | None = None
 
 
 def _one(path: Path, mode: str | None = None) -> Package | None:
     source = path.read_text(encoding='utf-8')
-    masked = mask_ada(source)
+    # Only the header and context clauses are read from this masking; the
+    # file's reserved words are known only once it is a public specification.
+    masked = mask_ada(source, reserved=RESERVED)
     header = HEADER.search(masked)
     body_header = re.search(r'(?im)^\s*(?:package\s+body|separate\b)', masked)
     if body_header and (header is None or body_header.start() < header.start()):
@@ -323,23 +321,28 @@ def _one(path: Path, mode: str | None = None) -> Package | None:
     name = header[2]
     reserved = reserved_words(source, mode, path.name)
     if mode is not None: check_names(source, reserved, path.name)
+    broken = malformed(source, reserved)
+    if broken is not None:
+        raise EnhancementError(f"malformed Ada lexical element: {path.name}:"
+                               f"{source.count(chr(10), 0, broken[0]) + 1}: {broken[1]}")
     context = masked[:header.start()]
     imports = set()
     for clause in re.finditer(r"(?ims)^\s*(?:private\s+|limited\s+)?with\s+([^;]+);", context):
         imports.update(v.strip().lower() for v in clause[1].split(','))
-    contents = visible_prefix(source, header.end())
-    current = mask_ada(contents)
+    contents = visible_prefix(source, header.end(), reserved)
+    current = mask_ada(contents, reserved=reserved)
     uses = set()
     for clause in re.finditer(r"(?im)^\s*use\s+(?!type\b)([^;]+);", current):
         uses.update(v.strip().lower() for v in clause[1].split(','))
-    declarations = public_declarations(source)
+    declarations, failure = declaration_inventory(source, reserved)
     type_symbols: dict[str, Declaration] = {}
     for decl in declarations:
         if decl.kind not in ("type", "subtype"): continue
         key = decl.name.lower()
         require(key not in type_symbols, f"duplicate public type identity: {name}.{decl.name}")
         type_symbols[key] = decl
-    return Package(name, path, frozenset(imports), frozenset(uses), type_symbols, declarations, source, reserved)
+    return Package(name, path, frozenset(imports), frozenset(uses), type_symbols, declarations, source, reserved,
+                   failure)
 
 
 def direct_callables(package: Package) -> tuple[str, ...]:
@@ -348,11 +351,11 @@ def direct_callables(package: Package) -> tuple[str, ...]:
     The general inventory is not a scope resolver. Decline the new renaming
     projection entirely when nested/generic/executable scopes could interfere.
     """
-    masked=mask_ada(package.source)
+    masked=mask_ada(package.source,reserved=package.reserved)
     header=HEADER.search(masked)
     if header is None or header[3].lower()!='is':return ()
     if re.search(r'\bgeneric\b',masked[:header.start()],re.I):return ()
-    public=mask_ada(visible_prefix(package.source,header.end()))
+    public=mask_ada(visible_prefix(package.source,header.end(),package.reserved),reserved=package.reserved)
     if re.search(r'\b(package|generic|task|protected|begin|declare)\b',public,re.I):return ()
     return tuple(d.signature for d in package.declarations if d.kind in ('procedure','function'))
 

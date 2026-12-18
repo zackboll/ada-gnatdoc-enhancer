@@ -60,6 +60,12 @@ Ada.Strings.Unbounded.To_Unbounded_String;`, if GNATdoc's rendering is exactly
 its specification. The renaming keeps its own anchor and source link; no target
 is claimed or linked. See
 [cross-package renamings](docs/cross-package-renamings-publication-004.md).
+
+GNATDOC-PUBLICATION-005 reads `Character'('A')` in a specification as a
+qualified expression, so the package's declarations keep their source links and
+search entries. A callable, type or subtype that GNATdoc documents can no longer
+be left out of them while publication succeeds. See
+[qualified character literals](docs/qualified-character-literals-publication-005.md).
 None of these changes is released.
 
 Offline full-documentation search is available through the versioned opt-in

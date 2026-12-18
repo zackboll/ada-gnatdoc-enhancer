@@ -58,7 +58,7 @@ def native_instance(package):
     Inserting BEFORE Description cannot nest our section inside one of them.
     """
     lines = package.source.splitlines()
-    header = HEADER.search(mask_ada(package.source))
+    header = HEADER.search(mask_ada(package.source, reserved=package.reserved))
     require(header is not None, 'missing instance header')
     declaration = package.source.count('\n', 0, header.start(2))
     intro = []
@@ -79,7 +79,7 @@ def ancestor_visibility(package, owner, element, source):
     while scope:
         require(scope in source, f'missing ancestor scope: {scope}')
         ancestor = source[scope]
-        code = mask_ada(ancestor.source)
+        code = mask_ada(ancestor.source, reserved=ancestor.reserved)
         header = HEADER.search(code)
         require(header and not header[1] and header[3].lower() == 'is',
                 f'unsupported ancestor header: {scope}')
@@ -104,7 +104,7 @@ def discover(source, expected):
     """Consume complete declarations; expected identities are never filenames."""
     result = {}; unsupported = []
     for key, package in sorted(source.items()):
-        code = re.sub(r'(?<=\w) \. (?=[a-z])', '.', normalized(package.source))
+        code = re.sub(r'(?<=\w) \. (?=[a-z])', '.', normalized(package.source, package.reserved))
         is_instance = re.search(r'\bpackage\s+' + QNAME + r'\s+is\s+new\b', code)
         mentions = any(t in code for t in FORMALS)
         if key not in expected and not (is_instance and mentions):
@@ -130,7 +130,8 @@ def discover(source, expected):
         element = candidates[0]; owner, signature = ELEMENTS[element]
         require(owner in source, f'missing actual element owner: {owner}')
         declaration = source[owner].public_types.get(element.lower())
-        require(declaration and normalized(declaration.signature) == normalized(signature),
+        require(declaration and normalized(declaration.signature, source[owner].reserved) ==
+                normalized(signature, source[owner].reserved),
                 f'changed actual type identity: {owner}.{element}')
         ancestor_visibility(key, owner, element, source)
         dimensions = []
@@ -148,7 +149,7 @@ def discover(source, expected):
                     ' '.join(f'{f} : Positive;' for f in FORMALS[template]) +
                     f' package {package.name} is ' + ' '.join(MEMBERS[template].values()) +
                     f' end {package.name};')
-        require(normalized(package.source) == normalized(complete),
+        require(normalized(package.source, package.reserved) == normalized(complete, package.reserved),
                 f'altered/unsupported generic template declarations: {template}')
     for key, item in result.items():
         require(item == expected[key], f'qualified instance associations changed: {key}')
@@ -221,7 +222,9 @@ def render(item, source, native, targets):
         require(CONVERSIONS in native.pages and CONVERSIONS in source, 'missing separate matrix conversion package')
         signatures = ('function To_Mat (Value : OpenCV.Core.Float32_Matx3x3.Matrix) return Mat;',
                       'function To_Matx3x3 (Image : Mat) return OpenCV.Core.Float32_Matx3x3.Matrix;')
-        require(all(sum(normalized(d.signature) == normalized(s) for d in source[CONVERSIONS].declarations) == 1
+        words = source[CONVERSIONS].reserved
+        require(all(sum(normalized(d.signature, words) == normalized(s, words)
+                        for d in source[CONVERSIONS].declarations) == 1
                     for s in signatures), 'unverified matrix conversion declarations')
         result += ('<p>The separate ' + link(native.pages[CONVERSIONS].path.name, source[CONVERSIONS].name) +
                    ' package copies between this array and Mat storage; it does not imply shared native storage.</p>')
