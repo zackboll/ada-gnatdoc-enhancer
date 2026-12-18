@@ -18,6 +18,7 @@ from compare_release_018_019 import compare, NEW
 from compare_release_016_017 import require
 from pin_source_view import pin
 from qualify_body_navigation import MANIFEST, baseline
+from qualify_source_return import configured_authority
 from release_019_authorities import check_frozen
 
 
@@ -83,7 +84,7 @@ def pristine(workspace):
     return api.parent
 
 
-def mutations(old, frozen, candidate, destinations, workspace):
+def mutations(old, frozen, candidate, destinations, workspace, *, backlinks):
     """Replay resealed forgeries without ever changing the compiler line map."""
     target = workspace/'mutated'
     manifest = candidate/MANIFEST
@@ -159,7 +160,7 @@ def mutations(old, frozen, candidate, destinations, workspace):
         rejected[case] = {}
         for authority, engine, oracle in (('official', old, destinations), ('frozen', frozen, None)):
             try:
-                compare(engine, target, authority=authority, schema=2, destinations=oracle)
+                compare(engine, target, authority=authority, schema=2, destinations=oracle, backlinks=backlinks)
             except ValueError as error:
                 require(str(error).startswith(message), f'{case}: rejected for wrong reason: {error}')
                 rejected[case][authority] = str(error)
@@ -208,6 +209,7 @@ type_links = true
                     native_manifest_sha256=digest(path.read_bytes()),
                     mode='public-specifications'+('-and-bodies' if schema == 2 else ''))
             settings = replace(config, source_view=options)
+            backlinks = configured_authority(work, native, options)
             old, new = work/f'official-{schema}', work/f'candidate-{schema}'
             frozen = work/f'frozen-{schema}'
             for site in (old, new, frozen):
@@ -217,8 +219,8 @@ type_links = true
             enhance(settings, new); verify(settings, new)
             modes[str(schema)] = dict(
                 official=compare(old, new, authority='official', schema=schema,
-                                 destinations=destinations if schema == 2 else None),
-                frozen=compare(frozen, new, authority='frozen', schema=schema))
+                                  destinations=destinations if schema == 2 else None, backlinks=backlinks),
+                frozen=compare(frozen, new, authority='frozen', schema=schema, backlinks=backlinks))
         identity = json.loads((new/MANIFEST).read_bytes())['source_view']
         calls = {e['line']: e.get('body_line', e.get('body_omission'))
                  for e in identity['files'][0]['declarations'] if e['kind'] == 'function'}
@@ -232,7 +234,8 @@ type_links = true
         require(first == hashes(new) == hashes(repeat), 'synthetic idempotence/rebuild mismatch')
         results[variant] = dict(gnat=gnat, modes=modes, callables=calls, idempotent=True, rebuild_identical=True)
         if destinations:
-            results[variant]['rejected_mutations'] = mutations(old, frozen, new, destinations, work)
+            results[variant]['rejected_mutations'] = mutations(old, frozen, new, destinations, work,
+                                                               backlinks=backlinks)
         print(variant, 'schema 0/1/2 changed files by authority:',
               {a: [len(m[a]['changed_files']) for m in modes.values()] for a in ('official', 'frozen')}, flush=True)
     (workspace/'expression-compatibility.json').write_text(sorted_json(results))
