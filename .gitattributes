@@ -21,5 +21,7 @@ tests/marker-fixtures/native/** -text -whitespace
 tests/real-fixtures/market-validation/** -text -whitespace
 tests/enumeration-fixtures/enumerations/pristine/** -text -whitespace
 tests/enumeration-fixtures/native/** -text -whitespace
+# GNATDOC-PUBLICATION-003 GNATdoc 26.0.0 output (byte evidence).
+tests/language-fixtures/*/pristine/** -text -whitespace
 # Its trailing space is the case under test.
 tests/enumeration-fixtures/variants/trailing-space.ads -whitespace

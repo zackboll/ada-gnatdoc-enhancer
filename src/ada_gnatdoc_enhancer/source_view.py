@@ -16,10 +16,11 @@ from pathlib import Path
 from .destinations import source_destinations
 from .errors import EnhancementError
 from .inventory import HEADER, mask_ada
+from .language import RESERVED, reserved_words
 from .metadata import guide_title
 from .source_lexer import tokenize
 from .theme import asset
-from .util import digest, inside, regular, require
+from .util import PAGE_NAME, digest, inside, regular, require
 
 CSS = 'api/gnatdoc-source.css'
 TOKEN_KINDS = frozenset(('keyword', 'comment', 'string', 'character',
@@ -144,14 +145,14 @@ def escaped(text):
     return html.escape(text).replace('\r', '&#13;').replace('{', '&#123;').replace('}', '&#125;')
 
 
-def highlighted_lines(text):
+def highlighted_lines(text, reserved=RESERVED):
     """One display-only lexical pass; tokens never cross a line wrapper.
 
     Validate the lexer partition before serialization, not just its joined text.
     Only fixed lexical classes and escaped source may enter the generated HTML.
     """
     lines = [[]]; cursor = 0
-    for token in tokenize(text):
+    for token in tokenize(text, reserved):
         require(token.start == cursor and token.end > token.start and
                 token.text == text[token.start:token.end] and
                 token.kind in TOKEN_KINDS | {'space', 'identifier', 'plain'},
@@ -171,7 +172,7 @@ def highlighted_lines(text):
     return [''.join(line) for line in lines]
 
 
-def render(config, name, raw, *, navigation=''):
+def render(config, name, raw, *, api_page=None, navigation=''):
     try:
         text = raw.decode('utf-8')
     except UnicodeError as error:
@@ -183,9 +184,15 @@ def render(config, name, raw, *, navigation=''):
     lines = text.split('\n') if text else []
     if text:
         lines = [part + '\n' for part in lines[:-1]] + ([lines[-1]] if lines[-1] else [])
-    lines = highlighted_lines(text) if config.highlight else [escaped(line) for line in lines]
+    lines = highlighted_lines(text, reserved_words(text, config.language_mode, name)) if config.highlight else [escaped(line) for line in lines]
     title = guide_title(name, config.project)
-    css = posixpath.relpath(CSS, posixpath.dirname('api/source/' + name + '.html'))
+    directory = posixpath.dirname('api/source/' + name + '.html')
+    css = posixpath.relpath(CSS, directory)
+    backlink = ''
+    if api_page is not None:
+        require(PAGE_NAME.fullmatch(api_page) is not None, 'invalid native API backlink destination')
+        href = posixpath.relpath('api/' + api_page, directory)
+        backlink = '<p>' + anchor(href, 'Back to API documentation') + '</p>'
     code = ''.join('<span class="source-line" id="L' + str(i) + '">' +
                    '<a class="source-line-number" href="#L' + str(i) +
                    '" aria-label="Line ' + str(i) + '"></a>' + line + '</span>'
@@ -197,7 +204,7 @@ def render(config, name, raw, *, navigation=''):
             '<title>' + html.escape(title) + '</title><link rel="stylesheet" href="' + css +
             '"></head><body class="source-view"><h1>' + html.escape(name) + '</h1>' +
             '<p>' + label + ' SHA-256: <samp>' + digest(raw) + '</samp></p>' +
-            navigation + '<pre class="source-code"><code>' + code +
+            backlink + navigation + '<pre class="source-code"><code>' + code +
             '</code></pre></body></html>\n').encode('utf-8'), len(lines)
 
 
@@ -226,6 +233,10 @@ def build(config, native, source):
     destinations = source_destinations(config, native, source)
     values = {CSS: asset('gnatdoc-source.css')}; records = []; links = {}; titles = {}; body_records = []
     for key, pkg in sorted(source.items()):
+        # The pinned native snapshot reconciles each H1 and compilation-unit
+        # link with the Ada library package. There is no native H1 fragment;
+        # loading the actual package page also works without the JS router.
+        api_page = native.pages[key].path.name
         name = pkg.path.relative_to(config.root).as_posix()
         require(re.fullmatch(r'[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*', name),
                 'unsupported source-view path characters')
@@ -267,13 +278,14 @@ def build(config, native, source):
                 paired = [entry for entry in entries if 'body_line' in entry]
                 navigation = source_navigation(page, body_page, paired)
                 body_nav = source_navigation(body_page, page, paired, reverse=True)
-                content, body_count = render(config, body.name, body.raw, navigation=body_nav)
+                content, body_count = render(config, body.name, body.raw,
+                                             api_page=api_page, navigation=body_nav)
                 require(all(1 <= entry['body_line'] <= body_count for entry in paired),
                         'body destination does not denote a line')
                 values[body_page] = content; titles[body_page] = guide_title(body.name, config.project)
                 body_records.append(dict(package=pkg.name, source=body.name, page=body_page,
                                          sha256=digest(body.raw), lines=body_count, specification=page))
-        content, count = render(config, name, raw, navigation=navigation)
+        content, count = render(config, name, raw, api_page=api_page, navigation=navigation)
         values[page] = content; titles[page] = guide_title(name, config.project)
         require(all(1 <= e['line'] <= count for e in entries), 'invalid source declaration line')
         links[key] = entries

@@ -13,15 +13,10 @@ from pathlib import Path
 from .config import Config
 from .errors import EnhancementError
 from .inventory import Package
+from .language import RESERVED
 from .native_html import NativeSite
 from .util import IDENT, QNAME, require
 
-KEYWORDS = frozenset('''abort abs abstract accept access aliased all and array at begin body
-case constant declare delay delta digits do else elsif end entry exception exit for
-function generic goto if in interface is limited loop mod new not null of or
-others out overriding package parallel pragma private procedure protected raise
-range record rem renames requeue return reverse select separate some subtype
-synchronized tagged task terminate then type until use when while with xor'''.split())
 LEXEME = re.compile(
     r'(?P<comment>--[^\n]*)|(?P<string>"(?:[^"\n]|"")*")|'
     r"(?P<character>'[^\n]')|(?P<attribute>'[A-Za-z][A-Za-z0-9_]*)|"
@@ -61,7 +56,7 @@ def plain(raw: str):
     return html.unescape(value)
 
 
-def highlighted(raw: str):
+def highlighted(raw: str, reserved: frozenset[str] = RESERVED):
     original = plain(raw)
     def interval(piece):
         text,starts,ends = escaped_offsets(piece)
@@ -69,7 +64,7 @@ def highlighted(raw: str):
         for match in LEXEME.finditer(text):
             kind=match.lastgroup
             if kind=='identifier':
-                if match.group().lower() not in KEYWORDS: continue
+                if match.group().lower() not in reserved: continue
                 kind='keyword'
             a,b=starts[match.start()],ends[match.end()-1]
             adds.append((a,b,f'<span class="ada-{kind}">{piece[a:b]}</span>'))
@@ -164,7 +159,7 @@ def resolve(name: str, pkg: Package, source: dict[str, Package],
             targets: dict[str, tuple[Path,str]], external: dict[str,str]) -> tuple[str, str] | None:
     """Conservative resolution: never choose a destination from name alone."""
     token=name.lower(); key=pkg.name.lower()
-    if token in STANDARD or token in KEYWORDS: return None
+    if token in STANDARD or token in pkg.reserved: return None
     if '.' in token:
         owner=token.rsplit('.',1)[0]
         if token.count('.')==1 and owner==key.rsplit('.',1)[-1] and owner!=key:
@@ -201,7 +196,7 @@ def resolve(name: str, pkg: Package, source: dict[str, Package],
     return (matches[0],'local') if len(matches)==1 else None
 
 
-def type_positions(code: str):
+def type_positions(code: str, reserved: frozenset[str] = RESERVED):
     """Typed contexts only; do not link constraints, defaults or attributes."""
     positions=[]
     from .inventory import mask_ada
@@ -211,7 +206,7 @@ def type_positions(code: str):
     if base is not None:matches.append(base)
     for m in sorted(matches,key=lambda m:m.start(1)):
         word=m[1]
-        if word.lower() not in KEYWORDS and word.lower() not in STANDARD:
+        if word.lower() not in reserved and word.lower() not in STANDARD:
             positions.append((m.start(1),m.end(1),word))
     return positions
 
@@ -247,7 +242,7 @@ def linked(raw: str, pkg: Package, source: dict[str, Package],
     inserts=[]
     from .inventory import mask_ada
     base=SUBTYPE_BASE.match(mask_ada(text))
-    for a,b,name in type_positions(text):
+    for a,b,name in type_positions(text,pkg.reserved):
         target_attribute=''
         relative=(name.count('.')==1 and
                   name.split('.')[0].lower()==pkg.name.rsplit('.',1)[-1].lower() and
@@ -294,7 +289,7 @@ def transform_page(original: str, pkg: Package, source: dict[str,Package],
         if config.type_links:
             raw,linked_count=linked(raw,pkg,source,native,targets,config,instance_targets)
             counts['links']+=linked_count
-        if config.highlight:raw=highlighted(raw)
+        if config.highlight:raw=highlighted(raw,pkg.reserved)
         require(plain(raw)==before,"snippet not text preserving")
         counts['snippets']+=1
         return m[1]+raw+m[3]

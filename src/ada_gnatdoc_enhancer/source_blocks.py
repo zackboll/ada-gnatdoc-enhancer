@@ -15,6 +15,7 @@ from pathlib import PurePosixPath
 
 from .authored import check_html, source, unique
 from .inventory import packages
+from .language import reserved_words
 from .source_lexer import annotate
 from .symbols import public_symbols
 from .util import inside, require
@@ -175,7 +176,8 @@ class Blocks:
         value = source(self.config, (self.base / name).as_posix()).decode('utf-8')
         return ('<p>Complete canonical source: <code>' + html.escape((self.base / name).as_posix()) +
                 '</code></p><pre><code data-example-source="' + html.escape(name) + '">' +
-                annotate(value, self.references.occurrences(value, name)) + '</code></pre>')
+                annotate(value, self.references.occurrences(value, name),
+                         reserved_words(value, self.config.language_mode, name)) + '</code></pre>')
 
     def example(self, entry):
         output = self.listing(entry['main'])

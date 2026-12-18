@@ -1,0 +1,80 @@
+{
+ "enumerations": {
+  "cases": 19,
+  "equal_to_publication002": true,
+  "failures": [],
+  "qualification_json_sha256": "80cb1e7c2752d304dcc150e8f97e4287423953452f48cfbcc2c30f54f2e258d7",
+  "rc": 0,
+  "result": "pass"
+ },
+ "markers": {
+  "cases": 18,
+  "equal_to_publication002": true,
+  "failures": [],
+  "qualification_json_sha256": "6a0d96bc56a6b0c31f863630a8f10c556dba7ef4d9c3c0550b69c7bfbeafaa8c",
+  "rc": 0,
+  "result": "pass"
+ },
+ "ordinary_name": {
+  "boundary": "A copy of framework e73e82c in which Parallel is replaced by the ordinary name Parallax (same length) in all Ada files, published with the engine of main without the setting, against the tested commit with gnat2022 on the original sources. The copy was published with main at 29aeac1, whose src directory is the same as at the base 7a4765c.",
+  "closures": {
+   "backtest": {
+    "counts_equal": true,
+    "destinations_and_omissions_equal": true,
+    "rows": 298
+   },
+   "collection": {
+    "counts_equal": true,
+    "destinations_and_omissions_equal": true,
+    "rows": 86
+   },
+   "optimization": {
+    "counts_equal": true,
+    "destinations_and_omissions_equal": true,
+    "rows": 408
+   },
+   "reference-strategies": {
+    "counts_equal": true,
+    "destinations_and_omissions_equal": true,
+    "rows": 217
+   },
+   "replay": {
+    "counts_equal": true,
+    "destinations_and_omissions_equal": true,
+    "rows": 118
+   },
+   "storage-interface": {
+    "counts_equal": true,
+    "destinations_and_omissions_equal": true,
+    "rows": 64
+   },
+   "storage-sqlite": {
+    "counts_equal": true,
+    "destinations_and_omissions_equal": true,
+    "rows": 80
+   },
+   "strategies": {
+    "counts_equal": true,
+    "destinations_and_omissions_equal": true,
+    "rows": 140
+   },
+   "validation": {
+    "counts_equal": true,
+    "destinations_and_omissions_equal": true,
+    "rows": 598
+   }
+  }
+ },
+ "source_view_browser": {
+  "checks": 1944,
+  "command": "qualify_source_view.py --browser with the official 0.1.8 wheel as baseline",
+  "external_requests": 0,
+  "navigation": 20,
+  "rc": 0,
+  "runtime_errors": 0
+ },
+ "survey": {
+  "equal_to_publication002": true,
+  "rc": 0
+ }
+}

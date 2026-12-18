@@ -17,7 +17,8 @@ store, not to this file (no self-referential evidence).
 | Official v0.1.9 sdist | `d1bb5ff9772a7d8493babe14d3b9c828d951ef4c1842c5e2e5651457391535c2` |
 | Official v0.1.9 `release-provenance.json` | `7cce77b011ff627946106a216ad7e96a4274b5ab0c8f828958ca2ca756dfa02f` |
 | Official v0.1.9 `SHA256SUMS` | `4c61110d1348ef06041cdcde407bd5a1fc1d86d6ceff01536af1d1f3b2a5139c` |
-| Frozen feature-complete main (PRs #47–#50) | commit `7a4765c7b1e7ce72c07d7055c7d24bc0ff2aa3a7`, tree `511345ba616a4a814b52d32969b025787ee0c288` |
+| Frozen feature-complete main (including #51 and #53) | commit `36528746b2d27d9e1b901522dbfd0863b5212f27`, tree `3470bc2329619246b38edc1ec8b2b5e14c115a01` |
+| Historical REL-022 frozen main | commit `7a4765c7b1e7ce72c07d7055c7d24bc0ff2aa3a7`, tree `511345ba616a4a814b52d32969b025787ee0c288` |
 
 Acquire the four official assets with `gh release download v0.1.9` and check
 the GitHub asset digests, `SHA256SUMS` and the annotated tag. The candidate's
@@ -28,7 +29,7 @@ main except the two exact version lines (`release_0110_authorities.check_runtime
 
 ### Production functionality
 
-All navigation additions require the existing explicit schema-2
+New implementation destinations require the existing explicit schema-2
 `[source_view]` opt-in. They are lexical and conservative: an ambiguous or
 unsupported profile is omitted, never guessed. Source browsing stays off by
 default.
@@ -42,13 +43,17 @@ default.
 | Conservative USE-package visibility | BODY-005 (PR #47) | Bare subtype marks made visible by an enumerable `use` package clause (E9). Competing direct declarations, `Standard` homonyms, multiple suppliers and opaque implicit declarations block |
 | Declaration-marker compatibility | PUBLICATION-001 (PR #48) | Overriding indicators and `is abstract` / `is null` completions, which GNATdoc 26.0.0 never renders, are source-owned omissions of an otherwise exact declaration |
 | Commented-enumeration compatibility | PUBLICATION-002 (PR #50) | The lone `,` lines GNATdoc 26.0.0 leaves in an abbreviated enumeration with commented literals are accepted when they equal GNATdoc's own abbreviation replayed on the source |
+| Language-mode-aware parsing | PUBLICATION-003 (PR #51) | `sources.language_mode` selects the GNAT reserved words; a leading version pragma overrides it. This permits `Parallel` as an identifier with `gnat2012` or `gnat2022` |
+| Source returns | SOURCE-RETURN-001 (PR #53) | Each standalone specification or body has a static, verified **Back to API documentation** link to its package, including with JavaScript disabled |
 
 Details: [BODY-004A](body-profile-conformance-004a.md),
 [BODY-004B](body-profile-resolution-004b.md),
 [BODY-004C](body-profile-conformance-004c.md),
 [BODY-005](body-use-visibility-005.md),
 [declaration markers](declaration-markers-publication-001.md),
-[abbreviated enumerations](enumeration-commas-publication-002.md).
+[abbreviated enumerations](enumeration-commas-publication-002.md),
+[language modes](language-modes-publication-003.md), and
+[source returns](source-return-001-qualification.md).
 E10 (conformance-based candidate exclusion) is **not** implemented.
 
 ### Qualification tooling (no runtime effect)
@@ -67,11 +72,9 @@ E10 (conformance-based candidate exclusion) is **not** implemented.
   `qualify_release_019_0110.py`, `tests/test_release_019_0110.py`, and the
   release-engine transition (`release=True`) of the BODY projections.
 
-The runtime package source changed in `body_destinations.py`,
-`body_inventory.py`, `body_package_resolution.py` (new), `body_profiles.py`,
-`body_sources.py`, `body_use_visibility.py` (new), `config.py`,
-`native_html.py`, `profiles.py`, `source_view.py` and the version literal in
-`__init__.py`. Browser assets (CSS, JavaScript) are byte-identical to v0.1.9.
+The runtime changes since v0.1.9 cover implementation matching, native
+declaration comparison, language-mode propagation and source rendering. Browser
+assets (CSS, JavaScript) are byte-identical to v0.1.9.
 The core still has no runtime dependencies; the `guides` extra still pins
 `markdown-it-py==3.0.0` and `mdurl==0.1.2`.
 
@@ -82,10 +85,10 @@ Publication bytes are **not** universally unchanged. With identical inputs:
 | Configuration | Permitted difference | Gate |
 | --- | --- | --- |
 | Browsing disabled (no `[source_view]`) | Only the serialized `enhancer_version` line of `api/presentation.json` | `qualify_release_019_0110.py` (every retained profile, both authorities) |
-| Schema 1 | Only `enhancer_version` | `qualify_source_view.py`, `qualify_expression_compatibility.py` |
-| Schema 2 | `enhancer_version`, plus independently compiler-verified BODY-004A–BODY-005 destinations, their native **View body** links, reciprocal operation rows, the corresponding omission transitions, counts and affected output hashes | BODY-004A/B/C/005 projections and the BODY-006 audit |
+| Schema 1 | `enhancer_version`, one exact independently identified backlink per source page, and the corresponding source-page hashes | `qualify_source_view.py`, `qualify_expression_compatibility.py` |
+| Schema 2 | Schema-1 changes plus independently compiler-verified BODY-004A–BODY-005 destinations, their native **View body** links, reciprocal operation rows, the corresponding omission transitions, counts and affected output hashes | BODY-004A/B/C/005 projections and the BODY-006 audit |
 | Schema 2 with supplemental evidence | Additionally the two E7 `AMS.MEL.IR.Image.Close` destinations and the `source_view.supplemental_evidence` identity | BODY-006 isolation audit |
-| Input with declaration markers or commented enumerations | v0.1.9 rejected these inputs; v0.1.10 publishes them | PUBLICATION-001/002 fixtures, probes and Chromium checks |
+| Newly supported inputs | Source-owned declaration markers, commented enumerations, and identifiers permitted by the selected GNAT mode | PUBLICATION-001/002/003 compiler fixtures, framework closures and Chromium checks |
 
 Against frozen main every configuration is version-only. Source-page
 inventories, published source text and line anchors, native anchors, browser
@@ -102,6 +105,7 @@ reconciled against GNAT 16.1.0:
 | Authorized destinations (reviewed supplemental evidence) | 1,107 |
 | Unpinned destinations (no supplemental evidence) | 1,105 |
 | Preserved official v0.1.9 destinations | 994 |
+| Preserved existing package-body links, counted separately | 43 |
 | Verified additions (46 A / 51 B / 2 C / 14 BODY-005) | 113 |
 | Incorrect destinations in the six audited publications | 0 |
 | Intentional omission (`AMS.MEL.RF.C2.Add_Job_Intervals`, renaming-as-declaration) | 1 |
@@ -113,6 +117,11 @@ projects using renaming chains, `use all type`, derived-type primitives,
 generic formal packages, separate subunits or real exponent defaults will see
 conservative omissions and possibly much lower coverage. See
 [release readiness](body-navigation-release-readiness.md).
+Without a language-mode setting the conservative reserved-word list still
+applies. The setting does not validate Ada legality or support `parallel for`,
+`parallel do`, or Ada 83/95. The framework's `Market.Optimization.Parallel`
+declaration can now be published; its particular implementation link is still
+omitted because its default is an unsupported untyped named number.
 
 ## Qualification gates
 
@@ -134,8 +143,10 @@ retained reconstruction (`RECONSTRUCTION-SHA256SUMS`, `native-SHA256SUMS`,
    (`qualify_declaration_markers.py`, both fixtures).
 3. **Dual-authority publication parity**: `qualify_release_019_0110.py`,
    active `qualify_source_view.py` and `qualify_expression_compatibility.py`
-   against official v0.1.9 and frozen main; their frozen-main copies replay the
-   historical v0.1.8 gates unchanged.
+   against official v0.1.9 and frozen main; pinned historical copies replay the
+   v0.1.8 gates. Also run PUBLICATION-003's GNAT and GNATdoc checks and all nine
+   Ada Market Framework closures, plus exact SOURCE-RETURN-001 backlink
+   projections against pre-return main and version-only parity against frozen main.
 4. **Chromium**: E9 exact-token campaign (112 journeys, 224 defining-token
    checks, 344 whole-body checks, every cancellation correlated from raw CDP
    evidence, zero unmatched failures or unexpected network/HTTP/runtime

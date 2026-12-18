@@ -53,6 +53,7 @@ jobs:
           python -m unittest discover -s tests -p test_mel_profiles.py -v
           python -m unittest discover -s tests -p test_declaration_markers.py -v
           python -m unittest discover -s tests -p test_declaration_enumerations.py -v
+          python -m unittest discover -s tests -p test_language_modes.py -v
       - name: Synthetic four-profile conformance
         run: gnatdoc-enhancer conformance --fixtures tests/fixtures
       - name: Pinned external dependency reduced-fixture and adversarial qualification
@@ -198,6 +199,8 @@ jobs:
           echo "957c65797b03b5c6b3779e2a1918730a2e44749670e37535d2c8ff3e109f3ba4  $RUNNER_TEMP/source-baseline/ada_gnatdoc_enhancer-0.1.7-py3-none-any.whl" | sha256sum --check
           python -m venv "$RUNNER_TEMP/source-baseline-env"
           "$RUNNER_TEMP/source-baseline-env/bin/python" -m pip install "$RUNNER_TEMP"/source-baseline/*.whl markdown-it-py==3.0.0 mdurl==0.1.2
+          git worktree add --detach "$RUNNER_TEMP/source-return-main" 7a4765c7b1e7ce72c07d7055c7d24bc0ff2aa3a7
+          git worktree add --detach "$RUNNER_TEMP/source-return-r1-main" 4605667a21326b37c9df7dabf4d7124b36e9979d
           git worktree add --detach "$RUNNER_TEMP/source-feature-main" 01ba8f4f529535f68169980325af707303ffa5e0
           git worktree add --detach "$RUNNER_TEMP/source-starting-main" 502bcae9c0194642394347ba7347c28c0af4b90a
           mkdir "$RUNNER_TEMP/body-baseline"
@@ -210,7 +213,7 @@ jobs:
           echo "62089381b58853a2737c53ad7c3207bc7b6e0e2ff4f006167faa357250e9d811  $RUNNER_TEMP/body-019/ada_gnatdoc_enhancer-0.1.9-py3-none-any.whl" | sha256sum --check
           python -m venv "$RUNNER_TEMP/body-019-env"
           "$RUNNER_TEMP/body-019-env/bin/python" -m pip install "$RUNNER_TEMP"/body-019/*.whl markdown-it-py==3.0.0 mdurl==0.1.2
-          git worktree add --detach "$RUNNER_TEMP/release-feature-main" 7a4765c7b1e7ce72c07d7055c7d24bc0ff2aa3a7
+          git worktree add --detach "$RUNNER_TEMP/release-feature-main" 36528746b2d27d9e1b901522dbfd0863b5212f27
       - name: Compile expression controls and verify overload cross-references
         run: |
           sudo apt-get update
@@ -219,6 +222,11 @@ jobs:
           PYTHONPATH=tests python -m unittest -v test_source_view_bodies.CompilerExpressionControls
           PYTHONPATH=tests python -O -m unittest -v test_source_view_bodies.CompilerExpressionControls
           (cd research/gnatdoc-body-003 && "$RUNNER_TEMP/body-019-env/bin/python" fixtures.py --compiler && "$RUNNER_TEMP/body-019-env/bin/python" -O fixtures.py --compiler)
+      - name: Language-mode words, positions, rejections and body links against GNAT (normal and optimized; GNATdoc not run)
+        run: |
+          python scripts/qualify_language_modes.py --workspace "$RUNNER_TEMP/language-modes"
+          python -O scripts/qualify_language_modes.py --workspace "$RUNNER_TEMP/language-modes-optimized"
+          cmp "$RUNNER_TEMP"/language-modes{,-optimized}/qualification.json
       - name: Frozen BODY-004A exact release projection, compiler evidence and mutation controls
         run: |
           args=(--official-python "$RUNNER_TEMP/body-019-env/bin/python")
@@ -256,15 +264,27 @@ jobs:
           python -O "$RUNNER_TEMP/body-004c-git/scripts/qualify_body_aliased_formals.py" fixture "${args[@]}" --workspace "$RUNNER_TEMP/body-004c-fixture-optimized"
           cmp "$RUNNER_TEMP"/body-004c-fixture{,-optimized}/compiler/ledger.json
           cmp "$RUNNER_TEMP"/body-004c-fixture{,-optimized}/private-evidence/compiler/ledger.json
-      - name: Candidate BODY-005 GNAT visibility, exact projection and stale pin controls
+      - name: Frozen BODY-005 GNAT visibility, exact projection and stale pin controls
         run: |
           args=(--frozen-c-python "$RUNNER_TEMP/body-004c-env/bin/python")
-          python scripts/qualify_body_use_visibility.py fixture "${args[@]}" --workspace "$RUNNER_TEMP/body-005-fixture"
-          python -O scripts/qualify_body_use_visibility.py fixture "${args[@]}" --workspace "$RUNNER_TEMP/body-005-fixture-optimized"
+          frozen="$RUNNER_TEMP/source-return-main"
+          PYTHONPATH="$frozen/src" python "$frozen/scripts/qualify_body_use_visibility.py" fixture "${args[@]}" --workspace "$RUNNER_TEMP/body-005-fixture"
+          PYTHONPATH="$frozen/src" python -O "$frozen/scripts/qualify_body_use_visibility.py" fixture "${args[@]}" --workspace "$RUNNER_TEMP/body-005-fixture-optimized"
           cmp "$RUNNER_TEMP"/body-005-fixture{,-optimized}/compiler/compiler-ledger.json
           cmp "$RUNNER_TEMP"/body-005-fixture{,-optimized}/qualification.json
           for case in standard-hidden standard-qualified standard-overloaded; do
             cmp "$RUNNER_TEMP"/body-005-fixture{,-optimized}/"$case/qualification.json"
+          done
+      - name: Candidate BODY-005 visibility, Standard collisions, stale pins and supplemental evidence
+        run: |
+          args=(--frozen-c-python "$RUNNER_TEMP/body-004c-env/bin/python" --frozen-b-python "$RUNNER_TEMP/body-004b-env/bin/python")
+          python scripts/qualify_body_use_visibility.py fixture "${args[@]}" --workspace "$RUNNER_TEMP/body-005-fixture-candidate"
+          python -O scripts/qualify_body_use_visibility.py fixture "${args[@]}" --workspace "$RUNNER_TEMP/body-005-fixture-candidate-optimized"
+          cmp "$RUNNER_TEMP"/body-005-fixture-candidate{,-optimized}/compiler/compiler-ledger.json
+          cmp "$RUNNER_TEMP"/body-005-fixture-candidate{,-optimized}/qualification.json
+          cmp "$RUNNER_TEMP"/body-005-fixture-candidate{,-optimized}/private-evidence/compiler/ledger.json
+          for case in standard-hidden standard-qualified standard-overloaded; do
+            cmp "$RUNNER_TEMP"/body-005-fixture-candidate{,-optimized}/"$case/qualification.json"
           done
       - name: BODY-006 history-restoration correlation controls and campaign ledger (normal and optimized)
         run: |
@@ -274,13 +294,21 @@ jobs:
           python -O -m unittest discover -v -s tests -p 'test_campaign_ledger.py'
       - name: Official-wheel expression collision and omission publication parity
         run: |
-          historical="$RUNNER_TEMP/release-feature-main"
+          historical="$RUNNER_TEMP/source-return-main"
           args=(--official-python "$RUNNER_TEMP/body-baseline-env/bin/python" --frozen-main "$RUNNER_TEMP/source-feature-main")
           PYTHONPATH="$historical/src" python "$historical/scripts/qualify_expression_compatibility.py" "${args[@]}" --workspace "$RUNNER_TEMP/expression-compatibility"
           PYTHONPATH="$historical/src" python -O "$historical/scripts/qualify_expression_compatibility.py" "${args[@]}" --workspace "$RUNNER_TEMP/expression-compatibility-optimized"
-          args=(--official-python "$RUNNER_TEMP/body-019-env/bin/python" --frozen-main "$RUNNER_TEMP/release-feature-main")
+      - name: Integrated v0.1.9 and candidate expression compatibility and resealed mutation controls
+        run: |
+          frozen="$RUNNER_TEMP/release-feature-main"
+          args=(--official-python "$RUNNER_TEMP/body-baseline-env/bin/python" --frozen-main "$RUNNER_TEMP/source-feature-main")
+          PYTHONPATH="$frozen/src" python "$frozen/scripts/qualify_expression_compatibility.py" "${args[@]}" --workspace "$RUNNER_TEMP/expression-candidate"
+          PYTHONPATH="$frozen/src" python -O "$frozen/scripts/qualify_expression_compatibility.py" "${args[@]}" --workspace "$RUNNER_TEMP/expression-candidate-optimized"
+          cmp "$RUNNER_TEMP"/expression-candidate{,-optimized}/expression-compatibility.json
+          args=(--official-python "$RUNNER_TEMP/body-019-env/bin/python" --frozen-main "$frozen")
           python scripts/qualify_expression_compatibility.py "${args[@]}" --workspace "$RUNNER_TEMP/expression-compatibility-0110"
           python -O scripts/qualify_expression_compatibility.py "${args[@]}" --workspace "$RUNNER_TEMP/expression-compatibility-0110-optimized"
+          cmp "$RUNNER_TEMP"/expression-compatibility-0110{,-optimized}/expression-compatibility.json
       - name: Source-view security and optimized mutation checks
         run: |
           python -m unittest discover -s tests -p 'test_source_view*.py' -v
@@ -291,8 +319,15 @@ jobs:
       - name: Complete retained MEL/Core enabled and disabled byte inventories and Chromium navigation
         run: |
           PYTHONPATH="$RUNNER_TEMP/source-feature-main/src" python "$RUNNER_TEMP/source-feature-main/scripts/qualify_source_view.py" --repository "$GITHUB_WORKSPACE" --workspace "$RUNNER_TEMP/historical-source-view" --baseline-python "$RUNNER_TEMP/source-baseline-env/bin/python"
-          PYTHONPATH="$RUNNER_TEMP/release-feature-main/src" python "$RUNNER_TEMP/release-feature-main/scripts/qualify_source_view.py" --repository "$GITHUB_WORKSPACE" --workspace "$RUNNER_TEMP/release-019-source-view" --baseline-python "$RUNNER_TEMP/body-baseline-env/bin/python"
-          python scripts/qualify_source_view.py --workspace "$RUNNER_TEMP/source-view" --baseline-python "$RUNNER_TEMP/body-019-env/bin/python" --browser
+          frozen="$RUNNER_TEMP/source-return-main"
+          PYTHONPATH="$frozen/src" python "$frozen/scripts/qualify_source_view.py" --workspace "$RUNNER_TEMP/source-view" --baseline-python "$RUNNER_TEMP/body-baseline-env/bin/python" --browser
+      - name: Exact source-return publication delta and offline Chromium journeys
+        run: |
+          frozen="$RUNNER_TEMP/release-feature-main"
+          PYTHONPATH="$frozen/src" python "$frozen/scripts/qualify_source_view.py" --workspace "$RUNNER_TEMP/release-019-source-view" --baseline-python "$RUNNER_TEMP/body-baseline-env/bin/python" --browser
+          python scripts/qualify_source_view.py --workspace "$RUNNER_TEMP/source-view-candidate" --baseline-python "$RUNNER_TEMP/body-019-env/bin/python" --frozen-main "$frozen" --browser
+          python scripts/qualify_source_return.py --retained "$RUNNER_TEMP/source-return" \
+            --starting-main "$RUNNER_TEMP/source-return-r1-main" --official-python "$RUNNER_TEMP/body-019-env/bin/python" --frozen-main "$frozen"
       - name: Frozen main and official v0.1.8 parity in every source mode, and body navigation in Chromium
         run: |
           PYTHONPATH="$RUNNER_TEMP/body-release-019/src" python scripts/qualify_body_navigation.py --repository "$RUNNER_TEMP/body-release-019" --workspace "$RUNNER_TEMP/body-navigation" --starting-main "$RUNNER_TEMP/source-feature-main" --historical-main "$RUNNER_TEMP/source-starting-main" --official-python "$RUNNER_TEMP/body-baseline-env/bin/python" --browser
@@ -306,6 +341,12 @@ jobs:
             ${{ runner.temp }}/historical-source-view/publication.json
             ${{ runner.temp }}/release-019-source-view/publication.json
             ${{ runner.temp }}/source-view/browser.json
+            ${{ runner.temp }}/source-view-candidate/publication.json
+            ${{ runner.temp }}/source-view-candidate/browser.json
+            ${{ runner.temp }}/source-view-candidate/*.png
+            ${{ runner.temp }}/source-return/publication.json
+            ${{ runner.temp }}/source-return/*/browser-*.json
+            ${{ runner.temp }}/source-return/*/browser-*.png
             ${{ runner.temp }}/source-view/*.png
             ${{ runner.temp }}/body-package-fixture*/qualification.json
             ${{ runner.temp }}/body-package-fixture*/compiler/ledger.json
@@ -319,6 +360,8 @@ jobs:
             ${{ runner.temp }}/body-004c-fixture*/private-evidence/authority/private-dependencies.json
             ${{ runner.temp }}/body-004c-fixture*/private-evidence/authority/project.toml
             ${{ runner.temp }}/body-005-fixture*/qualification.json
+            ${{ runner.temp }}/body-005-fixture-candidate*/private-evidence.json
+            ${{ runner.temp }}/body-005-fixture-candidate*/private-evidence/compiler/ledger.json
             ${{ runner.temp }}/body-005-fixture*/compiler/compiler-ledger.json
             ${{ runner.temp }}/body-005-fixture*/compiler/*/compiler.log
             ${{ runner.temp }}/body-005-fixture*/compiler/*/*.ali
@@ -332,6 +375,7 @@ jobs:
             ${{ runner.temp }}/expression-compatibility-optimized/expression-compatibility.json
             ${{ runner.temp }}/expression-compatibility-0110/expression-compatibility.json
             ${{ runner.temp }}/expression-compatibility-0110-optimized/expression-compatibility.json
+            ${{ runner.temp }}/expression-candidate*/expression-compatibility.json
             ${{ runner.temp }}/body-profile-conformance/body-profile-conformance.json
             ${{ runner.temp }}/body-profile-conformance/body-browser.json
             ${{ runner.temp }}/body-profile-conformance/compiler/compiler.json
@@ -359,8 +403,8 @@ jobs:
           GNATDOC_CAPTURE_BROWSER_TESTS=1 python -O -m unittest discover -s tests -p test_browser_capture.py -v
       - name: Declaration-projection Chromium navigation and tamper detection (normal and optimized)
         run: |
-          GNATDOC_CAPTURE_BROWSER_TESTS=1 python -m unittest -v test_declaration_markers.LiveBrowser test_declaration_enumerations.LiveBrowser
-          GNATDOC_CAPTURE_BROWSER_TESTS=1 python -O -m unittest -v test_declaration_markers.LiveBrowser test_declaration_enumerations.LiveBrowser
+          GNATDOC_CAPTURE_BROWSER_TESTS=1 python -m unittest -v test_declaration_markers.LiveBrowser test_declaration_enumerations.LiveBrowser test_language_modes.LiveBrowser
+          GNATDOC_CAPTURE_BROWSER_TESTS=1 python -O -m unittest -v test_declaration_markers.LiveBrowser test_declaration_enumerations.LiveBrowser test_language_modes.LiveBrowser
         working-directory: tests
       - name: Acquire independently pinned official baseline (not a publication)
         env:
@@ -383,7 +427,7 @@ jobs:
           "$RUNNER_TEMP/official-019-env/bin/python" -m pip install "$RUNNER_TEMP/official-019/"*.whl markdown-it-py==3.0.0 mdurl==0.1.2
       - name: Official v0.1.9 and frozen-main version-only parity of every disabled profile (v0.1.10)
         run: |
-          git worktree add --detach "$RUNNER_TEMP/examples-release-feature-main" 7a4765c7b1e7ce72c07d7055c7d24bc0ff2aa3a7
+          git worktree add --detach "$RUNNER_TEMP/examples-release-feature-main" 36528746b2d27d9e1b901522dbfd0863b5212f27
           python scripts/qualify_release_019_0110.py --repository "$GITHUB_WORKSPACE" --workspace "$RUNNER_TEMP/release-0110-sites" --frozen-main "$RUNNER_TEMP/examples-release-feature-main" --official-python "$RUNNER_TEMP/official-019-env/bin/python"
       - name: Official byte parity and opt-in source/native qualification
         id: frozen-example-inputs

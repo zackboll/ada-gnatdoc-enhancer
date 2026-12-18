@@ -213,6 +213,13 @@ boundary: optimization/src/market-optimization.adb`. It is the only one of the
 framework's 112 package bodies that fails. P1 hid this: PUBLICATION-001 could
 not get far enough to see it.
 
+**Update (PUBLICATION-003).** S1 is resolved by an explicit
+[language mode](language-modes-publication-003.md). The text here is kept as it
+was written. Two points are incomplete: the word list existed in three equal
+copies, not only in `profiles.py`, and it also affected documentation without
+source browsing (renamings, overriding or null procedures and abbreviated
+enumerations that contain the word).
+
 S1 concerns the body inventory, not enumerations, and is not changed here. In
 a scratch-only experiment without that word in the list, optimization and
 validation pinned, enhanced and verified with schema 2. That is a diagnosis,

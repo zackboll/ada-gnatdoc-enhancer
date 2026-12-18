@@ -15,10 +15,11 @@ from compare_release_019_0110 import advance
 AMBIGUOUS = 'ambiguous-body-candidates'
 
 
-def compare(baseline, candidate, *, schema, authorized=(), supplemental=None, release=False):
+def compare(baseline, candidate, *, schema, authorized=(), supplemental=None, release=False, backlinks=None):
     require(schema == 2 or supplemental is None, 'supplemental metadata requires schema 2')
     if schema != 2 or (not authorized and supplemental is None):
-        return compare_package(baseline, candidate, schema=schema, authorized=authorized, release=release)
+        return compare_package(baseline, candidate, schema=schema, authorized=authorized,
+                               release=release, backlinks=backlinks)
     old, new = files(baseline), files(candidate)
     require(old.keys() == new.keys() and MANIFEST in old, 'publication file inventory changed')
     data = manifest(old[MANIFEST], '0.1.9')
@@ -60,6 +61,9 @@ def compare(baseline, candidate, *, schema, authorized=(), supplemental=None, re
         wanted[MANIFEST] = (json.dumps(data, sort_keys=True, ensure_ascii=False, indent=2)+'\n').encode()
     if release:
         wanted[MANIFEST] = advance(wanted[MANIFEST])
+    if backlinks is not None:
+        from qualify_source_return import project_backlinks
+        wanted = project_backlinks(wanted, backlinks)
     differences = sorted(n for n in old if wanted[n] != new[n])
     require(not differences, 'unclassified BODY-004C publication delta: '+repr(differences))
     return dict(schema=schema, files=len(old), additions=len(destinations),

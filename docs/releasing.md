@@ -2,12 +2,11 @@
 
 ## GNATDOC-REL-022: v0.1.10 preparation only (current)
 
-Refresh `main` and confirm PRs #47–#50 in merged main
-`7a4765c7b1e7ce72c07d7055c7d24bc0ff2aa3a7` and all nine jobs of its exact
-merged-main run. Independently acquire all four official v0.1.9 assets, verify
+Refresh `main` and confirm PRs #51 and #53 in merged main
+`36528746b2d27d9e1b901522dbfd0863b5212f27`. Independently acquire all four official v0.1.9 assets, verify
 their digests and the annotated tag, and check that no v0.1.10 tag or release
-exists. Resolve the BODY-006 integration hold on exact merged main before
-changing the version. Follow the
+exists. Preserve the BODY-006 integration evidence from historical main
+`7a4765c7b1e7ce72c07d7055c7d24bc0ff2aa3a7`. Follow the
 [v0.1.10 release record](release-0.1.10-qualification.md) for authorities,
 the change inventory, permitted publication differences and the gates.
 

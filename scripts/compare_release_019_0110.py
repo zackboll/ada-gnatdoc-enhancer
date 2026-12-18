@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Compare complete v0.1.10 publications to either pinned v0.1.9 authority.
 
-Against official v0.1.9 and frozen feature-complete main, every byte must be
-equal except the exact serialized release-version line of the presentation
-manifest. Schema-2 implementation destinations added by BODY-004A to BODY-005
+Against frozen feature-complete main, only the exact serialized release-version
+line may differ. Against official v0.1.9, independently reconstructed native
+evidence may also authorize one exact backlink per source page. Schema-2
+implementation destinations added by BODY-004A to BODY-005
 are not authorized here: they are classified only by the compiler-backed
 BODY projections, which apply the same exact transition through ``advance``.
 """
@@ -25,10 +26,12 @@ def advance(raw):
     return replace_once(raw, OLD, NEW)
 
 
-def compare(baseline, candidate, *, authority, schema):
+def compare(baseline, candidate, *, authority, schema, backlinks=None):
     """Use separately reconstructed inputs; no candidate bytes authorize a delta."""
     require(authority in ('official', 'frozen') and type(schema) is int and schema in (0, 1, 2),
             'unknown compatibility authority or schema')
+    require(backlinks is None or (authority == 'official' and schema != 0),
+            'backlink projection requires official authority and enabled source browsing')
     old, new = files(baseline), files(candidate)
     require(old.keys() == new.keys(), 'publication file inventory changed')
     require(MANIFEST in old, 'missing presentation manifest')
@@ -42,7 +45,10 @@ def compare(baseline, candidate, *, authority, schema):
     require(old[MANIFEST] == (json.dumps(a, sort_keys=True, ensure_ascii=False, indent=2)+'\n').encode(),
             'noncanonical baseline presentation manifest')
     wanted = dict(old)
-    wanted[MANIFEST] = advance(old[MANIFEST])
+    if backlinks is not None:
+        from qualify_source_return import project_backlinks
+        wanted = project_backlinks(wanted, backlinks)
+    wanted[MANIFEST] = advance(wanted[MANIFEST])
     differences = sorted(n for n in old if new[n] != wanted[n])
     require(not differences, 'unclassified v0.1.10 publication delta: '+repr(differences))
     return dict(authority=authority, schema=schema, files=len(old),

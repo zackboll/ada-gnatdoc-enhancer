@@ -194,9 +194,19 @@ GNATdoc 26.0.0 can leave lines with a lone comma in an abbreviated
 enumeration (more than ten literals). `enumeration-first-eight-last-lone-commas`
 accepts them only if the native lines equal GNATdoc's own abbreviation of the
 source declaration. Other excess commas, aspects and layouts stay rejected,
-and the existing abbreviation rule is unchanged. Schema-2 source browsing does
-not support a package body that declares a subprogram named `Parallel`. See
-`docs/enumeration-commas-publication-002.md`.
+and the existing abbreviation rule is unchanged. See
+`docs/enumeration-commas-publication-002.md`. For an identifier such as
+`Parallel`, select the supported GNAT mode described below.
+
+## GNATDOC-PUBLICATION-003 language modes
+
+`sources.language_mode` accepts `gnat2005`, `gnat2012` and `gnat2022` and selects
+the words that GNAT reserves in that mode; a file's leading version pragma
+overrides it. Absent, every file is read with the complete Ada 2022 list and
+output is byte-identical. `gnat83`, `gnat95` and the pragmas `Ada_83` and `Ada_95`
+are rejected, not approximated. With a mode, a reserved word used as a name is
+rejected. Releases up to 0.1.9 reject the new key as unknown. See
+`docs/language-modes-publication-003.md`.
 
 ## GNATDOC-006 generic-instance presentation (historical)
 

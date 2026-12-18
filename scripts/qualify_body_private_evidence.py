@@ -4,6 +4,7 @@ import subprocess
 from dataclasses import replace
 from json import dumps
 
+from ada_gnatdoc_enhancer import __version__
 from ada_gnatdoc_enhancer.body_destinations import AMBIGUOUS
 from ada_gnatdoc_enhancer.config import load
 from ada_gnatdoc_enhancer.errors import EnhancementError
@@ -74,7 +75,7 @@ def reject(operation, reason):
     raise ValueError('accepted invalid private evidence: '+reason)
 
 
-def qualify(work, interpreters=None, *, compiler=True):
+def qualify(work, interpreters=None, *, compiler=True, source_returns=False):
     work.mkdir()
     root = work/'authority'; shutil.copytree(FIXTURE, root/'src')
     config_file = root/'project.toml'; config_file.write_text(CONFIG)
@@ -115,6 +116,10 @@ def qualify(work, interpreters=None, *, compiler=True):
         config_file.write_text(CONFIG)
         for schema in (0, 1, 2):
             opted = options if schema == 2 else options_for(root, config_file.name, native, schema)
+            backlinks = None
+            if source_returns:
+                from qualify_source_return import configured_authority
+                backlinks = configured_authority(root, native, opted)
             current = published['reviewed'] if schema == 2 else work/f'candidate-{schema}'
             if schema != 2:
                 shutil.copytree(native, current)
@@ -125,10 +130,12 @@ def qualify(work, interpreters=None, *, compiler=True):
                 prior_site = work/f'{label}-{schema}'; shutil.copytree(native, prior_site)
                 render(python, work, root, config_file.name, opted, load(root, config_file.name), prior_site)
                 comparisons[schema][label] = compare(prior_site, current, schema=schema,
-                    authorized=ledger['destinations'] if schema == 2 else (), supplemental=pin if schema == 2 else None)
+                    authorized=ledger['destinations'] if schema == 2 else (), supplemental=pin if schema == 2 else None,
+                    release=__version__ == '0.1.10', backlinks=backlinks)
         forged_pin = dict(pin, sha256='0'*64)
         expect_rejection(lambda: compare(work/'b-2', published['reviewed'], schema=2,
-                                         authorized=ledger['destinations'], supplemental=forged_pin),
+                                         authorized=ledger['destinations'], supplemental=forged_pin,
+                                         release=__version__ == '0.1.10', backlinks=backlinks),
                          'unclassified BODY-004C publication delta', 'forged supplemental identity')
 
     protected = fingerprint(native) | {f'input/{n}': sha(root/n) for n in

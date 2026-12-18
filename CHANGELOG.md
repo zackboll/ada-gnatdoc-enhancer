@@ -2,8 +2,8 @@
 
 ## 0.1.10 — release preparation (GNATDOC-REL-022; not published)
 
-Candidate built from merged main `7a4765c7b1e7ce72c07d7055c7d24bc0ff2aa3a7`
-(PRs #47 to #50). The only runtime change from that tree is the version
+Candidate built from merged main `36528746b2d27d9e1b901522dbfd0863b5212f27`
+(including PRs #51 and #53). The only runtime change from that tree is the version
 literal. Publication requires separate authorization. See the
 [release record](docs/release-0.1.10-qualification.md).
 
@@ -25,6 +25,12 @@ literal. Publication requires separate authorization. See the
 * **Commented enumerations** (PUBLICATION-002): the lone comma lines GNATdoc
   26.0.0 leaves in an abbreviated enumeration with commented literals are
   accepted when they equal GNATdoc's own abbreviation replayed on the source.
+* **Language modes** (PUBLICATION-003): set `sources.language_mode` to the
+  project's GNAT mode to parse identifiers such as `Parallel` in supported
+  configurations. Leading Ada version pragmas override the setting. This is
+  not an Ada legality checker; parallel loops and blocks remain unsupported.
+* **Source returns** (SOURCE-RETURN-001): standalone published specifications
+  and bodies link back to their verified package API pages without JavaScript.
 
 ### Qualification tooling (no runtime effect)
 
@@ -38,8 +44,9 @@ literal. Publication requires separate authorization. See the
 ### Publication differences from official v0.1.9
 
 The presentation manifest's `enhancer_version` is `0.1.10`. Previously
-accepted inputs keep every other byte when browsing is disabled or schema 1 is
-used. Schema 2 may also gain verified destinations, their reciprocal rows and
+accepted inputs in the retained disabled profiles keep every other byte.
+Schema 1 and 2 gain exact verified package backlinks and their output hashes.
+Schema 2 may also gain verified destinations, their reciprocal rows and
 the corresponding counts and hashes. Inputs that v0.1.9 rejected (declaration
 markers, commented enumerations) now publish. No configuration change is
 required. See [migration](docs/migration.md).

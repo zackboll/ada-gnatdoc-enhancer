@@ -18,6 +18,7 @@ from urllib.parse import urlsplit
 
 from .inventory import normalized, packages
 from .destinations import source_destinations
+from .language import reserved_words
 from .util import digest, inside, regular, require
 from .validation import Page, css_safe
 
@@ -442,7 +443,8 @@ def render(config, native):
         def example_code(text):
             owners = [path for path, value in examples.items() if value == text]
             identity = owners[0] if len(owners) == 1 else None
-            return code(text, resolver, source=identity)
+            return code(text, resolver, source=identity,
+                        reserved=reserved_words(text, config.language_mode, identity or 'Ada fence'))
         content, ids, fences = markdown(text, data['languages'], rewrite,
                                        example_code if config.ada_example_highlighting else None)
         for fence in fences:
@@ -496,6 +498,7 @@ def render(config, native):
         require(html.escape(example, quote=False) in home, 'landing example differs from authoritative source')
     if config.ada_landing_example_highlighting:
         require(data['landing_example'], 'missing authoritative landing_example identity')
-        home = stylesheet_link(landing(home, example, resolver, source=data['landing_example']), landing=True)
+        home = stylesheet_link(landing(home, example, resolver, source=data['landing_example'],
+                                       reserved=reserved_words(example, config.language_mode, data['landing_example'])), landing=True)
     output['index.html'] = home.encode()
     return output

@@ -2,9 +2,9 @@
 """Replay complete synthetic BODY-002-R1 publications against both v0.1.9 authorities.
 
 The official v0.1.9 wheel already publishes the two compiler-qualified overload
-destinations, so against it and against frozen feature-complete main every
-schema is version-only. The historical official-v0.1.8 expression-addition
-gate is retained by running frozen main's own copy of this script (see CI).
+destinations. Only the version and exact source returns may differ from it;
+against frozen feature-complete main, only the version may differ. The
+historical official-v0.1.8 expression-addition gate is replayed separately.
 """
 import argparse
 from dataclasses import replace
@@ -24,6 +24,7 @@ from compare_release_019_0110 import compare, NEW
 from compare_release_016_017 import require
 from pin_source_view import pin
 from qualify_body_navigation import MANIFEST
+from qualify_source_return import configured_authority
 from release_0110_authorities import check_frozen, render
 
 
@@ -100,7 +101,7 @@ def baseline(root, filename, site, options, *, official=None, frozen=None):
     render(code, site.parent, official=official, frozen=frozen)
 
 
-def mutations(old, frozen, candidate, workspace):
+def mutations(old, frozen, candidate, workspace, *, backlinks):
     """Replay resealed forgeries without ever changing the compiler line map."""
     target = workspace/'mutated'
     manifest = candidate/MANIFEST
@@ -176,7 +177,8 @@ def mutations(old, frozen, candidate, workspace):
         rejected[case] = {}
         for authority, engine in (('official', old), ('frozen', frozen)):
             try:
-                compare(engine, target, authority=authority, schema=2)
+                compare(engine, target, authority=authority, schema=2,
+                        backlinks=backlinks if authority == 'official' else None)
             except ValueError as error:
                 require(str(error).startswith(message), f'{case}: rejected for wrong reason: {error}')
                 rejected[case][authority] = str(error)
@@ -225,6 +227,7 @@ type_links = true
                     native_manifest_sha256=digest(path.read_bytes()),
                     mode='public-specifications'+('-and-bodies' if schema == 2 else ''))
             settings = replace(config, source_view=options)
+            backlinks = configured_authority(work, native, options)
             old, new = work/f'official-{schema}', work/f'candidate-{schema}'
             frozen = work/f'frozen-{schema}'
             for site in (old, new, frozen):
@@ -233,7 +236,8 @@ type_links = true
             baseline(work, filename, frozen, options, frozen=frozen_main)
             enhance(settings, new); verify(settings, new)
             modes[str(schema)] = dict(
-                official=compare(old, new, authority='official', schema=schema),
+                official=compare(old, new, authority='official', schema=schema,
+                                 backlinks=backlinks if schema else None),
                 frozen=compare(frozen, new, authority='frozen', schema=schema))
         identity = json.loads((new/MANIFEST).read_bytes())['source_view']
         calls = {e['line']: e.get('body_line', e.get('body_omission'))
@@ -248,7 +252,7 @@ type_links = true
         require(first == hashes(new) == hashes(repeat), 'synthetic idempotence/rebuild mismatch')
         results[variant] = dict(gnat=gnat, modes=modes, callables=calls, idempotent=True, rebuild_identical=True)
         if destinations:
-            results[variant]['rejected_mutations'] = mutations(old, frozen, new, work)
+            results[variant]['rejected_mutations'] = mutations(old, frozen, new, work, backlinks=backlinks)
         print(variant, 'schema 0/1/2 changed files by authority:',
               {a: [len(m[a]['changed_files']) for m in modes.values()] for a in ('official', 'frozen')}, flush=True)
     (workspace/'expression-compatibility.json').write_text(sorted_json(results))

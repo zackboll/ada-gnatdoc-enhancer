@@ -3,15 +3,19 @@
 ## Official v0.1.9 → v0.1.10 candidate
 
 Two authorities: the independently downloaded official v0.1.9 wheel and frozen
-feature-complete main `7a4765c7b1e7ce72c07d7055c7d24bc0ff2aa3a7`. With browsing
+feature-complete main `36528746b2d27d9e1b901522dbfd0863b5212f27`. With browsing
 disabled, every retained profile must match both except the exact serialized
-`enhancer_version` (`compare_release_019_0110.py`); schema 1 likewise.
+`enhancer_version` (`compare_release_019_0110.py`). With browsing enabled,
+the official comparison also projects exactly one verified return link per
+source page and recomputes only the hashes it changes.
 Schema-2 differences from official v0.1.9 are limited to independently
 compiler-verified BODY-004A–BODY-005 destinations, their native and
 reciprocal links, omission transitions, counts and hashes, and the optional
 supplemental-evidence identity. Against frozen main every mode is
 version-only. Inputs containing declaration markers or commented abbreviated
-enumerations were rejected by v0.1.9 and now publish. See the
+enumerations were rejected by v0.1.9 and now publish. The separately qualified
+language-mode setting also enables supported GNAT identifiers such as `Parallel`;
+it does not enable Ada parallel loops or blocks. See the
 [v0.1.10 record](release-0.1.10-qualification.md).
 
 ## Historical official v0.1.8 → v0.1.9

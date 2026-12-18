@@ -13,6 +13,7 @@ with patch.object(sys, 'path', [str(Path(__file__).resolve().parents[1]/'scripts
     authorities = importlib.import_module('release_0110_authorities')
     package = importlib.import_module('compare_body_package_resolution')
     aliases = importlib.import_module('compare_body_aliased_formals')
+    importlib.import_module('qualify_source_return')
 
 
 class ReleaseParity(unittest.TestCase):
@@ -81,6 +82,46 @@ class ReleaseParity(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'publication file inventory changed'):
             self.compare('official', 1)
 
+    def test_exact_backlinks_do_not_authorize_other_source_or_manifest_bytes(self):
+        name = 'api/source/src/demo.ads.html'
+        source = b'<p><samp>demo.ads</samp></p><pre id="L1">package Demo;</pre>'
+        href = '../../native.html'
+        block = f'<p><a href="{href}">Back to API documentation</a></p>'.encode()
+        complete = source.replace(b'</samp></p>', b'</samp></p>'+block)
+        backlinks = {name: {'href': href}}
+
+        def write(root, raw, *, forged=False):
+            path = root/name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(raw)
+            manifest = root/audit.MANIFEST
+            data = json.loads(manifest.read_bytes())
+            data['output_sha256'][name] = audit.sha(raw)
+            if forged:
+                data['source_view']['files'] = [{'source': 'unreviewed.ads'}]
+            manifest.write_text(json.dumps(data, sort_keys=True, indent=2)+'\n')
+
+        for schema in (1, 2):
+            self.fixture(schema)
+            write(self.old, source)
+            write(self.new, complete)
+            with self.assertRaisesRegex(ValueError, 'requires official authority'):
+                audit.compare(self.old, self.new, authority='frozen', schema=schema, backlinks=backlinks)
+            with self.assertRaisesRegex(ValueError, 'unclassified'):
+                self.compare('frozen', schema)
+            report = audit.compare(self.old, self.new, authority='official', schema=schema, backlinks=backlinks)
+            self.assertEqual(report['changed_files'], [audit.MANIFEST, name])
+            for label, raw, forged in (
+                    ('missing', source, False), ('duplicate', complete+block, False),
+                    ('wrong destination', complete.replace(href.encode(), b'../../other.html'), False),
+                    ('line anchor', complete.replace(b'L1', b'L2'), False),
+                    ('source bytes', complete.replace(b'Demo;', b'Other;'), False),
+                    ('manifest only', complete, True)):
+                with self.subTest(schema=schema, label=label):
+                    write(self.new, raw, forged=forged)
+                    with self.assertRaisesRegex(ValueError, 'unclassified'):
+                        audit.compare(self.old, self.new, authority='official', schema=schema, backlinks=backlinks)
+
     def test_body_projections_require_exactly_the_release_transition(self):
         # BODY-004B/C projections keep a v0.1.9 baseline; release=True adds only the version line.
         for schema in (0, 1, 2):
@@ -114,6 +155,8 @@ class ReleaseParity(unittest.TestCase):
         self.assertEqual(authorities.OFFICIAL_WHEEL,
                          '62089381b58853a2737c53ad7c3207bc7b6e0e2ff4f006167faa357250e9d811')
         self.assertEqual((authorities.FROZEN, authorities.TREE),
+                         ('36528746b2d27d9e1b901522dbfd0863b5212f27', '3470bc2329619246b38edc1ec8b2b5e14c115a01'))
+        self.assertEqual((authorities.HISTORICAL, authorities.HISTORICAL_TREE),
                          ('7a4765c7b1e7ce72c07d7055c7d24bc0ff2aa3a7', '511345ba616a4a814b52d32969b025787ee0c288'))
         self.assertIn(repr(authorities.OFFICIAL_WHEEL), authorities.OFFICIAL_CHECK)
 
