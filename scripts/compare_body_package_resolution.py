@@ -7,7 +7,7 @@ from compare_release_017_018 import MANIFEST, manifest, sha
 TRANSITIONS = {'unsupported-or-unresolved-profile', 'unsupported-or-nonconformant-body-profile'}
 
 
-def compare(baseline, candidate, *, schema, authorized=None):
+def compare(baseline, candidate, *, schema, authorized=None, backlinks=None):
     old, new = files(baseline), files(candidate)
     require(old.keys() == new.keys() and MANIFEST in old, 'publication file inventory changed')
     a = manifest(old[MANIFEST], '0.1.9')
@@ -36,6 +36,9 @@ def compare(baseline, candidate, *, schema, authorized=None):
                 'oracle has a destination collision')
     wanted = project_additions(old, a, schema=schema, destinations=destinations, omission=omissions,
                                kinds=('procedure', 'function'))
+    if backlinks is not None:
+        from qualify_source_return import project_backlinks
+        wanted = project_backlinks(wanted, backlinks)
     differences = sorted(n for n in wanted if new[n] != wanted[n])
     require(not differences, 'unclassified BODY-004B publication delta: '+repr(differences))
     return dict(schema=schema, files=len(old), additions=len(destinations),

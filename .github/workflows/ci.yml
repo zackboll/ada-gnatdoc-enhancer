@@ -200,6 +200,7 @@ jobs:
           python -m venv "$RUNNER_TEMP/source-baseline-env"
           "$RUNNER_TEMP/source-baseline-env/bin/python" -m pip install "$RUNNER_TEMP"/source-baseline/*.whl markdown-it-py==3.0.0 mdurl==0.1.2
           git worktree add --detach "$RUNNER_TEMP/source-return-main" 7a4765c7b1e7ce72c07d7055c7d24bc0ff2aa3a7
+          git worktree add --detach "$RUNNER_TEMP/source-return-r1-main" 4605667a21326b37c9df7dabf4d7124b36e9979d
           git worktree add --detach "$RUNNER_TEMP/source-feature-main" 01ba8f4f529535f68169980325af707303ffa5e0
           git worktree add --detach "$RUNNER_TEMP/source-starting-main" 502bcae9c0194642394347ba7347c28c0af4b90a
           mkdir "$RUNNER_TEMP/body-baseline"
@@ -273,6 +274,17 @@ jobs:
           for case in standard-hidden standard-qualified standard-overloaded; do
             cmp "$RUNNER_TEMP"/body-005-fixture{,-optimized}/"$case/qualification.json"
           done
+      - name: Candidate BODY-005 visibility, Standard collisions, stale pins and supplemental evidence
+        run: |
+          args=(--frozen-c-python "$RUNNER_TEMP/body-004c-env/bin/python" --frozen-b-python "$RUNNER_TEMP/body-004b-env/bin/python")
+          python scripts/qualify_body_use_visibility.py fixture "${args[@]}" --workspace "$RUNNER_TEMP/body-005-fixture-candidate"
+          python -O scripts/qualify_body_use_visibility.py fixture "${args[@]}" --workspace "$RUNNER_TEMP/body-005-fixture-candidate-optimized"
+          cmp "$RUNNER_TEMP"/body-005-fixture-candidate{,-optimized}/compiler/compiler-ledger.json
+          cmp "$RUNNER_TEMP"/body-005-fixture-candidate{,-optimized}/qualification.json
+          cmp "$RUNNER_TEMP"/body-005-fixture-candidate{,-optimized}/private-evidence/compiler/ledger.json
+          for case in standard-hidden standard-qualified standard-overloaded; do
+            cmp "$RUNNER_TEMP"/body-005-fixture-candidate{,-optimized}/"$case/qualification.json"
+          done
       - name: BODY-006 history-restoration correlation controls and campaign ledger (normal and optimized)
         run: |
           python -m unittest discover -v -s tests -p 'test_restoration_ledger.py'
@@ -285,6 +297,12 @@ jobs:
           frozen="$RUNNER_TEMP/source-return-main"
           PYTHONPATH="$frozen/src" python "$frozen/scripts/qualify_expression_compatibility.py" "${args[@]}" --workspace "$RUNNER_TEMP/expression-compatibility"
           PYTHONPATH="$frozen/src" python -O "$frozen/scripts/qualify_expression_compatibility.py" "${args[@]}" --workspace "$RUNNER_TEMP/expression-compatibility-optimized"
+      - name: Candidate expression compatibility, ambiguity and resealed mutation controls
+        run: |
+          args=(--official-python "$RUNNER_TEMP/body-baseline-env/bin/python" --frozen-main "$RUNNER_TEMP/source-feature-main")
+          python scripts/qualify_expression_compatibility.py "${args[@]}" --workspace "$RUNNER_TEMP/expression-candidate"
+          python -O scripts/qualify_expression_compatibility.py "${args[@]}" --workspace "$RUNNER_TEMP/expression-candidate-optimized"
+          cmp "$RUNNER_TEMP"/expression-candidate{,-optimized}/expression-compatibility.json
       - name: Source-view security and optimized mutation checks
         run: |
           python -m unittest discover -s tests -p 'test_source_view*.py' -v
@@ -297,8 +315,9 @@ jobs:
           PYTHONPATH="$frozen/src" python "$frozen/scripts/qualify_source_view.py" --workspace "$RUNNER_TEMP/source-view" --baseline-python "$RUNNER_TEMP/body-baseline-env/bin/python" --browser
       - name: Exact source-return publication delta and offline Chromium journeys
         run: |
+          python scripts/qualify_source_view.py --workspace "$RUNNER_TEMP/source-view-candidate" --baseline-python "$RUNNER_TEMP/body-baseline-env/bin/python" --browser
           python scripts/qualify_source_return.py --retained "$RUNNER_TEMP/source-return" \
-            --starting-main "$RUNNER_TEMP/source-return-main" --official-python "$RUNNER_TEMP/body-019-env/bin/python"
+            --starting-main "$RUNNER_TEMP/source-return-r1-main" --official-python "$RUNNER_TEMP/body-019-env/bin/python"
       - name: Frozen main and official v0.1.8 parity in every source mode, and body navigation in Chromium
         run: |
           PYTHONPATH="$RUNNER_TEMP/body-release-019/src" python scripts/qualify_body_navigation.py --repository "$RUNNER_TEMP/body-release-019" --workspace "$RUNNER_TEMP/body-navigation" --starting-main "$RUNNER_TEMP/source-feature-main" --historical-main "$RUNNER_TEMP/source-starting-main" --official-python "$RUNNER_TEMP/body-baseline-env/bin/python" --browser
@@ -311,6 +330,9 @@ jobs:
             ${{ runner.temp }}/source-view/publication.json
             ${{ runner.temp }}/historical-source-view/publication.json
             ${{ runner.temp }}/source-view/browser.json
+            ${{ runner.temp }}/source-view-candidate/publication.json
+            ${{ runner.temp }}/source-view-candidate/browser.json
+            ${{ runner.temp }}/source-view-candidate/*.png
             ${{ runner.temp }}/source-return/publication.json
             ${{ runner.temp }}/source-return/*/browser-*.json
             ${{ runner.temp }}/source-return/*/browser-*.png
@@ -327,6 +349,8 @@ jobs:
             ${{ runner.temp }}/body-004c-fixture*/private-evidence/authority/private-dependencies.json
             ${{ runner.temp }}/body-004c-fixture*/private-evidence/authority/project.toml
             ${{ runner.temp }}/body-005-fixture*/qualification.json
+            ${{ runner.temp }}/body-005-fixture-candidate*/private-evidence.json
+            ${{ runner.temp }}/body-005-fixture-candidate*/private-evidence/compiler/ledger.json
             ${{ runner.temp }}/body-005-fixture*/compiler/compiler-ledger.json
             ${{ runner.temp }}/body-005-fixture*/compiler/*/compiler.log
             ${{ runner.temp }}/body-005-fixture*/compiler/*/*.ali
@@ -338,6 +362,7 @@ jobs:
             ${{ runner.temp }}/body-navigation/body-browser.json
             ${{ runner.temp }}/expression-compatibility/expression-compatibility.json
             ${{ runner.temp }}/expression-compatibility-optimized/expression-compatibility.json
+            ${{ runner.temp }}/expression-candidate*/expression-compatibility.json
             ${{ runner.temp }}/body-profile-conformance/body-profile-conformance.json
             ${{ runner.temp }}/body-profile-conformance/body-browser.json
             ${{ runner.temp }}/body-profile-conformance/compiler/compiler.json

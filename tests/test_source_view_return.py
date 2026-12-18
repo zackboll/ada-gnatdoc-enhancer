@@ -11,11 +11,13 @@ from unittest.mock import patch
 from ada_gnatdoc_enhancer.errors import EnhancementError
 from ada_gnatdoc_enhancer.pipeline import enhance, verify
 from ada_gnatdoc_enhancer.qualification import hashes
+from ada_gnatdoc_enhancer.source_view import render
 from ada_gnatdoc_enhancer.util import digest, sorted_json
 from _helper import Fixture
 
 with patch.object(sys, 'path', [str(Path(__file__).resolve().parents[1]/'scripts'), *sys.path]):
-    from qualify_source_return import authority, coverage, compare
+    from qualify_source_return import authority, backlink_mutations, coverage, compare
+    from compare_release_018_019 import compare as compare_release
 
 
 class ReturnLinks(unittest.TestCase):
@@ -117,3 +119,38 @@ class ReturnLinks(unittest.TestCase):
         for site in (self.site, frozen): enhance(self.config, site); verify(self.config, site)
         self.assertFalse((self.site/'api/source').exists())
         self.assertFalse(compare(frozen, self.site, {})['changed'])
+
+    def test_compatibility_projection_keeps_exact_historical_checks(self):
+        def without_return(config, name, raw, *, api_page=None, navigation=''):
+            return render(config, name, raw, navigation=navigation)
+
+        for schema in (1, 2):
+            with self.subTest(schema=schema):
+                config = self.enable(schema)
+                old, new = (self.root/f'{label}-{schema}' for label in ('without-return', 'with-return'))
+                for site in (old, new): shutil.copytree(self.native, site)
+                with patch('ada_gnatdoc_enhancer.source_view.render', side_effect=without_return):
+                    enhance(config, old)
+                baseline = old/'api/presentation.json'
+                original = json.loads(baseline.read_bytes())
+                original['enhancer_version'] = '0.1.8'
+                baseline.write_text(sorted_json(original))
+                enhance(config, new); verify(config, new)
+                compare_release(old, new, authority='official', schema=schema, backlinks=self.expected)
+                with self.assertRaisesRegex(ValueError, 'unclassified v0.1.9'):
+                    compare_release(old, new, authority='official', schema=schema)
+                for label in backlink_mutations(new, self.expected):
+                    with self.subTest(mutation=label), self.assertRaisesRegex(ValueError, 'unclassified v0.1.9'):
+                        compare_release(old, new, authority='official', schema=schema, backlinks=self.expected)
+                # A correctly placed hyperlink must not bless a different line number.
+                name = next(iter(self.expected))
+                page = new/name
+                raw = page.read_bytes().replace(b'id="L1"', b'id="L999"', 1)
+                self.assertNotEqual(raw, page.read_bytes())
+                page.write_bytes(raw)
+                manifest = new/'api/presentation.json'
+                data = json.loads(manifest.read_bytes())
+                data['output_sha256'][name] = digest(raw)
+                manifest.write_text(sorted_json(data))
+                with self.assertRaisesRegex(ValueError, 'unclassified v0.1.9'):
+                    compare_release(old, new, authority='official', schema=schema, backlinks=self.expected)

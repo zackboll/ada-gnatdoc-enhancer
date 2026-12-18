@@ -16,12 +16,13 @@ from urllib.parse import urljoin
 
 from ada_gnatdoc_enhancer.config import load
 from ada_gnatdoc_enhancer.util import digest, require, sorted_json
+from compare_release_016_017 import files
 from qualify_source_view import SourceText
 
 LABEL = 'Back to API documentation'
 MANIFEST = 'api/presentation.json'
-START = '7a4765c7b1e7ce72c07d7055c7d24bc0ff2aa3a7'
-START_TREE = '511345ba616a4a814b52d32969b025787ee0c288'
+START = '4605667a21326b37c9df7dabf4d7124b36e9979d'
+START_TREE = '61b85ca40b5d28379432c80738f2cbacb3ea6a30'
 WHEEL = '62089381b58853a2737c53ad7c3207bc7b6e0e2ff4f006167faa357250e9d811'
 
 
@@ -123,25 +124,75 @@ def coverage(site, root, expected):
     return counts
 
 
+def backlink(record):
+    return f'<p><a href="{record["href"]}">{LABEL}</a></p>'.encode()
+
+
+def project_backlinks(wanted, expected):
+    """Add only authorized returns to an already projected historical publication.
+
+    The independent native/source oracle supplies every destination. Neither
+    the candidate's HTML nor its manifest participates in this projection.
+    """
+    require({n for n in wanted if n.startswith('api/source/')} == set(expected),
+            'projected source inventory differs from backlink authority')
+    if not expected:
+        return wanted
+    projected = dict(wanted)
+    manifest = json.loads(wanted[MANIFEST])
+    require(sorted_json(manifest).encode() == wanted[MANIFEST], 'noncanonical projected manifest')
+    for name, record in expected.items():
+        raw = wanted[name]
+        boundary = b'</samp></p>'
+        require(raw.count(boundary) == 1, 'ambiguous source header boundary: '+name)
+        require(manifest['output_sha256'].get(name) == digest(raw), 'wrong projected source hash: '+name)
+        projected[name] = raw.replace(boundary, boundary+backlink(record), 1)
+        manifest['output_sha256'][name] = digest(projected[name])
+    projected[MANIFEST] = sorted_json(manifest).encode()
+    return projected
+
+
 def compare(baseline, candidate, expected):
     """Require one exact insertion per independently identified source page, nothing else."""
-    old, new = inventory(baseline), inventory(candidate)
+    old, new = files(baseline), files(candidate)
     require(old.keys() == new.keys(), 'return link changed publication inventory')
-    allowed = {MANIFEST, *expected} if expected else set()
-    require({n for n in old if old[n] != new[n]} == allowed, 'unexpected return-link file delta')
-    if expected:
-        manifest = json.loads((baseline/MANIFEST).read_bytes())
-        for name, record in expected.items():
-            raw = (baseline/name).read_bytes()
-            boundary = b'</samp></p>'
-            require(raw.count(boundary) == 1, 'ambiguous source header boundary: '+name)
-            insertion = f'<p><a href="{record["href"]}">{LABEL}</a></p>'.encode()
-            wanted = raw.replace(boundary, boundary+insertion, 1)
-            require((candidate/name).read_bytes() == wanted, 'unverified return-link delta: '+name)
-            manifest['output_sha256'][name] = digest(wanted)
-        require((candidate/MANIFEST).read_bytes() == sorted_json(manifest).encode(),
-                'unexpected return-link manifest delta')
-    return dict(changed=sorted(allowed), baseline_sha256=old, candidate_sha256=new)
+    wanted = project_backlinks(old, expected)
+    require(wanted == new, 'unexpected return-link file delta: '+repr(sorted(n for n in wanted if wanted[n] != new[n])))
+    return dict(changed=sorted(n for n in old if old[n] != wanted[n]),
+                baseline_sha256={n: digest(v) for n, v in old.items()},
+                candidate_sha256={n: digest(v) for n, v in new.items()})
+
+
+def configured_authority(root, pristine, options):
+    return authority(root, pristine, options['native_manifest'], options['native_manifest_sha256']) if options else {}
+
+
+def backlink_mutations(candidate, expected):
+    """Yield resealed mutants of one actual candidate page, restoring it after each."""
+    name, record = next(iter(expected.items()))
+    path = candidate/name
+    manifest = candidate/MANIFEST
+    before, original = path.read_bytes(), manifest.read_bytes()
+    link = backlink(record)
+    require(before.count(link) == 1, 'missing backlink mutation preimage')
+    wrong = next((r['href'] for r in expected.values() if r['href'] != record['href'] and
+                  r['api'] != record['api'] and len(r['href'].split('/')) == len(record['href'].split('/'))),
+                 record['href']+'#L1')
+    for label, substitute in (
+            ('missing-backlink', b''),
+            ('incorrect-backlink', backlink({'href': wrong})),
+            ('unauthorized-backlink', backlink({'href': 'https://example.invalid/api.html'})),
+            ('duplicate-backlink', link+link)):
+        changed = before.replace(link, substitute, 1)
+        data = json.loads(original)
+        data['output_sha256'][name] = digest(changed)
+        try:
+            path.write_bytes(changed)
+            manifest.write_bytes(sorted_json(data).encode())
+            yield label
+        finally:
+            path.write_bytes(before)
+            manifest.write_bytes(original)
 
 
 def browser(site, expected, output):
