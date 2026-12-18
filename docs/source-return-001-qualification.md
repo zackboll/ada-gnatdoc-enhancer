@@ -211,3 +211,92 @@ after merge. Follow the separate checksum, archive/RECORD, provenance and
 exact-head approval gates in [releasing.md](releasing.md). Release is not
 authorized by this task. CORE-DOC-SOURCE-001 remains blocked until the
 corrected official assets are independently acquired and verified.
+
+## R1 — Restore candidate qualification in PR #53
+
+The reviewed head was `8250bae4c4eaeb5caf85b002ecb347436d891029`.
+The corrective branch merged refreshed `main`
+(`4605667a21326b37c9df7dabf4d7124b36e9979d`, tree
+`61b85ca40b5d28379432c80738f2cbacb3ea6a30`) without rewriting the PR branch.
+The R1 implementation tested locally is
+`2950ae2db938a238ba469fe7204c7bda0d62219c` (tree
+`7678ea004a16066f6b67c3d3d4b396bb3e7e9deb`). The qualifier changes add no
+production renderer changes relative to the merge of the reviewed head and
+current `main`.
+
+The earlier workflow ran three former candidate checks only against frozen
+main. R1 keeps those replays unchanged and also runs the original BODY-005,
+expression compatibility, and source-view publication and Chromium scenarios
+on the candidate. The BODY-005 candidate gate covers the three `Standard`
+collision fixtures, compiler-confirmed visibility, stale public source pins,
+and the private-child fixture with and without supplemental evidence.
+
+The comparison starts with the existing compiler-backed or release byte
+projection. A separate oracle reads each pinned original source, native
+package heading and compilation-unit entry. It requires the projected source
+page inventory to equal the authorized inventory, inserts the one literal
+relative backlink immediately after the source header, and recomputes only
+those source-page hashes in the canonical presentation manifest. Nothing is
+stripped from the candidate. All candidate files are compared with that
+projection. Historical calls that do not supply a backlink oracle still
+require the original exact bytes. Schema 0 has an empty authority and gets no
+insertion or manifest adjustment.
+
+Normal and optimized candidate BODY-005 compiler ledgers and qualification
+reports, including the three collision subreports, agree byte-for-byte. The
+two expression reports also agree, and all 11 historical expression mutants
+are still rejected by both authorities. Normal and optimized language-mode
+qualification passed with identical reports. The frozen BODY-005 and
+expression reports are byte-identical to their pre-R1 reports. On the
+candidate, the BODY-005 comparator and verifier independently reject a
+missing, wrong-package, external, or duplicated backlink with a recomputed
+output hash in either schema. The candidate supplemental fixture also
+rejects all nine invalid authority cases, including stale native and
+supplemental bindings and resealed output. A portable regression verifies
+that even a correct return link cannot authorize a renumbered source anchor.
+
+The reports and logs for this round are retained separately under
+`/tmp/gnatdoc-source-return-001-r1/`. To replay the restored CI gates with the
+same checksum-qualified predecessor installations, use the args in
+`.github/workflows/ci.yml` for `qualify_body_use_visibility.py fixture`,
+`qualify_expression_compatibility.py`, and `qualify_source_view.py --browser`.
+The original and candidate reports are uploaded separately. The retained
+schema matrix uses the freshly incorporated `main` as its byte authority.
+
+Fresh Core and MEL runs on the exact original consumer inputs verified
+362/362 and 89/89 backlinks, respectively, with no missing or invalid
+destinations. Both source-navigation ledgers were byte-equivalent to the
+reviewed candidate's; Core retains 1,287 declaration specification links
+and 724 callable body links. Rebuilding the pages verified unchanged source
+bytes and physical line anchors. The full enabled byte comparisons allow
+only the originally approved source-page insertions and manifest hashes;
+source-disabled Core and MEL are unchanged. Eight Chromium scenario groups
+per consumer passed without console or network failures. The new complete
+audit SHA-256 values are `23d0f0bd281e7b546a495de2e31757a268d9638b6d27cacd7014d51f9c5af86c`
+for Core and `52546db14783762d80dd0e75d87f3a78744cdc8d0126525aa74d38f845de0799`
+for MEL.
+
+The refreshed `main` reproduces the previous no-backlink authority byte for
+byte for both exact consumers, enabled and disabled. The restored candidate
+source-view gate passed its retained Core and MEL release comparisons,
+independent declaration-line checks and deterministic rebuilds. Chromium
+passed all 1,944 source checks and 20 navigation cases on that candidate,
+without unexpected requests or runtime errors. The compiler-backed authentic
+MEL BODY-005 replay passed in both interpreter modes: 1,107 of 1,108
+callables with supplemental authority and 1,105 without it, with identical
+normal and optimized compiler ledgers and qualification reports.
+
+All 18 R1 distribution cells passed **1,048 tests each, zero skips**: Python
+3.11, 3.12 and 3.13, normal and optimized, from checkout, the installed wheel,
+and the installed wheel rebuilt from the sdist. The three archive/RECORD
+audits, strict Twine checks, and all six installed CLI runs passed. The
+retained Core, MEL, and Scheduling qualification reproduced the previous
+publication report byte-for-byte (SHA-256
+`80936ec59d1cadebbdd573faf64a01e1fe075b81af29c0126c9c64c39540be64`), and
+the six browser profiles again passed 48 scenario groups. The retained
+BODY-005 compiler replays also passed in both modes with identical
+qualification reports: 272 Core, 1,027 MEL, and 1,044 Scheduling callable
+body destinations. The candidate authentic MEL body-navigation campaign
+passed 112 Chromium journeys and 344 body checks, with no unmatched
+history-restoration cancellations. The frozen original source-view campaign
+also repeated its 1,944 source checks and 20 navigation cases.
