@@ -2,12 +2,13 @@
 
 ## Current preparation boundary
 
-See [v0.1.9 qualification](release-0.1.9-qualification.md) and the
-[release compatibility matrix](release-compatibility.md). Source browsing stays
-off by default. Schema 1 supports specifications; schema 2 is an explicit opt-in
-to complete, source-authorized implementation bodies, now with verified links
-to supported expression completions. Source/native verification
-is unchanged, and consumer adoption is separate from this preparation.
+See the [v0.1.10 release record](release-0.1.10-qualification.md) and the
+[release compatibility matrix](release-compatibility.md). Official v0.1.9 is
+the latest published release. Source browsing stays off by default. Schema 1
+supports specifications; schema 2 is an explicit opt-in to complete,
+source-authorized implementation bodies, with verified links to supported
+ordinary and expression completions. Source/native verification is unchanged,
+and consumer adoption is separate from this preparation.
 
 ## Historical v0.1.6 preparation boundary
 
@@ -193,10 +194,9 @@ GNATdoc 26.0.0 can leave lines with a lone comma in an abbreviated
 enumeration (more than ten literals). `enumeration-first-eight-last-lone-commas`
 accepts them only if the native lines equal GNATdoc's own abbreviation of the
 source declaration. Other excess commas, aspects and layouts stay rejected,
-and the existing abbreviation rule is unchanged. Schema-2 source browsing does
-not support a package body that declares a subprogram named `Parallel`. See
-`docs/enumeration-commas-publication-002.md`. (Since GNATDOC-PUBLICATION-003 it
-does, if the project sets `sources.language_mode`.)
+and the existing abbreviation rule is unchanged. See
+`docs/enumeration-commas-publication-002.md`. For an identifier such as
+`Parallel`, select the supported GNAT mode described below.
 
 ## GNATDOC-PUBLICATION-003 language modes
 
