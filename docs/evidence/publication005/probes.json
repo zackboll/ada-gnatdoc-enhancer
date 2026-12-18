@@ -1,0 +1,5268 @@
+{
+ "boundary": "One GNATdoc site per closure of the exported framework revision; not a downstream publication.",
+ "output_equal_to_publication004": {
+  "current": {
+   "backtest": true,
+   "collection": true,
+   "optimization": true,
+   "reference-strategies": true,
+   "replay": true,
+   "storage-interface": true,
+   "storage-sqlite": true,
+   "strategies": true,
+   "validation": true
+  },
+  "retained": {
+   "backtest": true,
+   "collection": true,
+   "optimization": true,
+   "reference-strategies": true,
+   "replay": true,
+   "storage-interface": true,
+   "storage-sqlite": true,
+   "strategies": true,
+   "validation": true
+  },
+  "retained-default": {
+   "backtest": true,
+   "collection": true,
+   "optimization": true,
+   "reference-strategies": true,
+   "replay": true,
+   "storage-interface": true,
+   "storage-sqlite": true,
+   "strategies": true,
+   "validation": true
+  }
+ },
+ "probes": {
+  "current": {
+   "backtest": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 184,
+    "browser": {
+     "body_links": 368,
+     "checks": 5292,
+     "chromium": "156.0.8078.4",
+     "declarations": 778,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 736,
+     "searches": 374,
+     "specification_links": 778,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 184,
+     "specification-abstract": 21,
+     "unsupported-or-unresolved-profile": 16
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 374,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 184,
+     "bodies": 23,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 184,
+     "omitted": {
+      "specification-abstract": 21,
+      "unsupported-or-unresolved-profile": 16
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "native_documented": 374,
+    "not_inventoried": {
+     "Constants": 23,
+     "Exceptions": 34,
+     "Generic Instantiations": 7,
+     "Subprograms (operator)": 1
+    },
+    "omissions": {
+     "specification-abstract": 21,
+     "unsupported-or-unresolved-profile": 16
+    },
+    "output_files": 79,
+    "output_sha256": "5d7e7f88f2e57944b8a8131731c1f1219587d45d266c72704e269c19172c4474",
+    "packages": 24,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 152,
+     "failures": 0,
+     "projections": 23,
+     "rc": 0,
+     "status": "pass"
+    },
+    "published_constants": 15,
+    "published_declarations": 389,
+    "resolved": 374,
+    "rules": {
+     "abstract-subprogram-profile": 21,
+     "enumeration-first-eight-last-lone-commas": 1,
+     "exact": 351,
+     "overriding-indicator-profile": 1
+    },
+    "search_found": 374,
+    "search_records": 398,
+    "searchable_declarations": 374,
+    "source_view_schema": 2,
+    "specification_links": 413,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "collection": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 46,
+    "browser": {
+     "body_links": 92,
+     "checks": 1360,
+     "chromium": "156.0.8078.4",
+     "declarations": 202,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 184,
+     "searches": 100,
+     "specification_links": 202,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 46,
+     "specification-abstract": 14,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 100,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 46,
+     "bodies": 5,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 46,
+     "omitted": {
+      "specification-abstract": 14,
+      "unsupported-or-unresolved-profile": 4
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "native_documented": 100,
+    "not_inventoried": {
+     "Constants": 9,
+     "Exceptions": 10,
+     "Generic Instantiations": 7
+    },
+    "omissions": {
+     "specification-abstract": 14,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "output_files": 25,
+    "output_sha256": "34479e75a27b834a3e4ad3f40e9c8b04d100127d303429c4af6bcd0672644aae",
+    "packages": 6,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 86,
+     "failures": 0,
+     "projections": 14,
+     "rc": 0,
+     "status": "pass"
+    },
+    "published_constants": 1,
+    "published_declarations": 101,
+    "resolved": 100,
+    "rules": {
+     "abstract-subprogram-profile": 14,
+     "exact": 86
+    },
+    "search_found": 100,
+    "search_records": 106,
+    "searchable_declarations": 100,
+    "source_view_schema": 2,
+    "specification_links": 107,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "optimization": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 221,
+    "browser": {
+     "body_links": 442,
+     "checks": 6646,
+     "chromium": "156.0.8078.4",
+     "declarations": 1010,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 884,
+     "searches": 481,
+     "specification_links": 1010,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 221,
+     "no-qualified-package-body": 28,
+     "specification-abstract": 21,
+     "unsupported-or-unresolved-profile": 17
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 481,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 221,
+     "bodies": 25,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 221,
+     "omitted": {
+      "no-qualified-package-body": 28,
+      "specification-abstract": 21,
+      "unsupported-or-unresolved-profile": 17
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "native_documented": 481,
+    "not_inventoried": {
+     "Constants": 32,
+     "Exceptions": 41,
+     "Generic Instantiations": 7,
+     "Generic formal parameters": 8,
+     "Subprograms (operator)": 1
+    },
+    "omissions": {
+     "no-qualified-package-body": 28,
+     "specification-abstract": 21,
+     "unsupported-or-unresolved-profile": 17
+    },
+    "output_files": 89,
+    "output_sha256": "b54ace3788745530d8e8f2104dfdda95131d304e3ea014c4c5c68be210cf07b6",
+    "packages": 28,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 178,
+     "failures": 0,
+     "projections": 24,
+     "rc": 0,
+     "status": "pass"
+    },
+    "published_constants": 24,
+    "published_declarations": 505,
+    "resolved": 481,
+    "rules": {
+     "abstract-subprogram-profile": 21,
+     "enumeration-first-eight-last-lone-commas": 2,
+     "exact": 457,
+     "overriding-indicator-profile": 1
+    },
+    "search_found": 481,
+    "search_records": 509,
+    "searchable_declarations": 481,
+    "source_view_schema": 2,
+    "specification_links": 533,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "reference-strategies": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 138,
+    "browser": {
+     "body_links": 276,
+     "checks": 3684,
+     "chromium": "156.0.8078.4",
+     "declarations": 510,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 552,
+     "searches": 248,
+     "specification_links": 510,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 138,
+     "specification-abstract": 20,
+     "unsupported-or-unresolved-profile": 8
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 248,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 138,
+     "bodies": 22,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 138,
+     "omitted": {
+      "specification-abstract": 20,
+      "unsupported-or-unresolved-profile": 8
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "native_documented": 248,
+    "not_inventoried": {
+     "Constants": 17,
+     "Exceptions": 25,
+     "Generic Instantiations": 7,
+     "Subprograms (operator)": 1
+    },
+    "omissions": {
+     "specification-abstract": 20,
+     "unsupported-or-unresolved-profile": 8
+    },
+    "output_files": 78,
+    "output_sha256": "37a077f8e9b41644a913d9ca574f4bb13dbc2affea547bb496e82c76eba984eb",
+    "packages": 24,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 194,
+     "failures": 0,
+     "projections": 32,
+     "rc": 0,
+     "status": "pass"
+    },
+    "published_constants": 7,
+    "published_declarations": 255,
+    "resolved": 248,
+    "rules": {
+     "abstract-subprogram-profile": 20,
+     "exact": 216,
+     "overriding-indicator-profile": 12
+    },
+    "search_found": 248,
+    "search_records": 272,
+    "searchable_declarations": 248,
+    "source_view_schema": 2,
+    "specification_links": 279,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "replay": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 77,
+    "browser": {
+     "body_links": 154,
+     "checks": 2170,
+     "chromium": "156.0.8078.4",
+     "declarations": 314,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 308,
+     "searches": 151,
+     "specification_links": 314,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 77,
+     "specification-abstract": 14,
+     "unsupported-or-unresolved-profile": 8
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 151,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 77,
+     "bodies": 7,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 77,
+     "omitted": {
+      "specification-abstract": 14,
+      "unsupported-or-unresolved-profile": 8
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "native_documented": 151,
+    "not_inventoried": {
+     "Constants": 14,
+     "Exceptions": 18,
+     "Generic Instantiations": 7,
+     "Subprograms (operator)": 1
+    },
+    "omissions": {
+     "specification-abstract": 14,
+     "unsupported-or-unresolved-profile": 8
+    },
+    "output_files": 31,
+    "output_sha256": "f38b42ae0318414cd8343c755c2b12bc9e1db3ee48018f1dda278fcf56e6f7fc",
+    "packages": 8,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 86,
+     "failures": 0,
+     "projections": 14,
+     "rc": 0,
+     "status": "pass"
+    },
+    "published_constants": 6,
+    "published_declarations": 157,
+    "resolved": 151,
+    "rules": {
+     "abstract-subprogram-profile": 14,
+     "exact": 137
+    },
+    "search_found": 151,
+    "search_records": 159,
+    "searchable_declarations": 151,
+    "source_view_schema": 2,
+    "specification_links": 165,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "storage-interface": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 26,
+    "browser": {
+     "body_links": 52,
+     "checks": 808,
+     "chromium": "156.0.8078.4",
+     "declarations": 124,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 104,
+     "searches": 61,
+     "specification_links": 124,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 26,
+     "specification-abstract": 14
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 61,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 26,
+     "bodies": 3,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 26,
+     "omitted": {
+      "specification-abstract": 14
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "native_documented": 61,
+    "not_inventoried": {
+     "Constants": 1,
+     "Exceptions": 8,
+     "Generic Instantiations": 1
+    },
+    "omissions": {
+     "specification-abstract": 14
+    },
+    "output_files": 19,
+    "output_sha256": "b63f5100a240e3e1c479cfec6a6f28c96e35019c102e232523bb60286ddc7de2",
+    "packages": 4,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 86,
+     "failures": 0,
+     "projections": 14,
+     "rc": 0,
+     "status": "pass"
+    },
+    "published_constants": 1,
+    "published_declarations": 62,
+    "resolved": 61,
+    "rules": {
+     "abstract-subprogram-profile": 14,
+     "exact": 47
+    },
+    "search_found": 61,
+    "search_records": 65,
+    "searchable_declarations": 61,
+    "source_view_schema": 2,
+    "specification_links": 66,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "storage-sqlite": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 38,
+    "browser": {
+     "body_links": 76,
+     "checks": 1080,
+     "chromium": "156.0.8078.4",
+     "declarations": 156,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 152,
+     "searches": 77,
+     "specification_links": 156,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 38,
+     "specification-abstract": 14,
+     "unsupported-or-unresolved-profile": 3
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 77,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 38,
+     "bodies": 4,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 38,
+     "omitted": {
+      "specification-abstract": 14,
+      "unsupported-or-unresolved-profile": 3
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "native_documented": 77,
+    "not_inventoried": {
+     "Constants": 1,
+     "Exceptions": 8,
+     "Generic Instantiations": 1
+    },
+    "omissions": {
+     "specification-abstract": 14,
+     "unsupported-or-unresolved-profile": 3
+    },
+    "output_files": 22,
+    "output_sha256": "34b77b02ea9e5b39bc5a034fcc66b8d829444bcf55c32904b09e19217e7fe3e3",
+    "packages": 5,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 170,
+     "failures": 0,
+     "projections": 28,
+     "rc": 0,
+     "status": "pass"
+    },
+    "published_constants": 1,
+    "published_declarations": 78,
+    "resolved": 77,
+    "rules": {
+     "abstract-subprogram-profile": 14,
+     "exact": 49,
+     "overriding-indicator-profile": 14
+    },
+    "search_found": 77,
+    "search_records": 82,
+    "searchable_declarations": 77,
+    "source_view_schema": 2,
+    "specification_links": 83,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "strategies": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 92,
+    "browser": {
+     "body_links": 184,
+     "checks": 2612,
+     "chromium": "156.0.8078.4",
+     "declarations": 380,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 368,
+     "searches": 183,
+     "specification_links": 380,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 92,
+     "specification-abstract": 20,
+     "unsupported-or-unresolved-profile": 8
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 183,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 92,
+     "bodies": 11,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 92,
+     "omitted": {
+      "specification-abstract": 20,
+      "unsupported-or-unresolved-profile": 8
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "native_documented": 183,
+    "not_inventoried": {
+     "Constants": 15,
+     "Exceptions": 21,
+     "Generic Instantiations": 7,
+     "Subprograms (operator)": 1
+    },
+    "omissions": {
+     "specification-abstract": 20,
+     "unsupported-or-unresolved-profile": 8
+    },
+    "output_files": 43,
+    "output_sha256": "5670d06f24f6870580f07b4c00a136527d3afdc5f6adf5d9675e5392fdba2c65",
+    "packages": 12,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 122,
+     "failures": 0,
+     "projections": 20,
+     "rc": 0,
+     "status": "pass"
+    },
+    "published_constants": 7,
+    "published_declarations": 190,
+    "resolved": 183,
+    "rules": {
+     "abstract-subprogram-profile": 20,
+     "exact": 163
+    },
+    "search_found": 183,
+    "search_records": 195,
+    "searchable_declarations": 183,
+    "source_view_schema": 2,
+    "specification_links": 202,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "validation": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 281,
+    "browser": {
+     "body_links": 562,
+     "checks": 9798,
+     "chromium": "156.0.8078.4",
+     "declarations": 1620,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 1124,
+     "searches": 782,
+     "specification_links": 1620,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 281,
+     "no-qualified-package-body": 104,
+     "specification-abstract": 21,
+     "specification-renaming": 1,
+     "unsupported-or-unresolved-profile": 23
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 782,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 281,
+     "bodies": 39,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 281,
+     "omitted": {
+      "no-qualified-package-body": 104,
+      "specification-abstract": 21,
+      "specification-renaming": 1,
+      "unsupported-or-unresolved-profile": 23
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "native_documented": 782,
+    "not_inventoried": {
+     "Constants": 37,
+     "Exceptions": 54,
+     "Generic Instantiations": 26,
+     "Generic formal parameters": 20,
+     "Subprograms (operator)": 1
+    },
+    "omissions": {
+     "no-qualified-package-body": 104,
+     "specification-abstract": 21,
+     "specification-renaming": 1,
+     "unsupported-or-unresolved-profile": 23
+    },
+    "output_files": 157,
+    "output_sha256": "8e0bbf0dea2f72face28bb15da3c61777dd9255834ed450876edf9ed9376d2c7",
+    "packages": 55,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 216,
+     "failures": 0,
+     "projections": 26,
+     "rc": 0,
+     "status": "pass"
+    },
+    "published_constants": 28,
+    "published_declarations": 810,
+    "resolved": 782,
+    "rules": {
+     "abstract-subprogram-profile": 21,
+     "cross-package-subprogram-renaming-profile": 1,
+     "enumeration-first-eight-last-lone-commas": 3,
+     "exact": 756,
+     "overriding-indicator-profile": 1
+    },
+    "search_found": 782,
+    "search_records": 837,
+    "searchable_declarations": 782,
+    "source_view_schema": 2,
+    "specification_links": 865,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   }
+  },
+  "latest": {
+   "backtest": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 224,
+    "browser": {
+     "body_links": 448,
+     "checks": 6604,
+     "chromium": "156.0.8078.4",
+     "declarations": 996,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 896,
+     "searches": 463,
+     "specification_links": 996,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 224,
+     "specification-abstract": 22,
+     "unsupported-or-unresolved-profile": 20
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 463,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 224,
+     "bodies": 27,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 224,
+     "omitted": {
+      "specification-abstract": 22,
+      "unsupported-or-unresolved-profile": 20
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "native_documented": 463,
+    "not_inventoried": {
+     "Constants": 43,
+     "Exceptions": 39,
+     "Generic Instantiations": 7,
+     "Subprograms (operator)": 2
+    },
+    "omissions": {
+     "specification-abstract": 22,
+     "unsupported-or-unresolved-profile": 20
+    },
+    "output_files": 91,
+    "output_sha256": "a8ce80789fea04e212c736a4962503704e3aa7cc0befc6d8edd98effa197d85b",
+    "packages": 28,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 164,
+     "failures": 0,
+     "projections": 25,
+     "rc": 0,
+     "status": "pass"
+    },
+    "published_constants": 35,
+    "published_declarations": 498,
+    "resolved": 463,
+    "rules": {
+     "abstract-subprogram-profile": 22,
+     "enumeration-first-eight-last-lone-commas": 1,
+     "exact": 438,
+     "overriding-indicator-profile": 2
+    },
+    "search_found": 463,
+    "search_records": 491,
+    "searchable_declarations": 463,
+    "source_view_schema": 2,
+    "specification_links": 526,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "collection": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 46,
+    "browser": {
+     "body_links": 92,
+     "checks": 1360,
+     "chromium": "156.0.8078.4",
+     "declarations": 202,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 184,
+     "searches": 100,
+     "specification_links": 202,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 46,
+     "specification-abstract": 14,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 100,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 46,
+     "bodies": 5,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 46,
+     "omitted": {
+      "specification-abstract": 14,
+      "unsupported-or-unresolved-profile": 4
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "native_documented": 100,
+    "not_inventoried": {
+     "Constants": 9,
+     "Exceptions": 10,
+     "Generic Instantiations": 7
+    },
+    "omissions": {
+     "specification-abstract": 14,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "output_files": 25,
+    "output_sha256": "34479e75a27b834a3e4ad3f40e9c8b04d100127d303429c4af6bcd0672644aae",
+    "packages": 6,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 86,
+     "failures": 0,
+     "projections": 14,
+     "rc": 0,
+     "status": "pass"
+    },
+    "published_constants": 1,
+    "published_declarations": 101,
+    "resolved": 100,
+    "rules": {
+     "abstract-subprogram-profile": 14,
+     "exact": 86
+    },
+    "search_found": 100,
+    "search_records": 106,
+    "searchable_declarations": 100,
+    "source_view_schema": 2,
+    "specification_links": 107,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "optimization": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 261,
+    "browser": {
+     "body_links": 522,
+     "checks": 7958,
+     "chromium": "156.0.8078.4",
+     "declarations": 1228,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 1044,
+     "searches": 570,
+     "specification_links": 1228,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 261,
+     "no-qualified-package-body": 28,
+     "specification-abstract": 22,
+     "unsupported-or-unresolved-profile": 21
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 570,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 261,
+     "bodies": 29,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 261,
+     "omitted": {
+      "no-qualified-package-body": 28,
+      "specification-abstract": 22,
+      "unsupported-or-unresolved-profile": 21
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "native_documented": 570,
+    "not_inventoried": {
+     "Constants": 52,
+     "Exceptions": 46,
+     "Generic Instantiations": 7,
+     "Generic formal parameters": 8,
+     "Subprograms (operator)": 2
+    },
+    "omissions": {
+     "no-qualified-package-body": 28,
+     "specification-abstract": 22,
+     "unsupported-or-unresolved-profile": 21
+    },
+    "output_files": 101,
+    "output_sha256": "b337dec414a03410393e3672f96c62a97b480bd5287c7b850305c8d932963919",
+    "packages": 32,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 190,
+     "failures": 0,
+     "projections": 26,
+     "rc": 0,
+     "status": "pass"
+    },
+    "published_constants": 44,
+    "published_declarations": 614,
+    "resolved": 570,
+    "rules": {
+     "abstract-subprogram-profile": 22,
+     "enumeration-first-eight-last-lone-commas": 2,
+     "exact": 544,
+     "overriding-indicator-profile": 2
+    },
+    "search_found": 570,
+    "search_records": 602,
+    "searchable_declarations": 570,
+    "source_view_schema": 2,
+    "specification_links": 646,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "reference-strategies": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 138,
+    "browser": {
+     "body_links": 276,
+     "checks": 3684,
+     "chromium": "156.0.8078.4",
+     "declarations": 510,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 552,
+     "searches": 248,
+     "specification_links": 510,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 138,
+     "specification-abstract": 20,
+     "unsupported-or-unresolved-profile": 8
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 248,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 138,
+     "bodies": 22,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 138,
+     "omitted": {
+      "specification-abstract": 20,
+      "unsupported-or-unresolved-profile": 8
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "native_documented": 248,
+    "not_inventoried": {
+     "Constants": 17,
+     "Exceptions": 25,
+     "Generic Instantiations": 7,
+     "Subprograms (operator)": 1
+    },
+    "omissions": {
+     "specification-abstract": 20,
+     "unsupported-or-unresolved-profile": 8
+    },
+    "output_files": 78,
+    "output_sha256": "37a077f8e9b41644a913d9ca574f4bb13dbc2affea547bb496e82c76eba984eb",
+    "packages": 24,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 194,
+     "failures": 0,
+     "projections": 32,
+     "rc": 0,
+     "status": "pass"
+    },
+    "published_constants": 7,
+    "published_declarations": 255,
+    "resolved": 248,
+    "rules": {
+     "abstract-subprogram-profile": 20,
+     "exact": 216,
+     "overriding-indicator-profile": 12
+    },
+    "search_found": 248,
+    "search_records": 272,
+    "searchable_declarations": 248,
+    "source_view_schema": 2,
+    "specification_links": 279,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "replay": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 77,
+    "browser": {
+     "body_links": 154,
+     "checks": 2170,
+     "chromium": "156.0.8078.4",
+     "declarations": 314,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 308,
+     "searches": 151,
+     "specification_links": 314,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 77,
+     "specification-abstract": 14,
+     "unsupported-or-unresolved-profile": 8
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 151,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 77,
+     "bodies": 7,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 77,
+     "omitted": {
+      "specification-abstract": 14,
+      "unsupported-or-unresolved-profile": 8
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "native_documented": 151,
+    "not_inventoried": {
+     "Constants": 14,
+     "Exceptions": 18,
+     "Generic Instantiations": 7,
+     "Subprograms (operator)": 1
+    },
+    "omissions": {
+     "specification-abstract": 14,
+     "unsupported-or-unresolved-profile": 8
+    },
+    "output_files": 31,
+    "output_sha256": "f38b42ae0318414cd8343c755c2b12bc9e1db3ee48018f1dda278fcf56e6f7fc",
+    "packages": 8,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 86,
+     "failures": 0,
+     "projections": 14,
+     "rc": 0,
+     "status": "pass"
+    },
+    "published_constants": 6,
+    "published_declarations": 157,
+    "resolved": 151,
+    "rules": {
+     "abstract-subprogram-profile": 14,
+     "exact": 137
+    },
+    "search_found": 151,
+    "search_records": 159,
+    "searchable_declarations": 151,
+    "source_view_schema": 2,
+    "specification_links": 165,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "storage-interface": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 26,
+    "browser": {
+     "body_links": 52,
+     "checks": 808,
+     "chromium": "156.0.8078.4",
+     "declarations": 124,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 104,
+     "searches": 61,
+     "specification_links": 124,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 26,
+     "specification-abstract": 14
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 61,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 26,
+     "bodies": 3,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 26,
+     "omitted": {
+      "specification-abstract": 14
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "native_documented": 61,
+    "not_inventoried": {
+     "Constants": 1,
+     "Exceptions": 8,
+     "Generic Instantiations": 1
+    },
+    "omissions": {
+     "specification-abstract": 14
+    },
+    "output_files": 19,
+    "output_sha256": "b63f5100a240e3e1c479cfec6a6f28c96e35019c102e232523bb60286ddc7de2",
+    "packages": 4,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 86,
+     "failures": 0,
+     "projections": 14,
+     "rc": 0,
+     "status": "pass"
+    },
+    "published_constants": 1,
+    "published_declarations": 62,
+    "resolved": 61,
+    "rules": {
+     "abstract-subprogram-profile": 14,
+     "exact": 47
+    },
+    "search_found": 61,
+    "search_records": 65,
+    "searchable_declarations": 61,
+    "source_view_schema": 2,
+    "specification_links": 66,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "storage-sqlite": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 38,
+    "browser": {
+     "body_links": 76,
+     "checks": 1080,
+     "chromium": "156.0.8078.4",
+     "declarations": 156,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 152,
+     "searches": 77,
+     "specification_links": 156,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 38,
+     "specification-abstract": 14,
+     "unsupported-or-unresolved-profile": 3
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 77,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 38,
+     "bodies": 4,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 38,
+     "omitted": {
+      "specification-abstract": 14,
+      "unsupported-or-unresolved-profile": 3
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "native_documented": 77,
+    "not_inventoried": {
+     "Constants": 1,
+     "Exceptions": 8,
+     "Generic Instantiations": 1
+    },
+    "omissions": {
+     "specification-abstract": 14,
+     "unsupported-or-unresolved-profile": 3
+    },
+    "output_files": 22,
+    "output_sha256": "34b77b02ea9e5b39bc5a034fcc66b8d829444bcf55c32904b09e19217e7fe3e3",
+    "packages": 5,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 170,
+     "failures": 0,
+     "projections": 28,
+     "rc": 0,
+     "status": "pass"
+    },
+    "published_constants": 1,
+    "published_declarations": 78,
+    "resolved": 77,
+    "rules": {
+     "abstract-subprogram-profile": 14,
+     "exact": 49,
+     "overriding-indicator-profile": 14
+    },
+    "search_found": 77,
+    "search_records": 82,
+    "searchable_declarations": 77,
+    "source_view_schema": 2,
+    "specification_links": 83,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "strategies": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 92,
+    "browser": {
+     "body_links": 184,
+     "checks": 2612,
+     "chromium": "156.0.8078.4",
+     "declarations": 380,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 368,
+     "searches": 183,
+     "specification_links": 380,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 92,
+     "specification-abstract": 20,
+     "unsupported-or-unresolved-profile": 8
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 183,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 92,
+     "bodies": 11,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 92,
+     "omitted": {
+      "specification-abstract": 20,
+      "unsupported-or-unresolved-profile": 8
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "native_documented": 183,
+    "not_inventoried": {
+     "Constants": 15,
+     "Exceptions": 21,
+     "Generic Instantiations": 7,
+     "Subprograms (operator)": 1
+    },
+    "omissions": {
+     "specification-abstract": 20,
+     "unsupported-or-unresolved-profile": 8
+    },
+    "output_files": 43,
+    "output_sha256": "5670d06f24f6870580f07b4c00a136527d3afdc5f6adf5d9675e5392fdba2c65",
+    "packages": 12,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 122,
+     "failures": 0,
+     "projections": 20,
+     "rc": 0,
+     "status": "pass"
+    },
+    "published_constants": 7,
+    "published_declarations": 190,
+    "resolved": 183,
+    "rules": {
+     "abstract-subprogram-profile": 20,
+     "exact": 163
+    },
+    "search_found": 183,
+    "search_records": 195,
+    "searchable_declarations": 183,
+    "source_view_schema": 2,
+    "specification_links": 202,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "validation": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 321,
+    "browser": {
+     "body_links": 642,
+     "checks": 11110,
+     "chromium": "156.0.8078.4",
+     "declarations": 1838,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 1284,
+     "searches": 871,
+     "specification_links": 1838,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 321,
+     "no-qualified-package-body": 104,
+     "specification-abstract": 22,
+     "specification-renaming": 1,
+     "unsupported-or-unresolved-profile": 27
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 871,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 321,
+     "bodies": 43,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 321,
+     "omitted": {
+      "no-qualified-package-body": 104,
+      "specification-abstract": 22,
+      "specification-renaming": 1,
+      "unsupported-or-unresolved-profile": 27
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "native_documented": 871,
+    "not_inventoried": {
+     "Constants": 57,
+     "Exceptions": 59,
+     "Generic Instantiations": 26,
+     "Generic formal parameters": 20,
+     "Subprograms (operator)": 2
+    },
+    "omissions": {
+     "no-qualified-package-body": 104,
+     "specification-abstract": 22,
+     "specification-renaming": 1,
+     "unsupported-or-unresolved-profile": 27
+    },
+    "output_files": 169,
+    "output_sha256": "2c4ac0c72e7a59e2a381ec1b03a09fb87e6eb361c09be53a293222019f91b15c",
+    "packages": 59,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 228,
+     "failures": 0,
+     "projections": 28,
+     "rc": 0,
+     "status": "pass"
+    },
+    "published_constants": 48,
+    "published_declarations": 919,
+    "resolved": 871,
+    "rules": {
+     "abstract-subprogram-profile": 22,
+     "cross-package-subprogram-renaming-profile": 1,
+     "enumeration-first-eight-last-lone-commas": 3,
+     "exact": 843,
+     "overriding-indicator-profile": 2
+    },
+    "search_found": 871,
+    "search_records": 930,
+    "searchable_declarations": 871,
+    "source_view_schema": 2,
+    "specification_links": 978,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   }
+  },
+  "main-current": {
+   "backtest": {
+    "callable_body_links": {
+     "linked": 184,
+     "specification-abstract": 21,
+     "unsupported-or-unresolved-profile": 16
+    },
+    "declarations": 374,
+    "enhance_rc": 0,
+    "language_mode": "gnat2022",
+    "output_files": 79,
+    "output_sha256": "5d7e7f88f2e57944b8a8131731c1f1219587d45d266c72704e269c19172c4474",
+    "packages": 24,
+    "pin_rc": 0,
+    "resolved": 374,
+    "rules": {
+     "abstract-subprogram-profile": 21,
+     "enumeration-first-eight-last-lone-commas": 1,
+     "exact": 351,
+     "overriding-indicator-profile": 1
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "collection": {
+    "callable_body_links": {
+     "linked": 46,
+     "specification-abstract": 14,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "declarations": 100,
+    "enhance_rc": 0,
+    "language_mode": "gnat2022",
+    "output_files": 25,
+    "output_sha256": "34479e75a27b834a3e4ad3f40e9c8b04d100127d303429c4af6bcd0672644aae",
+    "packages": 6,
+    "pin_rc": 0,
+    "resolved": 100,
+    "rules": {
+     "abstract-subprogram-profile": 14,
+     "exact": 86
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "optimization": {
+    "callable_body_links": {
+     "linked": 221,
+     "no-qualified-package-body": 28,
+     "specification-abstract": 21,
+     "unsupported-or-unresolved-profile": 17
+    },
+    "declarations": 481,
+    "enhance_rc": 0,
+    "language_mode": "gnat2022",
+    "output_files": 89,
+    "output_sha256": "b54ace3788745530d8e8f2104dfdda95131d304e3ea014c4c5c68be210cf07b6",
+    "packages": 28,
+    "pin_rc": 0,
+    "resolved": 481,
+    "rules": {
+     "abstract-subprogram-profile": 21,
+     "enumeration-first-eight-last-lone-commas": 2,
+     "exact": 457,
+     "overriding-indicator-profile": 1
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "reference-strategies": {
+    "callable_body_links": {
+     "linked": 138,
+     "specification-abstract": 20,
+     "unsupported-or-unresolved-profile": 8
+    },
+    "declarations": 248,
+    "enhance_rc": 0,
+    "language_mode": "gnat2022",
+    "output_files": 78,
+    "output_sha256": "37a077f8e9b41644a913d9ca574f4bb13dbc2affea547bb496e82c76eba984eb",
+    "packages": 24,
+    "pin_rc": 0,
+    "resolved": 248,
+    "rules": {
+     "abstract-subprogram-profile": 20,
+     "exact": 216,
+     "overriding-indicator-profile": 12
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "replay": {
+    "callable_body_links": {
+     "linked": 77,
+     "specification-abstract": 14,
+     "unsupported-or-unresolved-profile": 8
+    },
+    "declarations": 151,
+    "enhance_rc": 0,
+    "language_mode": "gnat2022",
+    "output_files": 31,
+    "output_sha256": "f38b42ae0318414cd8343c755c2b12bc9e1db3ee48018f1dda278fcf56e6f7fc",
+    "packages": 8,
+    "pin_rc": 0,
+    "resolved": 151,
+    "rules": {
+     "abstract-subprogram-profile": 14,
+     "exact": 137
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "storage-interface": {
+    "callable_body_links": {
+     "linked": 26,
+     "specification-abstract": 14
+    },
+    "declarations": 61,
+    "enhance_rc": 0,
+    "language_mode": "gnat2022",
+    "output_files": 19,
+    "output_sha256": "b63f5100a240e3e1c479cfec6a6f28c96e35019c102e232523bb60286ddc7de2",
+    "packages": 4,
+    "pin_rc": 0,
+    "resolved": 61,
+    "rules": {
+     "abstract-subprogram-profile": 14,
+     "exact": 47
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "storage-sqlite": {
+    "callable_body_links": {
+     "linked": 38,
+     "specification-abstract": 14,
+     "unsupported-or-unresolved-profile": 3
+    },
+    "declarations": 77,
+    "enhance_rc": 0,
+    "language_mode": "gnat2022",
+    "output_files": 22,
+    "output_sha256": "34b77b02ea9e5b39bc5a034fcc66b8d829444bcf55c32904b09e19217e7fe3e3",
+    "packages": 5,
+    "pin_rc": 0,
+    "resolved": 77,
+    "rules": {
+     "abstract-subprogram-profile": 14,
+     "exact": 49,
+     "overriding-indicator-profile": 14
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "strategies": {
+    "callable_body_links": {
+     "linked": 92,
+     "specification-abstract": 20,
+     "unsupported-or-unresolved-profile": 8
+    },
+    "declarations": 183,
+    "enhance_rc": 0,
+    "language_mode": "gnat2022",
+    "output_files": 43,
+    "output_sha256": "5670d06f24f6870580f07b4c00a136527d3afdc5f6adf5d9675e5392fdba2c65",
+    "packages": 12,
+    "pin_rc": 0,
+    "resolved": 183,
+    "rules": {
+     "abstract-subprogram-profile": 20,
+     "exact": 163
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "validation": {
+    "callable_body_links": {
+     "linked": 281,
+     "no-qualified-package-body": 104,
+     "specification-abstract": 21,
+     "specification-renaming": 1,
+     "unsupported-or-unresolved-profile": 23
+    },
+    "declarations": 782,
+    "enhance_rc": 0,
+    "language_mode": "gnat2022",
+    "output_files": 157,
+    "output_sha256": "8e0bbf0dea2f72face28bb15da3c61777dd9255834ed450876edf9ed9376d2c7",
+    "packages": 55,
+    "pin_rc": 0,
+    "resolved": 782,
+    "rules": {
+     "abstract-subprogram-profile": 21,
+     "cross-package-subprogram-renaming-profile": 1,
+     "enumeration-first-eight-last-lone-commas": 3,
+     "exact": 756,
+     "overriding-indicator-profile": 1
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   }
+  },
+  "main-latest": {
+   "backtest": {
+    "callable_body_links": {
+     "linked": 224,
+     "specification-abstract": 22,
+     "unsupported-or-unresolved-profile": 20
+    },
+    "declarations": 463,
+    "enhance_rc": 0,
+    "language_mode": "gnat2022",
+    "output_files": 91,
+    "output_sha256": "a8ce80789fea04e212c736a4962503704e3aa7cc0befc6d8edd98effa197d85b",
+    "packages": 28,
+    "pin_rc": 0,
+    "resolved": 463,
+    "rules": {
+     "abstract-subprogram-profile": 22,
+     "enumeration-first-eight-last-lone-commas": 1,
+     "exact": 438,
+     "overriding-indicator-profile": 2
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "collection": {
+    "callable_body_links": {
+     "linked": 46,
+     "specification-abstract": 14,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "declarations": 100,
+    "enhance_rc": 0,
+    "language_mode": "gnat2022",
+    "output_files": 25,
+    "output_sha256": "34479e75a27b834a3e4ad3f40e9c8b04d100127d303429c4af6bcd0672644aae",
+    "packages": 6,
+    "pin_rc": 0,
+    "resolved": 100,
+    "rules": {
+     "abstract-subprogram-profile": 14,
+     "exact": 86
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "optimization": {
+    "callable_body_links": {
+     "linked": 261,
+     "no-qualified-package-body": 28,
+     "specification-abstract": 22,
+     "unsupported-or-unresolved-profile": 21
+    },
+    "declarations": 570,
+    "enhance_rc": 0,
+    "language_mode": "gnat2022",
+    "output_files": 101,
+    "output_sha256": "b337dec414a03410393e3672f96c62a97b480bd5287c7b850305c8d932963919",
+    "packages": 32,
+    "pin_rc": 0,
+    "resolved": 570,
+    "rules": {
+     "abstract-subprogram-profile": 22,
+     "enumeration-first-eight-last-lone-commas": 2,
+     "exact": 544,
+     "overriding-indicator-profile": 2
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "reference-strategies": {
+    "callable_body_links": {
+     "linked": 138,
+     "specification-abstract": 20,
+     "unsupported-or-unresolved-profile": 8
+    },
+    "declarations": 248,
+    "enhance_rc": 0,
+    "language_mode": "gnat2022",
+    "output_files": 78,
+    "output_sha256": "37a077f8e9b41644a913d9ca574f4bb13dbc2affea547bb496e82c76eba984eb",
+    "packages": 24,
+    "pin_rc": 0,
+    "resolved": 248,
+    "rules": {
+     "abstract-subprogram-profile": 20,
+     "exact": 216,
+     "overriding-indicator-profile": 12
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "replay": {
+    "callable_body_links": {
+     "linked": 77,
+     "specification-abstract": 14,
+     "unsupported-or-unresolved-profile": 8
+    },
+    "declarations": 151,
+    "enhance_rc": 0,
+    "language_mode": "gnat2022",
+    "output_files": 31,
+    "output_sha256": "f38b42ae0318414cd8343c755c2b12bc9e1db3ee48018f1dda278fcf56e6f7fc",
+    "packages": 8,
+    "pin_rc": 0,
+    "resolved": 151,
+    "rules": {
+     "abstract-subprogram-profile": 14,
+     "exact": 137
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "storage-interface": {
+    "callable_body_links": {
+     "linked": 26,
+     "specification-abstract": 14
+    },
+    "declarations": 61,
+    "enhance_rc": 0,
+    "language_mode": "gnat2022",
+    "output_files": 19,
+    "output_sha256": "b63f5100a240e3e1c479cfec6a6f28c96e35019c102e232523bb60286ddc7de2",
+    "packages": 4,
+    "pin_rc": 0,
+    "resolved": 61,
+    "rules": {
+     "abstract-subprogram-profile": 14,
+     "exact": 47
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "storage-sqlite": {
+    "callable_body_links": {
+     "linked": 38,
+     "specification-abstract": 14,
+     "unsupported-or-unresolved-profile": 3
+    },
+    "declarations": 77,
+    "enhance_rc": 0,
+    "language_mode": "gnat2022",
+    "output_files": 22,
+    "output_sha256": "34b77b02ea9e5b39bc5a034fcc66b8d829444bcf55c32904b09e19217e7fe3e3",
+    "packages": 5,
+    "pin_rc": 0,
+    "resolved": 77,
+    "rules": {
+     "abstract-subprogram-profile": 14,
+     "exact": 49,
+     "overriding-indicator-profile": 14
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "strategies": {
+    "callable_body_links": {
+     "linked": 92,
+     "specification-abstract": 20,
+     "unsupported-or-unresolved-profile": 8
+    },
+    "declarations": 183,
+    "enhance_rc": 0,
+    "language_mode": "gnat2022",
+    "output_files": 43,
+    "output_sha256": "5670d06f24f6870580f07b4c00a136527d3afdc5f6adf5d9675e5392fdba2c65",
+    "packages": 12,
+    "pin_rc": 0,
+    "resolved": 183,
+    "rules": {
+     "abstract-subprogram-profile": 20,
+     "exact": 163
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "validation": {
+    "callable_body_links": {
+     "linked": 321,
+     "no-qualified-package-body": 104,
+     "specification-abstract": 22,
+     "specification-renaming": 1,
+     "unsupported-or-unresolved-profile": 27
+    },
+    "declarations": 871,
+    "enhance_rc": 0,
+    "language_mode": "gnat2022",
+    "output_files": 169,
+    "output_sha256": "2c4ac0c72e7a59e2a381ec1b03a09fb87e6eb361c09be53a293222019f91b15c",
+    "packages": 59,
+    "pin_rc": 0,
+    "resolved": 871,
+    "rules": {
+     "abstract-subprogram-profile": 22,
+     "cross-package-subprogram-renaming-profile": 1,
+     "enumeration-first-eight-last-lone-commas": 3,
+     "exact": 843,
+     "overriding-indicator-profile": 2
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   }
+  },
+  "main-refreshed": {
+   "backtest": {
+    "callable_body_links": {
+     "linked": 212,
+     "specification-abstract": 22,
+     "unsupported-or-unresolved-profile": 17
+    },
+    "declarations": 433,
+    "enhance_rc": 0,
+    "language_mode": "gnat2022",
+    "output_files": 85,
+    "output_sha256": "9be48d25c3e1124aa07a2de86cf3ded419d614f40f6d5633447f99ea84d577b8",
+    "packages": 26,
+    "pin_rc": 0,
+    "resolved": 433,
+    "rules": {
+     "abstract-subprogram-profile": 22,
+     "enumeration-first-eight-last-lone-commas": 1,
+     "exact": 408,
+     "overriding-indicator-profile": 2
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "collection": {
+    "callable_body_links": {
+     "linked": 46,
+     "specification-abstract": 14,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "declarations": 100,
+    "enhance_rc": 0,
+    "language_mode": "gnat2022",
+    "output_files": 25,
+    "output_sha256": "34479e75a27b834a3e4ad3f40e9c8b04d100127d303429c4af6bcd0672644aae",
+    "packages": 6,
+    "pin_rc": 0,
+    "resolved": 100,
+    "rules": {
+     "abstract-subprogram-profile": 14,
+     "exact": 86
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "optimization": {
+    "callable_body_links": {
+     "linked": 249,
+     "no-qualified-package-body": 28,
+     "specification-abstract": 22,
+     "unsupported-or-unresolved-profile": 18
+    },
+    "declarations": 540,
+    "enhance_rc": 0,
+    "language_mode": "gnat2022",
+    "output_files": 95,
+    "output_sha256": "2efa73b008578a88b5d6acf15918de387ef58f3a704527cb616e1b6b4fc9fe4e",
+    "packages": 30,
+    "pin_rc": 0,
+    "resolved": 540,
+    "rules": {
+     "abstract-subprogram-profile": 22,
+     "enumeration-first-eight-last-lone-commas": 2,
+     "exact": 514,
+     "overriding-indicator-profile": 2
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "reference-strategies": {
+    "callable_body_links": {
+     "linked": 138,
+     "specification-abstract": 20,
+     "unsupported-or-unresolved-profile": 8
+    },
+    "declarations": 248,
+    "enhance_rc": 0,
+    "language_mode": "gnat2022",
+    "output_files": 78,
+    "output_sha256": "37a077f8e9b41644a913d9ca574f4bb13dbc2affea547bb496e82c76eba984eb",
+    "packages": 24,
+    "pin_rc": 0,
+    "resolved": 248,
+    "rules": {
+     "abstract-subprogram-profile": 20,
+     "exact": 216,
+     "overriding-indicator-profile": 12
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "replay": {
+    "callable_body_links": {
+     "linked": 77,
+     "specification-abstract": 14,
+     "unsupported-or-unresolved-profile": 8
+    },
+    "declarations": 151,
+    "enhance_rc": 0,
+    "language_mode": "gnat2022",
+    "output_files": 31,
+    "output_sha256": "f38b42ae0318414cd8343c755c2b12bc9e1db3ee48018f1dda278fcf56e6f7fc",
+    "packages": 8,
+    "pin_rc": 0,
+    "resolved": 151,
+    "rules": {
+     "abstract-subprogram-profile": 14,
+     "exact": 137
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "storage-interface": {
+    "callable_body_links": {
+     "linked": 26,
+     "specification-abstract": 14
+    },
+    "declarations": 61,
+    "enhance_rc": 0,
+    "language_mode": "gnat2022",
+    "output_files": 19,
+    "output_sha256": "b63f5100a240e3e1c479cfec6a6f28c96e35019c102e232523bb60286ddc7de2",
+    "packages": 4,
+    "pin_rc": 0,
+    "resolved": 61,
+    "rules": {
+     "abstract-subprogram-profile": 14,
+     "exact": 47
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "storage-sqlite": {
+    "callable_body_links": {
+     "linked": 38,
+     "specification-abstract": 14,
+     "unsupported-or-unresolved-profile": 3
+    },
+    "declarations": 77,
+    "enhance_rc": 0,
+    "language_mode": "gnat2022",
+    "output_files": 22,
+    "output_sha256": "34b77b02ea9e5b39bc5a034fcc66b8d829444bcf55c32904b09e19217e7fe3e3",
+    "packages": 5,
+    "pin_rc": 0,
+    "resolved": 77,
+    "rules": {
+     "abstract-subprogram-profile": 14,
+     "exact": 49,
+     "overriding-indicator-profile": 14
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "strategies": {
+    "callable_body_links": {
+     "linked": 92,
+     "specification-abstract": 20,
+     "unsupported-or-unresolved-profile": 8
+    },
+    "declarations": 183,
+    "enhance_rc": 0,
+    "language_mode": "gnat2022",
+    "output_files": 43,
+    "output_sha256": "5670d06f24f6870580f07b4c00a136527d3afdc5f6adf5d9675e5392fdba2c65",
+    "packages": 12,
+    "pin_rc": 0,
+    "resolved": 183,
+    "rules": {
+     "abstract-subprogram-profile": 20,
+     "exact": 163
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "validation": {
+    "callable_body_links": {
+     "linked": 309,
+     "no-qualified-package-body": 104,
+     "specification-abstract": 22,
+     "specification-renaming": 1,
+     "unsupported-or-unresolved-profile": 24
+    },
+    "declarations": 841,
+    "enhance_rc": 0,
+    "language_mode": "gnat2022",
+    "output_files": 163,
+    "output_sha256": "bd8f3a521eb8ce91df20ea066fbb7de5b298c56b843b56be2d79732103abff88",
+    "packages": 57,
+    "pin_rc": 0,
+    "resolved": 841,
+    "rules": {
+     "abstract-subprogram-profile": 22,
+     "cross-package-subprogram-renaming-profile": 1,
+     "enumeration-first-eight-last-lone-commas": 3,
+     "exact": 813,
+     "overriding-indicator-profile": 2
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   }
+  },
+  "main-retained": {
+   "backtest": {
+    "callable_body_links": {
+     "linked": 125,
+     "specification-abstract": 17,
+     "unsupported-or-unresolved-profile": 10
+    },
+    "declarations": 268,
+    "enhance_rc": 0,
+    "language_mode": "gnat2022",
+    "output_files": 61,
+    "output_sha256": "1b76824ce008fdb7fff8c2471fc5bcc0ce21588b0fe5594404f7e7fbf5949954",
+    "packages": 18,
+    "pin_rc": 0,
+    "resolved": 268,
+    "rules": {
+     "abstract-subprogram-profile": 17,
+     "enumeration-first-eight-last-lone-commas": 1,
+     "exact": 249,
+     "overriding-indicator-profile": 1
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "collection": {
+    "callable_body_links": {
+     "linked": 36,
+     "specification-abstract": 13,
+     "unsupported-or-unresolved-profile": 2
+    },
+    "declarations": 80,
+    "enhance_rc": 0,
+    "language_mode": "gnat2022",
+    "output_files": 22,
+    "output_sha256": "6dd8c5fd35d8e6c55e6af03cc7e5033572a4e518eadedac3eb4bc7b1fa1bfdf4",
+    "packages": 5,
+    "pin_rc": 0,
+    "resolved": 80,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 67
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "optimization": {
+    "callable_body_links": {
+     "linked": 159,
+     "no-qualified-package-body": 23,
+     "specification-abstract": 17,
+     "unsupported-or-unresolved-profile": 11
+    },
+    "declarations": 365,
+    "enhance_rc": 0,
+    "language_mode": "gnat2022",
+    "output_files": 71,
+    "output_sha256": "7847a251ea33882b27ce305808869e5995ab8e3313a052848a7ba0625b5fa523",
+    "packages": 22,
+    "pin_rc": 0,
+    "resolved": 365,
+    "rules": {
+     "abstract-subprogram-profile": 17,
+     "enumeration-first-eight-last-lone-commas": 2,
+     "exact": 345,
+     "overriding-indicator-profile": 1
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "reference-strategies": {
+    "callable_body_links": {
+     "linked": 108,
+     "specification-abstract": 16,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "declarations": 192,
+    "enhance_rc": 0,
+    "language_mode": "gnat2022",
+    "output_files": 66,
+    "output_sha256": "1a02b4803739eca67c0a88afa5d15d91301b94eed0d45377fd1f4eb2df41a401",
+    "packages": 20,
+    "pin_rc": 0,
+    "resolved": 192,
+    "rules": {
+     "abstract-subprogram-profile": 16,
+     "exact": 164,
+     "overriding-indicator-profile": 12
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "replay": {
+    "callable_body_links": {
+     "linked": 53,
+     "specification-abstract": 13,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "declarations": 108,
+    "enhance_rc": 0,
+    "language_mode": "gnat2022",
+    "output_files": 25,
+    "output_sha256": "42fac98c19b2a9ac09c42bc9a3c401322952bef288787f0d8316ef1deef949ec",
+    "packages": 6,
+    "pin_rc": 0,
+    "resolved": 108,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 95
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "storage-interface": {
+    "callable_body_links": {
+     "linked": 26,
+     "specification-abstract": 13
+    },
+    "declarations": 59,
+    "enhance_rc": 0,
+    "language_mode": "gnat2022",
+    "output_files": 19,
+    "output_sha256": "204d62ea23f25b3f12e4c87b0fdfdf6719c6632eaf17d9614f5451e5b038e2ec",
+    "packages": 4,
+    "pin_rc": 0,
+    "resolved": 59,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 46
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "storage-sqlite": {
+    "callable_body_links": {
+     "linked": 37,
+     "specification-abstract": 13,
+     "unsupported-or-unresolved-profile": 3
+    },
+    "declarations": 74,
+    "enhance_rc": 0,
+    "language_mode": "gnat2022",
+    "output_files": 22,
+    "output_sha256": "eb26388a1b8ee2439833e6245096a11a5ea1fbf9cd3016a757506e4a430aa69d",
+    "packages": 5,
+    "pin_rc": 0,
+    "resolved": 74,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 48,
+     "overriding-indicator-profile": 13
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "strategies": {
+    "callable_body_links": {
+     "linked": 62,
+     "specification-abstract": 16,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "declarations": 127,
+    "enhance_rc": 0,
+    "language_mode": "gnat2022",
+    "output_files": 31,
+    "output_sha256": "55b5ba24c62360b88800170066f8cbb575c738af56e6f4f24b4f976649f85518",
+    "packages": 8,
+    "pin_rc": 0,
+    "resolved": 127,
+    "rules": {
+     "abstract-subprogram-profile": 16,
+     "exact": 111
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "validation": {
+    "callable_body_links": {
+     "linked": 195,
+     "no-qualified-package-body": 74,
+     "specification-abstract": 17,
+     "unsupported-or-unresolved-profile": 14
+    },
+    "declarations": 535,
+    "enhance_rc": 0,
+    "language_mode": "gnat2022",
+    "output_files": 110,
+    "output_sha256": "f0b5da86a761d1dac324cbcc18486b1958168ee9af47bf745f58b25808afcdfa",
+    "packages": 38,
+    "pin_rc": 0,
+    "resolved": 535,
+    "rules": {
+     "abstract-subprogram-profile": 17,
+     "enumeration-first-eight-last-lone-commas": 3,
+     "exact": 514,
+     "overriding-indicator-profile": 1
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   }
+  },
+  "main-retained-default": {
+   "backtest": {
+    "callable_body_links": {
+     "linked": 125,
+     "specification-abstract": 17,
+     "unsupported-or-unresolved-profile": 10
+    },
+    "declarations": 268,
+    "enhance_rc": 0,
+    "language_mode": null,
+    "output_files": 61,
+    "output_sha256": "6da8480420252f4095fd2e69e3bd96520bacab66fb4476ae5756dfed7eec88fe",
+    "packages": 18,
+    "pin_rc": 0,
+    "resolved": 268,
+    "rules": {
+     "abstract-subprogram-profile": 17,
+     "enumeration-first-eight-last-lone-commas": 1,
+     "exact": 249,
+     "overriding-indicator-profile": 1
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "collection": {
+    "callable_body_links": {
+     "linked": 36,
+     "specification-abstract": 13,
+     "unsupported-or-unresolved-profile": 2
+    },
+    "declarations": 80,
+    "enhance_rc": 0,
+    "language_mode": null,
+    "output_files": 22,
+    "output_sha256": "3b957dc8e2d95925dad170fafbef59a16bfc23a49c0741c623ad6bcae8240ab4",
+    "packages": 5,
+    "pin_rc": 0,
+    "resolved": 80,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 67
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "optimization": {
+    "callable_body_links": null,
+    "declarations": 365,
+    "enhance_rc": 0,
+    "language_mode": null,
+    "output_files": 29,
+    "output_sha256": "52a70d6a24b8411adade72b0470da35ebb5aea01ef75c06ea94925e5ea74dfa1",
+    "packages": 22,
+    "pin_error": [
+     "ada_gnatdoc_enhancer.errors.EnhancementError: unsupported package body boundary: optimization/src/market-optimization.adb"
+    ],
+    "pin_rc": 1,
+    "resolved": 365,
+    "rules": {
+     "abstract-subprogram-profile": 17,
+     "enumeration-first-eight-last-lone-commas": 2,
+     "exact": 345,
+     "overriding-indicator-profile": 1
+    },
+    "source_view_schema": null,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "reference-strategies": {
+    "callable_body_links": {
+     "linked": 108,
+     "specification-abstract": 16,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "declarations": 192,
+    "enhance_rc": 0,
+    "language_mode": null,
+    "output_files": 66,
+    "output_sha256": "7e468b46049d1f72e618c3496b17a850ca0429bd3bea4fb20c6a1488ea896a0d",
+    "packages": 20,
+    "pin_rc": 0,
+    "resolved": 192,
+    "rules": {
+     "abstract-subprogram-profile": 16,
+     "exact": 164,
+     "overriding-indicator-profile": 12
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "replay": {
+    "callable_body_links": {
+     "linked": 53,
+     "specification-abstract": 13,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "declarations": 108,
+    "enhance_rc": 0,
+    "language_mode": null,
+    "output_files": 25,
+    "output_sha256": "5f06d4e3852235c5da6763b165369b23fed0a824b2accafba38573496e00d84b",
+    "packages": 6,
+    "pin_rc": 0,
+    "resolved": 108,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 95
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "storage-interface": {
+    "callable_body_links": {
+     "linked": 26,
+     "specification-abstract": 13
+    },
+    "declarations": 59,
+    "enhance_rc": 0,
+    "language_mode": null,
+    "output_files": 19,
+    "output_sha256": "6df50599ce785570f3688434693034844ff675c654c22e7a8d07fe66ed05b917",
+    "packages": 4,
+    "pin_rc": 0,
+    "resolved": 59,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 46
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "storage-sqlite": {
+    "callable_body_links": {
+     "linked": 37,
+     "specification-abstract": 13,
+     "unsupported-or-unresolved-profile": 3
+    },
+    "declarations": 74,
+    "enhance_rc": 0,
+    "language_mode": null,
+    "output_files": 22,
+    "output_sha256": "836fdb0b3f99a82f354ce414159acbe53fd0264d7507655c52018e275f401df1",
+    "packages": 5,
+    "pin_rc": 0,
+    "resolved": 74,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 48,
+     "overriding-indicator-profile": 13
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "strategies": {
+    "callable_body_links": {
+     "linked": 62,
+     "specification-abstract": 16,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "declarations": 127,
+    "enhance_rc": 0,
+    "language_mode": null,
+    "output_files": 31,
+    "output_sha256": "f11884abef37e0f027e842fab14c28957a0829e758c7cfda1ee2bf1cc62bf6e9",
+    "packages": 8,
+    "pin_rc": 0,
+    "resolved": 127,
+    "rules": {
+     "abstract-subprogram-profile": 16,
+     "exact": 111
+    },
+    "source_view_schema": 2,
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "validation": {
+    "callable_body_links": null,
+    "declarations": 535,
+    "enhance_rc": 0,
+    "language_mode": null,
+    "output_files": 45,
+    "output_sha256": "78481c0c51cb49d261464ce2ed47cac84b1cf5bd2b094b41167bb83d776335bf",
+    "packages": 38,
+    "pin_error": [
+     "ada_gnatdoc_enhancer.errors.EnhancementError: unsupported package body boundary: optimization/src/market-optimization.adb"
+    ],
+    "pin_rc": 1,
+    "resolved": 535,
+    "rules": {
+     "abstract-subprogram-profile": 17,
+     "enumeration-first-eight-last-lone-commas": 3,
+     "exact": 514,
+     "overriding-indicator-profile": 1
+    },
+    "source_view_schema": null,
+    "unresolved": [],
+    "verify_rc": 0
+   }
+  },
+  "refreshed": {
+   "backtest": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 212,
+    "browser": {
+     "body_links": 424,
+     "checks": 6220,
+     "chromium": "156.0.8078.4",
+     "declarations": 936,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 848,
+     "searches": 433,
+     "specification_links": 936,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 212,
+     "specification-abstract": 22,
+     "unsupported-or-unresolved-profile": 17
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 433,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 212,
+     "bodies": 25,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 212,
+     "omitted": {
+      "specification-abstract": 22,
+      "unsupported-or-unresolved-profile": 17
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "native_documented": 433,
+    "not_inventoried": {
+     "Constants": 43,
+     "Exceptions": 36,
+     "Generic Instantiations": 7,
+     "Subprograms (operator)": 2
+    },
+    "omissions": {
+     "specification-abstract": 22,
+     "unsupported-or-unresolved-profile": 17
+    },
+    "output_files": 85,
+    "output_sha256": "9be48d25c3e1124aa07a2de86cf3ded419d614f40f6d5633447f99ea84d577b8",
+    "packages": 26,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 164,
+     "failures": 0,
+     "projections": 25,
+     "rc": 0,
+     "status": "pass"
+    },
+    "published_constants": 35,
+    "published_declarations": 468,
+    "resolved": 433,
+    "rules": {
+     "abstract-subprogram-profile": 22,
+     "enumeration-first-eight-last-lone-commas": 1,
+     "exact": 408,
+     "overriding-indicator-profile": 2
+    },
+    "search_found": 433,
+    "search_records": 459,
+    "searchable_declarations": 433,
+    "source_view_schema": 2,
+    "specification_links": 494,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "collection": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 46,
+    "browser": {
+     "body_links": 92,
+     "checks": 1360,
+     "chromium": "156.0.8078.4",
+     "declarations": 202,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 184,
+     "searches": 100,
+     "specification_links": 202,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 46,
+     "specification-abstract": 14,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 100,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 46,
+     "bodies": 5,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 46,
+     "omitted": {
+      "specification-abstract": 14,
+      "unsupported-or-unresolved-profile": 4
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "native_documented": 100,
+    "not_inventoried": {
+     "Constants": 9,
+     "Exceptions": 10,
+     "Generic Instantiations": 7
+    },
+    "omissions": {
+     "specification-abstract": 14,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "output_files": 25,
+    "output_sha256": "34479e75a27b834a3e4ad3f40e9c8b04d100127d303429c4af6bcd0672644aae",
+    "packages": 6,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 86,
+     "failures": 0,
+     "projections": 14,
+     "rc": 0,
+     "status": "pass"
+    },
+    "published_constants": 1,
+    "published_declarations": 101,
+    "resolved": 100,
+    "rules": {
+     "abstract-subprogram-profile": 14,
+     "exact": 86
+    },
+    "search_found": 100,
+    "search_records": 106,
+    "searchable_declarations": 100,
+    "source_view_schema": 2,
+    "specification_links": 107,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "optimization": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 249,
+    "browser": {
+     "body_links": 498,
+     "checks": 7574,
+     "chromium": "156.0.8078.4",
+     "declarations": 1168,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 996,
+     "searches": 540,
+     "specification_links": 1168,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 249,
+     "no-qualified-package-body": 28,
+     "specification-abstract": 22,
+     "unsupported-or-unresolved-profile": 18
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 540,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 249,
+     "bodies": 27,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 249,
+     "omitted": {
+      "no-qualified-package-body": 28,
+      "specification-abstract": 22,
+      "unsupported-or-unresolved-profile": 18
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "native_documented": 540,
+    "not_inventoried": {
+     "Constants": 52,
+     "Exceptions": 43,
+     "Generic Instantiations": 7,
+     "Generic formal parameters": 8,
+     "Subprograms (operator)": 2
+    },
+    "omissions": {
+     "no-qualified-package-body": 28,
+     "specification-abstract": 22,
+     "unsupported-or-unresolved-profile": 18
+    },
+    "output_files": 95,
+    "output_sha256": "2efa73b008578a88b5d6acf15918de387ef58f3a704527cb616e1b6b4fc9fe4e",
+    "packages": 30,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 190,
+     "failures": 0,
+     "projections": 26,
+     "rc": 0,
+     "status": "pass"
+    },
+    "published_constants": 44,
+    "published_declarations": 584,
+    "resolved": 540,
+    "rules": {
+     "abstract-subprogram-profile": 22,
+     "enumeration-first-eight-last-lone-commas": 2,
+     "exact": 514,
+     "overriding-indicator-profile": 2
+    },
+    "search_found": 540,
+    "search_records": 570,
+    "searchable_declarations": 540,
+    "source_view_schema": 2,
+    "specification_links": 614,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "reference-strategies": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 138,
+    "browser": {
+     "body_links": 276,
+     "checks": 3684,
+     "chromium": "156.0.8078.4",
+     "declarations": 510,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 552,
+     "searches": 248,
+     "specification_links": 510,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 138,
+     "specification-abstract": 20,
+     "unsupported-or-unresolved-profile": 8
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 248,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 138,
+     "bodies": 22,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 138,
+     "omitted": {
+      "specification-abstract": 20,
+      "unsupported-or-unresolved-profile": 8
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "native_documented": 248,
+    "not_inventoried": {
+     "Constants": 17,
+     "Exceptions": 25,
+     "Generic Instantiations": 7,
+     "Subprograms (operator)": 1
+    },
+    "omissions": {
+     "specification-abstract": 20,
+     "unsupported-or-unresolved-profile": 8
+    },
+    "output_files": 78,
+    "output_sha256": "37a077f8e9b41644a913d9ca574f4bb13dbc2affea547bb496e82c76eba984eb",
+    "packages": 24,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 194,
+     "failures": 0,
+     "projections": 32,
+     "rc": 0,
+     "status": "pass"
+    },
+    "published_constants": 7,
+    "published_declarations": 255,
+    "resolved": 248,
+    "rules": {
+     "abstract-subprogram-profile": 20,
+     "exact": 216,
+     "overriding-indicator-profile": 12
+    },
+    "search_found": 248,
+    "search_records": 272,
+    "searchable_declarations": 248,
+    "source_view_schema": 2,
+    "specification_links": 279,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "replay": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 77,
+    "browser": {
+     "body_links": 154,
+     "checks": 2170,
+     "chromium": "156.0.8078.4",
+     "declarations": 314,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 308,
+     "searches": 151,
+     "specification_links": 314,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 77,
+     "specification-abstract": 14,
+     "unsupported-or-unresolved-profile": 8
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 151,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 77,
+     "bodies": 7,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 77,
+     "omitted": {
+      "specification-abstract": 14,
+      "unsupported-or-unresolved-profile": 8
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "native_documented": 151,
+    "not_inventoried": {
+     "Constants": 14,
+     "Exceptions": 18,
+     "Generic Instantiations": 7,
+     "Subprograms (operator)": 1
+    },
+    "omissions": {
+     "specification-abstract": 14,
+     "unsupported-or-unresolved-profile": 8
+    },
+    "output_files": 31,
+    "output_sha256": "f38b42ae0318414cd8343c755c2b12bc9e1db3ee48018f1dda278fcf56e6f7fc",
+    "packages": 8,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 86,
+     "failures": 0,
+     "projections": 14,
+     "rc": 0,
+     "status": "pass"
+    },
+    "published_constants": 6,
+    "published_declarations": 157,
+    "resolved": 151,
+    "rules": {
+     "abstract-subprogram-profile": 14,
+     "exact": 137
+    },
+    "search_found": 151,
+    "search_records": 159,
+    "searchable_declarations": 151,
+    "source_view_schema": 2,
+    "specification_links": 165,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "storage-interface": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 26,
+    "browser": {
+     "body_links": 52,
+     "checks": 808,
+     "chromium": "156.0.8078.4",
+     "declarations": 124,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 104,
+     "searches": 61,
+     "specification_links": 124,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 26,
+     "specification-abstract": 14
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 61,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 26,
+     "bodies": 3,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 26,
+     "omitted": {
+      "specification-abstract": 14
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "native_documented": 61,
+    "not_inventoried": {
+     "Constants": 1,
+     "Exceptions": 8,
+     "Generic Instantiations": 1
+    },
+    "omissions": {
+     "specification-abstract": 14
+    },
+    "output_files": 19,
+    "output_sha256": "b63f5100a240e3e1c479cfec6a6f28c96e35019c102e232523bb60286ddc7de2",
+    "packages": 4,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 86,
+     "failures": 0,
+     "projections": 14,
+     "rc": 0,
+     "status": "pass"
+    },
+    "published_constants": 1,
+    "published_declarations": 62,
+    "resolved": 61,
+    "rules": {
+     "abstract-subprogram-profile": 14,
+     "exact": 47
+    },
+    "search_found": 61,
+    "search_records": 65,
+    "searchable_declarations": 61,
+    "source_view_schema": 2,
+    "specification_links": 66,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "storage-sqlite": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 38,
+    "browser": {
+     "body_links": 76,
+     "checks": 1080,
+     "chromium": "156.0.8078.4",
+     "declarations": 156,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 152,
+     "searches": 77,
+     "specification_links": 156,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 38,
+     "specification-abstract": 14,
+     "unsupported-or-unresolved-profile": 3
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 77,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 38,
+     "bodies": 4,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 38,
+     "omitted": {
+      "specification-abstract": 14,
+      "unsupported-or-unresolved-profile": 3
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "native_documented": 77,
+    "not_inventoried": {
+     "Constants": 1,
+     "Exceptions": 8,
+     "Generic Instantiations": 1
+    },
+    "omissions": {
+     "specification-abstract": 14,
+     "unsupported-or-unresolved-profile": 3
+    },
+    "output_files": 22,
+    "output_sha256": "34b77b02ea9e5b39bc5a034fcc66b8d829444bcf55c32904b09e19217e7fe3e3",
+    "packages": 5,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 170,
+     "failures": 0,
+     "projections": 28,
+     "rc": 0,
+     "status": "pass"
+    },
+    "published_constants": 1,
+    "published_declarations": 78,
+    "resolved": 77,
+    "rules": {
+     "abstract-subprogram-profile": 14,
+     "exact": 49,
+     "overriding-indicator-profile": 14
+    },
+    "search_found": 77,
+    "search_records": 82,
+    "searchable_declarations": 77,
+    "source_view_schema": 2,
+    "specification_links": 83,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "strategies": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 92,
+    "browser": {
+     "body_links": 184,
+     "checks": 2612,
+     "chromium": "156.0.8078.4",
+     "declarations": 380,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 368,
+     "searches": 183,
+     "specification_links": 380,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 92,
+     "specification-abstract": 20,
+     "unsupported-or-unresolved-profile": 8
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 183,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 92,
+     "bodies": 11,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 92,
+     "omitted": {
+      "specification-abstract": 20,
+      "unsupported-or-unresolved-profile": 8
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "native_documented": 183,
+    "not_inventoried": {
+     "Constants": 15,
+     "Exceptions": 21,
+     "Generic Instantiations": 7,
+     "Subprograms (operator)": 1
+    },
+    "omissions": {
+     "specification-abstract": 20,
+     "unsupported-or-unresolved-profile": 8
+    },
+    "output_files": 43,
+    "output_sha256": "5670d06f24f6870580f07b4c00a136527d3afdc5f6adf5d9675e5392fdba2c65",
+    "packages": 12,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 122,
+     "failures": 0,
+     "projections": 20,
+     "rc": 0,
+     "status": "pass"
+    },
+    "published_constants": 7,
+    "published_declarations": 190,
+    "resolved": 183,
+    "rules": {
+     "abstract-subprogram-profile": 20,
+     "exact": 163
+    },
+    "search_found": 183,
+    "search_records": 195,
+    "searchable_declarations": 183,
+    "source_view_schema": 2,
+    "specification_links": 202,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "validation": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 309,
+    "browser": {
+     "body_links": 618,
+     "checks": 10726,
+     "chromium": "156.0.8078.4",
+     "declarations": 1778,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 1236,
+     "searches": 841,
+     "specification_links": 1778,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 309,
+     "no-qualified-package-body": 104,
+     "specification-abstract": 22,
+     "specification-renaming": 1,
+     "unsupported-or-unresolved-profile": 24
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 841,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 309,
+     "bodies": 41,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 309,
+     "omitted": {
+      "no-qualified-package-body": 104,
+      "specification-abstract": 22,
+      "specification-renaming": 1,
+      "unsupported-or-unresolved-profile": 24
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "native_documented": 841,
+    "not_inventoried": {
+     "Constants": 57,
+     "Exceptions": 56,
+     "Generic Instantiations": 26,
+     "Generic formal parameters": 20,
+     "Subprograms (operator)": 2
+    },
+    "omissions": {
+     "no-qualified-package-body": 104,
+     "specification-abstract": 22,
+     "specification-renaming": 1,
+     "unsupported-or-unresolved-profile": 24
+    },
+    "output_files": 163,
+    "output_sha256": "bd8f3a521eb8ce91df20ea066fbb7de5b298c56b843b56be2d79732103abff88",
+    "packages": 57,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 228,
+     "failures": 0,
+     "projections": 28,
+     "rc": 0,
+     "status": "pass"
+    },
+    "published_constants": 48,
+    "published_declarations": 889,
+    "resolved": 841,
+    "rules": {
+     "abstract-subprogram-profile": 22,
+     "cross-package-subprogram-renaming-profile": 1,
+     "enumeration-first-eight-last-lone-commas": 3,
+     "exact": 813,
+     "overriding-indicator-profile": 2
+    },
+    "search_found": 841,
+    "search_records": 898,
+    "searchable_declarations": 841,
+    "source_view_schema": 2,
+    "specification_links": 946,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   }
+  },
+  "retained": {
+   "backtest": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 125,
+    "browser": {
+     "body_links": 250,
+     "checks": 3718,
+     "chromium": "156.0.8078.4",
+     "declarations": 560,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 500,
+     "searches": 268,
+     "specification_links": 560,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 125,
+     "specification-abstract": 17,
+     "unsupported-or-unresolved-profile": 10
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 268,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 125,
+     "bodies": 17,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 125,
+     "omitted": {
+      "specification-abstract": 17,
+      "unsupported-or-unresolved-profile": 10
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "native_documented": 268,
+    "not_inventoried": {
+     "Constants": 16,
+     "Exceptions": 33,
+     "Generic Instantiations": 5
+    },
+    "omissions": {
+     "specification-abstract": 17,
+     "unsupported-or-unresolved-profile": 10
+    },
+    "output_files": 61,
+    "output_sha256": "1b76824ce008fdb7fff8c2471fc5bcc0ce21588b0fe5594404f7e7fbf5949954",
+    "packages": 18,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 128,
+     "failures": 0,
+     "projections": 19,
+     "rc": 0,
+     "status": "pass"
+    },
+    "published_constants": 12,
+    "published_declarations": 280,
+    "resolved": 268,
+    "rules": {
+     "abstract-subprogram-profile": 17,
+     "enumeration-first-eight-last-lone-commas": 1,
+     "exact": 249,
+     "overriding-indicator-profile": 1
+    },
+    "search_found": 268,
+    "search_records": 286,
+    "searchable_declarations": 268,
+    "source_view_schema": 2,
+    "specification_links": 298,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "collection": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 36,
+    "browser": {
+     "body_links": 72,
+     "checks": 1080,
+     "chromium": "156.0.8078.4",
+     "declarations": 162,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 144,
+     "searches": 80,
+     "specification_links": 162,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 36,
+     "specification-abstract": 13,
+     "unsupported-or-unresolved-profile": 2
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 80,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 36,
+     "bodies": 4,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 36,
+     "omitted": {
+      "specification-abstract": 13,
+      "unsupported-or-unresolved-profile": 2
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "native_documented": 80,
+    "not_inventoried": {
+     "Constants": 5,
+     "Exceptions": 10,
+     "Generic Instantiations": 5
+    },
+    "omissions": {
+     "specification-abstract": 13,
+     "unsupported-or-unresolved-profile": 2
+    },
+    "output_files": 22,
+    "output_sha256": "6dd8c5fd35d8e6c55e6af03cc7e5033572a4e518eadedac3eb4bc7b1fa1bfdf4",
+    "packages": 5,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 80,
+     "failures": 0,
+     "projections": 13,
+     "rc": 0,
+     "status": "pass"
+    },
+    "published_constants": 1,
+    "published_declarations": 81,
+    "resolved": 80,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 67
+    },
+    "search_found": 80,
+    "search_records": 85,
+    "searchable_declarations": 80,
+    "source_view_schema": 2,
+    "specification_links": 86,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "optimization": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 159,
+    "browser": {
+     "body_links": 318,
+     "checks": 4956,
+     "chromium": "156.0.8078.4",
+     "declarations": 772,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 636,
+     "searches": 365,
+     "specification_links": 772,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 159,
+     "no-qualified-package-body": 23,
+     "specification-abstract": 17,
+     "unsupported-or-unresolved-profile": 11
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 365,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 159,
+     "bodies": 19,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 159,
+     "omitted": {
+      "no-qualified-package-body": 23,
+      "specification-abstract": 17,
+      "unsupported-or-unresolved-profile": 11
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "native_documented": 365,
+    "not_inventoried": {
+     "Constants": 25,
+     "Exceptions": 40,
+     "Generic Instantiations": 5,
+     "Generic formal parameters": 8
+    },
+    "omissions": {
+     "no-qualified-package-body": 23,
+     "specification-abstract": 17,
+     "unsupported-or-unresolved-profile": 11
+    },
+    "output_files": 71,
+    "output_sha256": "7847a251ea33882b27ce305808869e5995ab8e3313a052848a7ba0625b5fa523",
+    "packages": 22,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 154,
+     "failures": 0,
+     "projections": 20,
+     "rc": 0,
+     "status": "pass"
+    },
+    "published_constants": 21,
+    "published_declarations": 386,
+    "resolved": 365,
+    "rules": {
+     "abstract-subprogram-profile": 17,
+     "enumeration-first-eight-last-lone-commas": 2,
+     "exact": 345,
+     "overriding-indicator-profile": 1
+    },
+    "search_found": 365,
+    "search_records": 387,
+    "searchable_declarations": 365,
+    "source_view_schema": 2,
+    "specification_links": 408,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "reference-strategies": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 108,
+    "browser": {
+     "body_links": 216,
+     "checks": 2864,
+     "chromium": "156.0.8078.4",
+     "declarations": 394,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 432,
+     "searches": 192,
+     "specification_links": 394,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 108,
+     "specification-abstract": 16,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 192,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 108,
+     "bodies": 18,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 108,
+     "omitted": {
+      "specification-abstract": 16,
+      "unsupported-or-unresolved-profile": 4
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "native_documented": 192,
+    "not_inventoried": {
+     "Constants": 11,
+     "Exceptions": 24,
+     "Generic Instantiations": 5
+    },
+    "omissions": {
+     "specification-abstract": 16,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "output_files": 66,
+    "output_sha256": "1a02b4803739eca67c0a88afa5d15d91301b94eed0d45377fd1f4eb2df41a401",
+    "packages": 20,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 170,
+     "failures": 0,
+     "projections": 28,
+     "rc": 0,
+     "status": "pass"
+    },
+    "published_constants": 5,
+    "published_declarations": 197,
+    "resolved": 192,
+    "rules": {
+     "abstract-subprogram-profile": 16,
+     "exact": 164,
+     "overriding-indicator-profile": 12
+    },
+    "search_found": 192,
+    "search_records": 212,
+    "searchable_declarations": 192,
+    "source_view_schema": 2,
+    "specification_links": 217,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "replay": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 53,
+    "browser": {
+     "body_links": 106,
+     "checks": 1526,
+     "chromium": "156.0.8078.4",
+     "declarations": 224,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 212,
+     "searches": 108,
+     "specification_links": 224,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 53,
+     "specification-abstract": 13,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 108,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 53,
+     "bodies": 5,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 53,
+     "omitted": {
+      "specification-abstract": 13,
+      "unsupported-or-unresolved-profile": 4
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "native_documented": 108,
+    "not_inventoried": {
+     "Constants": 8,
+     "Exceptions": 18,
+     "Generic Instantiations": 5
+    },
+    "omissions": {
+     "specification-abstract": 13,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "output_files": 25,
+    "output_sha256": "42fac98c19b2a9ac09c42bc9a3c401322952bef288787f0d8316ef1deef949ec",
+    "packages": 6,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 80,
+     "failures": 0,
+     "projections": 13,
+     "rc": 0,
+     "status": "pass"
+    },
+    "published_constants": 4,
+    "published_declarations": 112,
+    "resolved": 108,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 95
+    },
+    "search_found": 108,
+    "search_records": 114,
+    "searchable_declarations": 108,
+    "source_view_schema": 2,
+    "specification_links": 118,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "storage-interface": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 26,
+    "browser": {
+     "body_links": 52,
+     "checks": 792,
+     "chromium": "156.0.8078.4",
+     "declarations": 120,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 104,
+     "searches": 59,
+     "specification_links": 120,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 26,
+     "specification-abstract": 13
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 59,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 26,
+     "bodies": 3,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 26,
+     "omitted": {
+      "specification-abstract": 13
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "native_documented": 59,
+    "not_inventoried": {
+     "Constants": 1,
+     "Exceptions": 8,
+     "Generic Instantiations": 1
+    },
+    "omissions": {
+     "specification-abstract": 13
+    },
+    "output_files": 19,
+    "output_sha256": "204d62ea23f25b3f12e4c87b0fdfdf6719c6632eaf17d9614f5451e5b038e2ec",
+    "packages": 4,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 80,
+     "failures": 0,
+     "projections": 13,
+     "rc": 0,
+     "status": "pass"
+    },
+    "published_constants": 1,
+    "published_declarations": 60,
+    "resolved": 59,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 46
+    },
+    "search_found": 59,
+    "search_records": 63,
+    "searchable_declarations": 59,
+    "source_view_schema": 2,
+    "specification_links": 64,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "storage-sqlite": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 37,
+    "browser": {
+     "body_links": 74,
+     "checks": 1044,
+     "chromium": "156.0.8078.4",
+     "declarations": 150,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 148,
+     "searches": 74,
+     "specification_links": 150,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 37,
+     "specification-abstract": 13,
+     "unsupported-or-unresolved-profile": 3
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 74,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 37,
+     "bodies": 4,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 37,
+     "omitted": {
+      "specification-abstract": 13,
+      "unsupported-or-unresolved-profile": 3
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "native_documented": 74,
+    "not_inventoried": {
+     "Constants": 1,
+     "Exceptions": 8,
+     "Generic Instantiations": 1
+    },
+    "omissions": {
+     "specification-abstract": 13,
+     "unsupported-or-unresolved-profile": 3
+    },
+    "output_files": 22,
+    "output_sha256": "eb26388a1b8ee2439833e6245096a11a5ea1fbf9cd3016a757506e4a430aa69d",
+    "packages": 5,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 158,
+     "failures": 0,
+     "projections": 26,
+     "rc": 0,
+     "status": "pass"
+    },
+    "published_constants": 1,
+    "published_declarations": 75,
+    "resolved": 74,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 48,
+     "overriding-indicator-profile": 13
+    },
+    "search_found": 74,
+    "search_records": 79,
+    "searchable_declarations": 74,
+    "source_view_schema": 2,
+    "specification_links": 80,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "strategies": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 62,
+    "browser": {
+     "body_links": 124,
+     "checks": 1792,
+     "chromium": "156.0.8078.4",
+     "declarations": 264,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 248,
+     "searches": 127,
+     "specification_links": 264,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 62,
+     "specification-abstract": 16,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 127,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 62,
+     "bodies": 7,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 62,
+     "omitted": {
+      "specification-abstract": 16,
+      "unsupported-or-unresolved-profile": 4
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "native_documented": 127,
+    "not_inventoried": {
+     "Constants": 9,
+     "Exceptions": 20,
+     "Generic Instantiations": 5
+    },
+    "omissions": {
+     "specification-abstract": 16,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "output_files": 31,
+    "output_sha256": "55b5ba24c62360b88800170066f8cbb575c738af56e6f4f24b4f976649f85518",
+    "packages": 8,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 98,
+     "failures": 0,
+     "projections": 16,
+     "rc": 0,
+     "status": "pass"
+    },
+    "published_constants": 5,
+    "published_declarations": 132,
+    "resolved": 127,
+    "rules": {
+     "abstract-subprogram-profile": 16,
+     "exact": 111
+    },
+    "search_found": 127,
+    "search_records": 135,
+    "searchable_declarations": 127,
+    "source_view_schema": 2,
+    "specification_links": 140,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "validation": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 195,
+    "browser": {
+     "body_links": 390,
+     "checks": 6772,
+     "chromium": "156.0.8078.4",
+     "declarations": 1120,
+     "failures": 0,
+     "rc": 0,
+     "reciprocal_links": 780,
+     "searches": 535,
+     "specification_links": 1120,
+     "status": "pass"
+    },
+    "callable_body_links": {
+     "linked": 195,
+     "no-qualified-package-body": 74,
+     "specification-abstract": 17,
+     "unsupported-or-unresolved-profile": 14
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 535,
+    "enhance_rc": 0,
+    "gnat_cross_reference": {
+     "agree": 195,
+     "bodies": 26,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 195,
+     "omitted": {
+      "no-qualified-package-body": 74,
+      "specification-abstract": 17,
+      "unsupported-or-unresolved-profile": 14
+     },
+     "result": "pass"
+    },
+    "language_mode": "gnat2022",
+    "native_documented": 535,
+    "not_inventoried": {
+     "Constants": 30,
+     "Exceptions": 50,
+     "Generic Instantiations": 6,
+     "Generic formal parameters": 16
+    },
+    "omissions": {
+     "no-qualified-package-body": 74,
+     "specification-abstract": 17,
+     "unsupported-or-unresolved-profile": 14
+    },
+    "output_files": 110,
+    "output_sha256": "f0b5da86a761d1dac324cbcc18486b1958168ee9af47bf745f58b25808afcdfa",
+    "packages": 38,
+    "pin_rc": 0,
+    "projection_browser": {
+     "checks": 186,
+     "failures": 0,
+     "projections": 21,
+     "rc": 0,
+     "status": "pass"
+    },
+    "published_constants": 25,
+    "published_declarations": 560,
+    "resolved": 535,
+    "rules": {
+     "abstract-subprogram-profile": 17,
+     "enumeration-first-eight-last-lone-commas": 3,
+     "exact": 514,
+     "overriding-indicator-profile": 1
+    },
+    "search_found": 535,
+    "search_records": 573,
+    "searchable_declarations": 535,
+    "source_view_schema": 2,
+    "specification_links": 598,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   }
+  },
+  "retained-default": {
+   "backtest": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 125,
+    "callable_body_links": {
+     "linked": 125,
+     "specification-abstract": 17,
+     "unsupported-or-unresolved-profile": 10
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 268,
+    "enhance_rc": 0,
+    "language_mode": null,
+    "native_documented": 268,
+    "not_inventoried": {
+     "Constants": 16,
+     "Exceptions": 33,
+     "Generic Instantiations": 5
+    },
+    "omissions": {
+     "specification-abstract": 17,
+     "unsupported-or-unresolved-profile": 10
+    },
+    "output_files": 61,
+    "output_sha256": "6da8480420252f4095fd2e69e3bd96520bacab66fb4476ae5756dfed7eec88fe",
+    "packages": 18,
+    "pin_rc": 0,
+    "published_constants": 12,
+    "published_declarations": 280,
+    "resolved": 268,
+    "rules": {
+     "abstract-subprogram-profile": 17,
+     "enumeration-first-eight-last-lone-commas": 1,
+     "exact": 249,
+     "overriding-indicator-profile": 1
+    },
+    "search_found": 268,
+    "search_records": 286,
+    "searchable_declarations": 268,
+    "source_view_schema": 2,
+    "specification_links": 298,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "collection": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 36,
+    "callable_body_links": {
+     "linked": 36,
+     "specification-abstract": 13,
+     "unsupported-or-unresolved-profile": 2
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 80,
+    "enhance_rc": 0,
+    "language_mode": null,
+    "native_documented": 80,
+    "not_inventoried": {
+     "Constants": 5,
+     "Exceptions": 10,
+     "Generic Instantiations": 5
+    },
+    "omissions": {
+     "specification-abstract": 13,
+     "unsupported-or-unresolved-profile": 2
+    },
+    "output_files": 22,
+    "output_sha256": "3b957dc8e2d95925dad170fafbef59a16bfc23a49c0741c623ad6bcae8240ab4",
+    "packages": 5,
+    "pin_rc": 0,
+    "published_constants": 1,
+    "published_declarations": 81,
+    "resolved": 80,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 67
+    },
+    "search_found": 80,
+    "search_records": 85,
+    "searchable_declarations": 80,
+    "source_view_schema": 2,
+    "specification_links": 86,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "optimization": {
+    "base": {
+     "omission_difference": {},
+     "schema": null,
+     "site_equal": true
+    },
+    "body_links": null,
+    "callable_body_links": null,
+    "callables_without_body_or_reason": 0,
+    "declarations": 365,
+    "enhance_rc": 0,
+    "language_mode": null,
+    "native_documented": 365,
+    "not_inventoried": {
+     "Constants": 25,
+     "Exceptions": 40,
+     "Generic Instantiations": 5,
+     "Generic formal parameters": 8
+    },
+    "omissions": {},
+    "output_files": 29,
+    "output_sha256": "52a70d6a24b8411adade72b0470da35ebb5aea01ef75c06ea94925e5ea74dfa1",
+    "packages": 22,
+    "pin_error": [
+     "ada_gnatdoc_enhancer.errors.EnhancementError: unsupported package body boundary: optimization/src/market-optimization.adb"
+    ],
+    "pin_rc": 1,
+    "published_constants": 0,
+    "published_declarations": 0,
+    "resolved": 365,
+    "rules": {
+     "abstract-subprogram-profile": 17,
+     "enumeration-first-eight-last-lone-commas": 2,
+     "exact": 345,
+     "overriding-indicator-profile": 1
+    },
+    "search_found": 0,
+    "search_records": 387,
+    "searchable_declarations": 0,
+    "source_view_schema": null,
+    "specification_links": null,
+    "unexpected_omissions": [
+     "Market.Backtest#1fe2fc9dfcf8",
+     "Market.Backtest#22909802f502",
+     "Market.Backtest#2a30e42dbce7",
+     "Market.Backtest#32abe3a8b51f",
+     "Market.Backtest#38be9f0790d2",
+     "Market.Backtest#40020c65bd23",
+     "Market.Backtest#5755ce3f8e33",
+     "Market.Backtest#5e576b72df13",
+     "Market.Backtest#5ee53d732cab",
+     "Market.Backtest#5ee807a131d5",
+     "Market.Backtest#730657591306",
+     "Market.Backtest#84974cf5a835",
+     "Market.Backtest#88fecd8ca542",
+     "Market.Backtest#a0a7b9bf3255",
+     "Market.Backtest#a1d6ffe6a240",
+     "Market.Backtest#acc01dcd3868",
+     "Market.Backtest#b802663b69d8",
+     "Market.Backtest#b9125d2ecbe1",
+     "Market.Backtest#bf1eb31a8968",
+     "Market.Backtest#ceedd07f8b57",
+     "Market.Backtest#d52155662ed2",
+     "Market.Backtest#df2cad162d84",
+     "Market.Backtest#e5325505eccb",
+     "Market.Backtest#eef8ab3c6ab1",
+     "Market.Backtest#f1cda95b05f9",
+     "Market.Backtest#fda1aaeedf1e",
+     "Market.Backtest.Allocation#0a7423a2013b",
+     "Market.Backtest.Allocation#174fa352d62c",
+     "Market.Backtest.Allocation#18f1f578db83",
+     "Market.Backtest.Allocation#385c5d20a128",
+     "Market.Backtest.Allocation#4d1bbe330dd4",
+     "Market.Backtest.Allocation#5fa4c002ea0b",
+     "Market.Backtest.Allocation#669f9b8fc3f9",
+     "Market.Backtest.Allocation#6a87f0ded3bd",
+     "Market.Backtest.Allocation#6e4ca81aa155",
+     "Market.Backtest.Allocation#70629be3997f",
+     "Market.Backtest.Allocation#796f346c358f",
+     "Market.Backtest.Allocation#7a114be53aac",
+     "Market.Backtest.Allocation#7b033faf7b57",
+     "Market.Backtest.Allocation#7e27ca74c244",
+     "Market.Backtest.Allocation#8136a4d6362b",
+     "Market.Backtest.Allocation#84afc0ee5461",
+     "Market.Backtest.Allocation#8ed9a161ea29",
+     "Market.Backtest.Allocation#97b8038043ae",
+     "Market.Backtest.Allocation#ab922a0b5cfb",
+     "Market.Backtest.Allocation#b0082efba015",
+     "Market.Backtest.Allocation#c1638659b626",
+     "Market.Backtest.Allocation#c766e033125d",
+     "Market.Backtest.Allocation#d2d53bb27e8a",
+     "Market.Backtest.Allocation#e8bc4b3caa80",
+     "Market.Backtest.Allocation#f84f3d281078",
+     "Market.Backtest.Benchmarks#0f8184738d54",
+     "Market.Backtest.Benchmarks#2e0db1bfb751",
+     "Market.Backtest.Benchmarks#4522d3bb5e7d",
+     "Market.Backtest.Benchmarks#596cf14f60b4",
+     "Market.Backtest.Benchmarks#8c3db7637e1c",
+     "Market.Backtest.Benchmarks#9507f2e26405",
+     "Market.Backtest.Benchmarks#9b0edf7b7d7d",
+     "Market.Backtest.Benchmarks#a73d97b727f8",
+     "Market.Backtest.Benchmarks#a8fbdae2b27f",
+     "Market.Backtest.Benchmarks#ee2a63023447",
+     "Market.Backtest.Benchmarks#f5c1d89c4b4b",
+     "Market.Backtest.Costs#7c4bd292a9eb",
+     "Market.Backtest.Costs#974d6103158d",
+     "Market.Backtest.Costs#a118c5e31266",
+     "Market.Backtest.Costs#c6ef5ff18c09",
+     "Market.Backtest.Costs#cb06887614b1",
+     "Market.Backtest.Costs#fa2922291546",
+     "Market.Backtest.Money#216434c7db87",
+     "Market.Backtest.Money#39d5afdc180c",
+     "Market.Backtest.Money#3e4e76146faa",
+     "Market.Backtest.Money#d8e7d3509d32",
+     "Market.Backtest.Money#fb096486f557",
+     "Market.Backtest.Performance#0610275ed681",
+     "Market.Backtest.Performance#572cfefe4cb7",
+     "Market.Backtest.Performance#6dc4dcc8c846",
+     "Market.Backtest.Performance#857d4384d012",
+     "Market.Backtest.Performance#a486dacb2f72",
+     "Market.Backtest.Performance#ae515bc86cec",
+     "Market.Backtest.Performance#c0896fa33e73",
+     "Market.Backtest.Performance#c9211841f4c1",
+     "Market.Backtest.Performance#eab3250866c4",
+     "Market.Backtest.Performance#fa22edec54b9",
+     "Market.Backtest.Performance.Relative#02eeb1025182",
+     "Market.Backtest.Performance.Relative#22247ebe3475",
+     "Market.Backtest.Performance.Relative#354e29a378c4",
+     "Market.Backtest.Performance.Relative#549b6f9727aa",
+     "Market.Backtest.Performance.Relative#63e875a705f2",
+     "Market.Backtest.Performance.Relative#707116b5f05d",
+     "Market.Backtest.Performance.Relative#7714014927f3",
+     "Market.Backtest.Performance.Relative#b193698abb58",
+     "Market.Backtest.Performance.Relative#bf08387abb98",
+     "Market.Backtest.Performance.Relative#c8413c1ccd4b",
+     "Market.Backtest.Performance.Relative#e3095849c74e",
+     "Market.Backtest.Performance.Relative#f6e2f0701a6a",
+     "Market.Backtest.Portfolios#006aabcaccea",
+     "Market.Backtest.Portfolios#07092e1d33ec",
+     "Market.Backtest.Portfolios#094b4aeee047",
+     "Market.Backtest.Portfolios#0d5da0800938",
+     "Market.Backtest.Portfolios#0d6ec89add66",
+     "Market.Backtest.Portfolios#124955feb6b3",
+     "Market.Backtest.Portfolios#16d302958958",
+     "Market.Backtest.Portfolios#1dafd55a05e2",
+     "Market.Backtest.Portfolios#1e7475579d50",
+     "Market.Backtest.Portfolios#26a6f3ae57b2",
+     "Market.Backtest.Portfolios#3f5a3ab85744",
+     "Market.Backtest.Portfolios#4e2b5a32cc40",
+     "Market.Backtest.Portfolios#4f5c1982d740",
+     "Market.Backtest.Portfolios#54d023962db4",
+     "Market.Backtest.Portfolios#5c3f6848e064",
+     "Market.Backtest.Portfolios#640aa87308ec",
+     "Market.Backtest.Portfolios#655678025e0b",
+     "Market.Backtest.Portfolios#6bb1ddf62e9d",
+     "Market.Backtest.Portfolios#7b386ab2520d",
+     "Market.Backtest.Portfolios#7c9991b9e575",
+     "Market.Backtest.Portfolios#80d10e725fdb",
+     "Market.Backtest.Portfolios#81b6b35de5c2",
+     "Market.Backtest.Portfolios#8a4f0b4bd666",
+     "Market.Backtest.Portfolios#8bc83d87b85f",
+     "Market.Backtest.Portfolios#a1dc2ba3c040",
+     "Market.Backtest.Portfolios#a21773866ff5",
+     "Market.Backtest.Portfolios#aadcb008341e",
+     "Market.Backtest.Portfolios#ac607f963064",
+     "Market.Backtest.Portfolios#c4615903424b",
+     "Market.Backtest.Portfolios#ce9f0cf6cd9e",
+     "Market.Backtest.Portfolios#d0345ba45687",
+     "Market.Backtest.Portfolios#d3a05b26eebb",
+     "Market.Backtest.Portfolios#de7d9b3d09b1",
+     "Market.Backtest.Portfolios#e2ffd5aba4f2",
+     "Market.Backtest.Portfolios#e5ed0507e9a0",
+     "Market.Backtest.Portfolios#fa2365613811",
+     "Market.Backtest.Portfolios#fe2ff831441d",
+     "Market.Backtest.Portfolios.Segmented#261b3dcad3b7",
+     "Market.Backtest.Portfolios.Segmented#2cc7f01e6469",
+     "Market.Backtest.Portfolios.Segmented#688a04853134",
+     "Market.Backtest.Portfolios.Segmented#8798f0004a54",
+     "Market.Backtest.Portfolios.Segmented#88c215616438",
+     "Market.Backtest.Sizing#041494c0d5db",
+     "Market.Backtest.Sizing#0fefda67784f",
+     "Market.Backtest.Sizing#7a4e04fd9f63",
+     "Market.Backtest.Sizing#9a6e7404d74f",
+     "Market.Bars#03b7ff1e423a",
+     "Market.Bars#08e14ede1796",
+     "Market.Bars#11c7d69c7d14",
+     "Market.Bars#22460387e43a",
+     "Market.Bars#2390bc1ae5ec",
+     "Market.Bars#30598ba4d7aa",
+     "Market.Bars#3cefa0e7377b",
+     "Market.Bars#4c9326a7fa93",
+     "Market.Bars#56e2d42228ca",
+     "Market.Bars#5ecafb620e71",
+     "Market.Bars#5f99844891d2",
+     "Market.Bars#67da5a4a0645",
+     "Market.Bars#6c06ebe34882",
+     "Market.Bars#7512a34261a5",
+     "Market.Bars#7c2fceb95e6d",
+     "Market.Bars#7f41e7f7119d",
+     "Market.Bars#892b9c1179d5",
+     "Market.Bars#89ecd5341e80",
+     "Market.Bars#91149aaab70f",
+     "Market.Bars#959dfd053d4d",
+     "Market.Bars#ae7bfe71087a",
+     "Market.Bars#b8c6fa8696b0",
+     "Market.Bars#b8cc1ffb577a",
+     "Market.Bars#ca160b066116",
+     "Market.Bars#d913ac347300",
+     "Market.Bars#f1cd8af4ec58",
+     "Market.Bars#fc7597cf7daa",
+     "Market.Collection#030c2774346d",
+     "Market.Collection#093520b90716",
+     "Market.Collection#11fad39fbd9e",
+     "Market.Collection#13220df7f37e",
+     "Market.Collection#1ee23f6485ed",
+     "Market.Collection#20347115c8dd",
+     "Market.Collection#2bff9f971a38",
+     "Market.Collection#334a0da89b47",
+     "Market.Collection#60144ddb821d",
+     "Market.Collection#67fb802e9b59",
+     "Market.Collection#83be0a800395",
+     "Market.Collection#864f74e75113",
+     "Market.Collection#8a56359a54e9",
+     "Market.Collection#8d78a91474ce",
+     "Market.Collection#8fe2e036f077",
+     "Market.Collection#9f0434238998",
+     "Market.Collection#b33814a88062",
+     "Market.Collection#d1c87cc75ccd",
+     "Market.Collection#d76fb1334ab8",
+     "Market.Collection#f1a785f5efc2",
+     "Market.Collection#f2604bec2104",
+     "Market.Fixtures#651c030f0187",
+     "Market.Fixtures#7359a3f482ed",
+     "Market.Fixtures#9849e99ed0a4",
+     "Market.Fixtures#e16d5dab12bf",
+     "Market.Optimization#1e391ce8bcf2",
+     "Market.Optimization#2b443896c1fa",
+     "Market.Optimization#2e6aca68bd41",
+     "Market.Optimization#35e7e1976c2a",
+     "Market.Optimization#3e006b042556",
+     "Market.Optimization#5fd55d54d6b9",
+     "Market.Optimization#a2c157df9792",
+     "Market.Optimization#a39ea89a9a61",
+     "Market.Optimization#a98f971f4dab",
+     "Market.Optimization#bba76fcea5d0",
+     "Market.Optimization#be9b101e34e7",
+     "Market.Optimization#cb2612045057",
+     "Market.Optimization#e769df109772",
+     "Market.Optimization.Analysis#08214235599b",
+     "Market.Optimization.Analysis#0c347a76f19b",
+     "Market.Optimization.Analysis#114c01c799e2",
+     "Market.Optimization.Analysis#129398730f33",
+     "Market.Optimization.Analysis#16fb5c85badc",
+     "Market.Optimization.Analysis#1aac05fbfaf2",
+     "Market.Optimization.Analysis#1c0148294b8f",
+     "Market.Optimization.Analysis#238944fce38c",
+     "Market.Optimization.Analysis#253e195c53c2",
+     "Market.Optimization.Analysis#2540c9f15f2d",
+     "Market.Optimization.Analysis#2911c607c513",
+     "Market.Optimization.Analysis#2d0a3417a892",
+     "Market.Optimization.Analysis#2f67d378a412",
+     "Market.Optimization.Analysis#33da13b388ad",
+     "Market.Optimization.Analysis#55380e850cab",
+     "Market.Optimization.Analysis#5b4b79f856fe",
+     "Market.Optimization.Analysis#5bf8bf88402a",
+     "Market.Optimization.Analysis#5f1fb0145354",
+     "Market.Optimization.Analysis#629a7884ef60",
+     "Market.Optimization.Analysis#63760c06f7ba",
+     "Market.Optimization.Analysis#64ae79019366",
+     "Market.Optimization.Analysis#67046e1c3a0a",
+     "Market.Optimization.Analysis#69b8d794c988",
+     "Market.Optimization.Analysis#6b7f9b2ee8af",
+     "Market.Optimization.Analysis#6e02a323d1f0",
+     "Market.Optimization.Analysis#726bd15f024b",
+     "Market.Optimization.Analysis#7bbcf60ae484",
+     "Market.Optimization.Analysis#83011d385dca",
+     "Market.Optimization.Analysis#8ea69ff336d0",
+     "Market.Optimization.Analysis#984f0f390a0f",
+     "Market.Optimization.Analysis#9fbd0a8479b8",
+     "Market.Optimization.Analysis#a118eea086fd",
+     "Market.Optimization.Analysis#a92255623079",
+     "Market.Optimization.Analysis#aac0023190d6",
+     "Market.Optimization.Analysis#ac2820dfd89c",
+     "Market.Optimization.Analysis#b00ead15484b",
+     "Market.Optimization.Analysis#b0568883dd03",
+     "Market.Optimization.Analysis#b0909ff01964",
+     "Market.Optimization.Analysis#b7cefa5db598",
+     "Market.Optimization.Analysis#c04ac962db5e",
+     "Market.Optimization.Analysis#c324c2c13c52",
+     "Market.Optimization.Analysis#c7bfd200422a",
+     "Market.Optimization.Analysis#c7fe59cc136d",
+     "Market.Optimization.Analysis#cd3ef8faaaab",
+     "Market.Optimization.Analysis#d3d286796135",
+     "Market.Optimization.Analysis#d6e5995b4a28",
+     "Market.Optimization.Analysis#dd5a6e893050",
+     "Market.Optimization.Analysis#e9c202385a8b",
+     "Market.Optimization.Analysis#eabbd9f9e988",
+     "Market.Optimization.Analysis#f2a2d65fa873",
+     "Market.Optimization.Analysis#f6ee568191c2",
+     "Market.Optimization.Analysis#f6f50bb172dc",
+     "Market.Optimization.Analysis#fc409f29930c",
+     "Market.Optimization.Analysis#ff4c73525576",
+     "Market.Optimization.Analysis#ff74c33728cf",
+     "Market.Optimization.Analysis.From_Sweeps#97fbd6320268",
+     "Market.Optimization.Sweeps#0511187bb0e0",
+     "Market.Optimization.Sweeps#2b5f9f819490",
+     "Market.Optimization.Sweeps#34682a222b8f",
+     "Market.Optimization.Sweeps#3fb1cc2d05df",
+     "Market.Optimization.Sweeps#4dad0a642063",
+     "Market.Optimization.Sweeps#511c25e68d00",
+     "Market.Optimization.Sweeps#527cb9c1378a",
+     "Market.Optimization.Sweeps#57f395ddb3b2",
+     "Market.Optimization.Sweeps#65db92c2410b",
+     "Market.Optimization.Sweeps#7024cb3d630c",
+     "Market.Optimization.Sweeps#72e4b1a66cb4",
+     "Market.Optimization.Sweeps#8941ebb61e91",
+     "Market.Optimization.Sweeps#8a935a1baec6",
+     "Market.Optimization.Sweeps#9807167a4fc9",
+     "Market.Optimization.Sweeps#9e79833ded68",
+     "Market.Optimization.Sweeps#a382edc77fac",
+     "Market.Optimization.Sweeps#b329d8cc2e1f",
+     "Market.Optimization.Sweeps#b4d970d741f2",
+     "Market.Optimization.Sweeps#b4eea77a8d5a",
+     "Market.Optimization.Sweeps#c1534461f3c2",
+     "Market.Optimization.Sweeps#c18f5600dbbd",
+     "Market.Optimization.Sweeps#d7c641cd84c7",
+     "Market.Optimization.Sweeps#d8e01ffdcbe3",
+     "Market.Optimization.Sweeps#df6c8967f046",
+     "Market.Optimization.Sweeps#ed1e02690ec7",
+     "Market.Optimization.Sweeps#f114a1bf30e5",
+     "Market.Optimization.Sweeps#f281e5635db1",
+     "Market.Optimization.Sweeps#fc28b7039d29",
+     "Market.Replay#0594bb0501d0",
+     "Market.Replay#1024073439c1",
+     "Market.Replay#2bbb59854151",
+     "Market.Replay#2c879e03e68b",
+     "Market.Replay#3324e5fe6879",
+     "Market.Replay#42d59d912e84",
+     "Market.Replay#4eee009bac1c",
+     "Market.Replay#54f78b5e20bf",
+     "Market.Replay#57f23699f4e5",
+     "Market.Replay#5f905b311ca2",
+     "Market.Replay#8b288da90586",
+     "Market.Replay#a32c1a4ead2b",
+     "Market.Replay#a557602b92c2",
+     "Market.Replay#a7e8ed7fd043",
+     "Market.Replay#ad80c3e8ec02",
+     "Market.Replay#b410dcbce0fd",
+     "Market.Replay#ba375e494f2a",
+     "Market.Replay#c7bbb8129aa1",
+     "Market.Replay#d05610501ec0",
+     "Market.Replay#d14593793238",
+     "Market.Replay#d163df049ee8",
+     "Market.Replay#d3be83e8edb5",
+     "Market.Replay#d3f908557b47",
+     "Market.Replay#d55edacb4bef",
+     "Market.Replay#d85f36f0e306",
+     "Market.Replay#f2d9f8556e13",
+     "Market.Replay#fa1ae5491c7c",
+     "Market.Replay#ff6ef3775903",
+     "Market.Storage#00d19888dc68",
+     "Market.Storage#17b483f51511",
+     "Market.Storage#19bd4965065d",
+     "Market.Storage#1bdfe738e7e1",
+     "Market.Storage#203b9dc3862b",
+     "Market.Storage#25465da02ccd",
+     "Market.Storage#283f3b6669f0",
+     "Market.Storage#2c5320f2d9f4",
+     "Market.Storage#2d5b110ec5fd",
+     "Market.Storage#30a2bbb59d85",
+     "Market.Storage#3b86342c9b33",
+     "Market.Storage#456c34d35e5c",
+     "Market.Storage#587d6915da08",
+     "Market.Storage#6d55b0fbb8b4",
+     "Market.Storage#7819bb47c9d9",
+     "Market.Storage#99e32891d67b",
+     "Market.Storage#a3c3edf3cbd2",
+     "Market.Storage#ad5354e9ff64",
+     "Market.Storage#ae8b79886343",
+     "Market.Storage#aed1ad99eb1c",
+     "Market.Storage#b4ba9ebf593b",
+     "Market.Storage#b5e383527f02",
+     "Market.Storage#bb3d21ce5463",
+     "Market.Storage#e6eb67db6205",
+     "Market.Storage#e85bf1313459",
+     "Market.Storage#ee5795236f34",
+     "Market.Storage#f32933faf2a0",
+     "Market.Storage#f6f04b44cc97",
+     "Market.Strategies#02e3608d98b1",
+     "Market.Strategies#061d07ff1829",
+     "Market.Strategies#298ddea88431",
+     "Market.Strategies#35c8983cb216",
+     "Market.Strategies#74f20603e835",
+     "Market.Strategies#98a0b669917f",
+     "Market.Strategies#99554cae44ab",
+     "Market.Strategies#a9b6e725e52a",
+     "Market.Strategies#f59f4e0c0808",
+     "Market.Strategies.Runner#355a08a428db",
+     "Market.Strategies.Runner#6defe81b575a",
+     "Market.Strategies.Runner#77919bc9380f",
+     "Market.Strategies.Runner#79ddd84604ed",
+     "Market.Strategies.Runner#9406237f7d5b",
+     "Market.Strategies.Runner#b1b278843747",
+     "Market.Strategies.Runner#d9d3d552e6c2",
+     "Market.Strategies.Runner#dae523ae7adc",
+     "Market.Strategies.Runner#ec001351d7e3",
+     "Market.Strategies.Runner#ed84756a7e78"
+    ],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "reference-strategies": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 108,
+    "callable_body_links": {
+     "linked": 108,
+     "specification-abstract": 16,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 192,
+    "enhance_rc": 0,
+    "language_mode": null,
+    "native_documented": 192,
+    "not_inventoried": {
+     "Constants": 11,
+     "Exceptions": 24,
+     "Generic Instantiations": 5
+    },
+    "omissions": {
+     "specification-abstract": 16,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "output_files": 66,
+    "output_sha256": "7e468b46049d1f72e618c3496b17a850ca0429bd3bea4fb20c6a1488ea896a0d",
+    "packages": 20,
+    "pin_rc": 0,
+    "published_constants": 5,
+    "published_declarations": 197,
+    "resolved": 192,
+    "rules": {
+     "abstract-subprogram-profile": 16,
+     "exact": 164,
+     "overriding-indicator-profile": 12
+    },
+    "search_found": 192,
+    "search_records": 212,
+    "searchable_declarations": 192,
+    "source_view_schema": 2,
+    "specification_links": 217,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "replay": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 53,
+    "callable_body_links": {
+     "linked": 53,
+     "specification-abstract": 13,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 108,
+    "enhance_rc": 0,
+    "language_mode": null,
+    "native_documented": 108,
+    "not_inventoried": {
+     "Constants": 8,
+     "Exceptions": 18,
+     "Generic Instantiations": 5
+    },
+    "omissions": {
+     "specification-abstract": 13,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "output_files": 25,
+    "output_sha256": "5f06d4e3852235c5da6763b165369b23fed0a824b2accafba38573496e00d84b",
+    "packages": 6,
+    "pin_rc": 0,
+    "published_constants": 4,
+    "published_declarations": 112,
+    "resolved": 108,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 95
+    },
+    "search_found": 108,
+    "search_records": 114,
+    "searchable_declarations": 108,
+    "source_view_schema": 2,
+    "specification_links": 118,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "storage-interface": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 26,
+    "callable_body_links": {
+     "linked": 26,
+     "specification-abstract": 13
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 59,
+    "enhance_rc": 0,
+    "language_mode": null,
+    "native_documented": 59,
+    "not_inventoried": {
+     "Constants": 1,
+     "Exceptions": 8,
+     "Generic Instantiations": 1
+    },
+    "omissions": {
+     "specification-abstract": 13
+    },
+    "output_files": 19,
+    "output_sha256": "6df50599ce785570f3688434693034844ff675c654c22e7a8d07fe66ed05b917",
+    "packages": 4,
+    "pin_rc": 0,
+    "published_constants": 1,
+    "published_declarations": 60,
+    "resolved": 59,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 46
+    },
+    "search_found": 59,
+    "search_records": 63,
+    "searchable_declarations": 59,
+    "source_view_schema": 2,
+    "specification_links": 64,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "storage-sqlite": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 37,
+    "callable_body_links": {
+     "linked": 37,
+     "specification-abstract": 13,
+     "unsupported-or-unresolved-profile": 3
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 74,
+    "enhance_rc": 0,
+    "language_mode": null,
+    "native_documented": 74,
+    "not_inventoried": {
+     "Constants": 1,
+     "Exceptions": 8,
+     "Generic Instantiations": 1
+    },
+    "omissions": {
+     "specification-abstract": 13,
+     "unsupported-or-unresolved-profile": 3
+    },
+    "output_files": 22,
+    "output_sha256": "836fdb0b3f99a82f354ce414159acbe53fd0264d7507655c52018e275f401df1",
+    "packages": 5,
+    "pin_rc": 0,
+    "published_constants": 1,
+    "published_declarations": 75,
+    "resolved": 74,
+    "rules": {
+     "abstract-subprogram-profile": 13,
+     "exact": 48,
+     "overriding-indicator-profile": 13
+    },
+    "search_found": 74,
+    "search_records": 79,
+    "searchable_declarations": 74,
+    "source_view_schema": 2,
+    "specification_links": 80,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "strategies": {
+    "base": {
+     "omission_difference": {},
+     "schema": 2,
+     "site_equal": true
+    },
+    "body_links": 62,
+    "callable_body_links": {
+     "linked": 62,
+     "specification-abstract": 16,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "callables_without_body_or_reason": 0,
+    "declarations": 127,
+    "enhance_rc": 0,
+    "language_mode": null,
+    "native_documented": 127,
+    "not_inventoried": {
+     "Constants": 9,
+     "Exceptions": 20,
+     "Generic Instantiations": 5
+    },
+    "omissions": {
+     "specification-abstract": 16,
+     "unsupported-or-unresolved-profile": 4
+    },
+    "output_files": 31,
+    "output_sha256": "f11884abef37e0f027e842fab14c28957a0829e758c7cfda1ee2bf1cc62bf6e9",
+    "packages": 8,
+    "pin_rc": 0,
+    "published_constants": 5,
+    "published_declarations": 132,
+    "resolved": 127,
+    "rules": {
+     "abstract-subprogram-profile": 16,
+     "exact": 111
+    },
+    "search_found": 127,
+    "search_records": 135,
+    "searchable_declarations": 127,
+    "source_view_schema": 2,
+    "specification_links": 140,
+    "unexpected_omissions": [],
+    "unresolved": [],
+    "verify_rc": 0
+   },
+   "validation": {
+    "base": {
+     "omission_difference": {},
+     "schema": null,
+     "site_equal": true
+    },
+    "body_links": null,
+    "callable_body_links": null,
+    "callables_without_body_or_reason": 0,
+    "declarations": 535,
+    "enhance_rc": 0,
+    "language_mode": null,
+    "native_documented": 535,
+    "not_inventoried": {
+     "Constants": 30,
+     "Exceptions": 50,
+     "Generic Instantiations": 6,
+     "Generic formal parameters": 16
+    },
+    "omissions": {},
+    "output_files": 45,
+    "output_sha256": "78481c0c51cb49d261464ce2ed47cac84b1cf5bd2b094b41167bb83d776335bf",
+    "packages": 38,
+    "pin_error": [
+     "ada_gnatdoc_enhancer.errors.EnhancementError: unsupported package body boundary: optimization/src/market-optimization.adb"
+    ],
+    "pin_rc": 1,
+    "published_constants": 0,
+    "published_declarations": 0,
+    "resolved": 535,
+    "rules": {
+     "abstract-subprogram-profile": 17,
+     "enumeration-first-eight-last-lone-commas": 3,
+     "exact": 514,
+     "overriding-indicator-profile": 1
+    },
+    "search_found": 0,
+    "search_records": 573,
+    "searchable_declarations": 0,
+    "source_view_schema": null,
+    "specification_links": null,
+    "unexpected_omissions": [
+     "Market.Backtest#1fe2fc9dfcf8",
+     "Market.Backtest#22909802f502",
+     "Market.Backtest#2a30e42dbce7",
+     "Market.Backtest#32abe3a8b51f",
+     "Market.Backtest#38be9f0790d2",
+     "Market.Backtest#40020c65bd23",
+     "Market.Backtest#5755ce3f8e33",
+     "Market.Backtest#5e576b72df13",
+     "Market.Backtest#5ee53d732cab",
+     "Market.Backtest#5ee807a131d5",
+     "Market.Backtest#730657591306",
+     "Market.Backtest#84974cf5a835",
+     "Market.Backtest#88fecd8ca542",
+     "Market.Backtest#a0a7b9bf3255",
+     "Market.Backtest#a1d6ffe6a240",
+     "Market.Backtest#acc01dcd3868",
+     "Market.Backtest#b802663b69d8",
+     "Market.Backtest#b9125d2ecbe1",
+     "Market.Backtest#bf1eb31a8968",
+     "Market.Backtest#ceedd07f8b57",
+     "Market.Backtest#d52155662ed2",
+     "Market.Backtest#df2cad162d84",
+     "Market.Backtest#e5325505eccb",
+     "Market.Backtest#eef8ab3c6ab1",
+     "Market.Backtest#f1cda95b05f9",
+     "Market.Backtest#fda1aaeedf1e",
+     "Market.Backtest.Allocation#0a7423a2013b",
+     "Market.Backtest.Allocation#174fa352d62c",
+     "Market.Backtest.Allocation#18f1f578db83",
+     "Market.Backtest.Allocation#385c5d20a128",
+     "Market.Backtest.Allocation#4d1bbe330dd4",
+     "Market.Backtest.Allocation#5fa4c002ea0b",
+     "Market.Backtest.Allocation#669f9b8fc3f9",
+     "Market.Backtest.Allocation#6a87f0ded3bd",
+     "Market.Backtest.Allocation#6e4ca81aa155",
+     "Market.Backtest.Allocation#70629be3997f",
+     "Market.Backtest.Allocation#796f346c358f",
+     "Market.Backtest.Allocation#7a114be53aac",
+     "Market.Backtest.Allocation#7b033faf7b57",
+     "Market.Backtest.Allocation#7e27ca74c244",
+     "Market.Backtest.Allocation#8136a4d6362b",
+     "Market.Backtest.Allocation#84afc0ee5461",
+     "Market.Backtest.Allocation#8ed9a161ea29",
+     "Market.Backtest.Allocation#97b8038043ae",
+     "Market.Backtest.Allocation#ab922a0b5cfb",
+     "Market.Backtest.Allocation#b0082efba015",
+     "Market.Backtest.Allocation#c1638659b626",
+     "Market.Backtest.Allocation#c766e033125d",
+     "Market.Backtest.Allocation#d2d53bb27e8a",
+     "Market.Backtest.Allocation#e8bc4b3caa80",
+     "Market.Backtest.Allocation#f84f3d281078",
+     "Market.Backtest.Benchmarks#0f8184738d54",
+     "Market.Backtest.Benchmarks#2e0db1bfb751",
+     "Market.Backtest.Benchmarks#4522d3bb5e7d",
+     "Market.Backtest.Benchmarks#596cf14f60b4",
+     "Market.Backtest.Benchmarks#8c3db7637e1c",
+     "Market.Backtest.Benchmarks#9507f2e26405",
+     "Market.Backtest.Benchmarks#9b0edf7b7d7d",
+     "Market.Backtest.Benchmarks#a73d97b727f8",
+     "Market.Backtest.Benchmarks#a8fbdae2b27f",
+     "Market.Backtest.Benchmarks#ee2a63023447",
+     "Market.Backtest.Benchmarks#f5c1d89c4b4b",
+     "Market.Backtest.Costs#7c4bd292a9eb",
+     "Market.Backtest.Costs#974d6103158d",
+     "Market.Backtest.Costs#a118c5e31266",
+     "Market.Backtest.Costs#c6ef5ff18c09",
+     "Market.Backtest.Costs#cb06887614b1",
+     "Market.Backtest.Costs#fa2922291546",
+     "Market.Backtest.Money#216434c7db87",
+     "Market.Backtest.Money#39d5afdc180c",
+     "Market.Backtest.Money#3e4e76146faa",
+     "Market.Backtest.Money#d8e7d3509d32",
+     "Market.Backtest.Money#fb096486f557",
+     "Market.Backtest.Performance#0610275ed681",
+     "Market.Backtest.Performance#572cfefe4cb7",
+     "Market.Backtest.Performance#6dc4dcc8c846",
+     "Market.Backtest.Performance#857d4384d012",
+     "Market.Backtest.Performance#a486dacb2f72",
+     "Market.Backtest.Performance#ae515bc86cec",
+     "Market.Backtest.Performance#c0896fa33e73",
+     "Market.Backtest.Performance#c9211841f4c1",
+     "Market.Backtest.Performance#eab3250866c4",
+     "Market.Backtest.Performance#fa22edec54b9",
+     "Market.Backtest.Performance.Relative#02eeb1025182",
+     "Market.Backtest.Performance.Relative#22247ebe3475",
+     "Market.Backtest.Performance.Relative#354e29a378c4",
+     "Market.Backtest.Performance.Relative#549b6f9727aa",
+     "Market.Backtest.Performance.Relative#63e875a705f2",
+     "Market.Backtest.Performance.Relative#707116b5f05d",
+     "Market.Backtest.Performance.Relative#7714014927f3",
+     "Market.Backtest.Performance.Relative#b193698abb58",
+     "Market.Backtest.Performance.Relative#bf08387abb98",
+     "Market.Backtest.Performance.Relative#c8413c1ccd4b",
+     "Market.Backtest.Performance.Relative#e3095849c74e",
+     "Market.Backtest.Performance.Relative#f6e2f0701a6a",
+     "Market.Backtest.Portfolios#006aabcaccea",
+     "Market.Backtest.Portfolios#07092e1d33ec",
+     "Market.Backtest.Portfolios#094b4aeee047",
+     "Market.Backtest.Portfolios#0d5da0800938",
+     "Market.Backtest.Portfolios#0d6ec89add66",
+     "Market.Backtest.Portfolios#124955feb6b3",
+     "Market.Backtest.Portfolios#16d302958958",
+     "Market.Backtest.Portfolios#1dafd55a05e2",
+     "Market.Backtest.Portfolios#1e7475579d50",
+     "Market.Backtest.Portfolios#26a6f3ae57b2",
+     "Market.Backtest.Portfolios#3f5a3ab85744",
+     "Market.Backtest.Portfolios#4e2b5a32cc40",
+     "Market.Backtest.Portfolios#4f5c1982d740",
+     "Market.Backtest.Portfolios#54d023962db4",
+     "Market.Backtest.Portfolios#5c3f6848e064",
+     "Market.Backtest.Portfolios#640aa87308ec",
+     "Market.Backtest.Portfolios#655678025e0b",
+     "Market.Backtest.Portfolios#6bb1ddf62e9d",
+     "Market.Backtest.Portfolios#7b386ab2520d",
+     "Market.Backtest.Portfolios#7c9991b9e575",
+     "Market.Backtest.Portfolios#80d10e725fdb",
+     "Market.Backtest.Portfolios#81b6b35de5c2",
+     "Market.Backtest.Portfolios#8a4f0b4bd666",
+     "Market.Backtest.Portfolios#8bc83d87b85f",
+     "Market.Backtest.Portfolios#a1dc2ba3c040",
+     "Market.Backtest.Portfolios#a21773866ff5",
+     "Market.Backtest.Portfolios#aadcb008341e",
+     "Market.Backtest.Portfolios#ac607f963064",
+     "Market.Backtest.Portfolios#c4615903424b",
+     "Market.Backtest.Portfolios#ce9f0cf6cd9e",
+     "Market.Backtest.Portfolios#d0345ba45687",
+     "Market.Backtest.Portfolios#d3a05b26eebb",
+     "Market.Backtest.Portfolios#de7d9b3d09b1",
+     "Market.Backtest.Portfolios#e2ffd5aba4f2",
+     "Market.Backtest.Portfolios#e5ed0507e9a0",
+     "Market.Backtest.Portfolios#fa2365613811",
+     "Market.Backtest.Portfolios#fe2ff831441d",
+     "Market.Backtest.Portfolios.Segmented#261b3dcad3b7",
+     "Market.Backtest.Portfolios.Segmented#2cc7f01e6469",
+     "Market.Backtest.Portfolios.Segmented#688a04853134",
+     "Market.Backtest.Portfolios.Segmented#8798f0004a54",
+     "Market.Backtest.Portfolios.Segmented#88c215616438",
+     "Market.Backtest.Sizing#041494c0d5db",
+     "Market.Backtest.Sizing#0fefda67784f",
+     "Market.Backtest.Sizing#7a4e04fd9f63",
+     "Market.Backtest.Sizing#9a6e7404d74f",
+     "Market.Bars#03b7ff1e423a",
+     "Market.Bars#08e14ede1796",
+     "Market.Bars#11c7d69c7d14",
+     "Market.Bars#22460387e43a",
+     "Market.Bars#2390bc1ae5ec",
+     "Market.Bars#30598ba4d7aa",
+     "Market.Bars#3cefa0e7377b",
+     "Market.Bars#4c9326a7fa93",
+     "Market.Bars#56e2d42228ca",
+     "Market.Bars#5ecafb620e71",
+     "Market.Bars#5f99844891d2",
+     "Market.Bars#67da5a4a0645",
+     "Market.Bars#6c06ebe34882",
+     "Market.Bars#7512a34261a5",
+     "Market.Bars#7c2fceb95e6d",
+     "Market.Bars#7f41e7f7119d",
+     "Market.Bars#892b9c1179d5",
+     "Market.Bars#89ecd5341e80",
+     "Market.Bars#91149aaab70f",
+     "Market.Bars#959dfd053d4d",
+     "Market.Bars#ae7bfe71087a",
+     "Market.Bars#b8c6fa8696b0",
+     "Market.Bars#b8cc1ffb577a",
+     "Market.Bars#ca160b066116",
+     "Market.Bars#d913ac347300",
+     "Market.Bars#f1cd8af4ec58",
+     "Market.Bars#fc7597cf7daa",
+     "Market.Collection#030c2774346d",
+     "Market.Collection#093520b90716",
+     "Market.Collection#11fad39fbd9e",
+     "Market.Collection#13220df7f37e",
+     "Market.Collection#1ee23f6485ed",
+     "Market.Collection#20347115c8dd",
+     "Market.Collection#2bff9f971a38",
+     "Market.Collection#334a0da89b47",
+     "Market.Collection#60144ddb821d",
+     "Market.Collection#67fb802e9b59",
+     "Market.Collection#83be0a800395",
+     "Market.Collection#864f74e75113",
+     "Market.Collection#8a56359a54e9",
+     "Market.Collection#8d78a91474ce",
+     "Market.Collection#8fe2e036f077",
+     "Market.Collection#9f0434238998",
+     "Market.Collection#b33814a88062",
+     "Market.Collection#d1c87cc75ccd",
+     "Market.Collection#d76fb1334ab8",
+     "Market.Collection#f1a785f5efc2",
+     "Market.Collection#f2604bec2104",
+     "Market.Fixtures#651c030f0187",
+     "Market.Fixtures#7359a3f482ed",
+     "Market.Fixtures#9849e99ed0a4",
+     "Market.Fixtures#e16d5dab12bf",
+     "Market.Optimization#1e391ce8bcf2",
+     "Market.Optimization#2b443896c1fa",
+     "Market.Optimization#2e6aca68bd41",
+     "Market.Optimization#35e7e1976c2a",
+     "Market.Optimization#3e006b042556",
+     "Market.Optimization#5fd55d54d6b9",
+     "Market.Optimization#a2c157df9792",
+     "Market.Optimization#a39ea89a9a61",
+     "Market.Optimization#a98f971f4dab",
+     "Market.Optimization#bba76fcea5d0",
+     "Market.Optimization#be9b101e34e7",
+     "Market.Optimization#cb2612045057",
+     "Market.Optimization#e769df109772",
+     "Market.Optimization.Analysis#08214235599b",
+     "Market.Optimization.Analysis#0c347a76f19b",
+     "Market.Optimization.Analysis#114c01c799e2",
+     "Market.Optimization.Analysis#129398730f33",
+     "Market.Optimization.Analysis#16fb5c85badc",
+     "Market.Optimization.Analysis#1aac05fbfaf2",
+     "Market.Optimization.Analysis#1c0148294b8f",
+     "Market.Optimization.Analysis#238944fce38c",
+     "Market.Optimization.Analysis#253e195c53c2",
+     "Market.Optimization.Analysis#2540c9f15f2d",
+     "Market.Optimization.Analysis#2911c607c513",
+     "Market.Optimization.Analysis#2d0a3417a892",
+     "Market.Optimization.Analysis#2f67d378a412",
+     "Market.Optimization.Analysis#33da13b388ad",
+     "Market.Optimization.Analysis#55380e850cab",
+     "Market.Optimization.Analysis#5b4b79f856fe",
+     "Market.Optimization.Analysis#5bf8bf88402a",
+     "Market.Optimization.Analysis#5f1fb0145354",
+     "Market.Optimization.Analysis#629a7884ef60",
+     "Market.Optimization.Analysis#63760c06f7ba",
+     "Market.Optimization.Analysis#64ae79019366",
+     "Market.Optimization.Analysis#67046e1c3a0a",
+     "Market.Optimization.Analysis#69b8d794c988",
+     "Market.Optimization.Analysis#6b7f9b2ee8af",
+     "Market.Optimization.Analysis#6e02a323d1f0",
+     "Market.Optimization.Analysis#726bd15f024b",
+     "Market.Optimization.Analysis#7bbcf60ae484",
+     "Market.Optimization.Analysis#83011d385dca",
+     "Market.Optimization.Analysis#8ea69ff336d0",
+     "Market.Optimization.Analysis#984f0f390a0f",
+     "Market.Optimization.Analysis#9fbd0a8479b8",
+     "Market.Optimization.Analysis#a118eea086fd",
+     "Market.Optimization.Analysis#a92255623079",
+     "Market.Optimization.Analysis#aac0023190d6",
+     "Market.Optimization.Analysis#ac2820dfd89c",
+     "Market.Optimization.Analysis#b00ead15484b",
+     "Market.Optimization.Analysis#b0568883dd03",
+     "Market.Optimization.Analysis#b0909ff01964",
+     "Market.Optimization.Analysis#b7cefa5db598",
+     "Market.Optimization.Analysis#c04ac962db5e",
+     "Market.Optimization.Analysis#c324c2c13c52",
+     "Market.Optimization.Analysis#c7bfd200422a",
+     "Market.Optimization.Analysis#c7fe59cc136d",
+     "Market.Optimization.Analysis#cd3ef8faaaab",
+     "Market.Optimization.Analysis#d3d286796135",
+     "Market.Optimization.Analysis#d6e5995b4a28",
+     "Market.Optimization.Analysis#dd5a6e893050",
+     "Market.Optimization.Analysis#e9c202385a8b",
+     "Market.Optimization.Analysis#eabbd9f9e988",
+     "Market.Optimization.Analysis#f2a2d65fa873",
+     "Market.Optimization.Analysis#f6ee568191c2",
+     "Market.Optimization.Analysis#f6f50bb172dc",
+     "Market.Optimization.Analysis#fc409f29930c",
+     "Market.Optimization.Analysis#ff4c73525576",
+     "Market.Optimization.Analysis#ff74c33728cf",
+     "Market.Optimization.Analysis.From_Sweeps#97fbd6320268",
+     "Market.Optimization.Sweeps#0511187bb0e0",
+     "Market.Optimization.Sweeps#2b5f9f819490",
+     "Market.Optimization.Sweeps#34682a222b8f",
+     "Market.Optimization.Sweeps#3fb1cc2d05df",
+     "Market.Optimization.Sweeps#4dad0a642063",
+     "Market.Optimization.Sweeps#511c25e68d00",
+     "Market.Optimization.Sweeps#527cb9c1378a",
+     "Market.Optimization.Sweeps#57f395ddb3b2",
+     "Market.Optimization.Sweeps#65db92c2410b",
+     "Market.Optimization.Sweeps#7024cb3d630c",
+     "Market.Optimization.Sweeps#72e4b1a66cb4",
+     "Market.Optimization.Sweeps#8941ebb61e91",
+     "Market.Optimization.Sweeps#8a935a1baec6",
+     "Market.Optimization.Sweeps#9807167a4fc9",
+     "Market.Optimization.Sweeps#9e79833ded68",
+     "Market.Optimization.Sweeps#a382edc77fac",
+     "Market.Optimization.Sweeps#b329d8cc2e1f",
+     "Market.Optimization.Sweeps#b4d970d741f2",
+     "Market.Optimization.Sweeps#b4eea77a8d5a",
+     "Market.Optimization.Sweeps#c1534461f3c2",
+     "Market.Optimization.Sweeps#c18f5600dbbd",
+     "Market.Optimization.Sweeps#d7c641cd84c7",
+     "Market.Optimization.Sweeps#d8e01ffdcbe3",
+     "Market.Optimization.Sweeps#df6c8967f046",
+     "Market.Optimization.Sweeps#ed1e02690ec7",
+     "Market.Optimization.Sweeps#f114a1bf30e5",
+     "Market.Optimization.Sweeps#f281e5635db1",
+     "Market.Optimization.Sweeps#fc28b7039d29",
+     "Market.Replay#0594bb0501d0",
+     "Market.Replay#1024073439c1",
+     "Market.Replay#2bbb59854151",
+     "Market.Replay#2c879e03e68b",
+     "Market.Replay#3324e5fe6879",
+     "Market.Replay#42d59d912e84",
+     "Market.Replay#4eee009bac1c",
+     "Market.Replay#54f78b5e20bf",
+     "Market.Replay#57f23699f4e5",
+     "Market.Replay#5f905b311ca2",
+     "Market.Replay#8b288da90586",
+     "Market.Replay#a32c1a4ead2b",
+     "Market.Replay#a557602b92c2",
+     "Market.Replay#a7e8ed7fd043",
+     "Market.Replay#ad80c3e8ec02",
+     "Market.Replay#b410dcbce0fd",
+     "Market.Replay#ba375e494f2a",
+     "Market.Replay#c7bbb8129aa1",
+     "Market.Replay#d05610501ec0",
+     "Market.Replay#d14593793238",
+     "Market.Replay#d163df049ee8",
+     "Market.Replay#d3be83e8edb5",
+     "Market.Replay#d3f908557b47",
+     "Market.Replay#d55edacb4bef",
+     "Market.Replay#d85f36f0e306",
+     "Market.Replay#f2d9f8556e13",
+     "Market.Replay#fa1ae5491c7c",
+     "Market.Replay#ff6ef3775903",
+     "Market.Storage#00d19888dc68",
+     "Market.Storage#17b483f51511",
+     "Market.Storage#19bd4965065d",
+     "Market.Storage#1bdfe738e7e1",
+     "Market.Storage#203b9dc3862b",
+     "Market.Storage#25465da02ccd",
+     "Market.Storage#283f3b6669f0",
+     "Market.Storage#2c5320f2d9f4",
+     "Market.Storage#2d5b110ec5fd",
+     "Market.Storage#30a2bbb59d85",
+     "Market.Storage#3b86342c9b33",
+     "Market.Storage#456c34d35e5c",
+     "Market.Storage#587d6915da08",
+     "Market.Storage#6d55b0fbb8b4",
+     "Market.Storage#7819bb47c9d9",
+     "Market.Storage#99e32891d67b",
+     "Market.Storage#a3c3edf3cbd2",
+     "Market.Storage#ad5354e9ff64",
+     "Market.Storage#ae8b79886343",
+     "Market.Storage#aed1ad99eb1c",
+     "Market.Storage#b4ba9ebf593b",
+     "Market.Storage#b5e383527f02",
+     "Market.Storage#bb3d21ce5463",
+     "Market.Storage#e6eb67db6205",
+     "Market.Storage#e85bf1313459",
+     "Market.Storage#ee5795236f34",
+     "Market.Storage#f32933faf2a0",
+     "Market.Storage#f6f04b44cc97",
+     "Market.Strategies#02e3608d98b1",
+     "Market.Strategies#061d07ff1829",
+     "Market.Strategies#298ddea88431",
+     "Market.Strategies#35c8983cb216",
+     "Market.Strategies#74f20603e835",
+     "Market.Strategies#98a0b669917f",
+     "Market.Strategies#99554cae44ab",
+     "Market.Strategies#a9b6e725e52a",
+     "Market.Strategies#f59f4e0c0808",
+     "Market.Strategies.Runner#355a08a428db",
+     "Market.Strategies.Runner#6defe81b575a",
+     "Market.Strategies.Runner#77919bc9380f",
+     "Market.Strategies.Runner#79ddd84604ed",
+     "Market.Strategies.Runner#9406237f7d5b",
+     "Market.Strategies.Runner#b1b278843747",
+     "Market.Strategies.Runner#d9d3d552e6c2",
+     "Market.Strategies.Runner#dae523ae7adc",
+     "Market.Strategies.Runner#ec001351d7e3",
+     "Market.Strategies.Runner#ed84756a7e78",
+     "Market.Validation.Analysis#7595bf19a03e",
+     "Market.Validation.Analysis#96cdb1d291ce",
+     "Market.Validation.Analysis#a93523dfd41a",
+     "Market.Validation.Analysis#cd64c9ebcc62",
+     "Market.Validation.Benchmarks#19c4fcfb8724",
+     "Market.Validation.Benchmarks#2a85c3a79889",
+     "Market.Validation.Benchmarks#8ee4c6034c28",
+     "Market.Validation.Benchmarks#9f3b42e2ad4b",
+     "Market.Validation.Benchmarks#ab798fed899d",
+     "Market.Validation.Benchmarks#ac37a2f6e936",
+     "Market.Validation.Benchmarks#c6f45fdf47c0",
+     "Market.Validation.Benchmarks#d6ef3cf5d7d8",
+     "Market.Validation.Benchmarks#e6a963208afe",
+     "Market.Validation.Continuous#0de4558891ff",
+     "Market.Validation.Continuous#1472fbc954b7",
+     "Market.Validation.Continuous#14b0a6db496d",
+     "Market.Validation.Continuous#199c3e2c8c03",
+     "Market.Validation.Continuous#1b44a3d2948b",
+     "Market.Validation.Continuous#31237417586b",
+     "Market.Validation.Continuous#4308bbbbb449",
+     "Market.Validation.Continuous#62f571edded0",
+     "Market.Validation.Continuous#9150f386d1f3",
+     "Market.Validation.Continuous#966a8e805b34",
+     "Market.Validation.Continuous#aa6a465c2d01",
+     "Market.Validation.Continuous#ae36c17c5c55",
+     "Market.Validation.Continuous#c533fce843f7",
+     "Market.Validation.Continuous#ce6fdb467d93",
+     "Market.Validation.Continuous#d512df0ce9ab",
+     "Market.Validation.Continuous#e8da5c99771c",
+     "Market.Validation.Continuous#ed555d49c4eb",
+     "Market.Validation.Continuous#ee2e8f0a9213",
+     "Market.Validation.Continuous.Analysis#5f58d6de34b7",
+     "Market.Validation.Continuous.Analysis#bd499475bc70",
+     "Market.Validation.Sensitivity#0982737561cd",
+     "Market.Validation.Sensitivity#56fea00f1955",
+     "Market.Validation.Sensitivity#9eba3d4f4ab1",
+     "Market.Validation.Sensitivity#a6b3eab18fc6",
+     "Market.Validation.Sensitivity#a947fc67aae3",
+     "Market.Validation.Sensitivity#eeca28ed40d4",
+     "Market.Validation.Sensitivity#f8960131aa0c",
+     "Market.Validation.Sensitivity.Analysis#109c26aea2cb",
+     "Market.Validation.Sensitivity.Analysis#18d8fa7ccac0",
+     "Market.Validation.Sensitivity.Analysis#1a4cd5c51594",
+     "Market.Validation.Sensitivity.Analysis#1ea317366b13",
+     "Market.Validation.Sensitivity.Analysis#20e169a2b020",
+     "Market.Validation.Sensitivity.Analysis#314e8adf218f",
+     "Market.Validation.Sensitivity.Analysis#31c91a86651d",
+     "Market.Validation.Sensitivity.Analysis#537dae866d18",
+     "Market.Validation.Sensitivity.Analysis#77192ce8964f",
+     "Market.Validation.Sensitivity.Analysis#ac34bbc0dfda",
+     "Market.Validation.Sensitivity.Analysis#af1cb7e08ddf",
+     "Market.Validation.Sensitivity.Analysis#d5a020dcc87b",
+     "Market.Validation.Sensitivity.Analysis#e4be9e328053",
+     "Market.Validation.Sensitivity.Analysis#f9e7e09d3d7f",
+     "Market.Validation.Sensitivity.Runs#01fbc21883ae",
+     "Market.Validation.Sensitivity.Runs#0490ab8699b6",
+     "Market.Validation.Sensitivity.Runs#0744c07624c8",
+     "Market.Validation.Sensitivity.Runs#08304445dae8",
+     "Market.Validation.Sensitivity.Runs#10d325ba2f65",
+     "Market.Validation.Sensitivity.Runs#113170386329",
+     "Market.Validation.Sensitivity.Runs#1977b2d8a52a",
+     "Market.Validation.Sensitivity.Runs#281c01b7258b",
+     "Market.Validation.Sensitivity.Runs#2ecbd8c7d554",
+     "Market.Validation.Sensitivity.Runs#468e13f676ce",
+     "Market.Validation.Sensitivity.Runs#46bb721319d7",
+     "Market.Validation.Sensitivity.Runs#5898ace2bf1a",
+     "Market.Validation.Sensitivity.Runs#5de92a856d12",
+     "Market.Validation.Sensitivity.Runs#5f076522defb",
+     "Market.Validation.Sensitivity.Runs#6c3120e087b8",
+     "Market.Validation.Sensitivity.Runs#705e2684498a",
+     "Market.Validation.Sensitivity.Runs#a63f8b0967b8",
+     "Market.Validation.Sensitivity.Runs#b899d99dd204",
+     "Market.Validation.Sensitivity.Runs#e0bb58738d85",
+     "Market.Validation.Sensitivity.Runs#e0d3dc44566e",
+     "Market.Validation.Sensitivity.Runs#ec98834627b4",
+     "Market.Validation.Sensitivity.Runs#f87a9e4f2d35",
+     "Market.Validation.Sensitivity.Scenarios#08ab6c4903d0",
+     "Market.Validation.Sensitivity.Scenarios#08fd13ea06c5",
+     "Market.Validation.Sensitivity.Scenarios#2e02b31cb47c",
+     "Market.Validation.Sensitivity.Scenarios#321e46229f6e",
+     "Market.Validation.Sensitivity.Scenarios#3b8f6a084652",
+     "Market.Validation.Sensitivity.Scenarios#3cbc6f8a27c1",
+     "Market.Validation.Sensitivity.Scenarios#4dc7229de893",
+     "Market.Validation.Sensitivity.Scenarios#68fdc5d1e9c1",
+     "Market.Validation.Sensitivity.Scenarios#7a349daa10c3",
+     "Market.Validation.Sensitivity.Scenarios#92025810b8c9",
+     "Market.Validation.Sensitivity.Scenarios#9c6f7efa5224",
+     "Market.Validation.Sensitivity.Scenarios#bc9a99de51ea",
+     "Market.Validation.Sensitivity.Scenarios#c03f763308f8",
+     "Market.Validation.Sensitivity.Scenarios#c249429195b7",
+     "Market.Validation.Sensitivity.Scenarios#c89ea3f6af8b",
+     "Market.Validation.Sensitivity.Scenarios#dc051ef8697e",
+     "Market.Validation.Sensitivity.Scenarios#e4bbc8b487c4",
+     "Market.Validation.Sensitivity.Scenarios#eee5bd2a120b",
+     "Market.Validation.Statistics#0013a2027747",
+     "Market.Validation.Statistics#029b447738d9",
+     "Market.Validation.Statistics#109a69d52b67",
+     "Market.Validation.Statistics#16e1b44997a9",
+     "Market.Validation.Statistics#3acce3347754",
+     "Market.Validation.Statistics#415935abe1bf",
+     "Market.Validation.Statistics#47f31f6b4f90",
+     "Market.Validation.Statistics#4bbdcd0c6db1",
+     "Market.Validation.Statistics#5fa2cb7ee6a2",
+     "Market.Validation.Statistics#654347e2b4c4",
+     "Market.Validation.Statistics#999b723f5646",
+     "Market.Validation.Statistics#b2566296666f",
+     "Market.Validation.Statistics.Bootstrap#02bf6628b119",
+     "Market.Validation.Statistics.Bootstrap#0d13b2237f00",
+     "Market.Validation.Statistics.Bootstrap#15ddd3adcccf",
+     "Market.Validation.Statistics.Bootstrap#21b9f5a229ef",
+     "Market.Validation.Statistics.Bootstrap#21d534216291",
+     "Market.Validation.Statistics.Bootstrap#303326832aa7",
+     "Market.Validation.Statistics.Bootstrap#30570376c9d2",
+     "Market.Validation.Statistics.Bootstrap#3499d345bc41",
+     "Market.Validation.Statistics.Bootstrap#375f21694936",
+     "Market.Validation.Statistics.Bootstrap#4034f7386631",
+     "Market.Validation.Statistics.Bootstrap#4f84d69635a3",
+     "Market.Validation.Statistics.Bootstrap#50c2cceb6af6",
+     "Market.Validation.Statistics.Bootstrap#643e3428e25f",
+     "Market.Validation.Statistics.Bootstrap#8474434d7206",
+     "Market.Validation.Statistics.Bootstrap#8bc6391f48ed",
+     "Market.Validation.Statistics.Bootstrap#8d994d128f41",
+     "Market.Validation.Statistics.Bootstrap#912488da6fad",
+     "Market.Validation.Statistics.Bootstrap#953d3ca65d0d",
+     "Market.Validation.Statistics.Bootstrap#a22ca37a636d",
+     "Market.Validation.Statistics.Bootstrap#bb8a6e45bd37",
+     "Market.Validation.Statistics.Bootstrap#c77924f2a8e8",
+     "Market.Validation.Statistics.Bootstrap#d04ae50d64f7",
+     "Market.Validation.Statistics.Bootstrap#d46ea41a5fa0",
+     "Market.Validation.Statistics.Bootstrap#d4a25344667d",
+     "Market.Validation.Statistics.Bootstrap#e411248283c4",
+     "Market.Validation.Statistics.Bootstrap#e74826800c8b",
+     "Market.Validation.Statistics.Bootstrap#ee9a8722ca37",
+     "Market.Validation.Statistics.Bootstrap#f38ed9c14d66",
+     "Market.Validation.Statistics.Bootstrap#f98d568abd27",
+     "Market.Validation.Statistics.Bootstrap#fda0537a68a5",
+     "Market.Validation.Statistics.Continuous#1d2d355a66d6",
+     "Market.Validation.Statistics.Continuous#5c160a9935e6",
+     "Market.Validation.Statistics.Distributions#2069908451af",
+     "Market.Validation.Statistics.Distributions#2d29a0fe2589",
+     "Market.Validation.Statistics.Distributions#4e7fd730edb7",
+     "Market.Validation.Statistics.Distributions#a53642eff2ff",
+     "Market.Validation.Statistics.Distributions#d23b6cfe7802",
+     "Market.Validation.Statistics.Random#1a792c76752f",
+     "Market.Validation.Statistics.Random#3ca3072bce69",
+     "Market.Validation.Statistics.Random#633e650002aa",
+     "Market.Validation.Statistics.Random#6d59f48e2f8f",
+     "Market.Validation.Statistics.Random#c7e7695f4079",
+     "Market.Validation.Walk_Forward#1a0b591f7f43",
+     "Market.Validation.Walk_Forward#1f7f1f0362db",
+     "Market.Validation.Walk_Forward#50fc61c7c2d2",
+     "Market.Validation.Walk_Forward#6dc794a4cd8d",
+     "Market.Validation.Walk_Forward#76587d0fc5af",
+     "Market.Validation.Walk_Forward#a661e3e75499",
+     "Market.Validation.Walk_Forward#bc4d96026b29",
+     "Market.Validation.Walk_Forward#c9c810853ea9",
+     "Market.Validation.Walk_Forward#e62b1af02e20",
+     "Market.Validation.Walk_Forward#fd54db42da25",
+     "Market.Validation.Walk_Forward#fdef563f507a",
+     "Market.Validation.Windows#17ec07c65ab8",
+     "Market.Validation.Windows#338152d9e8f4",
+     "Market.Validation.Windows#33bcf1098222",
+     "Market.Validation.Windows#37d878cfb5ce",
+     "Market.Validation.Windows#5ea84a1e5781",
+     "Market.Validation.Windows#891965d29abd",
+     "Market.Validation.Windows#936e7931c274",
+     "Market.Validation.Windows#a1bf7505983c",
+     "Market.Validation.Windows#dd8a89ff5eb4",
+     "Market.Validation.Windows#e27e487e9cd5",
+     "Market.Validation.Windows#e2a461852207"
+    ],
+    "unresolved": [],
+    "verify_rc": 0
+   }
+  }
+ },
+ "runs": "main-*: engine of the base commit; others: tested commit. retained, current, refreshed, latest: framework revisions in identity.json. All with --language-mode gnat2022 except *-default. Schema-2 source browsing requested; if pinning fails, the site is enhanced without it (source_view_schema null) and the row does not count. base: comparison with the same revision published by main. native_documented: callables, types and subtypes in GNATdoc's entity lists, read from the original pages without the engine; unexpected_omissions: those of them not published."
+}

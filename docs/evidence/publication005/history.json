@@ -1,0 +1,112 @@
+{
+ "first_commit": {
+  "base": "ece4ffc4b4739a7dd8d4d484b56878c8c06690c6",
+  "commit": "9a52ae6c61c3b76bb47bbf045034ca0e4efe7fd7",
+  "correction": "second commit: one shared rule, source_lexer.tick_after and tick_after_lexeme, with all, delta and digits, for the lexer, the lexical check, masking, identity, profile tokens and highlighting; the GNAT-backed case tick-after-reserved-word; unit tests that fail on the first commit by assertion",
+  "qualifier_with_its_engine": {
+   "failing_cases": {
+    "tick-after-reserved-word": {
+     "outcome": "reject",
+     "reason": "malformed Ada lexical element: entity_kinds.ads:29: apostrophe is neither a character literal nor a tick"
+    }
+   },
+   "result": "fail",
+   "sites": {
+    "ada2005": "pass",
+    "site": "pass"
+   }
+  },
+  "stages_finished_before_stop": {
+   "corpora": 0,
+   "exports": 0,
+   "onmain": 1
+  },
+  "stopped_because": "Review of the committed change found that the new lexical check rejected legal specifications: GNAT's scanner (scng.adb) also reads a tick after the reserved words all, delta and digits (A.all'Access), and the first commit did not. No corpus specification has that form, so the corpus scans and every stage that had finished passed.",
+  "tree": "1c48157a1425e699c0ea495e338291e3be264e4e"
+ },
+ "reused": "nothing: every stage was run again on the tested commit",
+ "second_commit": {
+  "base": "ece4ffc4b4739a7dd8d4d484b56878c8c06690c6",
+  "commit": "ce681c4a48dba1cc8f8e6cc5de052f87494e6da2",
+  "complete": true,
+  "correction": "third commit, tests only: a missed rejection now fails an assertion (assertIsNotNone before reading the reason); a failed inventory on a page without an entity list must be rejected with its reason; the qualifier must report a removed search entry. Each of the three mutants then fails by assertion.",
+  "expected_nonzero": {
+   "literals-main": "the qualifier must fail with the engine of main",
+   "onmain": "the new tests must fail on the engine of main"
+  },
+  "mutation_totals": {
+   "detected": 24,
+   "error-only": 1,
+   "survived": 2
+  },
+  "not_detected_by_assertion": {
+   "dangling-tick-accepted": {
+    "errors": [
+     "test_a_reserved_word_is_reported_with_its_mode",
+     "test_reasons"
+    ],
+    "outcome": "error-only",
+    "whole_suite": "error-only"
+   },
+   "failed-inventory-accepted": {
+    "errors": [],
+    "outcome": "survived",
+    "whole_suite": "survived"
+   },
+   "qualifier-ignores-search": {
+    "errors": [],
+    "outcome": "survived",
+    "whole_suite": "survived"
+   }
+  },
+  "stages_with_exit_status": {
+   "browser (54 checks)": 0,
+   "comparison": 0,
+   "controls-enumerations": 0,
+   "controls-markers": 0,
+   "corpora": 0,
+   "exports": 0,
+   "language-modes": 0,
+   "language-modes-O": 0,
+   "language-modes-equal": 0,
+   "links-current": 0,
+   "links-refreshed": 0,
+   "links-retained": 0,
+   "literals": 0,
+   "literals-O": 0,
+   "literals-equal": 0,
+   "literals-main": 1,
+   "mel-pinned-default": 0,
+   "mel-pinned-main": 0,
+   "mel-pinned-mode": 0,
+   "mode-on": 0,
+   "mutation": 0,
+   "onmain": 1,
+   "package-3.11": 0,
+   "package-3.12": 0,
+   "package-3.13": 0,
+   "probes-current": 0,
+   "probes-main-current": 0,
+   "probes-main-refreshed": 0,
+   "probes-main-retained": 0,
+   "probes-main-retained-default": 0,
+   "probes-refreshed": 0,
+   "probes-retained": 0,
+   "probes-retained-default": 0,
+   "renamings": 0,
+   "renamings-O": 0,
+   "renamings-equal": 0,
+   "source-return": 0,
+   "source-view": 0,
+   "survey": 0,
+   "unit-3.11": 0,
+   "unit-3.11-O": 0,
+   "unit-3.12": 0,
+   "unit-3.12-O": 0,
+   "unit-3.13": 0,
+   "unit-3.13-O": 0
+  },
+  "tree": "e511c698de5ac6127f86816b0b9824c08bd2f449"
+ },
+ "src_and_scripts_identical_second_to_tested": true
+}

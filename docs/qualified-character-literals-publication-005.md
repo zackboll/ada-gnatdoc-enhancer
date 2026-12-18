@@ -192,7 +192,11 @@ Ada 2022 and Ada 2012 (and the Ada 2005 subset as Ada 2005). It reads GNAT's
 public declarations from the cross-reference and renders the pages with
 GNATdoc. It publishes the site in every applicable mode, and compares each
 declaration with the published source view, pages and search index. It also
-checks body links with GNAT, runs Chromium and decides 17 cases.
+checks body links with GNAT, and decides 17 cases. In Chromium it follows every
+specification and body link and search of the site (608 checks), with and
+without JavaScript. It also walks the SOURCE-RETURN-001 journeys: Back to API,
+browser Back, and bookmarked source URLs at the site root and under a Pages
+prefix. All 14 source pages have their verified return link.
 
 | Package | GNAT public | Expected | Published before | Published after | Body links | Explicit omissions |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
@@ -243,6 +247,68 @@ Page edits are synthetic, not GNATdoc output. Changing published output
 afterwards fails verification: a removed search entry, a removed or moved
 specification link, a moved body link, or a declaration removed from the source
 view.
+
+## Framework closures
+
+The nine closures of `ada-market-framework` were published with schema-2 source
+browsing and `language_mode = "gnat2022"` at four revisions. They were published
+both by the engine of `main` and by this change:
+
+* `e73e82c`, retained from PUBLICATION-001 to -004;
+* `e904cde`, qualified by PUBLICATION-004;
+* `f7c5b6a`, framework `main` when this work was pinned;
+* `ed03dc9`, framework `main` after PR #73, merged during the final run. It adds
+  two public specifications.
+
+| Revision | Schema 2 | Packages | Documented by GNATdoc | Published (and constants) | Unexpected omissions | Unresolved | Search | Body links, GNAT-confirmed | Equal to `main` |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `e73e82c` | 9/9 | 126 | 1,808 | 1,808 (+75) | 0 | 0 | 1,808/1,808 | 801/801 | 9/9 |
+| `e904cde` | 9/9 | 166 | 2,457 | 2,457 (+90) | 0 | 0 | 2,457/2,457 | 1,103/1,103 | 9/9 |
+| `f7c5b6a` | 9/9 | 172 | 2,634 | 2,634 (+150) | 0 | 0 | 2,634/2,634 | 1,187/1,187 | 9/9 |
+| `ed03dc9` | 9/9 | 178 | 2,724 | 2,724 (+150) | 0 | 0 | 2,724/2,724 | 1,223/1,223 | 9/9 |
+
+"Documented by GNATdoc" counts the callables, types and subtypes in the entity
+lists of the original pages, read without the engine. Every one is published with
+its own anchor, specification link and search entry. Every callable has a body
+link or an omission reason (`specification-abstract`,
+`unsupported-or-unresolved-profile`, `no-qualified-package-body`,
+`specification-renaming`, all as on `main`). GNAT's cross-reference confirms
+every body link.
+
+No framework specification contains a qualified character literal or another
+form whose reading changed, so every site is byte-identical to the one `main`
+publishes. On all 36 sites, Chromium followed every specification and body link,
+the operation lists between them, and search, with and without JavaScript, with
+no failure. Back to API and bookmarked source URLs were exercised in Chromium on
+the fixture site and by the SOURCE-RETURN-001 qualifier, not on these sites.
+Without `language_mode`, Optimization and Validation are published
+without source browsing at `e73e82c`, as on `main`. That is finding S1, whose
+remedy is the setting.
+
+## Regression and mutation
+
+* The complete suite, 1,100 tests, passes on Python 3.11, 3.12 and 3.13, each
+  normally and with `-O`; on 3.13 with the live Chromium tests. The wheel and the
+  wheel rebuilt from the sdist pass the installed tests on each version.
+* The seven retained configurations of PUBLICATION-001 (the framework at
+  `e73e82c`, OpenCV Core in four configurations, and MEL Bridge in two) are
+  byte-identical to `main`.
+* MEL Bridge `e108396`: 1,107 of 1,108 callables have a body link, with outputs
+  equal to PUBLICATION-004's.
+* The fixtures and qualifiers of PUBLICATION-001 to -004 pass with unchanged
+  results. The language-mode report is byte-identical to `main`'s, and the
+  renaming site is identical to PUBLICATION-004's. The source-view browser
+  qualification and the SOURCE-RETURN-001 qualifier (every source page has its
+  verified return link) also pass.
+* 27 mutations, one at a time, each fail at least one test by assertion, with the
+  same test count as an unmutated control that passes. They include the nine
+  that the task requires: restoring the defect, literals as delimiters, lost
+  boundaries, silently omitted declarations, search entries and specification
+  links, an ignored native discrepancy, wrong source lines, and an ignored
+  language mode. Three deliberate runner faults are classified as
+  infrastructure, not detections.
+* With the engine of `main`, the new tests fail: 84 assertion failures. 25 errors
+  come from interfaces that `main` lacks.
 
 ## Limits
 

@@ -1,0 +1,33 @@
+{
+ "cases": {
+  "ambiguous-use-visible": "pass",
+  "attribute-target": "pass",
+  "cross-aspect": "pass",
+  "cross-missing-target": "pass",
+  "cross-own-package-through-renaming": "pass",
+  "cross-private-target": "pass",
+  "cross-standard-prefix": "pass",
+  "cross-unavailable-package": "pass",
+  "cross-wrong-mode": "pass",
+  "cross-wrong-parameter-type": "pass",
+  "cross-wrong-return": "pass",
+  "generic-formal": "pass",
+  "native-incomplete": "pass",
+  "native-other-return": "pass",
+  "native-other-target": "pass",
+  "native-partial-clause": "pass",
+  "operator-target": "pass",
+  "same-package-chain": "pass",
+  "same-package-missing": "pass",
+  "same-package-other-formal-name": "pass",
+  "same-package-standard-prefix": "pass",
+  "same-package-standard-prefix-missing": "pass",
+  "swapped-sections": "pass"
+ },
+ "optimized_rc": 0,
+ "optimized_report_identical": true,
+ "rc": 0,
+ "result": "pass",
+ "site": "pass",
+ "site_output_equal_to_publication004": true
+}

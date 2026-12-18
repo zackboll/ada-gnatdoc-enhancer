@@ -1,0 +1,67 @@
+{
+ "complete_suite": {
+  "3.11": {
+   "failures_or_errors": [],
+   "ran": 1100,
+   "rc": 0,
+   "result": "OK (skipped=12)",
+   "skip_reasons": [
+    "opt-in live Chromium tests"
+   ],
+   "skipped": 12,
+   "test_character_literals": 29
+  },
+  "3.11-O": {
+   "failures_or_errors": [],
+   "ran": 1100,
+   "rc": 0,
+   "result": "OK (skipped=12)",
+   "skip_reasons": [
+    "opt-in live Chromium tests"
+   ],
+   "skipped": 12,
+   "test_character_literals": 29
+  },
+  "3.12": {
+   "failures_or_errors": [],
+   "ran": 1100,
+   "rc": 0,
+   "result": "OK (skipped=12)",
+   "skip_reasons": [
+    "opt-in live Chromium tests"
+   ],
+   "skipped": 12,
+   "test_character_literals": 29
+  },
+  "3.12-O": {
+   "failures_or_errors": [],
+   "ran": 1100,
+   "rc": 0,
+   "result": "OK (skipped=12)",
+   "skip_reasons": [
+    "opt-in live Chromium tests"
+   ],
+   "skipped": 12,
+   "test_character_literals": 29
+  },
+  "3.13": {
+   "failures_or_errors": [],
+   "ran": 1100,
+   "rc": 0,
+   "result": "OK",
+   "skip_reasons": [],
+   "skipped": 0,
+   "test_character_literals": 29
+  },
+  "3.13-O": {
+   "failures_or_errors": [],
+   "ran": 1100,
+   "rc": 0,
+   "result": "OK",
+   "skip_reasons": [],
+   "skipped": 0,
+   "test_character_literals": 29
+  }
+ },
+ "environment": "PYTHONPATH=src; live Chromium tests enabled on 3.13 (Playwright 1.64.0), skipped on 3.11 and 3.12"
+}
