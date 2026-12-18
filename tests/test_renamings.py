@@ -64,6 +64,11 @@ def script(name):
 QUALIFIER = script('qualify_renamings')
 
 
+def outcome(projection):
+    """Rule and claim of a projection, or None: a rejection fails an assertion, not with an error."""
+    return None if projection is None else (projection.rule, projection.target_name)
+
+
 def links(result):
     return sorted((d[1:] for d in result['destinations'] if d[0] in ('function', 'procedure')), key=str)
 
@@ -158,7 +163,7 @@ class Rule(unittest.TestCase):
 
     def test_the_framework_declaration(self):
         result = reconcile(OWN, OWN_NATIVE, (), owner=FRAMEWORK)
-        self.assertEqual((result.rule, result.target_name), (CROSS, None))
+        self.assertEqual(outcome(result), (CROSS, None))
         self.assertEqual(result.omitted_source_tokens,
                          ('renames', 'ada', '.', 'strings', '.', 'unbounded', '.', 'to_unbounded_string', ';'))
         # The defect: without the declaring package, or before this change, nothing matched.
@@ -182,7 +187,7 @@ class Rule(unittest.TestCase):
                 self.assertIsNone(reconcile(source, OWN_NATIVE, (local.replace('Value', 'Item'), OWN), owner=FRAMEWORK))
                 self.assertIsNone(reconcile(source, OWN_NATIVE, (local, local, OWN), owner=FRAMEWORK))
                 found = reconcile(source, OWN_NATIVE, (local, OWN), owner=FRAMEWORK)
-                self.assertEqual((found.rule, found.target_name), (SAME, 'to_unbounded_string'))
+                self.assertEqual(outcome(found), (SAME, 'to_unbounded_string'))
                 self.assertEqual(found.omitted_source_tokens[-3:], ('.', 'to_unbounded_string', ';'))
 
     def test_the_local_target_must_conform_and_be_another_declaration(self):
@@ -209,7 +214,7 @@ class Rule(unittest.TestCase):
                        'Market.Standard.Validation.Statistics.Trials'):
             with self.subTest(prefix=prefix):
                 found = reconcile(OWN.replace('Ada.Strings.Unbounded', prefix), OWN_NATIVE, (), owner=FRAMEWORK)
-                self.assertEqual((found.rule, found.target_name), (CROSS, None))
+                self.assertEqual(outcome(found), (CROSS, None))
 
     def test_only_identifiers_separated_by_dots(self):
         for name in ('Ada."&"', '"&"', 'Text\'Image', "'A'", 'Ada.Strings.', '.Ada', 'Ada..Strings', 'Ada.Strings.F (1)',
@@ -219,12 +224,13 @@ class Rule(unittest.TestCase):
                 source = OWN.replace('Ada.Strings.Unbounded.To_Unbounded_String', name)
                 self.assertIsNone(reconcile(source, OWN_NATIVE, (), owner=FRAMEWORK))
         # A comment inside the renamed name is still the same tokens.
-        self.assertEqual(reconcile(OWN.replace('Strings.', 'Strings -- why\n .'), OWN_NATIVE, (), owner=FRAMEWORK).rule, CROSS)
+        self.assertEqual(outcome(reconcile(OWN.replace('Strings.', 'Strings -- why\n .'), OWN_NATIVE, (), owner=FRAMEWORK)),
+                         (CROSS, None))
 
     def test_a_reserved_word_is_not_part_of_a_name(self):
         source = OWN.replace('Ada.Strings.Unbounded', 'Ada.Some.Unbounded')
         self.assertIsNone(reconcile(source, OWN_NATIVE, (), reserved_words('', 'gnat2012'), FRAMEWORK))
-        self.assertEqual(reconcile(source, OWN_NATIVE, (), reserved_words('', 'gnat2005'), FRAMEWORK).rule, CROSS)
+        self.assertEqual(outcome(reconcile(source, OWN_NATIVE, (), reserved_words('', 'gnat2005'), FRAMEWORK)), (CROSS, None))
 
     def test_the_same_package_rule_is_unchanged(self):
         mel = {x['name']: x for x in json.loads((ROOT / 'real-fixtures/mel-excerpts.json').read_text(encoding='utf-8'))}
@@ -234,8 +240,8 @@ class Rule(unittest.TestCase):
         for owner in (None, 'AMS.MEL.RF.C2'):
             with self.subTest(owner=owner):
                 found = reconcile(source, native, targets, owner=owner)
-                self.assertEqual((found.rule, found.target_name, found.omitted_source_tokens),
-                                 (SAME, 'add_rx_job_intervals', ('renames', 'add_rx_job_intervals', ';')))
+                self.assertEqual(outcome(found), (SAME, 'add_rx_job_intervals'))
+                self.assertEqual(found.omitted_source_tokens, ('renames', 'add_rx_job_intervals', ';'))
                 self.assertIsNone(reconcile(source, native, (), owner=owner))
 
     def test_renaming_profile_results(self):
