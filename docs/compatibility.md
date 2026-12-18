@@ -211,7 +211,8 @@ rejected. Releases up to 0.1.9 reject the new key as unknown. See
 ## GNATDOC-PUBLICATION-004 cross-package renamings
 
 A subprogram renaming whose renamed name is an expanded name that cannot denote
-the declaring package is reconciled with its rendering by the new rule
+the declaring package by its own name (a trailing part of its full name, or
+`Standard` and the full name) is reconciled with its rendering by the new rule
 `cross-package-subprogram-renaming-profile`. Only the specification is compared;
 no target is claimed, and no link to it is added. Names that can denote the
 declaring package still need its unique local target, as before. Operators,

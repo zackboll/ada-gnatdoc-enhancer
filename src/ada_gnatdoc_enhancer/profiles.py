@@ -275,18 +275,20 @@ def renaming_profile(items, declarations, reserved=RESERVED, owner=None):
     source text that the rendering does not show.
 
     Same package: a direct name, or an expanded name whose prefix could
-    denote the declaring package `owner` (any trailing part of its name), is
-    the declaring package's evidence. It needs a unique direct, non-renaming
-    target in a verified flat package, with the same profile up to the
-    defining name. Distinguishable overloads, chains, cycles and generic
-    scopes are rejected; missing or conflicting local evidence is never
-    taken for another package's subprogram.
+    denote the declaring package `owner` by its own name (any trailing part
+    of its full name, or `Standard.` and the full name), is the declaring
+    package's evidence. It needs a unique direct, non-renaming target in a
+    verified flat package, with the same profile up to the defining name.
+    Distinguishable overloads, chains, cycles and generic scopes are
+    rejected; missing or conflicting local evidence is never taken for
+    another package's subprogram.
 
     Another package (GNATDOC-PUBLICATION-004): any other expanded name, only
     when the caller states `owner`. The enhancer has no evidence of which
     subprogram the name denotes (overloads, package renamings, inherited and
     runtime subprograms), so it claims none: the target is None, and nothing
-    links to it.
+    links to it. This includes a name that reaches the declaring package
+    through a package renaming, which is not resolved.
 
     Operator, attribute, character-literal and other names, and any aspect,
     remain unsupported. An overload with a leading overriding indicator
@@ -301,7 +303,8 @@ def renaming_profile(items, declarations, reserved=RESERVED, owner=None):
     if len(renamed)>1:
         if owner is None:return None
         prefix=renamed[:-1:2];own=tuple(owner.lower().split('.'))
-        if not (len(prefix)<=len(own) and own[len(own)-len(prefix):]==prefix):
+        # A trailing part of the full name, or the full name in Standard.
+        if not (len(prefix)<=len(own) and own[len(own)-len(prefix):]==prefix or prefix==('standard',)+own):
             return items[:at],None,renamed
     target=renamed[-1]
     if target==items[1]:return None

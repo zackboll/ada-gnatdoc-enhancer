@@ -170,6 +170,80 @@
   "note": "the expanded name could denote this package, whose evidence is missing; never taken for another package"
  },
  {
+  "id": "same-package-standard-prefix",
+  "edits": [
+   {
+    "file": "renamings.ads",
+    "old": "procedure Prod (Item : in out Natural) renames Renamings.Touch;",
+    "new": "procedure Prod (Item : in out Natural) renames STANDARD.Renamings.Touch;"
+   }
+  ],
+  "gnat": "accept",
+  "enhancer": "accept",
+  "declaration": "Renamings.Prod",
+  "rule": "subprogram-renaming-profile",
+  "claim": "Renamings.touch",
+  "note": "Standard and the full name denote this package: its unique Touch is claimed, and GNAT names the same declaration"
+ },
+ {
+  "id": "same-package-standard-prefix-missing",
+  "edits": [
+   {
+    "file": "renamings.ads",
+    "old": "procedure Prod (Item : in out Natural) renames Renamings.Touch;",
+    "new": "procedure Prod (Item : in out Natural) renames Standard.Renamings.Absent;"
+   }
+  ],
+  "gnat": "reject",
+  "enhancer": "reject",
+  "reason": "native declaration profile unmatched or swapped: Renamings.Prod",
+  "note": "Standard and the full name denote this package, whose evidence is missing; never taken for another package"
+ },
+ {
+  "id": "cross-standard-prefix",
+  "edits": [
+   {
+    "file": "renamings.ads",
+    "old": "function From_Number (Value : Natural) return Renaming_Targets.Count renames Renaming_Targets.Make;",
+    "new": "function From_Number (Value : Natural) return Renaming_Targets.Count renames Standard.Renaming_Targets.Make;"
+   }
+  ],
+  "gnat": "accept",
+  "enhancer": "accept",
+  "declaration": "Renamings.From_Number",
+  "rule": "cross-package-subprogram-renaming-profile",
+  "note": "Standard and another package's full name: no target is claimed; GNAT names the Make for numbers"
+ },
+ {
+  "id": "cross-own-package-through-renaming",
+  "edits": [
+   {
+    "file": "renaming_targets-child.ads",
+    "old": "package Renaming_Targets.Child is",
+    "new": "with Renaming_Alias;\npackage Renaming_Targets.Child is"
+   },
+   {
+    "file": "renaming_targets-child.ads",
+    "old": "end Renaming_Targets.Child;",
+    "new": "   --  Add one, by this package's Advance named through the renaming of the parent.\n   --  @param Object The count to change.\n   procedure Again (Object : in out Count) renames Renaming_Alias.Child.Advance;\n\nend Renaming_Targets.Child;"
+   }
+  ],
+  "gnat": "accept",
+  "enhancer": "accept",
+  "declaration": "Renaming_Targets.Child.Again",
+  "rule": "cross-package-subprogram-renaming-profile",
+  "targets": {
+   "Renaming_Targets.Child.Again": {
+    "target_file": "renaming_targets-child.ads",
+    "target": "procedure Advance (Object : in out Count)",
+    "engine_rule": "cross-package-subprogram-renaming-profile",
+    "engine_claim": null,
+    "limit": true
+   }
+  },
+  "note": "a limit: GNAT names this package's Advance, reached through a package renaming that the engine does not resolve; it is read as another package's name, and no target is claimed"
+ },
+ {
   "id": "generic-formal",
   "add": {
    "renaming_generic.ads": "--  SPDX-License-Identifier: Apache-2.0\n--  A renaming of a generic formal subprogram.\ngeneric\n   with function Map (X : Integer) return Integer;\npackage Renaming_Generic is\n\n   --  Apply the formal function.\n   --  @param X The argument.\n   --  @return The result.\n   function Apply (X : Integer) return Integer renames Map;\n\nend Renaming_Generic;\n"

@@ -65,21 +65,22 @@ separated by dots, nothing else. The rendering must be exactly the source
 specification before `renames`, token for token, as for every declaration; only
 `renames`, the renamed name and `;` are omitted, and they are reported as
 source-owned text. What happens next depends on whether the name can denote the
-declaring package:
+declaring package by the package's own name:
 
 | Renamed name | Example in package `A.B.C` | Rule | Target claimed |
 | --- | --- | --- | --- |
 | Direct name | `renames Touch;` | `subprogram-renaming-profile` (unchanged) | the unique local callable, same profile up to the name |
-| Expanded name whose prefix is a trailing part of the package's full name | `renames C.Touch;`, `renames B.C.Touch;`, `renames A.B.C.Touch;` | `subprogram-renaming-profile` | as above |
-| Any other expanded name | `renames Ada.Strings.Unbounded.To_Unbounded_String;`, `renames B.Touch;` | `cross-package-subprogram-renaming-profile` (new) | none |
+| Expanded name whose prefix is a trailing part of the package's full name, or `Standard` and the full name | `renames C.Touch;`, `renames B.C.Touch;`, `renames A.B.C.Touch;`, `renames Standard.A.B.C.Touch;` | `subprogram-renaming-profile` | as above |
+| Any other expanded name | `renames Ada.Strings.Unbounded.To_Unbounded_String;`, `renames B.Touch;`, `renames Standard.B.C.Touch;` | `cross-package-subprogram-renaming-profile` (new) | none |
 | Operator, attribute, character literal, indexed or other name; any aspect | `renames "+";`, `renames T'Succ;` | rejected | |
 
 * **Same package.** The local evidence must be complete and unique: a flat
   package, exactly one direct callable with that name, not itself a renaming,
   and the same profile up to the defining name. Otherwise the declaration is
-  rejected. A name that could denote the declaring package is never taken for
-  another package's subprogram when the local evidence is missing, ambiguous or
-  different. The existing rule and its output are unchanged.
+  rejected. A name that could denote the declaring package by its own name is
+  never taken for another package's subprogram when the local evidence is
+  missing, ambiguous or different. The existing rule and its output are
+  unchanged.
 * **Another package**, including a package or instance declared inside the
   declaring package (`renames Names.To_Holder;`). The enhancer has no evidence
   of which declaration the name denotes, and it does not look for one: it
@@ -120,12 +121,22 @@ These omission reasons existed before; this change adds no new one.
   (`scripts/qualify_renamings.py`), but the engine does not read ALI files, and
   publishing does not need GNAT.
 * The prefix of an expanded name is read as the declaring package if it is a
-  trailing part of the package's full name. A declaration of the package with
+  trailing part of the package's full name, or `Standard` followed by the full
+  name. A declaration of the package with
   the same name as the prefix's first identifier would hide the package (an
   object with a prefixed view, for example); the same-package rule would then
   compare the wrong declaration. Flat packages have no nested packages or
   package renamings, but such an object is not detected. The claim is only part
   of the verification record; no link depends on it.
+* Package renamings are not resolved. A child package can name its own
+  subprogram through a library-level renaming of its parent
+  (`renames Renaming_Alias.Child.Advance;` in `Renaming_Targets.Child`, where
+  `Renaming_Alias` renames `Renaming_Targets`). GNAT accepts it and names the
+  child's `Advance`; the enhancer reads it as another package's name and claims
+  no target, so the same-package rule's checks (here: no chains) do not apply.
+  The case `cross-own-package-through-renaming` records it, and the qualifier
+  accepts GNAT's same-package target there only because the case marks it as
+  this limit.
 * Chains within the package, operators, attributes, generic formal
   subprograms, direct names in a package that is not flat, and renamings with
   aspects are rejected, as before. A renaming of another package's subprogram

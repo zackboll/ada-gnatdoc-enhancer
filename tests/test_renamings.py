@@ -131,6 +131,14 @@ class Publication(unittest.TestCase):
         result = QUALIFIER.publish(source, QUALIFIER.case_pages(case, self.temp / 'pages'), 'gnat2022', self.temp / 'work')
         self.assertFalse(QUALIFIER.judged(case, result))
         self.assertFalse(QUALIFIER.judged(dict(CASES['cross-wrong-return'], rule=SAME), result))
+        # A claim must be the recorded one, and no claim is recorded as none.
+        self.assertFalse(QUALIFIER.judged(dict(CASES['cross-wrong-return'], claim='Renamings.make'), result))
+        case = CASES['same-package-standard-prefix']
+        result = QUALIFIER.publish(QUALIFIER.case_source(case, self.temp / 'standard'),
+                                   QUALIFIER.case_pages(case, self.temp / 'standard-pages'), 'gnat2022', self.temp / 'standard-work')
+        self.assertTrue(QUALIFIER.judged(case, result))
+        self.assertFalse(QUALIFIER.judged({k: v for k, v in case.items() if k != 'claim'}, result))
+        self.assertFalse(QUALIFIER.judged(dict(case, claim='Renamings.prod'), result))
 
     def test_without_the_declaring_package_the_site_is_rejected(self):
         # The engine's callers state the package; without it the defect returns.
@@ -166,7 +174,8 @@ class Rule(unittest.TestCase):
 
     def test_a_name_that_could_denote_the_declaring_package_needs_its_evidence(self):
         local = 'function To_Unbounded_String (Value : String) return Text;'
-        for prefix in ('Trials', 'Statistics.Trials', 'Validation.Statistics.Trials', 'MARKET.Validation.Statistics.Trials'):
+        for prefix in ('Trials', 'Statistics.Trials', 'Validation.Statistics.Trials', 'MARKET.Validation.Statistics.Trials',
+                       'Standard.Market.Validation.Statistics.Trials', 'STANDARD.market.Validation.Statistics.TRIALS'):
             source = OWN.replace('Ada.Strings.Unbounded', prefix)
             with self.subTest(prefix=prefix):
                 self.assertIsNone(reconcile(source, OWN_NATIVE, (), owner=FRAMEWORK))
@@ -193,7 +202,11 @@ class Rule(unittest.TestCase):
 
     def test_another_prefix_is_another_package(self):
         for prefix in ('Statistics', 'Validation', 'Market', 'Market.Validation', 'Other.Trials', 'Trials.Inner',
-                       'Market.Validation.Statistics.Trials.Inner', 'X.Market.Validation.Statistics.Trials'):
+                       'Market.Validation.Statistics.Trials.Inner', 'X.Market.Validation.Statistics.Trials',
+                       # Standard and a library unit's name: only the full name is the declaring package.
+                       'Standard', 'Standard.Trials', 'Standard.Validation.Statistics.Trials',
+                       'Standard.Standard.Market.Validation.Statistics.Trials',
+                       'Market.Standard.Validation.Statistics.Trials'):
             with self.subTest(prefix=prefix):
                 found = reconcile(OWN.replace('Ada.Strings.Unbounded', prefix), OWN_NATIVE, (), owner=FRAMEWORK)
                 self.assertEqual((found.rule, found.target_name), (CROSS, None))
@@ -266,6 +279,34 @@ class Oracle(unittest.TestCase):
     def test_a_missing_reference_names_nothing(self):
         found = QUALIFIER.renamed_entities(QUALIFIER.xref(self.ALI.replace(' 12|5r80', '')))
         self.assertIsNone(found['p.ads', 5, 'count'])
+
+    def test_a_case_names_its_own_renamings_and_limits(self):
+        # Excerpt of GNAT 14.2's ALI file for the source of case cross-own-package-through-renaming.
+        case = CASES['cross-own-package-through-renaming']
+        ali = '\n'.join(['D renaming_alias.ads\t\t20261218030750 308ae2a5 renaming_alias%s',
+                         'D renaming_targets.ads\t\t20261218030750 268683ba renaming_targets%s',
+                         'D renaming_targets-child.ads  20261218030750 eaa145a8 renaming_targets.child%s',
+                         'X 1 renaming_alias.ads', '4K9*Renaming_Alias=4:32 3|3w6 17r52',
+                         'X 2 renaming_targets.ads', '3K9*Renaming_Targets 32e21 3|4r9 9r56 13r54 19r5',
+                         '11V13*Make{6I9} 3|9r73', '25U14*Step 3|13r71',
+                         'X 3 renaming_targets-child.ads', '4K26*Child 2|3k9 3|17r67 19l22 19e27',
+                         '9V13*Parse=9:73{2|6I9}', '13U14*Advance=13:71 17r73', '17U14*Again=17:73'])
+        profiles = [{'package': 'Renaming_Targets.Child', 'name': name, 'line': line, 'rule': CROSS, 'source_target': None}
+                    for name, line in (('Parse', 6), ('Advance', 11), ('Again', 15))]
+        with tempfile.TemporaryDirectory() as temp:
+            source = QUALIFIER.case_source(case, Path(temp) / 'src')
+            qualifier = QUALIFIER.Qualifier('gcc', None, Path(temp))
+            check = lambda extra: qualifier.targets(source, {'renaming_targets-child.ali': ali}, profiles, extra=extra)
+            found = check(case['targets'])
+            self.assertEqual(found['problems'], [])
+            self.assertEqual({k: (v['target_line'], v['engine_rule'], v.get('limit')) for k, v in found['renamings'].items()},
+                             {'Renaming_Targets.Child.Parse': (11, CROSS, None), 'Renaming_Targets.Child.Advance': (25, CROSS, None),
+                              'Renaming_Targets.Child.Again': (13, CROSS, True)})
+            # Unrecorded, or not marked as the limit, GNAT's target in the same package needs the same-package rule.
+            self.assertEqual(len(check(None)['problems']), 2)
+            again = {k: v for k, v in case['targets']['Renaming_Targets.Child.Again'].items() if k != 'limit'}
+            self.assertEqual(check({'Renaming_Targets.Child.Again': again})['problems'],
+                             ['Renaming_Targets.Child.Again: a subprogram of the same package without the same-package rule'])
 
     def test_declaration_text(self):
         text = 'package P is\n   function To_Unbounded_String\n     (Source : String)  return Unbounded_String\n   with\n' \

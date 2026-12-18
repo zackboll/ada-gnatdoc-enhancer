@@ -19,7 +19,10 @@ the enhancer claims: the same-package rule names its target, the rule for
 other packages claims none.
 
 `cases.json` records changes to the site, with the decision of GNAT and that
-of the enhancer: accept with the named rule, or reject with a reason. A source
+of the enhancer: accept with the named rule and claim (none, unless `claim`
+names one), or reject with a reason. Where both accept a changed source, every
+renaming in it is checked against GNAT's cross-reference as for the site, with
+the case's own `targets` added; one marked `limit` is a documented limit. A source
 change has GNATdoc's own pages for it under `cases/<id>`, where they differ from
 the site's. Cases with `pages` edits are synthetic page tampering, not GNATdoc
 output.

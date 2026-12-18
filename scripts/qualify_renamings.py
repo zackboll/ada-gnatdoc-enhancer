@@ -20,7 +20,8 @@ navigation  each renaming keeps its own anchor, has only its specification
             link, no body or target link, its own search entry and its own
             highlighted source line; renamings-as-body get no body link
 cases       `cases.json`: changed sources, decided by GNAT and the enhancer,
-            and changed pages (synthetic, not GNATdoc output)
+            and changed pages (synthetic, not GNATdoc output); where both
+            accept a changed source, its renamings are checked as `targets`
 browser     with `--browser`, every link and search in Chromium, with and
             without JavaScript (`check_source_navigation_browser.py`)
 
@@ -218,9 +219,15 @@ class Qualifier:
                                 check=True).stdout.strip()
         return Path(folder) / name
 
-    def targets(self, source: Path, alis: dict[str, str], profiles: list[dict], gcc: str | None = None) -> dict:
-        """GNAT's renamed declaration of every renaming, against `targets.json` and the engine."""
-        expected = json.loads((FIXTURES / 'targets.json').read_text(encoding='utf-8'))
+    def targets(self, source: Path, alis: dict[str, str], profiles: list[dict], gcc: str | None = None,
+                extra: dict | None = None) -> dict:
+        """GNAT's renamed declaration of every renaming, against `targets.json` and the engine.
+
+        `extra` adds the renamings of a case. One marked `limit` is a
+        subprogram of the declaring package that its renamed name reaches
+        another way (a package renaming): the engine claims nothing for it.
+        """
+        expected = json.loads((FIXTURES / 'targets.json').read_text(encoding='utf-8')) | (extra or {})
         claims = {(p['package'], p['line']): p for p in profiles if 'renaming' in p['rule']}
         found = {}
         for ali, text in alis.items():
@@ -247,6 +254,8 @@ class Qualifier:
             row['engine_rule'] = claim[0]['rule'] if len(claim) == 1 else None
             row['engine_claim'] = claim[0]['source_target'] if len(claim) == 1 else 'missing'
             want = expected.get(key)
+            limit = bool(want and want.get('limit'))
+            want = want and {k: v for k, v in want.items() if k != 'limit'}
             if want is None or {k: row[k] for k in want} != want:
                 problems.append(f'{key}: expected {want}, GNAT {row}')
             if row['engine_claim'] == 'missing':
@@ -261,7 +270,9 @@ class Qualifier:
                 if not same:
                     problems.append(f'{key}: engine claims {row["engine_claim"]}, GNAT {target["file"]}:{target["line"]}')
             elif target['file'] == file and row['engine_rule'] != 'subprogram-renaming-profile':
-                problems.append(f'{key}: a subprogram of the same package without the same-package rule')
+                if not limit:
+                    problems.append(f'{key}: a subprogram of the same package without the same-package rule')
+                row['limit'] = limit
             rows[key] = row
         missing = sorted(set(expected) - set(rows))
         return {'renamings': rows, 'missing': missing, 'problems': problems,
@@ -378,7 +389,7 @@ class Qualifier:
         source = case_source(case, self.work / 'sources' / case['id'])
         entry = {'note': case['note'], 'synthetic': bool(case.get('pages'))}
         gnat = self.compile(source, case['id'])
-        gnat.pop('alis')
+        alis = gnat.pop('alis')
         entry['gnat'] = gnat
         pristine = case_pages(case, self.work / 'derived' / case['id'])
         pages = True
@@ -393,6 +404,10 @@ class Qualifier:
             entry['enhancer']['profile'] = [p for p in result['profiles']
                                             if p['package'] == package and p['name'] == name]
         ok = gnat['outcome'] == case['gnat'] and judged(case, result) and pages
+        if gnat['outcome'] == 'accept' and result['outcome'] == 'accept' and not case.get('pages'):
+            # Every claim of an accepted source is GNAT's target, as for the site.
+            entry['targets'] = self.targets(source, alis, result['profiles'], extra=case.get('targets'))
+            ok = ok and entry['targets']['result'] == 'pass'
         entry['result'] = 'pass' if ok else 'fail'
         return entry
 
@@ -444,7 +459,7 @@ def judged(case: dict, result: dict) -> bool:
     if case.get('declaration'):
         package, _, name = case['declaration'].rpartition('.')
         found = [p for p in result['profiles'] if p['package'] == package and p['name'] == name]
-        return len(found) == 1 and found[0]['rule'] == case['rule'] and found[0]['source_target'] is None
+        return len(found) == 1 and found[0]['rule'] == case['rule'] and found[0]['source_target'] == case.get('claim')
     return True
 
 
