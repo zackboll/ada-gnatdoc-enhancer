@@ -2,8 +2,8 @@
 
 ## 0.1.10 — release preparation (GNATDOC-REL-022; not published)
 
-Candidate built from merged main `36528746b2d27d9e1b901522dbfd0863b5212f27`
-(including PRs #51 and #53). The only runtime change from that tree is the version
+Candidate built from merged main `ece4ffc4b4739a7dd8d4d484b56878c8c06690c6`
+(including PRs #51, #53 and #54). The only runtime change from that tree is the version
 literal. Publication requires separate authorization. See the
 [release record](docs/release-0.1.10-qualification.md).
 
@@ -31,6 +31,13 @@ literal. Publication requires separate authorization. See the
   not an Ada legality checker; parallel loops and blocks remain unsupported.
 * **Source returns** (SOURCE-RETURN-001): standalone published specifications
   and bodies link back to their verified package API pages without JavaScript.
+* **Cross-package subprogram renamings** (PUBLICATION-004): a renaming whose
+  renamed name is an expanded name of another package's subprogram (for example
+  `renames Ada.Strings.Unbounded.To_Unbounded_String;`) is accepted when
+  GNATdoc's rendering is exactly its source specification. The renaming keeps
+  its own anchor, specification link and search entry. No target is claimed
+  (`source_target` is null), no target or body link is added, and overloads are
+  not resolved. Same-package renamings keep their existing evidence rules.
 
 ### Qualification tooling (no runtime effect)
 
@@ -48,7 +55,7 @@ accepted inputs in the retained disabled profiles keep every other byte.
 Schema 1 and 2 gain exact verified package backlinks and their output hashes.
 Schema 2 may also gain verified destinations, their reciprocal rows and
 the corresponding counts and hashes. Inputs that v0.1.9 rejected (declaration
-markers, commented enumerations) now publish. No configuration change is
+markers, commented enumerations, cross-package subprogram renamings) now publish. No configuration change is
 required. See [migration](docs/migration.md).
 
 ## Merged development notes since v0.1.9 (now part of 0.1.10)

@@ -35,8 +35,9 @@ hashes; every previously qualified link is preserved. Schema 1 and schema 2
 keep their authorization boundaries: schema 2 still publishes only explicitly
 pinned complete bodies, and supplemental evidence still feeds only the
 aliased-formal rule and never publishes or indexes a private unit. Sources
-with overriding indicators, `is abstract`/`is null` completions or commented
-abbreviated enumerations, which v0.1.9 rejected, now publish. To use identifiers
+with overriding indicators, `is abstract`/`is null` completions, commented
+abbreviated enumerations or renamings of another package's subprogram, which
+v0.1.9 rejected, now publish. Such a renaming gets no target or body link. To use identifiers
 such as `Parallel` in a supported configuration, set the actual
 [GNAT language mode](language-modes-publication-003.md). Requalify source-enabled
 consumers; see the [v0.1.10 record](release-0.1.10-qualification.md).

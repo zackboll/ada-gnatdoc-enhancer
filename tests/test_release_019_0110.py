@@ -155,10 +155,34 @@ class ReleaseParity(unittest.TestCase):
         self.assertEqual(authorities.OFFICIAL_WHEEL,
                          '62089381b58853a2737c53ad7c3207bc7b6e0e2ff4f006167faa357250e9d811')
         self.assertEqual((authorities.FROZEN, authorities.TREE),
+                         ('ece4ffc4b4739a7dd8d4d484b56878c8c06690c6', 'e032592fdc1fe2c921d3919d418988d80fe52484'))
+        self.assertEqual((authorities.PREVIOUS, authorities.PREVIOUS_TREE),
                          ('36528746b2d27d9e1b901522dbfd0863b5212f27', '3470bc2329619246b38edc1ec8b2b5e14c115a01'))
         self.assertEqual((authorities.HISTORICAL, authorities.HISTORICAL_TREE),
                          ('7a4765c7b1e7ce72c07d7055c7d24bc0ff2aa3a7', '511345ba616a4a814b52d32969b025787ee0c288'))
         self.assertIn(repr(authorities.OFFICIAL_WHEEL), authorities.OFFICIAL_CHECK)
+
+    def test_frozen_check_accepts_only_pinned_authorities(self):
+        identities = {}
+
+        def git(root, *args):
+            return '\n'.join(identities[str(root)]).encode() + b'\n' if args[0] == 'rev-parse' else b''
+
+        with patch.object(authorities, 'git', git):
+            identities[str(self.old)] = (authorities.FROZEN, authorities.TREE)
+            authorities.check_frozen(self.old)
+            with self.assertRaisesRegex(ValueError, 'wrong frozen'):
+                authorities.check_frozen(self.old, authorities.PREVIOUS, authorities.PREVIOUS_TREE)
+            identities[str(self.old)] = (authorities.PREVIOUS, authorities.PREVIOUS_TREE)
+            authorities.check_frozen(self.old, authorities.PREVIOUS, authorities.PREVIOUS_TREE)
+            with self.assertRaisesRegex(ValueError, 'wrong frozen'):
+                authorities.check_frozen(self.old)
+            # The first REL-022 authority and arbitrary identities are not frozen-main authorities.
+            for commit, tree in ((authorities.HISTORICAL, authorities.HISTORICAL_TREE),
+                                 (authorities.FROZEN, authorities.PREVIOUS_TREE)):
+                identities[str(self.old)] = (commit, tree)
+                with self.subTest(commit=commit), self.assertRaisesRegex(ValueError, 'unknown frozen main'):
+                    authorities.check_frozen(self.old, commit, tree)
 
 
 if __name__ == '__main__':

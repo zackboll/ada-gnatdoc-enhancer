@@ -30,8 +30,9 @@ schema-2 opt-in, implementation navigation resolves more Ada profile forms
 (BODY-004A/B/C) and USE-visible subtype marks (BODY-005), with optional,
 separately reviewed supplemental evidence. Declarations with overriding
 indicators, `is abstract`/`is null` completions (PUBLICATION-001) and
-abbreviated commented enumerations (PUBLICATION-002) now publish instead of
-being rejected. No configuration change is needed. See the
+abbreviated commented enumerations (PUBLICATION-002) and renamings of another
+package's subprogram (PUBLICATION-004) now publish instead of being rejected.
+Source pages link back to their API page (SOURCE-RETURN-001). No configuration change is needed. See the
 [v0.1.10 release record](docs/release-0.1.10-qualification.md).
 
 GNATDOC-027 adds static Ada fence and exact-source landing-example highlighting,

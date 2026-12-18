@@ -16,9 +16,14 @@ CANDIDATE = '0.1.10'
 # The first REL-022 authority remains pinned for the historical replay.
 HISTORICAL = '7a4765c7b1e7ce72c07d7055c7d24bc0ff2aa3a7'
 HISTORICAL_TREE = '511345ba616a4a814b52d32969b025787ee0c288'
-# Merged main including PUBLICATION-003 (#51) and SOURCE-RETURN-001 (#53).
-FROZEN = '36528746b2d27d9e1b901522dbfd0863b5212f27'
-TREE = '3470bc2329619246b38edc1ec8b2b5e14c115a01'
+# The REL-022-R1 authority (PUBLICATION-003 #51, SOURCE-RETURN-001 #53) stays an
+# independent historical authority: PUBLICATION-004 must not change any retained
+# disabled profile, so the candidate is still version-only against it.
+PREVIOUS = '36528746b2d27d9e1b901522dbfd0863b5212f27'
+PREVIOUS_TREE = '3470bc2329619246b38edc1ec8b2b5e14c115a01'
+# Frozen merged main including PUBLICATION-004 (#54).
+FROZEN = 'ece4ffc4b4739a7dd8d4d484b56878c8c06690c6'
+TREE = 'e032592fdc1fe2c921d3919d418988d80fe52484'
 OFFICIAL_COMMIT = '39198ef71aa15b1b237c26742cd2bcf98d1ba008'
 OFFICIAL_TREE = '706f983f337fbb53949f264e2bad897f836d0610'
 OFFICIAL_WHEEL = '62089381b58853a2737c53ad7c3207bc7b6e0e2ff4f006167faa357250e9d811'
@@ -39,8 +44,9 @@ def git(root, *args):
     return subprocess.check_output(['git', '-C', str(root), *args])
 
 
-def check_frozen(path):
-    require(git(path, 'rev-parse', 'HEAD', 'HEAD^{tree}').decode().splitlines() == [FROZEN, TREE],
+def check_frozen(path, commit=FROZEN, tree=TREE):
+    require((commit, tree) in ((FROZEN, TREE), (PREVIOUS, PREVIOUS_TREE)), 'unknown frozen main authority')
+    require(git(path, 'rev-parse', 'HEAD', 'HEAD^{tree}').decode().splitlines() == [commit, tree],
             'wrong frozen feature-complete main commit/tree')
     require(not git(path, 'status', '--porcelain', '--untracked-files=all'), 'dirty frozen feature-complete main')
 
@@ -64,6 +70,7 @@ def check_runtime(frozen, candidate):
 
 
 def frozen_check(path):
+    # Every frozen main authority (current and previous) is a v0.1.9-versioned tree.
     root = str((path/'src').resolve())
     return f'''
 from pathlib import Path
