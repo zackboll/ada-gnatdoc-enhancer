@@ -121,6 +121,20 @@ class Lexer(unittest.TestCase):
                 self.assertEqual(re.findall(r'<span class="ada-character">([^<]*)</span>', result), literals)
                 self.assertEqual(syntax.plain(result), text)
 
+    def test_a_tick_after_all_delta_or_digits(self):
+        # GNAT's scanner reads a tick after these reserved words (A.all'Access);
+        # every reader agrees, even where only the lexical reading is legal.
+        for word in ('all', 'delta', 'digits'):
+            with self.subTest(word=word):
+                text = f"X := Item.{word}'('A');"
+                found = [(t.kind, t.text) for t in source_lexer.tokenize(text) if t.kind != 'space']
+                self.assertEqual(found[4:7], [('keyword', word), ('operator', "'"), ('operator', '(')])
+                self.assertEqual(mask_ada(text).count('('), 1)
+                self.assertIn(f"{word} ' ( 'A' )", normalized(text))
+                self.assertEqual(profiles.tokens(f"(V : C := Item.{word}'('A'))").count("'A'"), 1)
+                result = syntax.highlighted(html.escape(text, quote=False))
+                self.assertEqual(re.findall(r'<span class="ada-character">([^<]*)</span>', result), ["'A'"])
+
 
 class Declarations(unittest.TestCase):
     """The declarations after a qualified literal stay where they are."""
@@ -204,7 +218,9 @@ class Malformed(unittest.TestCase):
                              ("X : C := Character' -- c\n ('A');", None),
                              ("X : C := Character' ('A');", None),
                              ("X : T := T'Access; Y : T := T'Range; Z : T := T'Mod (3);", None),
-                             ("X : C := F (1)'Image;", None)):
+                             ("X : C := F (1)'Image;", None),
+                             ("X : N := Item.all'Size; Y : A := Item.all'Unchecked_Access;", None),
+                             ("W : N := Fixed'Digits'Img'Length;", None)):
             with self.subTest(text=text):
                 found = source_lexer.malformed(text)
                 if reason is None:

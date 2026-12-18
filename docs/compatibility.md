@@ -222,8 +222,8 @@ is byte-identical. Releases up to 0.1.9 reject such a declaration. See
 
 ## GNATDOC-PUBLICATION-005 qualified character literals
 
-Every reader of Ada text now takes an apostrophe after a name, a literal or a
-closing bracket for a tick, as GNAT does. So `Character'('A')` in a
+Every reader of Ada text now takes an apostrophe after a name, a literal, a
+closing bracket or `all`, `delta` or `digits` for a tick, as GNAT does. So `Character'('A')` in a
 specification no longer removes the declarations of its package from the source
 view and the search index. Publication is rejected when GNATdoc 26's entity list
 documents a callable, type or subtype that is not in the source inventory, when

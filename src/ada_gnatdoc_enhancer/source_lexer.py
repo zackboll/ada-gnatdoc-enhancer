@@ -45,6 +45,9 @@ class Token:
 # depends on the reserved words of the file's language version.
 TICK_AFTER_KINDS = frozenset(("identifier", "attribute", "number", "string", "character"))
 TICK_AFTER_TEXT = frozenset((")", "]"))
+# GNAT's scanner also takes an apostrophe after these reserved words for a
+# tick, as in A.all'Access; no legal expression has a character literal there.
+TICK_AFTER_WORDS = frozenset(("all", "delta", "digits"))
 # What may follow a tick: a qualified expression or an attribute designator.
 ATTRIBUTE_WORDS = frozenset(("access", "delta", "digits", "mod", "range"))
 # The words that some language modes reserve and others leave as names.
@@ -53,7 +56,18 @@ MODE_WORDS = frozenset(("parallel", "some"))
 
 def tick_after(previous):
     """Whether an apostrophe after this significant token is a tick."""
-    return previous is not None and (previous.kind in TICK_AFTER_KINDS or previous.text in TICK_AFTER_TEXT)
+    return previous is not None and (previous.kind in TICK_AFTER_KINDS or previous.text in TICK_AFTER_TEXT or
+                                     previous.kind == "keyword" and previous.text.lower() in TICK_AFTER_WORDS)
+
+
+def tick_after_lexeme(text, reserved=KEYWORDS):
+    """tick_after for a lexeme given only as its text, for readers with their own tokens."""
+    if not text:
+        return False
+    if text[0].isalpha():
+        return text.lower() not in reserved or text.lower() in TICK_AFTER_WORDS
+    # A string or character literal or an attribute, but not a tick itself.
+    return text[0].isdigit() or len(text) > 1 and text[0] in "\"'" or text in TICK_AFTER_TEXT
 
 
 def tokenize(text, reserved=KEYWORDS):
@@ -82,8 +96,8 @@ def malformed(text, reserved=KEYWORDS):
     """The first quotation mark or apostrophe that no Ada lexical element explains.
 
     Returns (offset, reason) or None. An apostrophe is a character literal, or
-    a tick after a name, literal or closing bracket that is followed by a
-    parenthesis, a bracket or an attribute designator. This is not a legality
+    a tick where tick_after allows one, followed by a parenthesis, a bracket or
+    an attribute designator. This is not a legality
     check; it keeps a broken literal from moving declaration boundaries.
     """
     previous = pending = suspect = None

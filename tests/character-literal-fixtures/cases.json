@@ -26,6 +26,19 @@
   "enhancer": "accept"
  },
  {
+  "id": "tick-after-reserved-word",
+  "note": "A tick after the reserved word all (Item.all'Size): GNAT's scanner reads a tick there, not a character literal.",
+  "edits": [
+   {
+    "file": "entity_kinds.ads",
+    "old": "function Twice (Value : Count) return Count is (Value * 2);",
+    "new": "function Twice (Item : Cell_Access) return Natural is (Item.all'Size);"
+   }
+  ],
+  "gnat": "accept",
+  "enhancer": "accept"
+ },
+ {
   "id": "incomplete-qualified-expression",
   "note": "The closing parenthesis of the profile is missing.",
   "edits": [

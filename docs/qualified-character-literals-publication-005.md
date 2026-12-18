@@ -80,8 +80,9 @@ See [the evidence](evidence/publication005/README.md).
 RM 2.2(7) needs no separator in `Character'('A')`. The text after an apostrophe
 cannot tell a tick from a character literal, but the token before it can. GNAT's
 scanner decides by the previous token. After an identifier, an attribute, a
-literal or a closing bracket, the apostrophe is a tick. Anywhere else it starts a
-character literal.
+literal, a closing bracket or one of the reserved words `all`, `delta` and
+`digits` (as in `A.all'Access`), the apostrophe is a tick. Anywhere else it
+starts a character literal.
 
 Only `source_lexer.tokenize`, which reads bodies and source pages, applied that
 rule. That is why P3 never appeared in bodies. Four other readers of Ada text
@@ -96,14 +97,14 @@ had their own literal rule:
 
 ## Lexical rule
 
-All of them now share the source lexer's decision (`source_lexer.tick_after`):
+All of them now share the source lexer's decision: `source_lexer.tick_after` for
+its tokens, and `tick_after_lexeme`, the same rule, for readers with their own:
 
 * `mask_ada` blanks exactly the string, character-literal and comment tokens of
   `tokenize`. Offsets, newlines and every other character are kept. In
   `Character'('A')` only `'A'` is blanked.
-* `normalized` reads comments from `tokenize`. A three-character `'x'` after a
-  name, a literal or a closing bracket is a tick followed by `x`. Character
-  literals keep their case.
+* `normalized` reads comments from `tokenize`. A three-character `'x'` where a
+  tick can be is a tick followed by `x`. Character literals keep their case.
 * `profiles.tokens` and `syntax.highlighted` apply the same look-behind. In the
   highlighter it also holds across a type link: `Character` in
   `Character'('A')` may be a link, and the tick after it is still a tick.
@@ -115,6 +116,7 @@ All of them now share the source lexer's decision (`source_lexer.tick_after`):
 | `Character'Pos (')')` | name, attribute `'Pos`, `(`, literal `')'`, `)` |
 | `F ('(', ')')` | name, `(`, literal `'('`, `,`, literal `')'`, `)` |
 | `Character -- c` + newline + `'(';')` | name, comment, tick, `(`, literal `';'`, `)` |
+| `Item.all'Size` | name, `.`, reserved word `all`, attribute `'Size` |
 
 Whether a word is a name depends on the language version, so every reader is
 given the reserved words of the file. That is the configured
@@ -189,7 +191,7 @@ Ada 2022 and Ada 2012 (and the Ada 2005 subset as Ada 2005). It reads GNAT's
 public declarations from the cross-reference and renders the pages with
 GNATdoc. It publishes the site in every applicable mode, and compares each
 declaration with the published source view, pages and search index. It also
-checks body links with GNAT, runs Chromium and decides 16 cases.
+checks body links with GNAT, runs Chromium and decides 17 cases.
 
 | Package | GNAT public | Expected | Published before | Published after | Body links | Explicit omissions |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
@@ -223,6 +225,7 @@ Cases, all with the recorded outcome:
 | --- | --- | --- |
 | `tick-separated-by-spaces`: `Character' ( ',' )` | accepts | publishes, all declarations |
 | `comment-between-tick-and-parenthesis` | accepts | publishes, following lines moved |
+| `tick-after-reserved-word`: `(Item.all'Size)` | accepts | publishes, all declarations |
 | `incomplete-qualified-expression`: profile without `)` | rejects | rejects: boundaries not established |
 | `malformed-character-literal`: `'AB'` | rejects | rejects: malformed lexical element |
 | `unbalanced-delimiter` | rejects | rejects: boundaries not established |

@@ -12,6 +12,7 @@ from functools import lru_cache
 from .errors import EnhancementError
 from .inventory import mask_ada, normalized
 from .language import RESERVED, Unreserved, lexeme
+from .source_lexer import tick_after_lexeme
 
 TOKEN = re.compile(
     r'(?P<space>\s+)|(?P<comment>--[^\n]*)|'
@@ -31,7 +32,7 @@ def tokens(text: str, reserved: frozenset[str] = RESERVED) -> tuple[str, ...]:
         pos=match.end()
         if match.lastgroup in ('space','comment'):continue
         token=match[0]
-        if match.lastgroup=='character' and result and tick_after(result[-1]):
+        if match.lastgroup=='character' and result and tick_after_lexeme(result[-1],reserved):
             # The tick of Character'('A'), by the source lexer's rule.
             token="'";pos=match.start()+1
         elif match.lastgroup not in ('string','character'):token=lexeme(token.lower(),reserved)
@@ -42,11 +43,6 @@ def tokens(text: str, reserved: frozenset[str] = RESERVED) -> tuple[str, ...]:
         result.append(token)
     if depth:raise EnhancementError('unbalanced declaration-profile parentheses')
     return tuple(result)
-
-
-def tick_after(token):
-    """A name, a literal or a closing bracket: an apostrophe after it is a tick."""
-    return identifier(token) or token[0].isdigit() or len(token)>1 and token[0] in '"\'' or token in (')',']')
 
 
 def identifier(token):

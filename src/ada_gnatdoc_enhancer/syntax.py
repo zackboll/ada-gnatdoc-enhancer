@@ -15,6 +15,7 @@ from .errors import EnhancementError
 from .inventory import Package
 from .language import RESERVED
 from .native_html import NativeSite
+from .source_lexer import tick_after_lexeme
 from .util import IDENT, QNAME, require
 
 LEXEME = re.compile(
@@ -63,10 +64,7 @@ def highlighted(raw: str, reserved: frozenset[str] = RESERVED):
     previous = [None]
 
     def tick():
-        if previous[0] is None: return False
-        kind, value = previous[0]
-        return (kind in ('attribute', 'number', 'string', 'character') or value in (')', ']') or
-                kind == 'identifier' and value.lower() not in reserved)
+        return previous[0] is not None and tick_after_lexeme(previous[0][1], reserved)
 
     def interval(piece):
         text,starts,ends = escaped_offsets(piece)

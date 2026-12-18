@@ -13,7 +13,7 @@ from pathlib import Path
 from .config import Config
 from .errors import EnhancementError
 from .language import RESERVED, check_names, reserved_words
-from .source_lexer import malformed, tokenize
+from .source_lexer import malformed, tick_after_lexeme, tokenize
 from .util import IDENT, QNAME, require
 
 HEADER = re.compile(r"(?im)^\s*(private\s+)?package\s+(" + QNAME + r")\s+(is\b|renames\b)")
@@ -46,17 +46,11 @@ def normalized(text: str, reserved=RESERVED) -> str:
     terms=[];pos=0
     while match:=TERM.search(code,pos):
         term=match[0];pos=match.end()
-        if len(term)==3 and term[0]=="'" and terms and _tick_after_term(terms[-1],reserved):
+        if len(term)==3 and term[0]=="'" and terms and tick_after_lexeme(terms[-1],reserved):
             # The tick of Character'('A'), with the same rule as the lexer.
             term="'";pos=match.start()+1
         terms.append(term)
     return ' '.join(t if t.startswith(('"',"'")) else t.lower() for t in terms)
-
-
-def _tick_after_term(term: str, reserved) -> bool:
-    if term[0].isalpha():
-        return term.lower() not in reserved
-    return term[0].isdigit() or len(term) > 1 and term[0] in '"\'' or term in (')', ']')
 
 
 def last_semicolon(masked: str, start: int) -> int:
