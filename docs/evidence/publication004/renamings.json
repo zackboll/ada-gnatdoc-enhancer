@@ -1,0 +1,2375 @@
+{
+ "cases": {
+  "ambiguous-use-visible": {
+   "committed_pages_equal_gnatdoc": true,
+   "enhancer": {
+    "outcome": "reject",
+    "reason": "native declaration profile unmatched or swapped: Renamings.Twice at 67; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)"
+   },
+   "gnat": {
+    "errors": {
+     "renamings.adb": [
+      "renamings.ads:70:59: error: ambiguous subprogram, possible interpretations:",
+      "renamings.ads:70:59: error: \"Step\" declared at renaming_targets-child.ads:16",
+      "renamings.ads:70:59: error: \"Step\" declared at renaming_targets.ads:30",
+      "renamings.ads:70:59: error: \"Step\" declared at renaming_targets.ads:25"
+     ],
+     "renamings.ads": [
+      "renamings.ads:70:59: error: ambiguous subprogram, possible interpretations:",
+      "renamings.ads:70:59: error: \"Step\" declared at renaming_targets-child.ads:16",
+      "renamings.ads:70:59: error: \"Step\" declared at renaming_targets.ads:30",
+      "renamings.ads:70:59: error: \"Step\" declared at renaming_targets.ads:25"
+     ]
+    },
+    "exit_status": {
+     "renaming_alias.ads": 0,
+     "renaming_holders.ads": 0,
+     "renaming_targets-child.ads": 0,
+     "renaming_targets.adb": 0,
+     "renaming_targets.ads": 0,
+     "renamings.adb": 1,
+     "renamings.ads": 1
+    },
+    "outcome": "reject",
+    "units": 7
+   },
+   "note": "two use-visible homographs hide each other; a direct name needs its target in the declaring package",
+   "result": "pass",
+   "synthetic": false
+  },
+  "attribute-target": {
+   "committed_pages_equal_gnatdoc": true,
+   "enhancer": {
+    "outcome": "reject",
+    "reason": "native declaration profile unmatched or swapped: Renamings.Next at 16; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)"
+   },
+   "gnat": {
+    "errors": {},
+    "exit_status": {
+     "renaming_alias.ads": 0,
+     "renaming_holders.ads": 0,
+     "renaming_targets-child.ads": 0,
+     "renaming_targets.adb": 0,
+     "renaming_targets.ads": 0,
+     "renamings.adb": 0,
+     "renamings.ads": 0
+    },
+    "outcome": "accept",
+    "units": 7
+   },
+   "note": "legal; an attribute has no declaration to name",
+   "result": "pass",
+   "synthetic": false
+  },
+  "cross-aspect": {
+   "committed_pages_equal_gnatdoc": true,
+   "enhancer": {
+    "outcome": "reject",
+    "reason": "native declaration profile unmatched or swapped: Renamings.From_Number at 26; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)"
+   },
+   "gnat": {
+    "errors": {
+     "renamings.adb": [
+      "renamings.ads:30:108: error: aspect \"Inline\" not allowed for renaming declaration"
+     ],
+     "renamings.ads": [
+      "renamings.ads:30:108: error: aspect \"Inline\" not allowed for renaming declaration"
+     ]
+    },
+    "exit_status": {
+     "renaming_alias.ads": 0,
+     "renaming_holders.ads": 0,
+     "renaming_targets-child.ads": 0,
+     "renaming_targets.adb": 0,
+     "renaming_targets.ads": 0,
+     "renamings.adb": 1,
+     "renamings.ads": 1
+    },
+    "outcome": "reject",
+    "units": 7
+   },
+   "note": "an aspect after the renamed name is not supported",
+   "result": "pass",
+   "synthetic": false
+  },
+  "cross-missing-target": {
+   "committed_pages_equal_gnatdoc": true,
+   "enhancer": {
+    "idempotent": true,
+    "outcome": "accept",
+    "output_sha256": "3cd23b57e31537ee6840676efe0fcdb58a9bd2dc4ca1c4400295e1c8a6d30e9c",
+    "profile": [
+     {
+      "anchor": "d23b512d12481ed644749a969ab78b92e9dcee74df7f2d5622bd8e11e4dbd6de",
+      "line": 26,
+      "name": "From_Number",
+      "omitted_source_tokens": [
+       "renames",
+       "renaming_targets",
+       ".",
+       "missing",
+       ";"
+      ],
+      "package": "Renamings",
+      "rule": "cross-package-subprogram-renaming-profile",
+      "source_target": null
+     }
+    ]
+   },
+   "gnat": {
+    "errors": {
+     "renamings.adb": [
+      "renamings.ads:30:97: error: \"Missing\" not declared in \"Renaming_Targets\""
+     ],
+     "renamings.ads": [
+      "renamings.ads:30:97: error: \"Missing\" not declared in \"Renaming_Targets\""
+     ]
+    },
+    "exit_status": {
+     "renaming_alias.ads": 0,
+     "renaming_holders.ads": 0,
+     "renaming_targets-child.ads": 0,
+     "renaming_targets.adb": 0,
+     "renaming_targets.ads": 0,
+     "renamings.adb": 1,
+     "renamings.ads": 1
+    },
+    "outcome": "reject",
+    "units": 7
+   },
+   "note": "the target does not exist; the enhancer does not look for it in another package",
+   "result": "pass",
+   "synthetic": false
+  },
+  "cross-own-package-through-renaming": {
+   "committed_pages_equal_gnatdoc": true,
+   "enhancer": {
+    "idempotent": true,
+    "outcome": "accept",
+    "output_sha256": "ac371da8ab93c121bdbba62360bad448dd1b796e1050d981fa52f499fe2f050c",
+    "profile": [
+     {
+      "anchor": "acab5d05ddd95cbd39ddff7a5bf27f5f96e3575a4eda28f288eab16f33113a7b",
+      "line": 14,
+      "name": "Again",
+      "omitted_source_tokens": [
+       "renames",
+       "renaming_alias",
+       ".",
+       "child",
+       ".",
+       "advance",
+       ";"
+      ],
+      "package": "Renaming_Targets.Child",
+      "rule": "cross-package-subprogram-renaming-profile",
+      "source_target": null
+     }
+    ]
+   },
+   "gnat": {
+    "errors": {},
+    "exit_status": {
+     "renaming_alias.ads": 0,
+     "renaming_holders.ads": 0,
+     "renaming_targets-child.ads": 0,
+     "renaming_targets.adb": 0,
+     "renaming_targets.ads": 0,
+     "renamings.adb": 0,
+     "renamings.ads": 0
+    },
+    "outcome": "accept",
+    "units": 7
+   },
+   "note": "a limit: GNAT names this package's Advance, reached through a package renaming that the engine does not resolve; it is read as another package's name, and no target is claimed",
+   "result": "pass",
+   "synthetic": false,
+   "targets": {
+    "missing": [],
+    "problems": [],
+    "renamings": {
+     "Renaming_Holders.Hold": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 18,
+      "runtime": true,
+      "target": "function To_Holder (New_Item : Element_Type) return Holder",
+      "target_file": "a-coinho.ads",
+      "target_line": 57
+     },
+     "Renaming_Holders.Own": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 28,
+      "runtime": true,
+      "target": "function To_Unbounded_String (Source : String) return Unbounded_String",
+      "target_file": "a-strunb.ads",
+      "target_line": 108
+     },
+     "Renaming_Holders.Via_Targets": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 23,
+      "runtime": false,
+      "target": "function Make (Value : Natural) return Count",
+      "target_file": "renaming_targets.ads",
+      "target_line": 16
+     },
+     "Renaming_Targets.Child.Advance": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 13,
+      "runtime": false,
+      "target": "procedure Step (Item : in out Count)",
+      "target_file": "renaming_targets.ads",
+      "target_line": 25
+     },
+     "Renaming_Targets.Child.Again": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "limit": true,
+      "line": 17,
+      "runtime": false,
+      "target": "procedure Advance (Object : in out Count)",
+      "target_file": "renaming_targets-child.ads",
+      "target_line": 13
+     },
+     "Renaming_Targets.Child.Parse": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 9,
+      "runtime": false,
+      "target": "function Make (Image : String) return Count",
+      "target_file": "renaming_targets.ads",
+      "target_line": 11
+     },
+     "Renamings.Blank": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 20,
+      "runtime": true,
+      "target": "function To_Unbounded_String (Length : Natural) return Unbounded_String",
+      "target_file": "a-strunb.ads",
+      "target_line": 114
+     },
+     "Renamings.Chained": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 52,
+      "runtime": false,
+      "target": "function Parse (Text : String) return Count",
+      "target_file": "renaming_targets-child.ads",
+      "target_line": 9
+     },
+     "Renamings.Clear": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 35,
+      "runtime": false,
+      "target": "procedure Reset (Item : in out Count; To : Count := 0)",
+      "target_file": "renaming_targets.ads",
+      "target_line": 21
+     },
+     "Renamings.Extend": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 25,
+      "runtime": true,
+      "target": "procedure Append (Source : in out Unbounded_String; New_Item : String)",
+      "target_file": "a-strunb.ads",
+      "target_line": 142
+     },
+     "Renamings.From_Image": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 41,
+      "runtime": false,
+      "target": "function Make (Image : String) return Count",
+      "target_file": "renaming_targets.ads",
+      "target_line": 11
+     },
+     "Renamings.From_Number": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 30,
+      "runtime": false,
+      "target": "function Make (Value : Natural) return Count",
+      "target_file": "renaming_targets.ads",
+      "target_line": 16
+     },
+     "Renamings.Mixed_CASE": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 46,
+      "runtime": true,
+      "target": "function To_Unbounded_String (Source : String) return Unbounded_String",
+      "target_file": "a-strunb.ads",
+      "target_line": 108
+     },
+     "Renamings.Own": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 15,
+      "runtime": true,
+      "target": "function To_Unbounded_String (Source : String) return Unbounded_String",
+      "target_file": "a-strunb.ads",
+      "target_line": 108
+     },
+     "Renamings.Poke": {
+      "engine_claim": "Renamings.touch",
+      "engine_claim_is_gnat_target": true,
+      "engine_rule": "subprogram-renaming-profile",
+      "line": 60,
+      "runtime": false,
+      "target": "procedure Touch (Item : in out Natural)",
+      "target_file": "renamings.ads",
+      "target_line": 56
+     },
+     "Renamings.Prod": {
+      "engine_claim": "Renamings.touch",
+      "engine_claim_is_gnat_target": true,
+      "engine_rule": "subprogram-renaming-profile",
+      "line": 64,
+      "runtime": false,
+      "target": "procedure Touch (Item : in out Natural)",
+      "target_file": "renamings.ads",
+      "target_line": 56
+     }
+    },
+    "result": "pass"
+   }
+  },
+  "cross-private-target": {
+   "committed_pages_equal_gnatdoc": true,
+   "enhancer": {
+    "idempotent": true,
+    "outcome": "accept",
+    "output_sha256": "aa6070aa1d1e5d12c92e50232d6f633ce17874db88d39108520a398fae14af2f",
+    "profile": [
+     {
+      "anchor": "d23b512d12481ed644749a969ab78b92e9dcee74df7f2d5622bd8e11e4dbd6de",
+      "line": 26,
+      "name": "From_Number",
+      "omitted_source_tokens": [
+       "renames",
+       "renaming_targets",
+       ".",
+       "hidden",
+       ";"
+      ],
+      "package": "Renamings",
+      "rule": "cross-package-subprogram-renaming-profile",
+      "source_target": null
+     }
+    ]
+   },
+   "gnat": {
+    "errors": {
+     "renamings.adb": [
+      "renamings.ads:30:97: error: \"Hidden\" is not a visible entity of \"Renaming_Targets\""
+     ],
+     "renamings.ads": [
+      "renamings.ads:30:97: error: \"Hidden\" is not a visible entity of \"Renaming_Targets\""
+     ]
+    },
+    "exit_status": {
+     "renaming_alias.ads": 0,
+     "renaming_holders.ads": 0,
+     "renaming_targets-child.ads": 0,
+     "renaming_targets.adb": 0,
+     "renaming_targets.ads": 0,
+     "renamings.adb": 1,
+     "renamings.ads": 1
+    },
+    "outcome": "reject",
+    "units": 7
+   },
+   "note": "the target is in a private part; GNAT rejects the renaming, and the enhancer claims and links nothing",
+   "result": "pass",
+   "synthetic": false
+  },
+  "cross-standard-prefix": {
+   "committed_pages_equal_gnatdoc": true,
+   "enhancer": {
+    "idempotent": true,
+    "outcome": "accept",
+    "output_sha256": "7ce78b4061c00a011ae8dbdd074223e39fe1e2a48a3877cda35074b4e2c160fa",
+    "profile": [
+     {
+      "anchor": "d23b512d12481ed644749a969ab78b92e9dcee74df7f2d5622bd8e11e4dbd6de",
+      "line": 26,
+      "name": "From_Number",
+      "omitted_source_tokens": [
+       "renames",
+       "standard",
+       ".",
+       "renaming_targets",
+       ".",
+       "make",
+       ";"
+      ],
+      "package": "Renamings",
+      "rule": "cross-package-subprogram-renaming-profile",
+      "source_target": null
+     }
+    ]
+   },
+   "gnat": {
+    "errors": {},
+    "exit_status": {
+     "renaming_alias.ads": 0,
+     "renaming_holders.ads": 0,
+     "renaming_targets-child.ads": 0,
+     "renaming_targets.adb": 0,
+     "renaming_targets.ads": 0,
+     "renamings.adb": 0,
+     "renamings.ads": 0
+    },
+    "outcome": "accept",
+    "units": 7
+   },
+   "note": "Standard and another package's full name: no target is claimed; GNAT names the Make for numbers",
+   "result": "pass",
+   "synthetic": false,
+   "targets": {
+    "missing": [],
+    "problems": [],
+    "renamings": {
+     "Renaming_Holders.Hold": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 18,
+      "runtime": true,
+      "target": "function To_Holder (New_Item : Element_Type) return Holder",
+      "target_file": "a-coinho.ads",
+      "target_line": 57
+     },
+     "Renaming_Holders.Own": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 28,
+      "runtime": true,
+      "target": "function To_Unbounded_String (Source : String) return Unbounded_String",
+      "target_file": "a-strunb.ads",
+      "target_line": 108
+     },
+     "Renaming_Holders.Via_Targets": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 23,
+      "runtime": false,
+      "target": "function Make (Value : Natural) return Count",
+      "target_file": "renaming_targets.ads",
+      "target_line": 16
+     },
+     "Renaming_Targets.Child.Advance": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 12,
+      "runtime": false,
+      "target": "procedure Step (Item : in out Count)",
+      "target_file": "renaming_targets.ads",
+      "target_line": 25
+     },
+     "Renaming_Targets.Child.Parse": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 8,
+      "runtime": false,
+      "target": "function Make (Image : String) return Count",
+      "target_file": "renaming_targets.ads",
+      "target_line": 11
+     },
+     "Renamings.Blank": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 20,
+      "runtime": true,
+      "target": "function To_Unbounded_String (Length : Natural) return Unbounded_String",
+      "target_file": "a-strunb.ads",
+      "target_line": 114
+     },
+     "Renamings.Chained": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 52,
+      "runtime": false,
+      "target": "function Parse (Text : String) return Count",
+      "target_file": "renaming_targets-child.ads",
+      "target_line": 8
+     },
+     "Renamings.Clear": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 35,
+      "runtime": false,
+      "target": "procedure Reset (Item : in out Count; To : Count := 0)",
+      "target_file": "renaming_targets.ads",
+      "target_line": 21
+     },
+     "Renamings.Extend": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 25,
+      "runtime": true,
+      "target": "procedure Append (Source : in out Unbounded_String; New_Item : String)",
+      "target_file": "a-strunb.ads",
+      "target_line": 142
+     },
+     "Renamings.From_Image": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 41,
+      "runtime": false,
+      "target": "function Make (Image : String) return Count",
+      "target_file": "renaming_targets.ads",
+      "target_line": 11
+     },
+     "Renamings.From_Number": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 30,
+      "runtime": false,
+      "target": "function Make (Value : Natural) return Count",
+      "target_file": "renaming_targets.ads",
+      "target_line": 16
+     },
+     "Renamings.Mixed_CASE": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 46,
+      "runtime": true,
+      "target": "function To_Unbounded_String (Source : String) return Unbounded_String",
+      "target_file": "a-strunb.ads",
+      "target_line": 108
+     },
+     "Renamings.Own": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 15,
+      "runtime": true,
+      "target": "function To_Unbounded_String (Source : String) return Unbounded_String",
+      "target_file": "a-strunb.ads",
+      "target_line": 108
+     },
+     "Renamings.Poke": {
+      "engine_claim": "Renamings.touch",
+      "engine_claim_is_gnat_target": true,
+      "engine_rule": "subprogram-renaming-profile",
+      "line": 60,
+      "runtime": false,
+      "target": "procedure Touch (Item : in out Natural)",
+      "target_file": "renamings.ads",
+      "target_line": 56
+     },
+     "Renamings.Prod": {
+      "engine_claim": "Renamings.touch",
+      "engine_claim_is_gnat_target": true,
+      "engine_rule": "subprogram-renaming-profile",
+      "line": 64,
+      "runtime": false,
+      "target": "procedure Touch (Item : in out Natural)",
+      "target_file": "renamings.ads",
+      "target_line": 56
+     }
+    },
+    "result": "pass"
+   }
+  },
+  "cross-unavailable-package": {
+   "committed_pages_equal_gnatdoc": true,
+   "enhancer": {
+    "idempotent": true,
+    "outcome": "accept",
+    "output_sha256": "244c757fed1011cbb44ab6e82e61de02b45efed3727ba30b7c26de555035046d",
+    "profile": [
+     {
+      "anchor": "d23b512d12481ed644749a969ab78b92e9dcee74df7f2d5622bd8e11e4dbd6de",
+      "line": 26,
+      "name": "From_Number",
+      "omitted_source_tokens": [
+       "renames",
+       "absent_package",
+       ".",
+       "make",
+       ";"
+      ],
+      "package": "Renamings",
+      "rule": "cross-package-subprogram-renaming-profile",
+      "source_target": null
+     }
+    ]
+   },
+   "gnat": {
+    "errors": {
+     "renamings.adb": [
+      "renamings.ads:30:81: error: \"Absent_Package\" is undefined"
+     ],
+     "renamings.ads": [
+      "renamings.ads:30:81: error: \"Absent_Package\" is undefined"
+     ]
+    },
+    "exit_status": {
+     "renaming_alias.ads": 0,
+     "renaming_holders.ads": 0,
+     "renaming_targets-child.ads": 0,
+     "renaming_targets.adb": 0,
+     "renaming_targets.ads": 0,
+     "renamings.adb": 1,
+     "renamings.ads": 1
+    },
+    "outcome": "reject",
+    "units": 7
+   },
+   "note": "no such package, so no evidence of a target; none is claimed",
+   "result": "pass",
+   "synthetic": false
+  },
+  "cross-wrong-mode": {
+   "committed_pages_equal_gnatdoc": true,
+   "enhancer": {
+    "idempotent": true,
+    "outcome": "accept",
+    "output_sha256": "db06916ff18f60cb2926d6cc11bb2fa31d488c3a84b8f01949dd1926a779f75a",
+    "profile": [
+     {
+      "anchor": "70bd9543aec70cda5c61cee9aa1907ca21c57f8418fffef856f1346087b992be",
+      "line": 31,
+      "name": "Clear",
+      "omitted_source_tokens": [
+       "renames",
+       "renaming_targets",
+       ".",
+       "reset",
+       ";"
+      ],
+      "package": "Renamings",
+      "rule": "cross-package-subprogram-renaming-profile",
+      "source_target": null
+     }
+    ]
+   },
+   "gnat": {
+    "errors": {
+     "renamings.adb": [
+      "renamings.ads:35:21: error: not mode conformant with declaration at renaming_targets.ads:21",
+      "renamings.ads:35:21: error: mode of \"Object\" does not match"
+     ],
+     "renamings.ads": [
+      "renamings.ads:35:21: error: not mode conformant with declaration at renaming_targets.ads:21",
+      "renamings.ads:35:21: error: mode of \"Object\" does not match"
+     ]
+    },
+    "exit_status": {
+     "renaming_alias.ads": 0,
+     "renaming_holders.ads": 0,
+     "renaming_targets-child.ads": 0,
+     "renaming_targets.adb": 0,
+     "renaming_targets.ads": 0,
+     "renamings.adb": 1,
+     "renamings.ads": 1
+    },
+    "outcome": "reject",
+    "units": 7
+   },
+   "note": "Reset is not mode conformant; no target is claimed",
+   "result": "pass",
+   "synthetic": false
+  },
+  "cross-wrong-parameter-type": {
+   "committed_pages_equal_gnatdoc": true,
+   "enhancer": {
+    "idempotent": true,
+    "outcome": "accept",
+    "output_sha256": "2d55c00c28e5d15f05226300761a48d90d2f8ff62782fc5c55e34bbc88770548",
+    "profile": [
+     {
+      "anchor": "257a4842486888cb9eebe1da998e88cc1c4a22933c8794c01f665a214f23bd95",
+      "line": 26,
+      "name": "From_Number",
+      "omitted_source_tokens": [
+       "renames",
+       "renaming_targets",
+       ".",
+       "make",
+       ";"
+      ],
+      "package": "Renamings",
+      "rule": "cross-package-subprogram-renaming-profile",
+      "source_target": null
+     }
+    ]
+   },
+   "gnat": {
+    "errors": {
+     "renamings.adb": [
+      "renamings.ads:30:04: error: no visible subprogram matches the specification for \"From_Number\""
+     ],
+     "renamings.ads": [
+      "renamings.ads:30:04: error: no visible subprogram matches the specification for \"From_Number\""
+     ]
+    },
+    "exit_status": {
+     "renaming_alias.ads": 0,
+     "renaming_holders.ads": 0,
+     "renaming_targets-child.ads": 0,
+     "renaming_targets.adb": 0,
+     "renaming_targets.ads": 0,
+     "renamings.adb": 1,
+     "renamings.ads": 1
+    },
+    "outcome": "reject",
+    "units": 7
+   },
+   "note": "no Make takes a Boolean; no target is claimed",
+   "result": "pass",
+   "synthetic": false
+  },
+  "cross-wrong-return": {
+   "committed_pages_equal_gnatdoc": true,
+   "enhancer": {
+    "idempotent": true,
+    "outcome": "accept",
+    "output_sha256": "3e22d04e994b37c5ada729772c54f3d7290f310c89262c65aad351ced3ff0804",
+    "profile": [
+     {
+      "anchor": "3d23842cd0de8d8f233f9937bb712143c3ffcb9ef02e00d968a24fcde08a9375",
+      "line": 26,
+      "name": "From_Number",
+      "omitted_source_tokens": [
+       "renames",
+       "renaming_targets",
+       ".",
+       "make",
+       ";"
+      ],
+      "package": "Renamings",
+      "rule": "cross-package-subprogram-renaming-profile",
+      "source_target": null
+     }
+    ]
+   },
+   "gnat": {
+    "errors": {
+     "renamings.adb": [
+      "renamings.ads:30:04: error: no visible subprogram matches the specification for \"From_Number\""
+     ],
+     "renamings.ads": [
+      "renamings.ads:30:04: error: no visible subprogram matches the specification for \"From_Number\""
+     ]
+    },
+    "exit_status": {
+     "renaming_alias.ads": 0,
+     "renaming_holders.ads": 0,
+     "renaming_targets-child.ads": 0,
+     "renaming_targets.adb": 0,
+     "renaming_targets.ads": 0,
+     "renamings.adb": 1,
+     "renamings.ads": 1
+    },
+    "outcome": "reject",
+    "units": 7
+   },
+   "note": "no Make returns Integer; the enhancer reconciles the rendering and claims no target",
+   "result": "pass",
+   "synthetic": false
+  },
+  "generic-formal": {
+   "committed_pages_equal_gnatdoc": true,
+   "enhancer": {
+    "outcome": "reject",
+    "reason": "native declaration profile unmatched or swapped: Renaming_Generic.Apply at 5; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)"
+   },
+   "gnat": {
+    "errors": {},
+    "exit_status": {
+     "renaming_alias.ads": 0,
+     "renaming_generic.ads": 0,
+     "renaming_holders.ads": 0,
+     "renaming_targets-child.ads": 0,
+     "renaming_targets.adb": 0,
+     "renaming_targets.ads": 0,
+     "renamings.adb": 0,
+     "renamings.ads": 0
+    },
+    "outcome": "accept",
+    "units": 8
+   },
+   "note": "legal; a generic formal subprogram has no supported evidence",
+   "result": "pass",
+   "synthetic": false
+  },
+  "native-incomplete": {
+   "enhancer": {
+    "outcome": "reject",
+    "reason": "native declaration profile unmatched or swapped: Renamings.Own at 11; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)"
+   },
+   "gnat": {
+    "errors": {},
+    "exit_status": {
+     "renaming_alias.ads": 0,
+     "renaming_holders.ads": 0,
+     "renaming_targets-child.ads": 0,
+     "renaming_targets.adb": 0,
+     "renaming_targets.ads": 0,
+     "renamings.adb": 0,
+     "renamings.ads": 0
+    },
+    "outcome": "accept",
+    "units": 7
+   },
+   "note": "synthetic: the rendering lacks the result",
+   "result": "pass",
+   "synthetic": true
+  },
+  "native-other-return": {
+   "enhancer": {
+    "outcome": "reject",
+    "reason": "native declaration profile unmatched or swapped: Renamings.Own at 11; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)"
+   },
+   "gnat": {
+    "errors": {},
+    "exit_status": {
+     "renaming_alias.ads": 0,
+     "renaming_holders.ads": 0,
+     "renaming_targets-child.ads": 0,
+     "renaming_targets.adb": 0,
+     "renaming_targets.ads": 0,
+     "renamings.adb": 0,
+     "renamings.ads": 0
+    },
+    "outcome": "accept",
+    "units": 7
+   },
+   "note": "synthetic: another return type in the rendering",
+   "result": "pass",
+   "synthetic": true
+  },
+  "native-other-target": {
+   "enhancer": {
+    "outcome": "reject",
+    "reason": "native declaration profile unmatched or swapped: Renamings.From_Number at 26; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)"
+   },
+   "gnat": {
+    "errors": {},
+    "exit_status": {
+     "renaming_alias.ads": 0,
+     "renaming_holders.ads": 0,
+     "renaming_targets-child.ads": 0,
+     "renaming_targets.adb": 0,
+     "renaming_targets.ads": 0,
+     "renamings.adb": 0,
+     "renamings.ads": 0
+    },
+    "outcome": "accept",
+    "units": 7
+   },
+   "note": "synthetic: a rendering that names another target than the source",
+   "result": "pass",
+   "synthetic": true
+  },
+  "native-partial-clause": {
+   "enhancer": {
+    "outcome": "reject",
+    "reason": "native declaration profile unmatched or swapped: Renamings.Own at 11; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)"
+   },
+   "gnat": {
+    "errors": {},
+    "exit_status": {
+     "renaming_alias.ads": 0,
+     "renaming_holders.ads": 0,
+     "renaming_targets-child.ads": 0,
+     "renaming_targets.adb": 0,
+     "renaming_targets.ads": 0,
+     "renamings.adb": 0,
+     "renamings.ads": 0
+    },
+    "outcome": "accept",
+    "units": 7
+   },
+   "note": "synthetic: part of the renaming clause in the rendering",
+   "result": "pass",
+   "synthetic": true
+  },
+  "operator-target": {
+   "committed_pages_equal_gnatdoc": true,
+   "enhancer": {
+    "outcome": "reject",
+    "reason": "native declaration profile unmatched or swapped: Renamings.Plus at 16; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)"
+   },
+   "gnat": {
+    "errors": {},
+    "exit_status": {
+     "renaming_alias.ads": 0,
+     "renaming_holders.ads": 0,
+     "renaming_targets-child.ads": 0,
+     "renaming_targets.adb": 0,
+     "renaming_targets.ads": 0,
+     "renamings.adb": 0,
+     "renamings.ads": 0
+    },
+    "outcome": "accept",
+    "units": 7
+   },
+   "note": "legal; an operator name is not an expanded name of identifiers",
+   "result": "pass",
+   "synthetic": false
+  },
+  "same-package-chain": {
+   "committed_pages_equal_gnatdoc": true,
+   "enhancer": {
+    "outcome": "reject",
+    "reason": "native declaration profile unmatched or swapped: Renamings.Prod at 61; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)"
+   },
+   "gnat": {
+    "errors": {},
+    "exit_status": {
+     "renaming_alias.ads": 0,
+     "renaming_holders.ads": 0,
+     "renaming_targets-child.ads": 0,
+     "renaming_targets.adb": 0,
+     "renaming_targets.ads": 0,
+     "renamings.adb": 0,
+     "renamings.ads": 0
+    },
+    "outcome": "accept",
+    "units": 7
+   },
+   "note": "legal; a chain in the same package stays unsupported",
+   "result": "pass",
+   "synthetic": false
+  },
+  "same-package-missing": {
+   "committed_pages_equal_gnatdoc": true,
+   "enhancer": {
+    "outcome": "reject",
+    "reason": "native declaration profile unmatched or swapped: Renamings.Prod at 61; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)"
+   },
+   "gnat": {
+    "errors": {
+     "renamings.adb": [
+      "renamings.ads:64:60: error: \"Absent\" not declared in \"Renamings\""
+     ],
+     "renamings.ads": [
+      "renamings.ads:64:60: error: \"Absent\" not declared in \"Renamings\""
+     ]
+    },
+    "exit_status": {
+     "renaming_alias.ads": 0,
+     "renaming_holders.ads": 0,
+     "renaming_targets-child.ads": 0,
+     "renaming_targets.adb": 0,
+     "renaming_targets.ads": 0,
+     "renamings.adb": 1,
+     "renamings.ads": 1
+    },
+    "outcome": "reject",
+    "units": 7
+   },
+   "note": "the expanded name could denote this package, whose evidence is missing; never taken for another package",
+   "result": "pass",
+   "synthetic": false
+  },
+  "same-package-other-formal-name": {
+   "committed_pages_equal_gnatdoc": true,
+   "enhancer": {
+    "outcome": "reject",
+    "reason": "native declaration profile unmatched or swapped: Renamings.Prod at 61; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)"
+   },
+   "gnat": {
+    "errors": {},
+    "exit_status": {
+     "renaming_alias.ads": 0,
+     "renaming_holders.ads": 0,
+     "renaming_targets-child.ads": 0,
+     "renaming_targets.adb": 0,
+     "renaming_targets.ads": 0,
+     "renamings.adb": 0,
+     "renamings.ads": 0
+    },
+    "outcome": "accept",
+    "units": 7
+   },
+   "note": "legal, but the same-package rule requires the profile of Touch up to the defining name",
+   "result": "pass",
+   "synthetic": false
+  },
+  "same-package-standard-prefix": {
+   "committed_pages_equal_gnatdoc": true,
+   "enhancer": {
+    "idempotent": true,
+    "outcome": "accept",
+    "output_sha256": "57ed10eba0a378f431acd8072308cb28f134d419c2468744638bc799a36bc146",
+    "profile": [
+     {
+      "anchor": "ec23bbca7bdb0361a36ff8ab375f2a9b68bea20dba0f108208211b45f7fbec2f",
+      "line": 61,
+      "name": "Prod",
+      "omitted_source_tokens": [
+       "renames",
+       "standard",
+       ".",
+       "renamings",
+       ".",
+       "touch",
+       ";"
+      ],
+      "package": "Renamings",
+      "rule": "subprogram-renaming-profile",
+      "source_target": "Renamings.touch"
+     }
+    ]
+   },
+   "gnat": {
+    "errors": {},
+    "exit_status": {
+     "renaming_alias.ads": 0,
+     "renaming_holders.ads": 0,
+     "renaming_targets-child.ads": 0,
+     "renaming_targets.adb": 0,
+     "renaming_targets.ads": 0,
+     "renamings.adb": 0,
+     "renamings.ads": 0
+    },
+    "outcome": "accept",
+    "units": 7
+   },
+   "note": "Standard and the full name denote this package: its unique Touch is claimed, and GNAT names the same declaration",
+   "result": "pass",
+   "synthetic": false,
+   "targets": {
+    "missing": [],
+    "problems": [],
+    "renamings": {
+     "Renaming_Holders.Hold": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 18,
+      "runtime": true,
+      "target": "function To_Holder (New_Item : Element_Type) return Holder",
+      "target_file": "a-coinho.ads",
+      "target_line": 57
+     },
+     "Renaming_Holders.Own": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 28,
+      "runtime": true,
+      "target": "function To_Unbounded_String (Source : String) return Unbounded_String",
+      "target_file": "a-strunb.ads",
+      "target_line": 108
+     },
+     "Renaming_Holders.Via_Targets": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 23,
+      "runtime": false,
+      "target": "function Make (Value : Natural) return Count",
+      "target_file": "renaming_targets.ads",
+      "target_line": 16
+     },
+     "Renaming_Targets.Child.Advance": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 12,
+      "runtime": false,
+      "target": "procedure Step (Item : in out Count)",
+      "target_file": "renaming_targets.ads",
+      "target_line": 25
+     },
+     "Renaming_Targets.Child.Parse": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 8,
+      "runtime": false,
+      "target": "function Make (Image : String) return Count",
+      "target_file": "renaming_targets.ads",
+      "target_line": 11
+     },
+     "Renamings.Blank": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 20,
+      "runtime": true,
+      "target": "function To_Unbounded_String (Length : Natural) return Unbounded_String",
+      "target_file": "a-strunb.ads",
+      "target_line": 114
+     },
+     "Renamings.Chained": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 52,
+      "runtime": false,
+      "target": "function Parse (Text : String) return Count",
+      "target_file": "renaming_targets-child.ads",
+      "target_line": 8
+     },
+     "Renamings.Clear": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 35,
+      "runtime": false,
+      "target": "procedure Reset (Item : in out Count; To : Count := 0)",
+      "target_file": "renaming_targets.ads",
+      "target_line": 21
+     },
+     "Renamings.Extend": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 25,
+      "runtime": true,
+      "target": "procedure Append (Source : in out Unbounded_String; New_Item : String)",
+      "target_file": "a-strunb.ads",
+      "target_line": 142
+     },
+     "Renamings.From_Image": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 41,
+      "runtime": false,
+      "target": "function Make (Image : String) return Count",
+      "target_file": "renaming_targets.ads",
+      "target_line": 11
+     },
+     "Renamings.From_Number": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 30,
+      "runtime": false,
+      "target": "function Make (Value : Natural) return Count",
+      "target_file": "renaming_targets.ads",
+      "target_line": 16
+     },
+     "Renamings.Mixed_CASE": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 46,
+      "runtime": true,
+      "target": "function To_Unbounded_String (Source : String) return Unbounded_String",
+      "target_file": "a-strunb.ads",
+      "target_line": 108
+     },
+     "Renamings.Own": {
+      "engine_claim": null,
+      "engine_rule": "cross-package-subprogram-renaming-profile",
+      "line": 15,
+      "runtime": true,
+      "target": "function To_Unbounded_String (Source : String) return Unbounded_String",
+      "target_file": "a-strunb.ads",
+      "target_line": 108
+     },
+     "Renamings.Poke": {
+      "engine_claim": "Renamings.touch",
+      "engine_claim_is_gnat_target": true,
+      "engine_rule": "subprogram-renaming-profile",
+      "line": 60,
+      "runtime": false,
+      "target": "procedure Touch (Item : in out Natural)",
+      "target_file": "renamings.ads",
+      "target_line": 56
+     },
+     "Renamings.Prod": {
+      "engine_claim": "Renamings.touch",
+      "engine_claim_is_gnat_target": true,
+      "engine_rule": "subprogram-renaming-profile",
+      "line": 64,
+      "runtime": false,
+      "target": "procedure Touch (Item : in out Natural)",
+      "target_file": "renamings.ads",
+      "target_line": 56
+     }
+    },
+    "result": "pass"
+   }
+  },
+  "same-package-standard-prefix-missing": {
+   "committed_pages_equal_gnatdoc": true,
+   "enhancer": {
+    "outcome": "reject",
+    "reason": "native declaration profile unmatched or swapped: Renamings.Prod at 61; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)"
+   },
+   "gnat": {
+    "errors": {
+     "renamings.adb": [
+      "renamings.ads:64:69: error: \"Absent\" not declared in \"Renamings\""
+     ],
+     "renamings.ads": [
+      "renamings.ads:64:69: error: \"Absent\" not declared in \"Renamings\""
+     ]
+    },
+    "exit_status": {
+     "renaming_alias.ads": 0,
+     "renaming_holders.ads": 0,
+     "renaming_targets-child.ads": 0,
+     "renaming_targets.adb": 0,
+     "renaming_targets.ads": 0,
+     "renamings.adb": 1,
+     "renamings.ads": 1
+    },
+    "outcome": "reject",
+    "units": 7
+   },
+   "note": "Standard and the full name denote this package, whose evidence is missing; never taken for another package",
+   "result": "pass",
+   "synthetic": false
+  },
+  "swapped-sections": {
+   "enhancer": {
+    "outcome": "reject",
+    "reason": "native declaration profile unmatched or swapped: Renamings.Own at 11; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)"
+   },
+   "gnat": {
+    "errors": {},
+    "exit_status": {
+     "renaming_alias.ads": 0,
+     "renaming_holders.ads": 0,
+     "renaming_targets-child.ads": 0,
+     "renaming_targets.adb": 0,
+     "renaming_targets.ads": 0,
+     "renamings.adb": 0,
+     "renamings.ads": 0
+    },
+    "outcome": "accept",
+    "units": 7
+   },
+   "note": "synthetic: the specifications of Own and Blank under each other's heading and anchor",
+   "result": "pass",
+   "synthetic": true
+  }
+ },
+ "commands": {
+  "compile": "gcc -c -gnatc -gnat2022 -I<src> <unit> (each unit; bodies last)",
+  "render": "gnatdoc -P renaming_fixture.gpr --backend html --generate public --style leading -O site/api"
+ },
+ "compilers": {
+  "gcc (Debian 14.2.0-19) 14.2.0": {
+   "errors": {},
+   "exit_status": {
+    "renaming_alias.ads": 0,
+    "renaming_holders.ads": 0,
+    "renaming_targets-child.ads": 0,
+    "renaming_targets.adb": 0,
+    "renaming_targets.ads": 0,
+    "renamings.adb": 0,
+    "renamings.ads": 0
+   },
+   "outcome": "accept",
+   "targets": {
+    "Renaming_Holders.Hold": {
+     "target": "function To_Holder (New_Item : Element_Type) return Holder",
+     "target_file": "a-coinho.ads"
+    },
+    "Renaming_Holders.Own": {
+     "target": "function To_Unbounded_String (Source : String) return Unbounded_String",
+     "target_file": "a-strunb.ads"
+    },
+    "Renaming_Holders.Via_Targets": {
+     "target": "function Make (Value : Natural) return Count",
+     "target_file": "renaming_targets.ads"
+    },
+    "Renaming_Targets.Child.Advance": {
+     "target": "procedure Step (Item : in out Count)",
+     "target_file": "renaming_targets.ads"
+    },
+    "Renaming_Targets.Child.Parse": {
+     "target": "function Make (Image : String) return Count",
+     "target_file": "renaming_targets.ads"
+    },
+    "Renamings.Blank": {
+     "target": "function To_Unbounded_String (Length : Natural) return Unbounded_String",
+     "target_file": "a-strunb.ads"
+    },
+    "Renamings.Chained": {
+     "target": "function Parse (Text : String) return Count",
+     "target_file": "renaming_targets-child.ads"
+    },
+    "Renamings.Clear": {
+     "target": "procedure Reset (Item : in out Count; To : Count := 0)",
+     "target_file": "renaming_targets.ads"
+    },
+    "Renamings.Extend": {
+     "target": "procedure Append (Source : in out Unbounded_String; New_Item : String)",
+     "target_file": "a-strunb.ads"
+    },
+    "Renamings.From_Image": {
+     "target": "function Make (Image : String) return Count",
+     "target_file": "renaming_targets.ads"
+    },
+    "Renamings.From_Number": {
+     "target": "function Make (Value : Natural) return Count",
+     "target_file": "renaming_targets.ads"
+    },
+    "Renamings.Mixed_CASE": {
+     "target": "function To_Unbounded_String (Source : String) return Unbounded_String",
+     "target_file": "a-strunb.ads"
+    },
+    "Renamings.Own": {
+     "target": "function To_Unbounded_String (Source : String) return Unbounded_String",
+     "target_file": "a-strunb.ads"
+    },
+    "Renamings.Poke": {
+     "target": "procedure Touch (Item : in out Natural)",
+     "target_file": "renamings.ads"
+    },
+    "Renamings.Prod": {
+     "target": "procedure Touch (Item : in out Natural)",
+     "target_file": "renamings.ads"
+    }
+   }
+  },
+  "gcc (GCC) 13.2.0": {
+   "errors": {},
+   "exit_status": {
+    "renaming_alias.ads": 0,
+    "renaming_holders.ads": 0,
+    "renaming_targets-child.ads": 0,
+    "renaming_targets.adb": 0,
+    "renaming_targets.ads": 0,
+    "renamings.adb": 0,
+    "renamings.ads": 0
+   },
+   "outcome": "accept",
+   "targets": {
+    "Renaming_Holders.Hold": {
+     "target": "function To_Holder (New_Item : Element_Type) return Holder",
+     "target_file": "a-coinho.ads"
+    },
+    "Renaming_Holders.Own": {
+     "target": "function To_Unbounded_String (Source : String) return Unbounded_String",
+     "target_file": "a-strunb.ads"
+    },
+    "Renaming_Holders.Via_Targets": {
+     "target": "function Make (Value : Natural) return Count",
+     "target_file": "renaming_targets.ads"
+    },
+    "Renaming_Targets.Child.Advance": {
+     "target": "procedure Step (Item : in out Count)",
+     "target_file": "renaming_targets.ads"
+    },
+    "Renaming_Targets.Child.Parse": {
+     "target": "function Make (Image : String) return Count",
+     "target_file": "renaming_targets.ads"
+    },
+    "Renamings.Blank": {
+     "target": "function To_Unbounded_String (Length : Natural) return Unbounded_String",
+     "target_file": "a-strunb.ads"
+    },
+    "Renamings.Chained": {
+     "target": "function Parse (Text : String) return Count",
+     "target_file": "renaming_targets-child.ads"
+    },
+    "Renamings.Clear": {
+     "target": "procedure Reset (Item : in out Count; To : Count := 0)",
+     "target_file": "renaming_targets.ads"
+    },
+    "Renamings.Extend": {
+     "target": "procedure Append (Source : in out Unbounded_String; New_Item : String)",
+     "target_file": "a-strunb.ads"
+    },
+    "Renamings.From_Image": {
+     "target": "function Make (Image : String) return Count",
+     "target_file": "renaming_targets.ads"
+    },
+    "Renamings.From_Number": {
+     "target": "function Make (Value : Natural) return Count",
+     "target_file": "renaming_targets.ads"
+    },
+    "Renamings.Mixed_CASE": {
+     "target": "function To_Unbounded_String (Source : String) return Unbounded_String",
+     "target_file": "a-strunb.ads"
+    },
+    "Renamings.Own": {
+     "target": "function To_Unbounded_String (Source : String) return Unbounded_String",
+     "target_file": "a-strunb.ads"
+    },
+    "Renamings.Poke": {
+     "target": "procedure Touch (Item : in out Natural)",
+     "target_file": "renamings.ads"
+    },
+    "Renamings.Prod": {
+     "target": "procedure Touch (Item : in out Natural)",
+     "target_file": "renamings.ads"
+    }
+   }
+  },
+  "gcc (GCC) 14.2.0": {
+   "errors": {},
+   "exit_status": {
+    "renaming_alias.ads": 0,
+    "renaming_holders.ads": 0,
+    "renaming_targets-child.ads": 0,
+    "renaming_targets.adb": 0,
+    "renaming_targets.ads": 0,
+    "renamings.adb": 0,
+    "renamings.ads": 0
+   },
+   "outcome": "accept",
+   "targets": {
+    "Renaming_Holders.Hold": {
+     "target": "function To_Holder (New_Item : Element_Type) return Holder",
+     "target_file": "a-coinho.ads"
+    },
+    "Renaming_Holders.Own": {
+     "target": "function To_Unbounded_String (Source : String) return Unbounded_String",
+     "target_file": "a-strunb.ads"
+    },
+    "Renaming_Holders.Via_Targets": {
+     "target": "function Make (Value : Natural) return Count",
+     "target_file": "renaming_targets.ads"
+    },
+    "Renaming_Targets.Child.Advance": {
+     "target": "procedure Step (Item : in out Count)",
+     "target_file": "renaming_targets.ads"
+    },
+    "Renaming_Targets.Child.Parse": {
+     "target": "function Make (Image : String) return Count",
+     "target_file": "renaming_targets.ads"
+    },
+    "Renamings.Blank": {
+     "target": "function To_Unbounded_String (Length : Natural) return Unbounded_String",
+     "target_file": "a-strunb.ads"
+    },
+    "Renamings.Chained": {
+     "target": "function Parse (Text : String) return Count",
+     "target_file": "renaming_targets-child.ads"
+    },
+    "Renamings.Clear": {
+     "target": "procedure Reset (Item : in out Count; To : Count := 0)",
+     "target_file": "renaming_targets.ads"
+    },
+    "Renamings.Extend": {
+     "target": "procedure Append (Source : in out Unbounded_String; New_Item : String)",
+     "target_file": "a-strunb.ads"
+    },
+    "Renamings.From_Image": {
+     "target": "function Make (Image : String) return Count",
+     "target_file": "renaming_targets.ads"
+    },
+    "Renamings.From_Number": {
+     "target": "function Make (Value : Natural) return Count",
+     "target_file": "renaming_targets.ads"
+    },
+    "Renamings.Mixed_CASE": {
+     "target": "function To_Unbounded_String (Source : String) return Unbounded_String",
+     "target_file": "a-strunb.ads"
+    },
+    "Renamings.Own": {
+     "target": "function To_Unbounded_String (Source : String) return Unbounded_String",
+     "target_file": "a-strunb.ads"
+    },
+    "Renamings.Poke": {
+     "target": "procedure Touch (Item : in out Natural)",
+     "target_file": "renamings.ads"
+    },
+    "Renamings.Prod": {
+     "target": "procedure Touch (Item : in out Natural)",
+     "target_file": "renamings.ads"
+    }
+   }
+  },
+  "gcc (GNAT-FSF-builds) 15.3.0": {
+   "errors": {},
+   "exit_status": {
+    "renaming_alias.ads": 0,
+    "renaming_holders.ads": 0,
+    "renaming_targets-child.ads": 0,
+    "renaming_targets.adb": 0,
+    "renaming_targets.ads": 0,
+    "renamings.adb": 0,
+    "renamings.ads": 0
+   },
+   "outcome": "accept",
+   "targets": {
+    "Renaming_Holders.Hold": {
+     "target": "function To_Holder (New_Item : Element_Type) return Holder",
+     "target_file": "a-coinho.ads"
+    },
+    "Renaming_Holders.Own": {
+     "target": "function To_Unbounded_String (Source : String) return Unbounded_String",
+     "target_file": "a-strunb.ads"
+    },
+    "Renaming_Holders.Via_Targets": {
+     "target": "function Make (Value : Natural) return Count",
+     "target_file": "renaming_targets.ads"
+    },
+    "Renaming_Targets.Child.Advance": {
+     "target": "procedure Step (Item : in out Count)",
+     "target_file": "renaming_targets.ads"
+    },
+    "Renaming_Targets.Child.Parse": {
+     "target": "function Make (Image : String) return Count",
+     "target_file": "renaming_targets.ads"
+    },
+    "Renamings.Blank": {
+     "target": "function To_Unbounded_String (Length : Natural) return Unbounded_String",
+     "target_file": "a-strunb.ads"
+    },
+    "Renamings.Chained": {
+     "target": "function Parse (Text : String) return Count",
+     "target_file": "renaming_targets-child.ads"
+    },
+    "Renamings.Clear": {
+     "target": "procedure Reset (Item : in out Count; To : Count := 0)",
+     "target_file": "renaming_targets.ads"
+    },
+    "Renamings.Extend": {
+     "target": "procedure Append (Source : in out Unbounded_String; New_Item : String)",
+     "target_file": "a-strunb.ads"
+    },
+    "Renamings.From_Image": {
+     "target": "function Make (Image : String) return Count",
+     "target_file": "renaming_targets.ads"
+    },
+    "Renamings.From_Number": {
+     "target": "function Make (Value : Natural) return Count",
+     "target_file": "renaming_targets.ads"
+    },
+    "Renamings.Mixed_CASE": {
+     "target": "function To_Unbounded_String (Source : String) return Unbounded_String",
+     "target_file": "a-strunb.ads"
+    },
+    "Renamings.Own": {
+     "target": "function To_Unbounded_String (Source : String) return Unbounded_String",
+     "target_file": "a-strunb.ads"
+    },
+    "Renamings.Poke": {
+     "target": "procedure Touch (Item : in out Natural)",
+     "target_file": "renamings.ads"
+    },
+    "Renamings.Prod": {
+     "target": "procedure Touch (Item : in out Natural)",
+     "target_file": "renamings.ads"
+    }
+   }
+  },
+  "gcc (GNAT-FSF-builds) 16.1.0": {
+   "errors": {},
+   "exit_status": {
+    "renaming_alias.ads": 0,
+    "renaming_holders.ads": 0,
+    "renaming_targets-child.ads": 0,
+    "renaming_targets.adb": 0,
+    "renaming_targets.ads": 0,
+    "renamings.adb": 0,
+    "renamings.ads": 0
+   },
+   "outcome": "accept",
+   "targets": {
+    "Renaming_Holders.Hold": {
+     "target": "function To_Holder (New_Item : Element_Type) return Holder",
+     "target_file": "a-coinho.ads"
+    },
+    "Renaming_Holders.Own": {
+     "target": "function To_Unbounded_String (Source : String) return Unbounded_String",
+     "target_file": "a-strunb.ads"
+    },
+    "Renaming_Holders.Via_Targets": {
+     "target": "function Make (Value : Natural) return Count",
+     "target_file": "renaming_targets.ads"
+    },
+    "Renaming_Targets.Child.Advance": {
+     "target": "procedure Step (Item : in out Count)",
+     "target_file": "renaming_targets.ads"
+    },
+    "Renaming_Targets.Child.Parse": {
+     "target": "function Make (Image : String) return Count",
+     "target_file": "renaming_targets.ads"
+    },
+    "Renamings.Blank": {
+     "target": "function To_Unbounded_String (Length : Natural) return Unbounded_String",
+     "target_file": "a-strunb.ads"
+    },
+    "Renamings.Chained": {
+     "target": "function Parse (Text : String) return Count",
+     "target_file": "renaming_targets-child.ads"
+    },
+    "Renamings.Clear": {
+     "target": "procedure Reset (Item : in out Count; To : Count := 0)",
+     "target_file": "renaming_targets.ads"
+    },
+    "Renamings.Extend": {
+     "target": "procedure Append (Source : in out Unbounded_String; New_Item : String)",
+     "target_file": "a-strunb.ads"
+    },
+    "Renamings.From_Image": {
+     "target": "function Make (Image : String) return Count",
+     "target_file": "renaming_targets.ads"
+    },
+    "Renamings.From_Number": {
+     "target": "function Make (Value : Natural) return Count",
+     "target_file": "renaming_targets.ads"
+    },
+    "Renamings.Mixed_CASE": {
+     "target": "function To_Unbounded_String (Source : String) return Unbounded_String",
+     "target_file": "a-strunb.ads"
+    },
+    "Renamings.Own": {
+     "target": "function To_Unbounded_String (Source : String) return Unbounded_String",
+     "target_file": "a-strunb.ads"
+    },
+    "Renamings.Poke": {
+     "target": "procedure Touch (Item : in out Natural)",
+     "target_file": "renamings.ads"
+    },
+    "Renamings.Prod": {
+     "target": "procedure Touch (Item : in out Natural)",
+     "target_file": "renamings.ads"
+    }
+   }
+  }
+ },
+ "compilers_agree": true,
+ "fixture_sha256": {
+  "README.md": "3e7a0dedfa0d4e6305ab37638f8f91970d858e7e4132c30628dec7e48988b712",
+  "cases.json": "bf243b7b56874b7569370358e4473b09e3af7ce018ea0f268403e91ec60cf78e",
+  "cases/ambiguous-use-visible/api/3bb487a2e14ac841e2cf21b0c56705388a07f5ce72f6a47355eb1a19ca4bc687.html": "d97d24f75c84f3d0c5390efc8cdef418e577dc45330340219bd1c56eb190ddd9",
+  "cases/ambiguous-use-visible/api/da6fba632ca9c5e525b5125f09c50a831074e5cac4a75e6f97e3977316b1ee33.html": "f3366369fd7e600d58f93a274efc970176cfa29b968e9e0a38d9e739b1df08a3",
+  "cases/attribute-target/api/da6fba632ca9c5e525b5125f09c50a831074e5cac4a75e6f97e3977316b1ee33.html": "c92210b959ec4892995f0e66fd0bd1978349a1b80f36bd08676158d9c9bdd5bd",
+  "cases/cross-own-package-through-renaming/api/3bb487a2e14ac841e2cf21b0c56705388a07f5ce72f6a47355eb1a19ca4bc687.html": "87d9f111d620b8ff6269240dbd03dff38c3d733650526833b532ca435c37fcd3",
+  "cases/cross-wrong-mode/api/da6fba632ca9c5e525b5125f09c50a831074e5cac4a75e6f97e3977316b1ee33.html": "9cc7ea1292e21b51d2dbf3e2a90b73a80617bb2334e480dd70dd5486dfb7b9af",
+  "cases/cross-wrong-parameter-type/api/da6fba632ca9c5e525b5125f09c50a831074e5cac4a75e6f97e3977316b1ee33.html": "1d9c477831fd6188662168abb1e256804896c7189d55c8a2f45d5ebf4a90e41a",
+  "cases/cross-wrong-return/api/da6fba632ca9c5e525b5125f09c50a831074e5cac4a75e6f97e3977316b1ee33.html": "6b9355081043d9fc5b710ab799c12a198dd2b4caa8318710b6eefd25f6b5b223",
+  "cases/generic-formal/api/c307f4710fcf15637a18107d2972f9d13b0838f1ded101e8abdc0254d3a5b1e9.html": "08bc70b2ef5120d31c498ed01c3162878313d954dea593d64c3d367fe59f9492",
+  "cases/generic-formal/api/index.html": "cb572c6e01db28c548fe38243ce880cc7f59bb4e1ee297f178ea650d2aa1990e",
+  "cases/operator-target/api/da6fba632ca9c5e525b5125f09c50a831074e5cac4a75e6f97e3977316b1ee33.html": "49bb32ff536723140011321dfee7a97d50eba7b9b3c925e0d26f9705eec8f6a4",
+  "cases/same-package-other-formal-name/api/da6fba632ca9c5e525b5125f09c50a831074e5cac4a75e6f97e3977316b1ee33.html": "ac405166b10c9c02ec87e0be32f4a6a67591a7bee1be2957a40a8664a0c2318f",
+  "site/pristine/api/0885b82225ac17c4b182369bd806bd40bcf330f4c7079894605cd70aa5769ef9.html": "9b0f5f563c398c85413aa51814d83adfd35525d19757c9c21c5db74d05bdcfc2",
+  "site/pristine/api/3bb487a2e14ac841e2cf21b0c56705388a07f5ce72f6a47355eb1a19ca4bc687.html": "67cbb3ff669d4380b2cd3ed85dec6e314992192a4d81a5f9e507dfc38683b1b2",
+  "site/pristine/api/97f6934a9640089ff07ad153d4dcf7505e690ea34651c5ad6f7c12f321b5af15.html": "087d569a5c71d9e8d8c0399f3658e2a815eadae641f4c1d35f4285d6e48b4e28",
+  "site/pristine/api/cbe31f077e2cbdaf99bee7130faaab636cab118fccfff9fd0a5c5c48a2fe05c0.html": "036cb3a014040f804fc9381ff084b2d6fe2c6c8bc1c4700509a5e8bad9bf6d95",
+  "site/pristine/api/da6fba632ca9c5e525b5125f09c50a831074e5cac4a75e6f97e3977316b1ee33.html": "7d7be3b00d8c8a4e3c379e3098ae7a9d8b2cbb30409ef5310a9730330d0ab33b",
+  "site/pristine/api/gnatdoc.css": "e86c483e8a66f80bd653129c7ceeec99e63848ecfc308e98ea9de1693fd32e0e",
+  "site/pristine/api/index.html": "fbd286a64040c24851681981562c5d9ad67481e1171b609195cf189b76713cc4",
+  "site/source/src/renaming_alias.ads": "e6048effec2615ca47b93692b89de85266e3cbe08f659b405a7f9b2e1aba0b5f",
+  "site/source/src/renaming_holders.ads": "820a9608a87e0d24e5b8d1eb9ab3ea484547cc05f6ffe0f617d22f099a0e385e",
+  "site/source/src/renaming_targets-child.ads": "9fe8f8447882c6050cb698f14f0dbaeab1256b89aef941184234afcf2fa3c93d",
+  "site/source/src/renaming_targets.adb": "498544a6c48fd38a71acce9a09e2cac1297a6f26f5117d5f3bc4702a172bd4de",
+  "site/source/src/renaming_targets.ads": "f587fc3c809532f1cd4a2738a6c5c499f7e4df1989719f64e4e41369c8f19838",
+  "site/source/src/renamings.adb": "bad02c552ccd210ad5da62fcbc1720756dd56b5f5e495ba1e3349ef8b575cc97",
+  "site/source/src/renamings.ads": "97e389ee426dbe62196374f9164a441a0cf286ba03eeb985ef3167424a606816",
+  "targets.json": "79c0037df8cb5c5719f2291cc656b42e0701a0350d24ffdbc1afe5695ed66ff9"
+ },
+ "gnatdoc": "GNATdoc 26.0.0 (20260415)",
+ "normal_rc": 0,
+ "optimized_rc": 0,
+ "optimized_report_identical": true,
+ "result": "pass",
+ "site": {
+  "browser": {
+   "body_links": 12,
+   "checks": 282,
+   "chromium": "156.0.8078.4",
+   "declarations": 52,
+   "failures": [],
+   "reciprocal_links": 24,
+   "searches": 26,
+   "specification_links": 52,
+   "status": "pass"
+  },
+  "default_mode_same_links": true,
+  "gnat": {
+   "errors": {},
+   "exit_status": {
+    "renaming_alias.ads": 0,
+    "renaming_holders.ads": 0,
+    "renaming_targets-child.ads": 0,
+    "renaming_targets.adb": 0,
+    "renaming_targets.ads": 0,
+    "renamings.adb": 0,
+    "renamings.ads": 0
+   },
+   "outcome": "accept",
+   "units": 7
+  },
+  "gnat_links": {
+   "agree": 6,
+   "bodies": 2,
+   "compile_failures": {},
+   "disagree": [],
+   "linked": 6,
+   "mode": "gnat2022",
+   "omitted": {
+    "ambiguous-specification-candidates": 1,
+    "implementation-renaming": 2,
+    "no-qualified-package-body": 5,
+    "specification-renaming": 10
+   },
+   "result": "pass"
+  },
+  "gnatdoc_reproduces_committed_pages": true,
+  "navigation": {
+   "declarations": {
+    "Renaming_Holders.Hold@18": {
+     "anchor": "a1e97ae334f45f20bb2d9955986738123bc12d9493dbfaadbd23852736ff5bbe",
+     "body_omission": "no-qualified-package-body",
+     "checks": {
+      "keywords highlighted": true,
+      "no body link": true,
+      "one search record": true,
+      "own heading": true,
+      "snippet links only types": true,
+      "source line declares it": true,
+      "source line links nothing else": true,
+      "specification link only": true
+     },
+     "line": 18,
+     "search_records": 1,
+     "snippet_links": 0,
+     "views": [
+      [
+       "source/src/renaming_holders.ads.html#L18",
+       "View specification"
+      ]
+     ]
+    },
+    "Renaming_Holders.Own@28": {
+     "anchor": "00e360bbffc160b14d22d777782258d4e5f4eba1c1462c43e5c82f8d9c2b173d",
+     "body_omission": "no-qualified-package-body",
+     "checks": {
+      "keywords highlighted": true,
+      "no body link": true,
+      "one search record": true,
+      "own heading": true,
+      "snippet links only types": true,
+      "source line declares it": true,
+      "source line links nothing else": true,
+      "specification link only": true
+     },
+     "line": 28,
+     "search_records": 1,
+     "snippet_links": 0,
+     "views": [
+      [
+       "source/src/renaming_holders.ads.html#L28",
+       "View specification"
+      ]
+     ]
+    },
+    "Renaming_Holders.Via_Targets@23": {
+     "anchor": "6585a2f88d1812887c93007fb02fb13af94bb49dc5ef3276816e6b4b448ab0da",
+     "body_omission": "no-qualified-package-body",
+     "checks": {
+      "keywords highlighted": true,
+      "no body link": true,
+      "one search record": true,
+      "own heading": true,
+      "snippet links only types": true,
+      "source line declares it": true,
+      "source line links nothing else": true,
+      "specification link only": true
+     },
+     "line": 23,
+     "search_records": 1,
+     "snippet_links": 0,
+     "views": [
+      [
+       "source/src/renaming_holders.ads.html#L23",
+       "View specification"
+      ]
+     ]
+    },
+    "Renaming_Targets.Child.Advance@12": {
+     "anchor": "9ef7fbca95553359a476ed1068912822dad0e71d1888f9fa140b8c9d3a702271",
+     "body_omission": "no-qualified-package-body",
+     "checks": {
+      "keywords highlighted": true,
+      "no body link": true,
+      "one search record": true,
+      "own heading": true,
+      "snippet links only types": true,
+      "source line declares it": true,
+      "source line links nothing else": true,
+      "specification link only": true
+     },
+     "line": 12,
+     "search_records": 1,
+     "snippet_links": 1,
+     "views": [
+      [
+       "source/src/renaming_targets-child.ads.html#L12",
+       "View specification"
+      ]
+     ]
+    },
+    "Renaming_Targets.Child.Parse@8": {
+     "anchor": "2c127d8e303a5dd21f4eb78d4fddfb63dbf2a6fb454e2a416f50bb80ca5cc93f",
+     "body_omission": "no-qualified-package-body",
+     "checks": {
+      "keywords highlighted": true,
+      "no body link": true,
+      "one search record": true,
+      "own heading": true,
+      "snippet links only types": true,
+      "source line declares it": true,
+      "source line links nothing else": true,
+      "specification link only": true
+     },
+     "line": 8,
+     "search_records": 1,
+     "snippet_links": 1,
+     "views": [
+      [
+       "source/src/renaming_targets-child.ads.html#L8",
+       "View specification"
+      ]
+     ]
+    },
+    "Renamings.Blank@20": {
+     "anchor": "5d3465479e417d8c58640583c3f237b46eadcd6a19d28b88f763cb6c0b9a8d84",
+     "body_omission": "specification-renaming",
+     "checks": {
+      "keywords highlighted": true,
+      "no body link": true,
+      "one search record": true,
+      "own heading": true,
+      "snippet links only types": true,
+      "source line declares it": true,
+      "source line links nothing else": true,
+      "specification link only": true
+     },
+     "line": 20,
+     "search_records": 1,
+     "snippet_links": 1,
+     "views": [
+      [
+       "source/src/renamings.ads.html#L20",
+       "View specification"
+      ]
+     ]
+    },
+    "Renamings.Bump@68": {
+     "anchor": "6fab6245cbc4322d926b8b3930964908c3d824a2dffa9f0c1c14e71e8b3474dd",
+     "body_omission": "implementation-renaming",
+     "checks": {
+      "GNAT body is a renaming-as-body": true,
+      "keywords highlighted": true,
+      "no body link": true,
+      "one search record": true,
+      "own heading": true,
+      "snippet links only types": true,
+      "source line declares it": true,
+      "source line links nothing else": true,
+      "specification link only": true
+     },
+     "line": 68,
+     "search_records": 1,
+     "snippet_links": 0,
+     "views": [
+      [
+       "source/src/renamings.ads.html#L68",
+       "View specification"
+      ]
+     ]
+    },
+    "Renamings.Chained@52": {
+     "anchor": "9c2f05a9e2fb30e56c642b31344b370f717c28c6c8c8689aa6ae4371576ec2cf",
+     "body_omission": "specification-renaming",
+     "checks": {
+      "keywords highlighted": true,
+      "no body link": true,
+      "one search record": true,
+      "own heading": true,
+      "snippet links only types": true,
+      "source line declares it": true,
+      "source line links nothing else": true,
+      "specification link only": true
+     },
+     "line": 52,
+     "search_records": 1,
+     "snippet_links": 0,
+     "views": [
+      [
+       "source/src/renamings.ads.html#L52",
+       "View specification"
+      ]
+     ]
+    },
+    "Renamings.From_Image@41": {
+     "anchor": "ac750f882d784cd96642d5f124cb08b69f82c2e78271663b1968859a00790aa3",
+     "body_omission": "specification-renaming",
+     "checks": {
+      "keywords highlighted": true,
+      "no body link": true,
+      "one search record": true,
+      "own heading": true,
+      "snippet links only types": true,
+      "source line declares it": true,
+      "source line links nothing else": true,
+      "specification link only": true
+     },
+     "line": 41,
+     "search_records": 1,
+     "snippet_links": 0,
+     "views": [
+      [
+       "source/src/renamings.ads.html#L41",
+       "View specification"
+      ]
+     ]
+    },
+    "Renamings.From_Number@30": {
+     "anchor": "d23b512d12481ed644749a969ab78b92e9dcee74df7f2d5622bd8e11e4dbd6de",
+     "body_omission": "specification-renaming",
+     "checks": {
+      "keywords highlighted": true,
+      "no body link": true,
+      "one search record": true,
+      "own heading": true,
+      "snippet links only types": true,
+      "source line declares it": true,
+      "source line links nothing else": true,
+      "specification link only": true
+     },
+     "line": 30,
+     "search_records": 1,
+     "snippet_links": 0,
+     "views": [
+      [
+       "source/src/renamings.ads.html#L30",
+       "View specification"
+      ]
+     ]
+    },
+    "Renamings.Mixed_CASE@46": {
+     "anchor": "f2dd4b75d44d5b9327c085057e03ef994426dc6a5dbe701fd91ff4116100fce9",
+     "body_omission": "specification-renaming",
+     "checks": {
+      "keywords highlighted": true,
+      "no body link": true,
+      "one search record": true,
+      "own heading": true,
+      "snippet links only types": true,
+      "source line declares it": true,
+      "source line links nothing else": true,
+      "specification link only": true
+     },
+     "line": 46,
+     "search_records": 1,
+     "snippet_links": 1,
+     "views": [
+      [
+       "source/src/renamings.ads.html#L46",
+       "View specification"
+      ]
+     ]
+    },
+    "Renamings.Own@15": {
+     "anchor": "67c654f1d7bb23a347e8b4af5638e31c76778f472f5a48147138a780f1836cda",
+     "body_omission": "specification-renaming",
+     "checks": {
+      "keywords highlighted": true,
+      "no body link": true,
+      "one search record": true,
+      "own heading": true,
+      "snippet links only types": true,
+      "source line declares it": true,
+      "source line links nothing else": true,
+      "specification link only": true
+     },
+     "line": 15,
+     "search_records": 1,
+     "snippet_links": 1,
+     "views": [
+      [
+       "source/src/renamings.ads.html#L15",
+       "View specification"
+      ]
+     ]
+    },
+    "Renamings.Poke@60": {
+     "anchor": "ceeb4f0dcd0ac82ac26f5c62fc175fa2fe67109350f7925a674b01fbd8307aee",
+     "body_omission": "specification-renaming",
+     "checks": {
+      "keywords highlighted": true,
+      "no body link": true,
+      "one search record": true,
+      "own heading": true,
+      "snippet links only types": true,
+      "source line declares it": true,
+      "source line links nothing else": true,
+      "specification link only": true
+     },
+     "line": 60,
+     "search_records": 1,
+     "snippet_links": 0,
+     "views": [
+      [
+       "source/src/renamings.ads.html#L60",
+       "View specification"
+      ]
+     ]
+    },
+    "Renamings.Prod@64": {
+     "anchor": "ec23bbca7bdb0361a36ff8ab375f2a9b68bea20dba0f108208211b45f7fbec2f",
+     "body_omission": "specification-renaming",
+     "checks": {
+      "keywords highlighted": true,
+      "no body link": true,
+      "one search record": true,
+      "own heading": true,
+      "snippet links only types": true,
+      "source line declares it": true,
+      "source line links nothing else": true,
+      "specification link only": true
+     },
+     "line": 64,
+     "search_records": 1,
+     "snippet_links": 0,
+     "views": [
+      [
+       "source/src/renamings.ads.html#L64",
+       "View specification"
+      ]
+     ]
+    },
+    "Renamings.Say@73": {
+     "anchor": "210c3e5259ee9d8b6fd3d809e9077f95b6866db33320e2073fd5d289718dc00f",
+     "body_omission": "implementation-renaming",
+     "checks": {
+      "GNAT body is a renaming-as-body": true,
+      "keywords highlighted": true,
+      "no body link": true,
+      "one search record": true,
+      "own heading": true,
+      "snippet links only types": true,
+      "source line declares it": true,
+      "source line links nothing else": true,
+      "specification link only": true
+     },
+     "line": 73,
+     "search_records": 1,
+     "snippet_links": 0,
+     "views": [
+      [
+       "source/src/renamings.ads.html#L73",
+       "View specification"
+      ]
+     ]
+    }
+   },
+   "problems": [],
+   "result": "pass"
+  },
+  "publication": {
+   "destinations": [
+    [
+     "function",
+     "Renaming_Holders.Hold",
+     18,
+     null,
+     "no-qualified-package-body"
+    ],
+    [
+     "function",
+     "Renaming_Holders.Via_Targets",
+     23,
+     null,
+     "no-qualified-package-body"
+    ],
+    [
+     "function",
+     "Renaming_Holders.Own",
+     28,
+     null,
+     "no-qualified-package-body"
+    ],
+    [
+     "function",
+     "Renaming_Targets.Make",
+     11,
+     9,
+     null
+    ],
+    [
+     "function",
+     "Renaming_Targets.Make",
+     16,
+     4,
+     null
+    ],
+    [
+     "procedure",
+     "Renaming_Targets.Reset",
+     21,
+     14,
+     null
+    ],
+    [
+     "procedure",
+     "Renaming_Targets.Step",
+     25,
+     24,
+     null
+    ],
+    [
+     "function",
+     "Renaming_Targets.Step",
+     30,
+     19,
+     null
+    ],
+    [
+     "function",
+     "Renaming_Targets.Child.Parse",
+     8,
+     null,
+     "no-qualified-package-body"
+    ],
+    [
+     "procedure",
+     "Renaming_Targets.Child.Advance",
+     12,
+     null,
+     "no-qualified-package-body"
+    ],
+    [
+     "function",
+     "Renamings.Own",
+     15,
+     null,
+     "specification-renaming"
+    ],
+    [
+     "function",
+     "Renamings.Blank",
+     20,
+     null,
+     "specification-renaming"
+    ],
+    [
+     "procedure",
+     "Renamings.Extend",
+     25,
+     null,
+     "specification-renaming"
+    ],
+    [
+     "function",
+     "Renamings.From_Number",
+     30,
+     null,
+     "specification-renaming"
+    ],
+    [
+     "procedure",
+     "Renamings.Clear",
+     35,
+     null,
+     "specification-renaming"
+    ],
+    [
+     "function",
+     "Renamings.From_Image",
+     41,
+     null,
+     "specification-renaming"
+    ],
+    [
+     "function",
+     "Renamings.Mixed_CASE",
+     46,
+     null,
+     "specification-renaming"
+    ],
+    [
+     "function",
+     "Renamings.Chained",
+     52,
+     null,
+     "specification-renaming"
+    ],
+    [
+     "procedure",
+     "Renamings.Touch",
+     56,
+     5,
+     null
+    ],
+    [
+     "procedure",
+     "Renamings.Poke",
+     60,
+     null,
+     "specification-renaming"
+    ],
+    [
+     "procedure",
+     "Renamings.Prod",
+     64,
+     null,
+     "specification-renaming"
+    ],
+    [
+     "procedure",
+     "Renamings.Bump",
+     68,
+     null,
+     "implementation-renaming"
+    ],
+    [
+     "procedure",
+     "Renamings.Say",
+     73,
+     null,
+     "implementation-renaming"
+    ],
+    [
+     "procedure",
+     "Renamings.Ping",
+     77,
+     null,
+     "ambiguous-specification-candidates"
+    ]
+   ],
+   "idempotent": true,
+   "outcome": "accept",
+   "output_sha256": "72dc9292fe72ecc220c1bcd95854e7a415d7a6f69841621d1142f918534905a3"
+  },
+  "result": "pass",
+  "second_copy_equal": true,
+  "targets": {
+   "missing": [],
+   "problems": [],
+   "renamings": {
+    "Renaming_Holders.Hold": {
+     "engine_claim": null,
+     "engine_rule": "cross-package-subprogram-renaming-profile",
+     "line": 18,
+     "runtime": true,
+     "target": "function To_Holder (New_Item : Element_Type) return Holder",
+     "target_file": "a-coinho.ads",
+     "target_line": 57
+    },
+    "Renaming_Holders.Own": {
+     "engine_claim": null,
+     "engine_rule": "cross-package-subprogram-renaming-profile",
+     "line": 28,
+     "runtime": true,
+     "target": "function To_Unbounded_String (Source : String) return Unbounded_String",
+     "target_file": "a-strunb.ads",
+     "target_line": 108
+    },
+    "Renaming_Holders.Via_Targets": {
+     "engine_claim": null,
+     "engine_rule": "cross-package-subprogram-renaming-profile",
+     "line": 23,
+     "runtime": false,
+     "target": "function Make (Value : Natural) return Count",
+     "target_file": "renaming_targets.ads",
+     "target_line": 16
+    },
+    "Renaming_Targets.Child.Advance": {
+     "engine_claim": null,
+     "engine_rule": "cross-package-subprogram-renaming-profile",
+     "line": 12,
+     "runtime": false,
+     "target": "procedure Step (Item : in out Count)",
+     "target_file": "renaming_targets.ads",
+     "target_line": 25
+    },
+    "Renaming_Targets.Child.Parse": {
+     "engine_claim": null,
+     "engine_rule": "cross-package-subprogram-renaming-profile",
+     "line": 8,
+     "runtime": false,
+     "target": "function Make (Image : String) return Count",
+     "target_file": "renaming_targets.ads",
+     "target_line": 11
+    },
+    "Renamings.Blank": {
+     "engine_claim": null,
+     "engine_rule": "cross-package-subprogram-renaming-profile",
+     "line": 20,
+     "runtime": true,
+     "target": "function To_Unbounded_String (Length : Natural) return Unbounded_String",
+     "target_file": "a-strunb.ads",
+     "target_line": 114
+    },
+    "Renamings.Chained": {
+     "engine_claim": null,
+     "engine_rule": "cross-package-subprogram-renaming-profile",
+     "line": 52,
+     "runtime": false,
+     "target": "function Parse (Text : String) return Count",
+     "target_file": "renaming_targets-child.ads",
+     "target_line": 8
+    },
+    "Renamings.Clear": {
+     "engine_claim": null,
+     "engine_rule": "cross-package-subprogram-renaming-profile",
+     "line": 35,
+     "runtime": false,
+     "target": "procedure Reset (Item : in out Count; To : Count := 0)",
+     "target_file": "renaming_targets.ads",
+     "target_line": 21
+    },
+    "Renamings.Extend": {
+     "engine_claim": null,
+     "engine_rule": "cross-package-subprogram-renaming-profile",
+     "line": 25,
+     "runtime": true,
+     "target": "procedure Append (Source : in out Unbounded_String; New_Item : String)",
+     "target_file": "a-strunb.ads",
+     "target_line": 142
+    },
+    "Renamings.From_Image": {
+     "engine_claim": null,
+     "engine_rule": "cross-package-subprogram-renaming-profile",
+     "line": 41,
+     "runtime": false,
+     "target": "function Make (Image : String) return Count",
+     "target_file": "renaming_targets.ads",
+     "target_line": 11
+    },
+    "Renamings.From_Number": {
+     "engine_claim": null,
+     "engine_rule": "cross-package-subprogram-renaming-profile",
+     "line": 30,
+     "runtime": false,
+     "target": "function Make (Value : Natural) return Count",
+     "target_file": "renaming_targets.ads",
+     "target_line": 16
+    },
+    "Renamings.Mixed_CASE": {
+     "engine_claim": null,
+     "engine_rule": "cross-package-subprogram-renaming-profile",
+     "line": 46,
+     "runtime": true,
+     "target": "function To_Unbounded_String (Source : String) return Unbounded_String",
+     "target_file": "a-strunb.ads",
+     "target_line": 108
+    },
+    "Renamings.Own": {
+     "engine_claim": null,
+     "engine_rule": "cross-package-subprogram-renaming-profile",
+     "line": 15,
+     "runtime": true,
+     "target": "function To_Unbounded_String (Source : String) return Unbounded_String",
+     "target_file": "a-strunb.ads",
+     "target_line": 108
+    },
+    "Renamings.Poke": {
+     "engine_claim": "Renamings.touch",
+     "engine_claim_is_gnat_target": true,
+     "engine_rule": "subprogram-renaming-profile",
+     "line": 60,
+     "runtime": false,
+     "target": "procedure Touch (Item : in out Natural)",
+     "target_file": "renamings.ads",
+     "target_line": 56
+    },
+    "Renamings.Prod": {
+     "engine_claim": "Renamings.touch",
+     "engine_claim_is_gnat_target": true,
+     "engine_rule": "subprogram-renaming-profile",
+     "line": 64,
+     "runtime": false,
+     "target": "procedure Touch (Item : in out Natural)",
+     "target_file": "renamings.ads",
+     "target_line": 56
+    }
+   },
+   "result": "pass"
+  }
+ }
+}

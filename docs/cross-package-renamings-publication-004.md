@@ -3,7 +3,8 @@
 Finding P2 of [PUBLICATION-003](language-modes-publication-003.md#p2-renaming-of-another-packages-subprogram)
 is resolved. With `sources.language_mode = "gnat2022"`, all nine Ada Market
 Framework closures publish with schema-2 source browsing at the retained input
-`e73e82c` and at framework `main` `7f9a030`, Validation included. No target link
+`e73e82c`, at framework `main` `7f9a030` and at the later `main` `e904cde`,
+Validation included. No target link
 is introduced: a renaming keeps its own anchor, its own specification link and
 its own search entry, and gets no body link.
 
@@ -35,10 +36,10 @@ native declaration profile unmatched or swapped: Market.Validation.Statistics.Tr
 ```
 
 and Validation is not published, in any mode and with either source-view
-schema. Framework `main` at `7f9a030` (32 commits later) has the same
-declaration and no other blocker: with the engine of `main`, eight of nine
-closures publish, as at `d841ae7`. Own is the only subprogram renaming in the
-framework's specifications.
+schema. Framework `main` at `7f9a030` (32 commits later) and at `e904cde`
+(PR #69, nine commits after that) has the same declaration and no other blocker:
+with the engine of `main`, eight of nine closures publish, as at `d841ae7`. Own
+is the only subprogram renaming in the framework's specifications.
 
 ## What GNATdoc shows and what the compiler knows
 
@@ -145,6 +146,66 @@ These omission reasons existed before; this change adds no new one.
 * Package renamings are still not rendered by GNATdoc, and not published.
 * Only GNAT was tested, with GNATdoc 26.0.0.
 
+## Framework results
+
+Framework `main` at `e904cdedf6a646710958104e0b12f26aa0e31c5d`, `--language-mode
+gnat2022`, schema 2, tested commit `2e736d3552160218bf2382df5b9fb3e9314aad08`.
+"Before" is enhancer `main` at `36528746b2d27d9e1b901522dbfd0863b5212f27`. All
+public declarations are reconciled in every closure. GNAT's cross-reference
+confirms every body link, and Chromium follows every link and search.
+
+| Closure | Packages | Declarations | Before | After | Body links | Abstract | Generic package | Unresolved profile | Renaming |
+| --- | ---: | ---: | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Storage interface | 4 | 61 | schema 2 | schema 2 | 26 | 14 | 0 | 0 | 0 |
+| Storage SQLite | 5 | 77 | schema 2 | schema 2 | 38 | 14 | 0 | 3 | 0 |
+| Collection | 6 | 100 | schema 2 | schema 2 | 46 | 14 | 0 | 4 | 0 |
+| Replay | 8 | 151 | schema 2 | schema 2 | 77 | 14 | 0 | 8 | 0 |
+| Strategies | 12 | 183 | schema 2 | schema 2 | 92 | 20 | 0 | 8 | 0 |
+| Reference strategies | 24 | 248 | schema 2 | schema 2 | 138 | 20 | 0 | 8 | 0 |
+| Backtest | 24 | 374 | schema 2 | schema 2 | 184 | 21 | 0 | 16 | 0 |
+| Optimization | 28 | 481 | schema 2 | schema 2 | 221 | 21 | 28 | 17 | 0 |
+| Validation | 55 | 782 | failed (P2) | schema 2 | 281 | 21 | 104 | 23 | 1 |
+
+The last four columns are the callables without a body link; the renaming is
+`Own` (`specification-renaming`). The eight closures that worked before are
+byte-identical to `main`. The same holds at framework `7f9a030`. At the retained
+input `e73e82c`, which has no `Own`, all nine are byte-identical to `main`, with
+and without the setting. Without the setting, Optimization and Validation are
+still published without source browsing (S1), by both engines.
+
+On the seven retained configurations of PUBLICATION-001 all output is
+byte-identical to `main`. So is the MEL Bridge publication at `e108396`: 1,107
+of 1,108 callables have a body link.
+
+## Regression and mutation results
+
+On commit `2e736d3552160218bf2382df5b9fb3e9314aad08`:
+
+* **Suite:** 1,071 tests on Python 3.11, 3.12 and 3.13, normal and `-O`. On 3.13
+  none is skipped. On 3.11 and 3.12 the twelve opt-in Chromium tests are skipped.
+* **Packages:** the wheel and the wheel rebuilt from the sdist pass 169 installed
+  tests and the 23 renaming tests per Python version, normal and `-O`; six and
+  two Chromium tests are skipped.
+* **Compiler:** GNAT 13.2, two 14.2 builds, 15.3 and 16.1 accept the fixture
+  site and name the same target for each of its 15 renamings; every claim of the
+  engine is GNAT's target. GNATdoc reproduces every committed page. All 23 cases
+  have the recorded outcome.
+* **Earlier qualifications:** markers, enumerations, the layout survey, language
+  modes and the source-view browser qualification give the same results as
+  before. Since #53 (merged into `main` during this work) the source pages and
+  `presentation.json` of every schema-2 site differ from earlier evidence, with
+  `main` as with this change; no other published file does.
+* **Engine of `main`:** the new tests fail on it with 27 failed assertions. Of 58
+  errors, 56 come from the parameter `owner`, which `main` lacks, and two from
+  tests that read the site after `main` rejected it.
+* **Mutations:** the unmutated control passes, and all 33 mutations are detected
+  by failed assertions: the target and profile checks of the same-package rule,
+  the reading of the prefix (`Standard` included), the absence of a claim for
+  another package, the callers' declaring package, the omitted tokens, body
+  destinations, and the qualifier's judgement of claims and limits. Three
+  deliberate runner errors are classified as infrastructure errors and not as
+  detections.
+
 ## Reproduction
 
 ```sh
@@ -155,4 +216,5 @@ PYTHONPATH=src python -B scripts/qualify_renamings.py \
 
 `scripts/probe_publication.py`, `scripts/check_body_links_with_gnat.py` and
 `scripts/check_source_navigation_browser.py` are used as in
-[PUBLICATION-003](language-modes-publication-003.md#reproduction). Results are recorded separately from the implementation.
+[PUBLICATION-003](language-modes-publication-003.md#reproduction). Results are recorded separately from the implementation,
+in [`evidence/publication004`](evidence/publication004/README.md).

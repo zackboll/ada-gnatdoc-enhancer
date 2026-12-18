@@ -1,0 +1,94 @@
+{
+ "base_main_commit": "36528746b2d27d9e1b901522dbfd0863b5212f27",
+ "base_main_tree": "3470bc2329619246b38edc1ec8b2b5e14c115a01",
+ "corpora": {
+  "boundary": "The seven retained configurations of PUBLICATION-001, verified before use against its committed evidence.",
+  "verified": {
+   "core-default": {
+    "equals_committed_evidence": true,
+    "pristine_sha256": "c55f3621b5454f5e4967ddf8ab097b8fe4c7312d2092551e9446ca78e4ac35ff",
+    "source_tree_sha256": "ed1482058c6b259360a7615d483448661bb9fcefd735fe3e27ea53107a9fbc9c"
+   },
+   "core-disabled": {
+    "equals_committed_evidence": true,
+    "pristine_sha256": "c55f3621b5454f5e4967ddf8ab097b8fe4c7312d2092551e9446ca78e4ac35ff",
+    "source_tree_sha256": "ed1482058c6b259360a7615d483448661bb9fcefd735fe3e27ea53107a9fbc9c"
+   },
+   "core-qualification": {
+    "equals_committed_evidence": true,
+    "pristine_sha256": "c55f3621b5454f5e4967ddf8ab097b8fe4c7312d2092551e9446ca78e4ac35ff",
+    "source_tree_sha256": "ed1482058c6b259360a7615d483448661bb9fcefd735fe3e27ea53107a9fbc9c"
+   },
+   "core-schema2": {
+    "equals_committed_evidence": true,
+    "pristine_sha256": "c55f3621b5454f5e4967ddf8ab097b8fe4c7312d2092551e9446ca78e4ac35ff",
+    "source_tree_sha256": "ed1482058c6b259360a7615d483448661bb9fcefd735fe3e27ea53107a9fbc9c"
+   },
+   "market-framework-e73e82c": {
+    "equals_committed_evidence": true,
+    "pristine_sha256": "47afd3c3a941398e4eb29bc7de21ede57c0fc83afacc5ff50fb7279a3f41e7ab",
+    "source_tree_sha256": "718a23808f6971c557054a8b13159b67ec92c0920f48eb4e36ca32e803d31761"
+   },
+   "mel": {
+    "equals_committed_evidence": true,
+    "pristine_sha256": "50a07f93353fab7c56c378a05e738130049bc1e1ff49668f5fc703998eedce6d",
+    "source_tree_sha256": "77a141761814f0f167931236d8c1a6f8f2fb9ae01778632e77ee5899d82adb3b"
+   },
+   "mel-schema2": {
+    "equals_committed_evidence": true,
+    "pristine_sha256": "50a07f93353fab7c56c378a05e738130049bc1e1ff49668f5fc703998eedce6d",
+    "source_tree_sha256": "77a141761814f0f167931236d8c1a6f8f2fb9ae01778632e77ee5899d82adb3b"
+   }
+  }
+ },
+ "evidence_source": "git archive 2e736d3552160218bf2382df5b9fb3e9314aad08, not the working tree; tests run with -B",
+ "framework": {
+  "current": {
+   "commit": "e904cdedf6a646710958104e0b12f26aa0e31c5d",
+   "export_blobs": 835,
+   "export_equals_git_objects": true,
+   "tree": "0b5e039e40579dd232bb63fbef84bc00425ae95d"
+  },
+  "d841": {
+   "commit": "d841ae7e161c9d472bef1e97c2243b056a1e8e80",
+   "export_blobs": 762,
+   "export_equals_git_objects": true,
+   "tree": "5e8a03e0a5ac0403484d2c5996bdbf64cefc093d"
+  },
+  "pinned": {
+   "commit": "7f9a030714198852f8109bdf3f685fe47015cb04",
+   "export_blobs": 819,
+   "export_equals_git_objects": true,
+   "tree": "905065c6403914a4c9aa2c9512c55a3f70206e51"
+  },
+  "retained": {
+   "commit": "e73e82ca548cf6b2e2ffc56ad778f72ed68d1cfd",
+   "export_blobs": 698,
+   "export_equals_git_objects": true,
+   "tree": "86e3cc7415f09ca47fd052021ac23c92854067da"
+  }
+ },
+ "framework_repository": "https://github.com/zackboll/ada-market-framework",
+ "framework_roles": "retained: input of PUBLICATION-001 to -003. d841: where P2 was found. pinned: framework main when this work started. current: framework main after PR #69, merged during the interruption; it adds one public specification and leaves Own unchanged.",
+ "gnat": [
+  "gcc (Debian 14.2.0-19) 14.2.0",
+  "gcc (GCC) 13.2.0",
+  "gcc (GCC) 14.2.0",
+  "gcc (GNAT-FSF-builds) 15.3.0",
+  "gcc (GNAT-FSF-builds) 16.1.0"
+ ],
+ "gnat_primary": "gcc (Debian 14.2.0-19) 14.2.0",
+ "gnatdoc": "GNATdoc 26.0.0 (20260415)",
+ "gnatdoc_sha256": "d256f0ece2f181046dfeb3ce490d7aa5c994992550c78da14e9065d453aa52c5",
+ "python": {
+  "3.11": "3.11.17",
+  "3.12": "3.12.15",
+  "3.13": "3.13.16"
+ },
+ "src_tree": {
+  "main": "4d7b426058ecb7081f229cf89803d4c9c2518482",
+  "tested": "b95a1a63338aa4a63f99347bfb2df5d1bdc29910"
+ },
+ "tested_commit": "2e736d3552160218bf2382df5b9fb3e9314aad08",
+ "tested_tree": "7860b8bb595ea67c492abf5d18876f9c47e473e8"
+}

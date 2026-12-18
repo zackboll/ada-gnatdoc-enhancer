@@ -1,0 +1,74 @@
+{
+ "boundary": "The new tests, fixtures and qualifier of the tested commit, run with the engine and scripts of main. FAIL entries are failed assertions (27 including subtests). Of the 58 ERROR entries (including subtests), 56 come from the parameter owner, which main lacks; 2 (test_the_default_mode_gives_the_same_links, test_only_this_packages_subprograms_are_claimed_and_gnat_agrees) read the published site after main rejected it, which is the defect.",
+ "gnat_target_of_own": {
+  "current": {
+   "command": "gcc -c -gnatc -gnat2022 -I<every specification directory> validation/src/market-validation-statistics-trials.ads",
+   "declaration": "function Own (Value : String) return Text",
+   "gnat": "gcc (Debian 14.2.0-19) 14.2.0",
+   "rc": 0,
+   "renamings": {
+    "market-validation-statistics-trials.ads:20:own": {
+     "target": "function To_Unbounded_String (Source : String) return Unbounded_String",
+     "target_column": 13,
+     "target_file": "a-strunb.ads",
+     "target_line": 108
+    }
+   }
+  },
+  "d841": {
+   "command": "gcc -c -gnatc -gnat2022 -I<every specification directory> validation/src/market-validation-statistics-trials.ads",
+   "declaration": "function Own (Value : String) return Text",
+   "gnat": "gcc (Debian 14.2.0-19) 14.2.0",
+   "rc": 0,
+   "renamings": {
+    "market-validation-statistics-trials.ads:20:own": {
+     "target": "function To_Unbounded_String (Source : String) return Unbounded_String",
+     "target_column": 13,
+     "target_file": "a-strunb.ads",
+     "target_line": 108
+    }
+   }
+  },
+  "pinned": {
+   "command": "gcc -c -gnatc -gnat2022 -I<every specification directory> validation/src/market-validation-statistics-trials.ads",
+   "declaration": "function Own (Value : String) return Text",
+   "gnat": "gcc (Debian 14.2.0-19) 14.2.0",
+   "rc": 0,
+   "renamings": {
+    "market-validation-statistics-trials.ads:20:own": {
+     "target": "function To_Unbounded_String (Source : String) return Unbounded_String",
+     "target_column": 13,
+     "target_file": "a-strunb.ads",
+     "target_line": 108
+    }
+   }
+  }
+ },
+ "tests_on_main": {
+  "assertion_failures": [
+   "test_a_case_with_another_outcome_is_not_judged_as_recorded",
+   "test_every_engine_caller_of_subprogram_profiles_states_the_declaring_package",
+   "test_every_renaming_keeps_its_own_line_and_gets_no_body_link",
+   "test_own_anchor_specification_link_search_entry_and_line_only",
+   "test_recorded_cases",
+   "test_without_the_declaring_package_the_site_is_rejected"
+  ],
+  "errors": [
+   "test_a_name_that_could_denote_the_declaring_package_needs_its_evidence",
+   "test_a_reserved_word_is_not_part_of_a_name",
+   "test_another_prefix_is_another_package",
+   "test_only_identifiers_separated_by_dots",
+   "test_only_this_packages_subprograms_are_claimed_and_gnat_agrees",
+   "test_renaming_profile_results",
+   "test_the_default_mode_gives_the_same_links",
+   "test_the_framework_declaration",
+   "test_the_local_target_must_conform_and_be_another_declaration",
+   "test_the_rendering_must_be_the_whole_specification",
+   "test_the_same_package_rule_is_unchanged"
+  ],
+  "ran": 23,
+  "rc": 1,
+  "result": "FAILED (failures=27, errors=58, skipped=2)"
+ },
+ "tests_on_tested_commit": "all pass"
+}
