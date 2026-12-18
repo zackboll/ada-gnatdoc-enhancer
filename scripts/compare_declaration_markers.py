@@ -38,6 +38,8 @@ from ada_gnatdoc_enhancer.config import load
 from ada_gnatdoc_enhancer.inventory import packages, direct_callables
 from ada_gnatdoc_enhancer.native_html import HEADING, SECTION
 from ada_gnatdoc_enhancer.profiles import reconcile
+# Engines before GNATDOC-PUBLICATION-004 do not take the declaring package.
+owner = 'owner' in __import__('inspect').signature(reconcile).parameters
 root, config_path, api = Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3])
 config = load(root, config_path)
 pages = {}
@@ -53,7 +55,7 @@ for key, pkg in sorted(packages(config).items()):
     callables = direct_callables(pkg)
     for decl in pkg.declarations:
         found = [(a, p.rule, list(p.omitted_source_tokens), p.hidden_literals) for a, n, c in pages.get(key, [])
-                 if n.lower() == decl.name.lower() for p in [reconcile(decl.signature, c, callables)] if p]
+                 if n.lower() == decl.name.lower() for p in [reconcile(decl.signature, c, callables, **({'owner': pkg.name} if owner else {}))] if p]
         rule = found[0][1] if len(found) == 1 else ('ambiguous' if found else 'unmatched')
         rules[rule] = rules.get(rule, 0) + 1
         rows.append([pkg.name, decl.name, decl.line, found])

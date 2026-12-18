@@ -266,18 +266,45 @@ def marker_profile(items):
     return MARKER_RULES[kind], spec[:at], lead+spec[at:-1]
 
 
-def renaming_profile(items, declarations, reserved=RESERVED):
-    """Only a unique direct, non-renaming target in a verified flat package.
+def renaming_profile(items, declarations, reserved=RESERVED, owner=None):
+    """`(specification, target or None, renamed name)` of a supported renaming.
 
-    Reject even distinguishable overloads and renaming chains for now. This also
-    excludes cycles, cross-package names, generic and operator renamings. An
-    overload with a leading overriding indicator counts like any other, but
-    such a declaration is not itself an eligible target.
+    The renamed name is a direct name or an expanded name: identifiers
+    separated by dots, nothing else. GNATdoc renders the specification only,
+    so only the specification is compared with the rendering; the name is
+    source text that the rendering does not show.
+
+    Same package: a direct name, or an expanded name whose prefix could
+    denote the declaring package `owner` (any trailing part of its name), is
+    the declaring package's evidence. It needs a unique direct, non-renaming
+    target in a verified flat package, with the same profile up to the
+    defining name. Distinguishable overloads, chains, cycles and generic
+    scopes are rejected; missing or conflicting local evidence is never
+    taken for another package's subprogram.
+
+    Another package (GNATDOC-PUBLICATION-004): any other expanded name, only
+    when the caller states `owner`. The enhancer has no evidence of which
+    subprogram the name denotes (overloads, package renamings, inherited and
+    runtime subprograms), so it claims none: the target is None, and nothing
+    links to it.
+
+    Operator, attribute, character-literal and other names, and any aspect,
+    remain unsupported. An overload with a leading overriding indicator
+    counts like any other, but such a declaration is not itself an eligible
+    target.
     """
     at=callable_profile(items)
-    if at is None or len(items)!=at+3 or items[at]!='renames' or items[-1]!=';':return None
-    target=items[at+1]
-    if not identifier(target) or target==items[1]:return None
+    if at is None or items[at:at+1]!=('renames',) or items[-1:]!=(';',):return None
+    renamed=items[at+1:-1]
+    if not renamed or len(renamed)%2==0 or not all(identifier(t) if i%2==0 else t=='.' for i,t in enumerate(renamed)):
+        return None
+    if len(renamed)>1:
+        if owner is None:return None
+        prefix=renamed[:-1:2];own=tuple(owner.lower().split('.'))
+        if not (len(prefix)<=len(own) and own[len(own)-len(prefix):]==prefix):
+            return items[:at],None,renamed
+    target=renamed[-1]
+    if target==items[1]:return None
     candidates=[]
     for declaration in declarations:
         owned=tokens(declaration,reserved);name=len(overriding_indicator(owned))+1
@@ -288,7 +315,7 @@ def renaming_profile(items, declarations, reserved=RESERVED):
     if end is None or owned[end:]!=(';',):return None
     # Only the defining name may differ; every other profile token must agree.
     if owned[:1]+owned[2:end]!=items[:1]+items[2:at]:return None
-    return items[:at],target
+    return items[:at],target,renamed
 
 
 def record_convention_profile(items):
@@ -325,8 +352,13 @@ class Projection:
 
 @lru_cache(maxsize=8192)
 def reconcile(source: str, native: str, declarations: tuple[str, ...] = (),
-              reserved: frozenset[str] = RESERVED) -> Projection | None:
-    """Exact identity stays the default. No arbitrary prefixes or wildcards."""
+              reserved: frozenset[str] = RESERVED, owner: str | None = None) -> Projection | None:
+    """Exact identity stays the default. No arbitrary prefixes or wildcards.
+
+    `declarations` are the direct callables of the declaring package, or ()
+    if it is not flat; `owner` is its full name. Without `owner` a renaming
+    of another package's subprogram is not reconciled.
+    """
     expected=normalized(source).removesuffix(' ;').strip()
     # Preserve the existing supported aspect omissions, but ONLY at top level.
     # Strings/default expressions containing WITH PRE are not aspect clauses.
@@ -343,12 +375,13 @@ def reconcile(source: str, native: str, declarations: tuple[str, ...] = (),
     except EnhancementError:
         return None
     try:
-        renaming=renaming_profile(owned,declarations,reserved)
+        renaming=renaming_profile(owned,declarations,reserved,owner)
     except EnhancementError:
         renaming=None
     if renaming is not None and rendered==renaming[0]:
-        return Projection('subprogram-renaming-profile',omitted_source_tokens=('renames',renaming[1],';'),
-                          target_name=renaming[1])
+        return Projection('subprogram-renaming-profile' if renaming[1] else
+                          'cross-package-subprogram-renaming-profile',
+                          omitted_source_tokens=('renames',*renaming[2],';'),target_name=renaming[1])
     record=record_convention_profile(owned)
     if record is not None and rendered==record:
         return Projection('record-convention-aspect',omitted_source_tokens=('with','convention','=>','c'))

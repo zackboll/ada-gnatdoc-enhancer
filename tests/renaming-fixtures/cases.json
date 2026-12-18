@@ -1,0 +1,290 @@
+[
+ {
+  "id": "cross-wrong-return",
+  "edits": [
+   {
+    "file": "renamings.ads",
+    "old": "function From_Number (Value : Natural) return Renaming_Targets.Count renames Renaming_Targets.Make;",
+    "new": "function From_Number (Value : Natural) return Integer renames Renaming_Targets.Make;"
+   }
+  ],
+  "gnat": "reject",
+  "enhancer": "accept",
+  "declaration": "Renamings.From_Number",
+  "rule": "cross-package-subprogram-renaming-profile",
+  "note": "no Make returns Integer; the enhancer reconciles the rendering and claims no target"
+ },
+ {
+  "id": "cross-wrong-parameter-type",
+  "edits": [
+   {
+    "file": "renamings.ads",
+    "old": "function From_Number (Value : Natural) return Renaming_Targets.Count renames Renaming_Targets.Make;",
+    "new": "function From_Number (Value : Boolean) return Renaming_Targets.Count renames Renaming_Targets.Make;"
+   }
+  ],
+  "gnat": "reject",
+  "enhancer": "accept",
+  "declaration": "Renamings.From_Number",
+  "rule": "cross-package-subprogram-renaming-profile",
+  "note": "no Make takes a Boolean; no target is claimed"
+ },
+ {
+  "id": "cross-wrong-mode",
+  "edits": [
+   {
+    "file": "renamings.ads",
+    "old": "procedure Clear (Object : in out",
+    "new": "procedure Clear (Object : in"
+   }
+  ],
+  "gnat": "reject",
+  "enhancer": "accept",
+  "declaration": "Renamings.Clear",
+  "rule": "cross-package-subprogram-renaming-profile",
+  "note": "Reset is not mode conformant; no target is claimed"
+ },
+ {
+  "id": "cross-missing-target",
+  "edits": [
+   {
+    "file": "renamings.ads",
+    "old": "function From_Number (Value : Natural) return Renaming_Targets.Count renames Renaming_Targets.Make;",
+    "new": "function From_Number (Value : Natural) return Renaming_Targets.Count renames Renaming_Targets.Missing;"
+   }
+  ],
+  "gnat": "reject",
+  "enhancer": "accept",
+  "declaration": "Renamings.From_Number",
+  "rule": "cross-package-subprogram-renaming-profile",
+  "note": "the target does not exist; the enhancer does not look for it in another package"
+ },
+ {
+  "id": "cross-private-target",
+  "edits": [
+   {
+    "file": "renamings.ads",
+    "old": "function From_Number (Value : Natural) return Renaming_Targets.Count renames Renaming_Targets.Make;",
+    "new": "function From_Number (Value : Natural) return Renaming_Targets.Count renames Renaming_Targets.Hidden;"
+   },
+   {
+    "file": "renaming_targets.ads",
+    "old": "end Renaming_Targets;",
+    "new": "private\n\n   function Hidden (Value : Natural) return Count is (Count (Value));\n\nend Renaming_Targets;"
+   }
+  ],
+  "gnat": "reject",
+  "enhancer": "accept",
+  "declaration": "Renamings.From_Number",
+  "rule": "cross-package-subprogram-renaming-profile",
+  "note": "the target is in a private part; GNAT rejects the renaming, and the enhancer claims and links nothing"
+ },
+ {
+  "id": "cross-unavailable-package",
+  "edits": [
+   {
+    "file": "renamings.ads",
+    "old": "function From_Number (Value : Natural) return Renaming_Targets.Count renames Renaming_Targets.Make;",
+    "new": "function From_Number (Value : Natural) return Renaming_Targets.Count renames Absent_Package.Make;"
+   }
+  ],
+  "gnat": "reject",
+  "enhancer": "accept",
+  "declaration": "Renamings.From_Number",
+  "rule": "cross-package-subprogram-renaming-profile",
+  "note": "no such package, so no evidence of a target; none is claimed"
+ },
+ {
+  "id": "cross-aspect",
+  "edits": [
+   {
+    "file": "renamings.ads",
+    "old": "function From_Number (Value : Natural) return Renaming_Targets.Count renames Renaming_Targets.Make;",
+    "new": "function From_Number (Value : Natural) return Renaming_Targets.Count renames Renaming_Targets.Make with Inline;"
+   }
+  ],
+  "gnat": "reject",
+  "enhancer": "reject",
+  "reason": "native declaration profile unmatched or swapped: Renamings.From_Number",
+  "note": "an aspect after the renamed name is not supported"
+ },
+ {
+  "id": "ambiguous-use-visible",
+  "edits": [
+   {
+    "file": "renaming_targets-child.ads",
+    "old": "end Renaming_Targets.Child;",
+    "new": "   --  A second view of Step.\n   --  @param Item The count to change.\n   procedure Step (Item : in out Count) renames Renaming_Targets.Step;\n\nend Renaming_Targets.Child;"
+   },
+   {
+    "file": "renamings.ads",
+    "old": "procedure Prod (Item : in out Natural) renames Renamings.Touch;",
+    "new": "procedure Prod (Item : in out Natural) renames Renamings.Touch;\n\n   use Renaming_Targets, Renaming_Targets.Child;\n\n   --  Add one, by a name that two use clauses make visible.\n   --  @param Item The count to change.\n   procedure Twice (Item : in out Renaming_Targets.Count) renames Step;"
+   }
+  ],
+  "gnat": "reject",
+  "enhancer": "reject",
+  "reason": "native declaration profile unmatched or swapped: Renamings.Twice",
+  "note": "two use-visible homographs hide each other; a direct name needs its target in the declaring package"
+ },
+ {
+  "id": "same-package-other-formal-name",
+  "edits": [
+   {
+    "file": "renamings.ads",
+    "old": "procedure Prod (Item : in out Natural) renames Renamings.Touch;",
+    "new": "procedure Prod (Count : in out Natural) renames Renamings.Touch;"
+   }
+  ],
+  "gnat": "accept",
+  "enhancer": "reject",
+  "reason": "native declaration profile unmatched or swapped: Renamings.Prod",
+  "note": "legal, but the same-package rule requires the profile of Touch up to the defining name"
+ },
+ {
+  "id": "same-package-chain",
+  "edits": [
+   {
+    "file": "renamings.ads",
+    "old": "procedure Prod (Item : in out Natural) renames Renamings.Touch;",
+    "new": "procedure Prod (Item : in out Natural) renames Renamings.Poke;"
+   }
+  ],
+  "gnat": "accept",
+  "enhancer": "reject",
+  "reason": "native declaration profile unmatched or swapped: Renamings.Prod",
+  "note": "legal; a chain in the same package stays unsupported"
+ },
+ {
+  "id": "same-package-missing",
+  "edits": [
+   {
+    "file": "renamings.ads",
+    "old": "procedure Prod (Item : in out Natural) renames Renamings.Touch;",
+    "new": "procedure Prod (Item : in out Natural) renames Renamings.Absent;"
+   }
+  ],
+  "gnat": "reject",
+  "enhancer": "reject",
+  "reason": "native declaration profile unmatched or swapped: Renamings.Prod",
+  "note": "the expanded name could denote this package, whose evidence is missing; never taken for another package"
+ },
+ {
+  "id": "generic-formal",
+  "add": {
+   "renaming_generic.ads": "--  SPDX-License-Identifier: Apache-2.0\n--  A renaming of a generic formal subprogram.\ngeneric\n   with function Map (X : Integer) return Integer;\npackage Renaming_Generic is\n\n   --  Apply the formal function.\n   --  @param X The argument.\n   --  @return The result.\n   function Apply (X : Integer) return Integer renames Map;\n\nend Renaming_Generic;\n"
+  },
+  "gnat": "accept",
+  "enhancer": "reject",
+  "reason": "native declaration profile unmatched or swapped: Renaming_Generic.Apply",
+  "note": "legal; a generic formal subprogram has no supported evidence"
+ },
+ {
+  "id": "operator-target",
+  "edits": [
+   {
+    "file": "renamings.ads",
+    "old": "   --  Text of spaces.",
+    "new": "   --  Add two counts.\n   --  @param Left A count.\n   --  @param Right A count.\n   --  @return The sum.\n   function Plus (Left, Right : Renaming_Targets.Count) return Renaming_Targets.Count renames Renaming_Targets.\"+\";\n\n   --  Text of spaces."
+   }
+  ],
+  "gnat": "accept",
+  "enhancer": "reject",
+  "reason": "native declaration profile unmatched or swapped: Renamings.Plus",
+  "note": "legal; an operator name is not an expanded name of identifiers"
+ },
+ {
+  "id": "attribute-target",
+  "edits": [
+   {
+    "file": "renamings.ads",
+    "old": "   --  Text of spaces.",
+    "new": "   --  The next count.\n   --  @param Item A count.\n   --  @return The successor.\n   function Next (Item : Renaming_Targets.Count) return Renaming_Targets.Count renames Renaming_Targets.Count'Succ;\n\n   --  Text of spaces."
+   }
+  ],
+  "gnat": "accept",
+  "enhancer": "reject",
+  "reason": "native declaration profile unmatched or swapped: Renamings.Next",
+  "note": "legal; an attribute has no declaration to name"
+ },
+ {
+  "id": "swapped-sections",
+  "pages": [
+   {
+    "package": "Renamings",
+    "old": "<code>function Own (Value : String) return Text",
+    "new": "<code>@@"
+   },
+   {
+    "package": "Renamings",
+    "old": "<code>function Blank (Length : Natural) return Text",
+    "new": "<code>function Own (Value : String) return Text"
+   },
+   {
+    "package": "Renamings",
+    "old": "<code>@@",
+    "new": "<code>function Blank (Length : Natural) return Text"
+   }
+  ],
+  "gnat": "accept",
+  "enhancer": "reject",
+  "reason": "native declaration profile unmatched or swapped: Renamings.Own",
+  "note": "synthetic: the specifications of Own and Blank under each other's heading and anchor"
+ },
+ {
+  "id": "native-other-return",
+  "pages": [
+   {
+    "package": "Renamings",
+    "old": "<code>function Own (Value : String) return Text",
+    "new": "<code>function Own (Value : String) return String"
+   }
+  ],
+  "gnat": "accept",
+  "enhancer": "reject",
+  "reason": "native declaration profile unmatched or swapped: Renamings.Own",
+  "note": "synthetic: another return type in the rendering"
+ },
+ {
+  "id": "native-incomplete",
+  "pages": [
+   {
+    "package": "Renamings",
+    "old": "<code>function Own (Value : String) return Text",
+    "new": "<code>function Own (Value : String)"
+   }
+  ],
+  "gnat": "accept",
+  "enhancer": "reject",
+  "reason": "native declaration profile unmatched or swapped: Renamings.Own",
+  "note": "synthetic: the rendering lacks the result"
+ },
+ {
+  "id": "native-partial-clause",
+  "pages": [
+   {
+    "package": "Renamings",
+    "old": "<code>function Own (Value : String) return Text",
+    "new": "<code>function Own (Value : String) return Text renames Ada.Strings"
+   }
+  ],
+  "gnat": "accept",
+  "enhancer": "reject",
+  "reason": "native declaration profile unmatched or swapped: Renamings.Own",
+  "note": "synthetic: part of the renaming clause in the rendering"
+ },
+ {
+  "id": "native-other-target",
+  "pages": [
+   {
+    "package": "Renamings",
+    "old": "<code>function From_Number (Value : Natural) return Renaming_Targets.Count",
+    "new": "<code>function From_Number (Value : Natural) return Renaming_Targets.Count renames Renaming_Targets.Step"
+   }
+  ],
+  "gnat": "accept",
+  "enhancer": "reject",
+  "reason": "native declaration profile unmatched or swapped: Renamings.From_Number",
+  "note": "synthetic: a rendering that names another target than the source"
+ }
+]

@@ -53,6 +53,13 @@ GNAT mode a project is compiled with, so that a word that only another Ada
 version reserves, such as `Parallel`, can be a name. Without it the complete
 Ada 2022 list applies, as before. See
 [language modes](docs/language-modes-publication-003.md).
+
+GNATDOC-PUBLICATION-004 accepts a renaming of another package's subprogram,
+such as `function Own (Value : String) return Text renames
+Ada.Strings.Unbounded.To_Unbounded_String;`, if GNATdoc's rendering is exactly
+its specification. The renaming keeps its own anchor and source link; no target
+is claimed or linked. See
+[cross-package renamings](docs/cross-package-renamings-publication-004.md).
 None of these changes is released.
 
 Offline full-documentation search is available through the versioned opt-in
