@@ -92,6 +92,8 @@ class RenamingProfiles(unittest.TestCase):
         self.assertIsNone(self.match(targets=(self.target.rstrip().removesuffix(';')+' renames Other;',)))
 
     def test_cross_package_unsupported(self):
+        # Without the declaring package. With it, another package's name is reconciled
+        # but no target is claimed (GNATDOC-PUBLICATION-004, test_renamings).
         self.assertIsNone(self.match(source=self.source.replace('renames Add_RX','renames Other.Add_RX')))
 
     def test_malformed_clause(self):

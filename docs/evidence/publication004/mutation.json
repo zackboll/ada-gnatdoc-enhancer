@@ -1,0 +1,516 @@
+{
+ "control": {
+  "assertion_failures": [],
+  "errors": [],
+  "outcome": "survived",
+  "ran": 23,
+  "rc": 0
+ },
+ "control_whole_suite": {
+  "assertion_failures": [],
+  "errors": [],
+  "outcome": "survived",
+  "ran": 1071,
+  "rc": 0
+ },
+ "method": "One exact substitution per copy of the tested tree, run with test_renamings (Chromium tests skipped). detected: same test count as the passing unmutated control and at least one assertion failure. error-only, survived and infrastructure (no result, import, setup or copy failure, other test count) are reported separately and are not detections. Mutants that are not detected are run again with the whole suite. runner_checks are deliberate faults that must be classified as infrastructure.",
+ "mutants": {
+  "accept-ambiguous-overloads": {
+   "assertion_failures": [
+    "test_a_name_that_could_denote_the_declaring_package_needs_its_evidence"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/profiles.py",
+   "new": "    if not candidates:return None",
+   "old": "    if len(candidates)!=1:return None",
+   "outcome": "detected",
+   "ran": 23,
+   "rc": 1
+  },
+  "aspect-accepted": {
+   "assertion_failures": [
+    "test_only_identifiers_separated_by_dots",
+    "test_recorded_cases"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/profiles.py",
+   "new": "    renamed=items[at+1:-1]\n    renamed=renamed[:renamed.index('with')] if 'with' in renamed else renamed\n",
+   "old": "    renamed=items[at+1:-1]\n",
+   "outcome": "detected",
+   "ran": 23,
+   "rc": 1
+  },
+  "bypass-local-profile-check": {
+   "assertion_failures": [
+    "test_a_name_that_could_denote_the_declaring_package_needs_its_evidence",
+    "test_recorded_cases",
+    "test_the_local_target_must_conform_and_be_another_declaration"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/profiles.py",
+   "new": "",
+   "old": "    if owned[:1]+owned[2:end]!=items[:1]+items[2:at]:return None\n",
+   "outcome": "detected",
+   "ran": 23,
+   "rc": 1
+  },
+  "bypass-local-target-lookup": {
+   "assertion_failures": [
+    "test_a_name_that_could_denote_the_declaring_package_needs_its_evidence",
+    "test_recorded_cases",
+    "test_the_local_target_must_conform_and_be_another_declaration",
+    "test_the_same_package_rule_is_unchanged"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/profiles.py",
+   "new": "    return items[:at],target,renamed\n    candidates=[]\n    for declaration in declarations:",
+   "old": "    candidates=[]\n    for declaration in declarations:",
+   "outcome": "detected",
+   "ran": 23,
+   "rc": 1
+  },
+  "claim-names-the-renaming": {
+   "assertion_failures": [
+    "test_a_case_with_another_outcome_is_not_judged_as_recorded",
+    "test_only_this_packages_subprograms_are_claimed_and_gnat_agrees",
+    "test_recorded_cases"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/native_html.py",
+   "new": "package.name+'.'+decl.name.lower() if",
+   "old": "package.name+'.'+projection.target_name if",
+   "outcome": "detected",
+   "ran": 23,
+   "rc": 1
+  },
+  "cross-claims-target": {
+   "assertion_failures": [
+    "test_a_reserved_word_is_not_part_of_a_name",
+    "test_another_prefix_is_another_package",
+    "test_only_identifiers_separated_by_dots",
+    "test_only_this_packages_subprograms_are_claimed_and_gnat_agrees",
+    "test_recorded_cases",
+    "test_renaming_profile_results",
+    "test_the_framework_declaration"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/profiles.py",
+   "new": "            return items[:at],renamed[-1],renamed\n",
+   "old": "            return items[:at],None,renamed\n",
+   "outcome": "detected",
+   "ran": 23,
+   "rc": 1
+  },
+  "cross-rule-named-same-package": {
+   "assertion_failures": [
+    "test_a_case_with_another_outcome_is_not_judged_as_recorded",
+    "test_a_reserved_word_is_not_part_of_a_name",
+    "test_another_prefix_is_another_package",
+    "test_only_identifiers_separated_by_dots",
+    "test_only_this_packages_subprograms_are_claimed_and_gnat_agrees",
+    "test_recorded_cases",
+    "test_the_framework_declaration"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/profiles.py",
+   "new": "'subprogram-renaming-profile' if True else",
+   "old": "'subprogram-renaming-profile' if renaming[1] else",
+   "outcome": "detected",
+   "ran": 23,
+   "rc": 1
+  },
+  "destinations-without-owner": {
+   "assertion_failures": [
+    "test_a_case_with_another_outcome_is_not_judged_as_recorded",
+    "test_every_engine_caller_of_subprogram_profiles_states_the_declaring_package",
+    "test_every_renaming_keeps_its_own_line_and_gets_no_body_link",
+    "test_own_anchor_specification_link_search_entry_and_line_only",
+    "test_recorded_cases",
+    "test_without_the_declaring_package_the_site_is_rejected"
+   ],
+   "errors": [
+    "test_only_this_packages_subprograms_are_claimed_and_gnat_agrees",
+    "test_the_default_mode_gives_the_same_links"
+   ],
+   "file": "src/ada_gnatdoc_enhancer/destinations.py",
+   "new": "s.code, callables, pkg.reserved)",
+   "old": "s.code, callables, pkg.reserved, pkg.name)",
+   "outcome": "detected",
+   "ran": 23,
+   "rc": 1
+  },
+  "identity-is-target-name": {
+   "assertion_failures": [
+    "test_a_case_with_another_outcome_is_not_judged_as_recorded",
+    "test_a_reserved_word_is_not_part_of_a_name",
+    "test_another_prefix_is_another_package",
+    "test_every_renaming_keeps_its_own_line_and_gets_no_body_link",
+    "test_only_identifiers_separated_by_dots",
+    "test_own_anchor_specification_link_search_entry_and_line_only",
+    "test_recorded_cases",
+    "test_renaming_profile_results",
+    "test_the_framework_declaration",
+    "test_without_the_declaring_package_the_site_is_rejected"
+   ],
+   "errors": [
+    "test_only_this_packages_subprograms_are_claimed_and_gnat_agrees",
+    "test_the_default_mode_gives_the_same_links"
+   ],
+   "file": "src/ada_gnatdoc_enhancer/profiles.py",
+   "new": "            return items[:1]+(renamed[-1],)+items[2:at],None,renamed\n",
+   "old": "            return items[:at],None,renamed\n",
+   "outcome": "detected",
+   "ran": 23,
+   "rc": 1
+  },
+  "ignore-local-formal-names": {
+   "assertion_failures": [
+    "test_a_name_that_could_denote_the_declaring_package_needs_its_evidence",
+    "test_recorded_cases",
+    "test_the_local_target_must_conform_and_be_another_declaration"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/profiles.py",
+   "new": "len(owned[:end])!=len(items[:at])",
+   "old": "owned[:1]+owned[2:end]!=items[:1]+items[2:at]",
+   "outcome": "detected",
+   "ran": 23,
+   "rc": 1
+  },
+  "ignore-local-result": {
+   "assertion_failures": [
+    "test_the_local_target_must_conform_and_be_another_declaration"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/profiles.py",
+   "new": "owned[:1]+owned[2:end-1]!=items[:1]+items[2:at-1]",
+   "old": "owned[:1]+owned[2:end]!=items[:1]+items[2:at]",
+   "outcome": "detected",
+   "ran": 23,
+   "rc": 1
+  },
+  "ignore-rendered-result": {
+   "assertion_failures": [
+    "test_recorded_cases",
+    "test_the_rendering_must_be_the_whole_specification"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/profiles.py",
+   "new": "if renaming is not None and rendered[:len(renaming[0])-1]==renaming[0][:-1]:",
+   "old": "if renaming is not None and rendered==renaming[0]:",
+   "outcome": "detected",
+   "ran": 23,
+   "rc": 1
+  },
+  "ignore-rendering-mismatch": {
+   "assertion_failures": [
+    "test_recorded_cases",
+    "test_the_rendering_must_be_the_whole_specification"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/profiles.py",
+   "new": "if renaming is not None:",
+   "old": "if renaming is not None and rendered==renaming[0]:",
+   "outcome": "detected",
+   "ran": 23,
+   "rc": 1
+  },
+  "judged-ignores-claim": {
+   "assertion_failures": [
+    "test_a_case_with_another_outcome_is_not_judged_as_recorded"
+   ],
+   "errors": [],
+   "file": "scripts/qualify_renamings.py",
+   "new": "True",
+   "old": "found[0]['source_target'] == case.get('claim')",
+   "outcome": "detected",
+   "ran": 23,
+   "rc": 1
+  },
+  "limit-dropped-from-extra": {
+   "assertion_failures": [
+    "test_a_case_names_its_own_renamings_and_limits"
+   ],
+   "errors": [],
+   "file": "scripts/qualify_renamings.py",
+   "new": "        expected = json.loads((FIXTURES / 'targets.json').read_text(encoding='utf-8'))",
+   "old": "        expected = json.loads((FIXTURES / 'targets.json').read_text(encoding='utf-8')) | (extra or {})",
+   "outcome": "detected",
+   "ran": 23,
+   "rc": 1
+  },
+  "limit-excuses-all": {
+   "assertion_failures": [
+    "test_a_case_names_its_own_renamings_and_limits"
+   ],
+   "errors": [],
+   "file": "scripts/qualify_renamings.py",
+   "new": "                if False:\n",
+   "old": "                if not limit:\n",
+   "outcome": "detected",
+   "ran": 23,
+   "rc": 1
+  },
+  "limit-not-honored": {
+   "assertion_failures": [
+    "test_a_case_names_its_own_renamings_and_limits"
+   ],
+   "errors": [],
+   "file": "scripts/qualify_renamings.py",
+   "new": "                if True:\n",
+   "old": "                if not limit:\n",
+   "outcome": "detected",
+   "ran": 23,
+   "rc": 1
+  },
+  "missing-local-is-cross": {
+   "assertion_failures": [
+    "test_a_name_that_could_denote_the_declaring_package_needs_its_evidence",
+    "test_recorded_cases",
+    "test_the_same_package_rule_is_unchanged"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/profiles.py",
+   "new": "    if len(candidates)!=1:return items[:at],None,renamed",
+   "old": "    if len(candidates)!=1:return None",
+   "outcome": "detected",
+   "ran": 23,
+   "rc": 1
+  },
+  "native-without-owner": {
+   "assertion_failures": [
+    "test_a_case_with_another_outcome_is_not_judged_as_recorded",
+    "test_every_engine_caller_of_subprogram_profiles_states_the_declaring_package",
+    "test_every_renaming_keeps_its_own_line_and_gets_no_body_link",
+    "test_own_anchor_specification_link_search_entry_and_line_only",
+    "test_recorded_cases",
+    "test_without_the_declaring_package_the_site_is_rejected"
+   ],
+   "errors": [
+    "test_only_this_packages_subprograms_are_claimed_and_gnat_agrees",
+    "test_the_default_mode_gives_the_same_links"
+   ],
+   "file": "src/ada_gnatdoc_enhancer/native_html.py",
+   "new": "section.code,callables,package.reserved)",
+   "old": "section.code,callables,package.reserved,package.name)",
+   "outcome": "detected",
+   "ran": 23,
+   "rc": 1
+  },
+  "no-owner-is-cross": {
+   "assertion_failures": [
+    "test_renaming_profile_results",
+    "test_the_framework_declaration",
+    "test_without_the_declaring_package_the_site_is_rejected"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/profiles.py",
+   "new": "        if owner is None:return items[:at],None,renamed",
+   "old": "        if owner is None:return None",
+   "outcome": "detected",
+   "ran": 23,
+   "rc": 1
+  },
+  "omitted-name-truncated": {
+   "assertion_failures": [
+    "test_a_name_that_could_denote_the_declaring_package_needs_its_evidence",
+    "test_the_framework_declaration"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/profiles.py",
+   "new": "omitted_source_tokens=('renames',renaming[2][-1],';')",
+   "old": "omitted_source_tokens=('renames',*renaming[2],';')",
+   "outcome": "detected",
+   "ran": 23,
+   "rc": 1
+  },
+  "operator-name-accepted": {
+   "assertion_failures": [
+    "test_only_identifiers_separated_by_dots",
+    "test_recorded_cases"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/profiles.py",
+   "new": "not all((identifier(t) or t.startswith('\"')) if i%2==0 else t=='.'",
+   "old": "not all(identifier(t) if i%2==0 else t=='.'",
+   "outcome": "detected",
+   "ran": 23,
+   "rc": 1
+  },
+  "own-prefix-is-cross": {
+   "assertion_failures": [
+    "test_a_case_with_another_outcome_is_not_judged_as_recorded",
+    "test_a_name_that_could_denote_the_declaring_package_needs_its_evidence",
+    "test_only_this_packages_subprograms_are_claimed_and_gnat_agrees",
+    "test_recorded_cases",
+    "test_the_local_target_must_conform_and_be_another_declaration"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/profiles.py",
+   "new": "        if True:",
+   "old": "        if not (len(prefix)<=len(own) and own[len(own)-len(prefix):]==prefix or prefix==('standard',)+own):",
+   "outcome": "detected",
+   "ran": 23,
+   "rc": 1
+  },
+  "prefix-any-part-of-owner": {
+   "assertion_failures": [
+    "test_a_case_with_another_outcome_is_not_judged_as_recorded",
+    "test_another_prefix_is_another_package",
+    "test_every_renaming_keeps_its_own_line_and_gets_no_body_link",
+    "test_own_anchor_specification_link_search_entry_and_line_only",
+    "test_recorded_cases",
+    "test_without_the_declaring_package_the_site_is_rejected"
+   ],
+   "errors": [
+    "test_only_this_packages_subprograms_are_claimed_and_gnat_agrees",
+    "test_the_default_mode_gives_the_same_links"
+   ],
+   "file": "src/ada_gnatdoc_enhancer/profiles.py",
+   "new": "set(prefix)<=set(own)",
+   "old": "own[len(own)-len(prefix):]==prefix",
+   "outcome": "detected",
+   "ran": 23,
+   "rc": 1
+  },
+  "prefix-case-sensitive": {
+   "assertion_failures": [
+    "test_a_case_with_another_outcome_is_not_judged_as_recorded",
+    "test_a_name_that_could_denote_the_declaring_package_needs_its_evidence",
+    "test_only_this_packages_subprograms_are_claimed_and_gnat_agrees",
+    "test_recorded_cases",
+    "test_the_local_target_must_conform_and_be_another_declaration"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/profiles.py",
+   "new": "own=tuple(owner.split('.'))",
+   "old": "own=tuple(owner.lower().split('.'))",
+   "outcome": "detected",
+   "ran": 23,
+   "rc": 1
+  },
+  "prefix-head-of-owner": {
+   "assertion_failures": [
+    "test_a_case_with_another_outcome_is_not_judged_as_recorded",
+    "test_a_name_that_could_denote_the_declaring_package_needs_its_evidence",
+    "test_another_prefix_is_another_package",
+    "test_every_renaming_keeps_its_own_line_and_gets_no_body_link",
+    "test_own_anchor_specification_link_search_entry_and_line_only",
+    "test_recorded_cases",
+    "test_the_local_target_must_conform_and_be_another_declaration",
+    "test_without_the_declaring_package_the_site_is_rejected"
+   ],
+   "errors": [
+    "test_only_this_packages_subprograms_are_claimed_and_gnat_agrees",
+    "test_the_default_mode_gives_the_same_links"
+   ],
+   "file": "src/ada_gnatdoc_enhancer/profiles.py",
+   "new": "own[:len(prefix)]==prefix",
+   "old": "own[len(own)-len(prefix):]==prefix",
+   "outcome": "detected",
+   "ran": 23,
+   "rc": 1
+  },
+  "renaming-as-body-linked": {
+   "assertion_failures": [
+    "test_every_renaming_keeps_its_own_line_and_gets_no_body_link",
+    "test_own_anchor_specification_link_search_entry_and_line_only",
+    "test_the_default_mode_gives_the_same_links"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/body_destinations.py",
+   "new": "                    if h.form not in ('body', 'renaming'):",
+   "old": "                    if h.form != 'body':",
+   "outcome": "detected",
+   "ran": 23,
+   "rc": 1
+  },
+  "self-renaming-accepted": {
+   "assertion_failures": [
+    "test_the_local_target_must_conform_and_be_another_declaration"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/profiles.py",
+   "new": "",
+   "old": "    if target==items[1]:return None\n",
+   "outcome": "detected",
+   "ran": 23,
+   "rc": 1
+  },
+  "specification-renaming-as-declaration": {
+   "assertion_failures": [
+    "test_every_renaming_keeps_its_own_line_and_gets_no_body_link",
+    "test_own_anchor_specification_link_search_entry_and_line_only",
+    "test_the_default_mode_gives_the_same_links"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/body_destinations.py",
+   "new": "        elif found[0].form not in ('declaration', 'renaming'):",
+   "old": "        elif found[0].form != 'declaration':",
+   "outcome": "detected",
+   "ran": 23,
+   "rc": 1
+  },
+  "standard-any-library-name": {
+   "assertion_failures": [
+    "test_another_prefix_is_another_package",
+    "test_recorded_cases"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/profiles.py",
+   "new": "prefix[:1]==('standard',)",
+   "old": "prefix==('standard',)+own",
+   "outcome": "detected",
+   "ran": 23,
+   "rc": 1
+  },
+  "standard-case-sensitive": {
+   "assertion_failures": [
+    "test_a_case_with_another_outcome_is_not_judged_as_recorded",
+    "test_a_name_that_could_denote_the_declaring_package_needs_its_evidence",
+    "test_recorded_cases"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/profiles.py",
+   "new": "prefix==('Standard',)+own",
+   "old": "prefix==('standard',)+own",
+   "outcome": "detected",
+   "ran": 23,
+   "rc": 1
+  },
+  "standard-prefix-is-cross": {
+   "assertion_failures": [
+    "test_a_case_with_another_outcome_is_not_judged_as_recorded",
+    "test_a_name_that_could_denote_the_declaring_package_needs_its_evidence",
+    "test_recorded_cases"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/profiles.py",
+   "new": ")",
+   "old": " or prefix==('standard',)+own)",
+   "outcome": "detected",
+   "ran": 23,
+   "rc": 1
+  },
+  "standard-trailing-part": {
+   "assertion_failures": [
+    "test_another_prefix_is_another_package"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/profiles.py",
+   "new": "prefix[:1]==('standard',) and own[len(own)-len(prefix)+1:]==prefix[1:]",
+   "old": "prefix==('standard',)+own",
+   "outcome": "detected",
+   "ran": 23,
+   "rc": 1
+  }
+ },
+ "runner_checks": {
+  "mutation that does not apply": "infrastructure",
+  "scripts missing": "infrastructure",
+  "syntax error in the engine": "infrastructure"
+ },
+ "totals": {
+  "detected": 33
+ }
+}

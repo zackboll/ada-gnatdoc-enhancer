@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<html class=main>
+<link rel=stylesheet href=gnatdoc.css><body class=content><h1>Renaming_Targets.Child</h1><h2>Entities</h2><h3>Subprograms</h3><ul><li><a href=#9ef7fbca95553359a476ed1068912822dad0e71d1888f9fa140b8c9d3a702271>Advance</a><li><a href=#acab5d05ddd95cbd39ddff7a5bf27f5f96e3575a4eda28f288eab16f33113a7b>Again</a><li><a href=#2c127d8e303a5dd21f4eb78d4fddfb63dbf2a6fb454e2a416f50bb80ca5cc93f>Parse</a></ul><h2>Description</h2><h4 id=9ef7fbca95553359a476ed1068912822dad0e71d1888f9fa140b8c9d3a702271>Advance</h4><pre class=ada-code-snippet><code>procedure Advance (Object : in out Count)
+</code></pre><p>Add one, by the parent's procedure Step.<h5>Parameters</h5><dl><dt>Object<dd><p>The count to change.</dl><h4 id=acab5d05ddd95cbd39ddff7a5bf27f5f96e3575a4eda28f288eab16f33113a7b>Again</h4><pre class=ada-code-snippet><code>procedure Again (Object : in out Count)
+</code></pre><p>Add one, by this package's Advance named through the renaming of the parent.<h5>Parameters</h5><dl><dt>Object<dd><p>The count to change.</dl><h4 id=2c127d8e303a5dd21f4eb78d4fddfb63dbf2a6fb454e2a416f50bb80ca5cc93f>Parse</h4><pre class=ada-code-snippet><code>function Parse (Text : String) return Count
+</code></pre><p>Read a count, by the parent's Make for images.<h5>Parameters</h5><dl><dt>Text<dd><p>Decimal digits.</dl><h5>Return Value</h5><dl><dd><p>The count.</dl>

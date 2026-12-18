@@ -226,6 +226,11 @@ jobs:
           python scripts/qualify_language_modes.py --workspace "$RUNNER_TEMP/language-modes"
           python -O scripts/qualify_language_modes.py --workspace "$RUNNER_TEMP/language-modes-optimized"
           cmp "$RUNNER_TEMP"/language-modes{,-optimized}/qualification.json
+      - name: Renamings of other packages' subprograms against GNAT's cross-reference (normal and optimized; GNATdoc not run)
+        run: |
+          python scripts/qualify_renamings.py --workspace "$RUNNER_TEMP/renamings"
+          python -O scripts/qualify_renamings.py --workspace "$RUNNER_TEMP/renamings-optimized"
+          cmp "$RUNNER_TEMP"/renamings{,-optimized}/qualification.json
       - name: Frozen BODY-004A exact release projection, compiler evidence and mutation controls
         run: |
           args=(--official-python "$RUNNER_TEMP/body-019-env/bin/python")
@@ -390,8 +395,8 @@ jobs:
           GNATDOC_CAPTURE_BROWSER_TESTS=1 python -O -m unittest discover -s tests -p test_browser_capture.py -v
       - name: Declaration-projection Chromium navigation and tamper detection (normal and optimized)
         run: |
-          GNATDOC_CAPTURE_BROWSER_TESTS=1 python -m unittest -v test_declaration_markers.LiveBrowser test_declaration_enumerations.LiveBrowser test_language_modes.LiveBrowser
-          GNATDOC_CAPTURE_BROWSER_TESTS=1 python -O -m unittest -v test_declaration_markers.LiveBrowser test_declaration_enumerations.LiveBrowser test_language_modes.LiveBrowser
+          GNATDOC_CAPTURE_BROWSER_TESTS=1 python -m unittest -v test_declaration_markers.LiveBrowser test_declaration_enumerations.LiveBrowser test_language_modes.LiveBrowser test_renamings.LiveBrowser
+          GNATDOC_CAPTURE_BROWSER_TESTS=1 python -O -m unittest -v test_declaration_markers.LiveBrowser test_declaration_enumerations.LiveBrowser test_language_modes.LiveBrowser test_renamings.LiveBrowser
         working-directory: tests
       - name: Acquire independently pinned official baseline (not a publication)
         env:

@@ -1,0 +1,139 @@
+{
+ "enhancer_main_moved": {
+  "by": "PR #53 (SOURCE-RETURN-001), merged at 2026-12-18T04:40:48Z; it changes src/ada_gnatdoc_enhancer/source_view.py",
+  "during": "the third run",
+  "from": "4605667a21326b37c9df7dabf4d7124b36e9979d",
+  "integration": "merged into this branch; the merge is the exact union of both sides (equal diffs against each parent)",
+  "to": "36528746b2d27d9e1b901522dbfd0863b5212f27"
+ },
+ "enhancer_main_unchanged_during_the_interruption": true,
+ "event": "The workstation restarted during the final qualification of the first revision; this evidence is a complete new run of the delivered implementation.",
+ "first_revision": {
+  "base": "4605667a21326b37c9df7dabf4d7124b36e9979d",
+  "base_tree": "61b85ca40b5d28379432c80738f2cbacb3ea6a30",
+  "commit": "e6c48f11432263869305e235e3a7a53be50ed1b7",
+  "tree": "430f8ed1c5d6a62b7c6f16f18aa0acb5d15ba1d9"
+ },
+ "first_revision_hosted_run": {
+  "conclusion": "success",
+  "jobs": "9 of 9",
+  "note": "ran through the restart; superseded",
+  "run": 50205814454
+ },
+ "first_revision_stages_not_started": [
+  "package-3.13",
+  "mode-on",
+  "framework probes",
+  "closure tables",
+  "GNAT body-link checks",
+  "Chromium navigation and projections",
+  "mutation"
+ ],
+ "first_revision_stages_started_without_exit_status": [
+  "comparison",
+  "package-3.12",
+  "source-view"
+ ],
+ "first_revision_stages_with_exit_status": {
+  "controls-enumerations": 0,
+  "controls-markers": 0,
+  "corpora": 0,
+  "exports": 0,
+  "language-modes": 0,
+  "language-modes-O": 0,
+  "language-modes-equal": 0,
+  "mel-pinned-default": 0,
+  "mel-pinned-main": 0,
+  "mel-pinned-mode": 0,
+  "onmain": 1,
+  "own-xref": 0,
+  "package-3.11": 0,
+  "renamings": 0,
+  "renamings-O": 0,
+  "renamings-equal": 0,
+  "survey": 0,
+  "unit-3.11": 0,
+  "unit-3.11-O": 0,
+  "unit-3.12": 0,
+  "unit-3.12-O": 0,
+  "unit-3.13": 0,
+  "unit-3.13-O": 0
+ },
+ "framework_main_moved": {
+  "by": "PR #69, merged at 2026-12-18T02:14:49Z",
+  "from": "7f9a030714198852f8109bdf3f685fe47015cb04",
+  "to": "e904cdedf6a646710958104e0b12f26aa0e31c5d"
+ },
+ "onmain_rc_1_expected": "the new tests must fail on the engine of main",
+ "reused": "nothing: the implementation changed after review (Standard and the full name denote the declaring package), its tests changed after the second run, and enhancer main advanced during the third, so every stage was run again on the tested merge commit",
+ "second_revision": {
+  "commit": "85986668cc75e19188a4525e2fb3bfac7c16d9a7",
+  "complete": true,
+  "correction": "tests only: rule tests compare the rule and claim of a projection, or None, so a rejection fails an assertion instead of raising an error",
+  "hosted_run": 50217064392,
+  "mutation_totals": {
+   "detected": 32,
+   "error-only": 1
+  },
+  "not_detected_by_assertion": {
+   "standard-trailing-part": {
+    "errors": [
+     "test_another_prefix_is_another_package"
+    ],
+    "outcome": "error-only"
+   }
+  },
+  "stages_failed": [],
+  "tree": "4aaba4a8874239b0593996b2e75cae5b69034b91"
+ },
+ "third_revision": {
+  "base": "4605667a21326b37c9df7dabf4d7124b36e9979d",
+  "closure_tables_equal_to_second_revision": true,
+  "commit": "bb2f1066e328406a4a6496b681efd88764dcabe5",
+  "hosted_run": 50224924850,
+  "stages_with_exit_status": {
+   "browser (36 checks)": 0,
+   "comparison": 0,
+   "controls-enumerations": 0,
+   "controls-markers": 0,
+   "corpora": 0,
+   "exports": 0,
+   "language-modes": 0,
+   "language-modes-O": 0,
+   "language-modes-equal": 0,
+   "links-current": 0,
+   "links-pinned": 0,
+   "links-retained": 0,
+   "mel-pinned-default": 0,
+   "mel-pinned-main": 0,
+   "mel-pinned-mode": 0,
+   "mode-on": 0,
+   "onmain": 1,
+   "own-xref": 0,
+   "package-3.11": 0,
+   "package-3.12": 0,
+   "package-3.13": 0,
+   "probes-current": 0,
+   "probes-main-current": 0,
+   "probes-main-pinned": 0,
+   "probes-main-retained": 0,
+   "probes-main-retained-default": 0,
+   "probes-pinned": 0,
+   "probes-retained": 0,
+   "probes-retained-default": 0,
+   "renamings": 0,
+   "renamings-O": 0,
+   "renamings-equal": 0,
+   "source-view": 0,
+   "survey": 0,
+   "unit-3.11": 0,
+   "unit-3.11-O": 0,
+   "unit-3.12": 0,
+   "unit-3.12-O": 0,
+   "unit-3.13": 0,
+   "unit-3.13-O": 0
+  },
+  "stopped": "stopped 2026-12-18 during mutation: enhancer main advanced (PR #53 merged); superseded by merge commit 2e736d3",
+  "tree": "289098c59bbf23468f41e1a2b3cf97e478447c3e"
+ }
+}
