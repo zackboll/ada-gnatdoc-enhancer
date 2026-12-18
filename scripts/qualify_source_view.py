@@ -74,6 +74,7 @@ def compare_source_outputs(old, candidate, highlighted):
 
 def prepare(repository, workspace, baseline_python):
     from compare_release_018_019 import compare
+    from qualify_source_return import configured_authority, coverage
     from release_019_authorities import OFFICIAL_CHECK
 
     inventory = {}
@@ -106,6 +107,7 @@ def prepare(repository, workspace, baseline_python):
         raw = sorted_json(evidence).encode(); (root/'source-native.json').write_bytes(raw)
         options = dict(schema_version=1, mode='public-specifications', native_manifest='source-native.json',
                        native_manifest_sha256=digest(raw))
+        backlinks = configured_authority(root, fixture/'pristine', options)
         # Keep the existing custom-theme config identity unchanged. This
         # qualification uses the same validated contract as the TOML loader.
         config = replace(config, source_view=options, search=True, resizable_sidebar=True)
@@ -126,9 +128,11 @@ def prepare(repository, workspace, baseline_python):
                                cwd=workspace, env=env, check=True)
                 enhance(replace(config, highlight=highlight), candidate)
                 verify(replace(config, highlight=highlight), candidate)
-                compatibility[label] = compare(old, candidate, authority='official', schema=1)
+                compatibility[label] = compare(old, candidate, authority='official', schema=1, backlinks=backlinks)
         site = workspace/name; shutil.copytree(fixture/'pristine', site)
         stats = enhance(config, site); verify(config, site)
+        returns = coverage(site, root, backlinks)
+        require(returns['verified_backlinks'] == len(backlinks), 'incomplete candidate return links')
         original = hashes(site); enhance(config, site)
         require(hashes(site) == original, 'source-view idempotence failed')
         second = workspace/(name+'-second'); shutil.copytree(fixture/'pristine', second)
@@ -203,6 +207,7 @@ def prepare(repository, workspace, baseline_python):
         require(set(original)-set(before) == {'api/gnatdoc-source.css'} | {
             f['page'] for f in data['files']}, 'source-page output inventory differs')
         inventory[name] = dict(counts=stats, disabled_upstream_parity=parity,
+            backlink_coverage=returns,
             official_017_compatibility=compatibility,
             token_counts=dict(Counter(t.kind for record in data['files']
                 for t in tokenize((root/record['source']).read_bytes().decode('utf-8'))

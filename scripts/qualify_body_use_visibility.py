@@ -21,6 +21,7 @@ from compare_release_017_018 import MANIFEST, manifest
 from qualify_body_aliased_formals import (BASELINE, calls, expect_rejection, fingerprint, fixture_acquisition,
                                          previous_publications, prior_options, read)
 from qualify_body_package_mel import check_frozen, render, runtime_sources
+from qualify_source_return import backlink_mutations, configured_authority, project_backlinks
 
 
 REPOSITORY = Path(__file__).resolve().parents[1]
@@ -120,6 +121,7 @@ type_links = true
     report = {}
     for schema in (0, 1, 2):
         config = replace(settings, source_view=options_for(root, filename, native, schema))
+        backlinks = configured_authority(root, native, config.source_view)
         candidate, rebuilt, old = [work/f'{k}-{schema}' for k in ('candidate', 'rebuilt', 'frozen')]
         for p in (candidate, rebuilt, old):
             shutil.copytree(native, p)
@@ -139,7 +141,7 @@ type_links = true
             rows = [dict(anchor=prior['anchor'], specification=('src/e9-client.ads', 3, 13),
                          implementation=('src/e9-client.adb', 3, 13), name='Pick', omission=prior['body_omission'],
                          profile=profile, visibility=dict(use=use))]
-            report['negative_controls'] = mutation_controls(work, old, candidate, rows)
+            report['negative_controls'] = mutation_controls(work, old, candidate, rows, backlinks=backlinks)
             supplier = source/'e9-kinds.ads'
             original = supplier.read_text()
             supplier.write_text(original.replace('end E9.Kinds;', 'private\n   type Unreviewed is range 0..1;\nend E9.Kinds;'))
@@ -154,7 +156,18 @@ type_links = true
                     'failed evidence check modified a publication')
             supplier.write_text(original)
             report['compiler_valid_stale_pin_rejected'] = ['enhance', 'verify']
-        report[str(schema)] = compare(old, candidate, rows, compile_evidence=rows, schema=schema)
+        report[str(schema)] = compare(old, candidate, rows, compile_evidence=rows, schema=schema, backlinks=backlinks)
+        if schema:
+            # Require both the compiler-backed projection and the installed
+            # candidate verifier to reject each independently resealed forgery.
+            report[str(schema)]['backlink_mutations'] = {}
+            for label in backlink_mutations(candidate, backlinks):
+                expect_rejection(lambda: compare(old, candidate, rows, compile_evidence=rows,
+                                                schema=schema, backlinks=backlinks),
+                                 'unclassified ', label)
+                expect_rejection(lambda: verify(config, candidate), 'enhanced output does not match source/manifest', label)
+                report[str(schema)]['backlink_mutations'][label] = True
+            require(fingerprint(candidate) == initial, 'backlink controls did not restore the candidate')
     write(work/'qualification.json', report)
 
 
@@ -179,12 +192,13 @@ def standard_publication(work, frozen, compilers, project):
         report = {}
         for schema in (0, 1, 2):
             config = replace(config, source_view=options_for(root, project.name, native, schema))
+            backlinks = configured_authority(root, native, config.source_view)
             old, site = [stage/f'{name}-{schema}' for name in ('frozen', 'candidate')]
             for path in (old, site):
                 shutil.copytree(native, path)
             render(frozen, stage, root, project.name, config.source_view, config, old)
             enhance(config, site); verify(config, site)
-            report[str(schema)] = compare(old, site, [], compile_evidence=[], schema=schema)
+            report[str(schema)] = compare(old, site, [], compile_evidence=[], schema=schema, backlinks=backlinks)
         write(stage/'qualification.json', report)
 
 
@@ -200,11 +214,11 @@ def use_at(ali, path, line, written, owner):
     return record
 
 
-def compare(baseline, candidate, rows, *, compile_evidence, schema=2):
+def compare(baseline, candidate, rows, *, compile_evidence, schema=2, backlinks=None):
     """Project bytes only from independently reconstructed compiler evidence."""
     if schema != 2:
         require(not rows and not compile_evidence, 'E9 is schema 2 only')
-        return compare_prior(baseline, candidate, schema=schema)
+        return compare_prior(baseline, candidate, schema=schema, backlinks=backlinks)
     require(rows == compile_evidence, 'forged E9 visibility or compiler evidence')
     old, new = files(baseline), files(candidate)
     require(old.keys() == new.keys() and MANIFEST in old, 'E9 publication inventory changed')
@@ -229,6 +243,8 @@ def compare(baseline, candidate, rows, *, compile_evidence, schema=2):
                 'E9 destination collides with historical destination')
     projected = project_additions(old, data, schema=2, destinations=proven, omission=reasons,
                                   kinds=('function', 'procedure'))
+    if backlinks is not None:
+        projected = project_backlinks(projected, backlinks)
     changed = sorted(n for n in old if old[n] != new[n])
     wrong = sorted(n for n in projected if projected[n] != new[n])
     require(not wrong, 'unclassified E9 publication delta: '+repr(wrong))
@@ -300,7 +316,7 @@ def pinned_compile(work, export, repository):
     return work/'ada/obj'/(COMMANDS+'.ali')
 
 
-def mutation_controls(work, baseline, candidate, rows):
+def mutation_controls(work, baseline, candidate, rows, *, backlinks):
     if not rows:
         return {}
     rejected = {}
@@ -321,11 +337,13 @@ def mutation_controls(work, baseline, candidate, rows):
             item, = [e for f in values['source_view']['files'] for e in f['declarations'] if e['anchor'] == rows[0]['anchor']]
             item['body_line'] += 1
         write(target/MANIFEST, values)
-        expect_rejection(lambda: compare(baseline, target, rows, compile_evidence=rows), 'unclassified E9', name)
+        expect_rejection(lambda: compare(baseline, target, rows, compile_evidence=rows, backlinks=backlinks),
+                         'unclassified E9', name)
         rejected[name] = True
     forged = deepcopy(rows)
     forged[0]['visibility']['use']['unit'] = 'unreviewed'
-    expect_rejection(lambda: compare(baseline, candidate, forged, compile_evidence=rows), 'forged E9', 'visibility')
+    expect_rejection(lambda: compare(baseline, candidate, forged, compile_evidence=rows, backlinks=backlinks),
+                     'forged E9', 'visibility')
     return dict(rejected, visibility=True)
 
 
@@ -342,12 +360,14 @@ def replay(work, root, filename, native, historical, predecessors, python, rows,
     settings = [('0', 0, False), ('1', 1, False), ('2', 2, 'supplemental_evidence' in identity)]
     if unpinned is not None:
         settings.append(('2-unpinned', 2, False))
+    back = {}
     for label, schema, supplemental in settings:
         reference = unpinned if label == '2-unpinned' else historical/f'candidate-{schema}'
         options = prior_options(root, filename, native, schema, reference)
         if supplemental:
             options = dict(options, supplemental_evidence=identity['supplemental_evidence'])
         binding = replace(config, source_view=options)
+        back[label] = configured_authority(root, native, options)
         frozen, candidate, rebuilt = [work/f'{s}-{label}' for s in ('frozen-c', 'candidate', 'rebuilt')]
         for target in (frozen, candidate, rebuilt):
             shutil.copytree(native, target)
@@ -359,11 +379,14 @@ def replay(work, root, filename, native, historical, predecessors, python, rows,
         enhance(binding, candidate); verify(binding, candidate)
         require(initial == fingerprint(candidate) == fingerprint(rebuilt), 'non-idempotent E9 or independent rebuild')
         additions = rows if schema == 2 else []
-        report[label] = compare(frozen, candidate, additions, compile_evidence=additions, schema=schema)
+        report[label] = compare(frozen, candidate, additions, compile_evidence=additions,
+                                schema=schema, backlinks=back[label])
         if schema != 2:
             for name, paths in predecessors.items():
-                report[label][name] = compare_prior(paths[schema], candidate, schema=schema)['files']
-    report['negative_controls'] = mutation_controls(work, work/'frozen-c-2', work/'candidate-2', rows)
+                report[label][name] = compare_prior(paths[schema], candidate, schema=schema,
+                                                    backlinks=back[label])['files']
+    report['negative_controls'] = mutation_controls(work, work/'frozen-c-2', work/'candidate-2', rows,
+                                                    backlinks=back['2'])
     return report
 
 
@@ -456,7 +479,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('mode', choices=('compiler', 'fixture', 'pinned-mel', 'retained'))
     parser.add_argument('--workspace', required=True, type=Path)
-    for name in ('frozen-c-python', 'historical', 'historical-b', 'historical-core', 'export', 'mel-repository'):
+    for name in ('frozen-c-python', 'frozen-b-python', 'historical', 'historical-b', 'historical-core', 'export', 'mel-repository'):
         parser.add_argument('--'+name, type=Path)
     args = parser.parse_args()
     work = args.workspace.resolve()
@@ -470,6 +493,12 @@ def main():
         compiler_fixture(compilers)
         fixture_publication(work, args.frozen_c_python, compilers=compilers)
         standard_publication(work, args.frozen_c_python, compilers, work/'authority/project.toml')
+        if args.frozen_b_python:
+            from qualify_body_aliased_formals import FROZEN_B, TREE_B
+            from qualify_body_private_evidence import qualify
+            check_frozen(args.frozen_b_python, work, commit=FROZEN_B, tree=TREE_B)
+            write(work/'private-evidence.json', qualify(work/'private-evidence', {'b': args.frozen_b_python},
+                                                        source_returns=True))
     elif args.mode == 'pinned-mel':
         require(all(getattr(args, key) is not None for key in ('frozen_c_python', 'historical', 'historical_b',
                     'export', 'mel_repository')), 'pinned-mel requires frozen and compiler authorities')

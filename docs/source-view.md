@@ -159,9 +159,22 @@ counts or promised locations for future revisions.
 
 In schema 2, native headings instead say **View specification** and, when there
 is a verified destination, **View body**. Types and subtypes have specification
-links only. Both source pages link to the corresponding package heading. The
-**Corresponding operations** list pairs line-numbered declarations and bodies
+links only. The **Corresponding operations** list pairs line-numbered declarations and bodies
 in both directions without adding text inside the source `<code>` element.
+
+Every schema-1 specification and every schema-2 specification and body has a
+**Back to API documentation** link above the code. This includes generic
+instances and specifications with no published body. The link goes directly
+to the native page for the same library package, whose package heading and
+compilation-unit link are reconciled against the pinned native input. It does
+not select a declaration or depend on the API shell's JavaScript router.
+Verification reconstructs the exact link from those inputs, not from the
+generated publication manifest.
+
+The link is relative to the source page. It works from a direct bookmark,
+including a physical line such as `#L663`, with JavaScript disabled, offline,
+and under arbitrary repository prefixes on GitHub Pages. It does not rely on
+browser history and is not included when copying the source code.
 
 ### How body destinations are established
 

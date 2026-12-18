@@ -13,7 +13,7 @@ OLD = b'  "enhancer_version": "0.1.8",\n'
 NEW = b'  "enhancer_version": "0.1.9",\n'
 
 
-def compare(baseline, candidate, *, authority, schema, destinations=None):
+def compare(baseline, candidate, *, authority, schema, destinations=None, backlinks=None):
     """Use separately reconstructed inputs; no candidate bytes authorize a delta."""
     require(authority in ('official', 'frozen') and type(schema) is int and schema in (0, 1, 2),
             'unknown compatibility authority or schema')
@@ -33,6 +33,9 @@ def compare(baseline, candidate, *, authority, schema, destinations=None):
             'noncanonical baseline presentation manifest')
     wanted = project(old, a, schema=schema, destinations=destinations)
     wanted[MANIFEST] = replace_once(wanted[MANIFEST], OLD, NEW)
+    if backlinks is not None:
+        from qualify_source_return import project_backlinks
+        wanted = project_backlinks(wanted, backlinks)
     differences = sorted(n for n in old if new[n] != wanted[n])
     require(not differences, 'unclassified v0.1.9 publication delta: '+repr(differences))
     return dict(authority=authority, schema=schema, files=len(old),
