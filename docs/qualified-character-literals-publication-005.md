@@ -72,7 +72,8 @@ packages are published, in both modes, without any error. Of the 66 declarations
 that GNAT reports and the enhancer should publish, 18 are published: those of
 `Identifier_Controls`, which has no literal, and `Some_Literals`, whose
 `Some'('(')` happens to stay balanced under the old masking. The other five
-packages lose every declaration. Of 16 recorded cases, 15 have the wrong outcome.
+packages lose every declaration. Of 17 recorded cases, 16 fail: 13 that must be
+rejected are published, and the 3 that must be published lose declarations.
 See [the evidence](evidence/publication005/README.md).
 
 ## Root cause

@@ -191,8 +191,9 @@ class Modes(unittest.TestCase):
     def test_a_reserved_word_is_reported_with_its_mode(self):
         for text, reserved in ((self.SOME, MODES['gnat2012']), (self.SOME, MODES['gnat2022']), (self.PARALLEL, RESERVED)):
             with self.subTest(text=text[:40], reserved=len(reserved)):
-                offset, reason = source_lexer.malformed(text, reserved)
-                self.assertIn('a reserved word in this language mode', reason)
+                found = source_lexer.malformed(text, reserved)
+                self.assertIsNotNone(found)
+                self.assertIn('a reserved word in this language mode', found[1])
 
     def test_the_file_pragma_decides(self):
         source = (SOURCE / 'some_literals.ads').read_text(encoding='utf-8')
@@ -226,6 +227,7 @@ class Malformed(unittest.TestCase):
                 if reason is None:
                     self.assertIsNone(found)
                 else:
+                    self.assertIsNotNone(found)
                     self.assertIn(reason, found[1])
 
     def test_a_malformed_specification_is_rejected_with_its_line(self):
@@ -342,6 +344,16 @@ class Publication(unittest.TestCase):
         report = QUALIFIER.coverage(self.temp / 'site', SOURCE, INVENTORY, PRISTINE)
         self.assertEqual(report['problems'], ['Qualified_Literals.Put_Open line 8: specification link'])
 
+    def test_coverage_reports_a_missing_search_entry(self):
+        self.assertEqual(self.publish()['outcome'], 'accept')
+        index = self.temp / 'site/site/api/gnatdoc-search-index.json'
+        data = json.loads(index.read_text(encoding='utf-8'))
+        kept = [r for r in data['records'] if r['name'] != 'Qualified_Literals.Put_Open']
+        self.assertEqual(len(kept), len(data['records']) - 1)
+        index.write_text(json.dumps(dict(data, records=kept)), encoding='utf-8')
+        report = QUALIFIER.coverage(self.temp / 'site', SOURCE, INVENTORY, PRISTINE)
+        self.assertEqual(report['problems'], ['Qualified_Literals.Put_Open line 8: one search entry'])
+
     def test_recorded_cases(self):
         for name, case in CASES.items():
             with self.subTest(case=name):
@@ -379,6 +391,20 @@ class Publication(unittest.TestCase):
             result = self.publish()
         self.assertEqual(result['outcome'], 'reject')
         self.assertIn('missing from the source inventory', result['reason'])
+
+    def test_a_failed_inventory_is_not_published_without_an_entity_list(self):
+        """Without GNATdoc's entity list, the failure itself still stops publication."""
+        case = CASES['incomplete-qualified-expression']
+        source = QUALIFIER.case_source(case, self.temp / 'source')
+        pages = QUALIFIER.case_pages(case, self.temp / 'pages')
+        page = next(p for p in (pages / 'api').glob('*.html') if '<h1>Character_Defaults</h1>' in p.read_text(encoding='utf-8'))
+        text = page.read_text(encoding='utf-8')
+        start, end = text.index('<h2>Entities</h2>'), text.index('<h2>Description</h2>')
+        page.write_text(text[:start] + text[end:], encoding='utf-8')
+        self.assertIsNone(native_html.native_declarations(native_page(page)))
+        result = QUALIFIER.publish(source, pages, 'gnat2022', self.temp / 'work')
+        self.assertEqual(result['outcome'], 'reject')
+        self.assertIn('declaration boundaries not established: Character_Defaults', result['reason'])
 
 
 if __name__ == '__main__':
