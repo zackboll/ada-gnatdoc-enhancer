@@ -77,6 +77,24 @@ class CorpusComparison(unittest.TestCase):
         self.assertNotEqual(rc, 0)
         self.assertEqual((entry['result'], entry['same_audit']), ('fail', False))
 
+    def test_engine_digest_ignores_bytecode(self):
+        # R1 of GNATDOC-PUBLICATION-003: a digest that covers timestamped bytecode cannot be reproduced.
+        used = self.work / 'engines/used'
+        shutil.copytree(self.work / 'engines/working', used)
+        for name in ('ada_gnatdoc_enhancer/__pycache__/profiles.cpython-313.pyc', 'ada_gnatdoc_enhancer/adapters/__pycache__/mel.pyc',
+                     'stray.pyc'):
+            (used / name).parent.mkdir(parents=True, exist_ok=True)
+            (used / name).write_bytes(b'timestamped')
+        self.compare('working', 'used')
+        report = json.loads((self.work / 'working-used/comparison.json').read_text(encoding='utf-8'))
+        self.assertEqual(report['baseline_engine_sha256'], report['candidate_engine_sha256'])
+        module = script()
+        self.assertGreater(len(module.tree_hashes(used)), len(module.engine_hashes(used)))
+        source = used / 'ada_gnatdoc_enhancer/profiles.py'
+        before = module.engine_hashes(used)
+        source.write_text(source.read_text(encoding='utf-8') + '\n', encoding='utf-8')
+        self.assertNotEqual(before, module.engine_hashes(used))
+
     def test_matching_audits_pass(self):
         rc, entry = self.compare('working', 'working')
         self.assertEqual((rc, entry['result'], entry['same_audit']), (0, 'pass', True))

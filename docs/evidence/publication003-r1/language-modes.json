@@ -1,0 +1,1949 @@
+{
+ "cases": {
+  "body-omits-pragma": {
+   "derived_pages_equal_gnatdoc": true,
+   "enhancer": {
+    "outcome": "reject",
+    "reason": "reserved word used as a name: src/aliases.adb:4: Some"
+   },
+   "gnat": {
+    "errors": {
+     "aliases.adb": [
+      "aliases.adb:4:13: error: reserved word \"some\" cannot be used as identifier",
+      "aliases.adb:7:04: error: \"end Some;\" expected"
+     ]
+    },
+    "outcome": "reject",
+    "units": 23
+   },
+   "mode": "gnat2022",
+   "note": "a version pragma in a specification does not carry over to the body",
+   "result": "pass"
+  },
+  "named-number-default": {
+   "derived_pages_equal_gnatdoc": true,
+   "enhancer": {
+    "idempotent": true,
+    "outcome": "accept",
+    "output_sha256": "dfbe4ecb030631ef114050e0dbf47ce35b79b48f0e20140c7ab45cbe7c90241c"
+   },
+   "gnat": {
+    "errors": {},
+    "outcome": "accept",
+    "units": 27
+   },
+   "mode": "gnat2022",
+   "note": "an untyped named number as a default is not resolved, for any name; this is why Market.Optimization.Parallel has no body link",
+   "result": "pass"
+  },
+  "nonconforming-body": {
+   "derived_pages_equal_gnatdoc": true,
+   "enhancer": {
+    "idempotent": true,
+    "outcome": "accept",
+    "output_sha256": "0e68d45998dcd2d80afbb448e9ac21ef39ff1ef7b197904b76170d781d89fcc5"
+   },
+   "gnat": {
+    "errors": {
+     "planner.adb": [
+      "planner.adb:5:14: error: not fully conformant with declaration at planner.ads:29",
+      "planner.adb:5:14: error: mode of \"Item\" does not match"
+     ]
+    },
+    "outcome": "reject",
+    "units": 27
+   },
+   "mode": "gnat2022",
+   "note": "the only body candidate has another mode, so no link is made",
+   "result": "pass"
+  },
+  "parallel-block": {
+   "derived_pages_equal_gnatdoc": true,
+   "enhancer": {
+    "outcome": "reject",
+    "reason": "unsupported package body boundary: src/planner.adb"
+   },
+   "gnat": {
+    "errors": {
+     "planner.adb": [
+      "planner.adb:52:18: error: missing \":=\"",
+      "planner.adb:54:09: error: statement expected"
+     ]
+    },
+    "outcome": "reject",
+    "units": 27
+   },
+   "mode": "gnat2022",
+   "note": "the Ada 2022 parallel block statement",
+   "result": "pass"
+  },
+  "parallel-loop": {
+   "derived_pages_equal_gnatdoc": true,
+   "enhancer": {
+    "outcome": "reject",
+    "reason": "unsupported package body boundary: src/planner.adb"
+   },
+   "gnat": {
+    "errors": {
+     "planner.adb": [
+      "planner.adb:43:15: error: missing \":\"",
+      "planner.adb:45:07: error: \"end loop parallel;\" expected"
+     ]
+    },
+    "outcome": "reject",
+    "units": 27
+   },
+   "mode": "gnat2022",
+   "note": "the Ada 2022 parallel loop, which GNAT does not implement",
+   "result": "pass"
+  },
+  "pragma-2005": {
+   "derived_pages_equal_gnatdoc": true,
+   "enhancer": {
+    "idempotent": true,
+    "outcome": "accept",
+    "output_sha256": "fbb061b575605eadbe913e5aed66493ed33f5c88cbb2167317a0db49ded6dd29"
+   },
+   "gnat": {
+    "errors": {},
+    "outcome": "accept",
+    "units": 23
+   },
+   "mode": "gnat2022",
+   "note": "the pragma frees SOME although the switch reserves it",
+   "result": "pass"
+  },
+  "pragma-2012-over-2005": {
+   "derived_pages_equal_gnatdoc": true,
+   "enhancer": {
+    "outcome": "reject",
+    "reason": "reserved word used as a name: aliases.ads:9: Some"
+   },
+   "gnat": {
+    "errors": {
+     "aliases.adb": [
+      "aliases.adb:5:13: error: reserved word \"some\" cannot be used as identifier",
+      "aliases.adb:8:04: error: \"end Some;\" expected"
+     ],
+     "aliases.ads": [
+      "aliases.ads:9:13: error: reserved word \"some\" cannot be used as identifier",
+      "aliases.ads:14:59: error: name expected"
+     ],
+     "boxes.adb": [
+      "boxes.adb:5:26: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "boxes.ads": [
+      "boxes.ads:6:09: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "crates.ads": [
+      "crates.ads:10:09: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "forms.adb": [
+      "forms.adb:5:25: error: reserved word \"some\" cannot be used as identifier",
+      "forms.adb:8:04: error: \"end Some;\" expected"
+     ],
+     "forms.ads": [
+      "forms.ads:12:14: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "instances.adb": [
+      "instances.adb:7:13: error: missing \";\"",
+      "instances.adb:10:31: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "instances.ads": [
+      "instances.ads:10:12: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "kinds.adb": [
+      "kinds.adb:5:26: error: reserved word \"some\" cannot be used as identifier",
+      "kinds.adb:7:21: error: prefix of attribute must be a name"
+     ],
+     "kinds.ads": [
+      "kinds.ads:7:09: error: reserved word \"some\" cannot be used as identifier",
+      "kinds.ads:10:19: error: subtype indication expected"
+     ],
+     "lanes-some.adb": [
+      "lanes-some.adb:3:20: error: reserved word \"some\" cannot be used as identifier",
+      "lanes-some.adb:13:01: error: \"end Lanes.Some;\" expected"
+     ],
+     "lanes-some.ads": [
+      "lanes-some.ads:4:15: error: reserved word \"some\" cannot be used as identifier",
+      "lanes-some.ads:14:01: error: \"end Lanes.Some;\" expected"
+     ],
+     "lanes-users.adb": [
+      "lanes-users.adb:5:19: error: reserved word \"some\" cannot be used as identifier",
+      "lanes-users.adb:7:38: error: \".\" should be \";\""
+     ],
+     "lanes-users.ads": [
+      "lanes-users.ads:3:12: error: reserved word \"some\" cannot be used as identifier",
+      "lanes-users.ads:11:38: error: \".\" should be \";\""
+     ],
+     "modes.adb": [
+      "modes.adb:7:37: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "modes.ads": [
+      "modes.ads:7:30: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "orders.ads": [
+      "orders.ads:8:63: error: reserved word \"some\" cannot be used as identifier",
+      "orders.ads:31:07: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "planner.adb": [
+      "planner.adb:6:13: error: identifier expected",
+      "planner.adb:8:12: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "planner.ads": [
+      "planner.ads:14:07: error: reserved word \"some\" cannot be used as identifier",
+      "planner.ads:35:21: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "quotes.adb": [
+      "quotes.adb:6:34: error: reserved word \"some\" cannot be used as identifier",
+      "quotes.adb:9:19: error: binary operator expected"
+     ],
+     "quotes.ads": [
+      "quotes.ads:7:09: error: reserved word \"some\" cannot be used as identifier",
+      "quotes.ads:10:34: error: subtype indication expected"
+     ]
+    },
+    "outcome": "reject",
+    "units": 23
+   },
+   "mode": "gnat2005",
+   "note": "the pragma reserves SOME although the switch frees it",
+   "result": "pass"
+  },
+  "pragma-95": {
+   "derived_pages_equal_gnatdoc": true,
+   "enhancer": {
+    "outcome": "reject",
+    "reason": "unsupported Ada language version pragma Ada_95: lanes.ads"
+   },
+   "gnat": {
+    "errors": {},
+    "outcome": "accept",
+    "units": 27
+   },
+   "mode": "gnat2022",
+   "note": "legal, but Ada 95 is not a supported mode",
+   "result": "pass"
+  },
+  "pragma-last-wins": {
+   "derived_pages_equal_gnatdoc": true,
+   "enhancer": {
+    "idempotent": true,
+    "outcome": "accept",
+    "output_sha256": "0fc6cef7f205ed6b2503e039baf7cd209a2e3f286a319dd500fa996f8a646d70"
+   },
+   "gnat": {
+    "errors": {},
+    "outcome": "accept",
+    "units": 23
+   },
+   "mode": "gnat2022",
+   "note": "two leading version pragmas",
+   "result": "pass"
+  },
+  "pragma-last-wins-reserved": {
+   "derived_pages_equal_gnatdoc": true,
+   "enhancer": {
+    "outcome": "reject",
+    "reason": "reserved word used as a name: aliases.ads:10: Some"
+   },
+   "gnat": {
+    "errors": {
+     "aliases.adb": [
+      "aliases.adb:6:13: error: reserved word \"some\" cannot be used as identifier",
+      "aliases.adb:9:04: error: \"end Some;\" expected"
+     ],
+     "aliases.ads": [
+      "aliases.ads:10:13: error: reserved word \"some\" cannot be used as identifier",
+      "aliases.ads:15:59: error: name expected"
+     ],
+     "boxes.adb": [
+      "boxes.adb:6:26: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "boxes.ads": [
+      "boxes.ads:7:09: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "crates.ads": [
+      "crates.ads:11:09: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "forms.adb": [
+      "forms.adb:6:25: error: reserved word \"some\" cannot be used as identifier",
+      "forms.adb:9:04: error: \"end Some;\" expected"
+     ],
+     "forms.ads": [
+      "forms.ads:13:14: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "instances.adb": [
+      "instances.adb:8:13: error: missing \";\"",
+      "instances.adb:11:31: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "instances.ads": [
+      "instances.ads:11:12: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "kinds.adb": [
+      "kinds.adb:6:26: error: reserved word \"some\" cannot be used as identifier",
+      "kinds.adb:8:21: error: prefix of attribute must be a name"
+     ],
+     "kinds.ads": [
+      "kinds.ads:8:09: error: reserved word \"some\" cannot be used as identifier",
+      "kinds.ads:11:19: error: subtype indication expected"
+     ],
+     "lanes-some.adb": [
+      "lanes-some.adb:4:20: error: reserved word \"some\" cannot be used as identifier",
+      "lanes-some.adb:14:01: error: \"end Lanes.Some;\" expected"
+     ],
+     "lanes-some.ads": [
+      "lanes-some.ads:5:15: error: reserved word \"some\" cannot be used as identifier",
+      "lanes-some.ads:15:01: error: \"end Lanes.Some;\" expected"
+     ],
+     "lanes-users.adb": [
+      "lanes-users.adb:6:19: error: reserved word \"some\" cannot be used as identifier",
+      "lanes-users.adb:8:38: error: \".\" should be \";\""
+     ],
+     "lanes-users.ads": [
+      "lanes-users.ads:4:12: error: reserved word \"some\" cannot be used as identifier",
+      "lanes-users.ads:12:38: error: \".\" should be \";\""
+     ],
+     "modes.adb": [
+      "modes.adb:8:37: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "modes.ads": [
+      "modes.ads:8:30: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "orders.ads": [
+      "orders.ads:9:63: error: reserved word \"some\" cannot be used as identifier",
+      "orders.ads:32:07: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "planner.adb": [
+      "planner.adb:7:13: error: identifier expected",
+      "planner.adb:9:12: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "planner.ads": [
+      "planner.ads:15:07: error: reserved word \"some\" cannot be used as identifier",
+      "planner.ads:36:21: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "quotes.adb": [
+      "quotes.adb:7:34: error: reserved word \"some\" cannot be used as identifier",
+      "quotes.adb:10:19: error: binary operator expected"
+     ],
+     "quotes.ads": [
+      "quotes.ads:8:09: error: reserved word \"some\" cannot be used as identifier",
+      "quotes.ads:11:34: error: subtype indication expected"
+     ]
+    },
+    "outcome": "reject",
+    "units": 23
+   },
+   "mode": "gnat2005",
+   "note": "the same two pragmas in the other order",
+   "result": "pass"
+  },
+  "pragma-short": {
+   "derived_pages_equal_gnatdoc": true,
+   "enhancer": {
+    "idempotent": true,
+    "outcome": "accept",
+    "output_sha256": "b69076799922e23b655c636f72693abc9d51525073565ef7b4121ad79de11c0f"
+   },
+   "gnat": {
+    "errors": {},
+    "outcome": "accept",
+    "units": 23
+   },
+   "mode": "gnat2012",
+   "note": "short spelling of the pragma",
+   "result": "pass"
+  },
+  "quotes-body-omits-pragma": {
+   "derived_pages_equal_gnatdoc": true,
+   "enhancer": {
+    "outcome": "reject",
+    "reason": "unsupported package body boundary: src/quotes.adb"
+   },
+   "gnat": {
+    "errors": {
+     "quotes.adb": [
+      "quotes.adb:5:34: error: reserved word \"some\" cannot be used as identifier",
+      "quotes.adb:8:19: error: binary operator expected"
+     ]
+    },
+    "outcome": "reject",
+    "units": 23
+   },
+   "mode": "gnat2022",
+   "note": "the same for a body that only uses the word: SOME'('A') is no qualified expression where SOME is reserved",
+   "result": "pass"
+  },
+  "quotes-body-pragma-frees": {
+   "derived_pages_equal_gnatdoc": true,
+   "enhancer": {
+    "idempotent": true,
+    "outcome": "accept",
+    "output_sha256": "a9ef470b32339df61fa52301e7afe8e3c217cc0d37418a47974411e81e3e291d"
+   },
+   "gnat": {
+    "errors": {},
+    "outcome": "accept",
+    "units": 27
+   },
+   "mode": "gnat2022",
+   "note": "PARALLEL'('A') in a body with its own pragma",
+   "result": "pass"
+  },
+  "quotes-body-pragma-reserves": {
+   "derived_pages_equal_gnatdoc": true,
+   "enhancer": {
+    "outcome": "reject",
+    "reason": "unsupported package body boundary: src/quotes.adb"
+   },
+   "gnat": {
+    "errors": {
+     "quotes.adb": [
+      "quotes.adb:6:34: error: reserved word \"some\" cannot be used as identifier",
+      "quotes.adb:9:19: error: binary operator expected"
+     ]
+    },
+    "outcome": "reject",
+    "units": 23
+   },
+   "mode": "gnat2005",
+   "note": "the body's own pragma reserves SOME although the switch frees it",
+   "result": "pass"
+  },
+  "quotes-unbalanced": {
+   "derived_pages_equal_gnatdoc": true,
+   "enhancer": {
+    "outcome": "reject",
+    "reason": "unsupported package body boundary: src/quotes.adb"
+   },
+   "gnat": {
+    "errors": {
+     "quotes.adb": [
+      "quotes.adb:33:28: error: extra \")\" ignored"
+     ]
+    },
+    "outcome": "reject",
+    "units": 27
+   },
+   "mode": "gnat2022",
+   "note": "a parenthesis too many after a qualified character literal",
+   "result": "pass"
+  },
+  "reserved-component": {
+   "derived_pages_equal_gnatdoc": false,
+   "enhancer": {
+    "outcome": "reject",
+    "reason": "reserved word used as a name: planner.ads:13: Synchronized"
+   },
+   "gnat": {
+    "errors": {
+     "planner.adb": [
+      "planner.ads:13:07: error: reserved word \"synchronized\" cannot be used as identifier"
+     ],
+     "planner.ads": [
+      "planner.ads:13:07: error: reserved word \"synchronized\" cannot be used as identifier"
+     ]
+    },
+    "outcome": "reject",
+    "units": 27
+   },
+   "mode": "gnat2022",
+   "note": "a record component",
+   "result": "pass"
+  },
+  "reserved-formal": {
+   "derived_pages_equal_gnatdoc": false,
+   "enhancer": {
+    "outcome": "reject",
+    "reason": "reserved word used as a name: planner.ads:34: Some"
+   },
+   "gnat": {
+    "errors": {
+     "planner.adb": [
+      "planner.ads:34:21: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "planner.ads": [
+      "planner.ads:34:21: error: reserved word \"some\" cannot be used as identifier"
+     ]
+    },
+    "outcome": "reject",
+    "units": 27
+   },
+   "mode": "gnat2022",
+   "note": "a formal parameter",
+   "result": "pass"
+  },
+  "reserved-function": {
+   "derived_pages_equal_gnatdoc": false,
+   "enhancer": {
+    "outcome": "reject",
+    "reason": "reserved word used as a name: aliases.ads:13: Some"
+   },
+   "gnat": {
+    "errors": {
+     "aliases.adb": [
+      "aliases.ads:13:13: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "aliases.ads": [
+      "aliases.ads:13:13: error: reserved word \"some\" cannot be used as identifier"
+     ]
+    },
+    "outcome": "reject",
+    "units": 27
+   },
+   "mode": "gnat2022",
+   "note": "a subprogram named with a word this mode reserves",
+   "result": "pass"
+  },
+  "reserved-in-list": {
+   "derived_pages_equal_gnatdoc": false,
+   "enhancer": {
+    "outcome": "reject",
+    "reason": "reserved word used as a name: planner.ads:25: Some"
+   },
+   "gnat": {
+    "errors": {
+     "planner.adb": [
+      "planner.ads:25:23: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "planner.ads": [
+      "planner.ads:25:23: error: reserved word \"some\" cannot be used as identifier"
+     ]
+    },
+    "outcome": "reject",
+    "units": 27
+   },
+   "mode": "gnat2022",
+   "note": "the first name of a list",
+   "result": "pass"
+  },
+  "reserved-literal": {
+   "derived_pages_equal_gnatdoc": false,
+   "enhancer": {
+    "outcome": "reject",
+    "reason": "reserved word used as a name: modes.ads:6: Interface"
+   },
+   "gnat": {
+    "errors": {
+     "modes.adb": [
+      "modes.ads:6:30: error: reserved word \"interface\" cannot be used as identifier"
+     ],
+     "modes.ads": [
+      "modes.ads:6:30: error: reserved word \"interface\" cannot be used as identifier"
+     ]
+    },
+    "outcome": "reject",
+    "units": 27
+   },
+   "mode": "gnat2022",
+   "note": "an enumeration literal",
+   "result": "pass"
+  },
+  "reserved-package": {
+   "derived_pages_equal_gnatdoc": false,
+   "enhancer": {
+    "outcome": "reject",
+    "reason": "reserved word used as a name: lanes-parallel.ads:3: Some"
+   },
+   "gnat": {
+    "errors": {
+     "lanes-parallel.adb": [
+      "lanes-parallel.ads:3:15: error: reserved word \"some\" cannot be used as identifier",
+      "lanes-parallel.ads:13:01: error: \"end Lanes.Some;\" expected"
+     ],
+     "lanes-parallel.ads": [
+      "lanes-parallel.ads:3:15: error: reserved word \"some\" cannot be used as identifier",
+      "lanes-parallel.ads:13:01: error: \"end Lanes.Some;\" expected"
+     ],
+     "lanes-users.adb": [
+      "lanes-parallel.ads:3:15: error: reserved word \"some\" cannot be used as identifier",
+      "lanes-parallel.ads:13:01: error: \"end Lanes.Some;\" expected"
+     ],
+     "lanes-users.ads": [
+      "lanes-parallel.ads:3:15: error: reserved word \"some\" cannot be used as identifier",
+      "lanes-parallel.ads:13:01: error: \"end Lanes.Some;\" expected"
+     ]
+    },
+    "outcome": "reject",
+    "units": 27
+   },
+   "mode": "gnat2022",
+   "note": "a selected package name",
+   "result": "pass"
+  },
+  "reserved-type": {
+   "derived_pages_equal_gnatdoc": false,
+   "enhancer": {
+    "outcome": "reject",
+    "reason": "reserved word used as a name: kinds.ads:6: Overriding"
+   },
+   "gnat": {
+    "errors": {
+     "kinds.adb": [
+      "kinds.ads:6:09: error: reserved word \"overriding\" cannot be used as identifier"
+     ],
+     "kinds.ads": [
+      "kinds.ads:6:09: error: reserved word \"overriding\" cannot be used as identifier"
+     ]
+    },
+    "outcome": "reject",
+    "units": 27
+   },
+   "mode": "gnat2012",
+   "note": "a type",
+   "result": "pass"
+  },
+  "wrong-end": {
+   "derived_pages_equal_gnatdoc": true,
+   "enhancer": {
+    "outcome": "reject",
+    "reason": "unsupported package body boundary: src/aliases.adb"
+   },
+   "gnat": {
+    "errors": {
+     "aliases.adb": [
+      "aliases.adb:7:04: error: \"end Parallel;\" expected"
+     ]
+    },
+    "outcome": "reject",
+    "units": 27
+   },
+   "mode": "gnat2022",
+   "note": "the closing name differs",
+   "result": "pass"
+  }
+ },
+ "commands": {
+  "gnat": "gcc -c -gnatc -<mode> <unit>",
+  "gnatdoc": "gnatdoc -P language_fixture.gpr --backend html --generate public --style leading -O <site>/api"
+ },
+ "failures": [],
+ "fixture_sha256": {
+  "README.md": "ae2a04a60abb1a00afb91288cebc91926dcdd96895292a20e310412c97272e8a",
+  "cases.json": "03e8982112d3d9bdb850c2980570a1142bd650fdae1f132b143ba85a97ed8dc4",
+  "parallel/pristine/api/00c25d6301a77f95f74139a93ae1ef46d07c0cb9db87cf24798778ec9e5ac8a9.html": "aa24283221baba9b94c9f5cc42e5d98990db8150a38e9d3dee160565dbceb5ab",
+  "parallel/pristine/api/18bc3007d6d21e11adfa0ceebf62cd938a0e3b9ac445aa6fe50e0cad3629eea8.html": "032f2f168eef54816a44b1965aae0dd18d2b3d7fb89acf6b00b46d1370a90f45",
+  "parallel/pristine/api/19459a61f7d5232f0a1290d0803adbb9d1603b2c76c310a10151d9205f375a1d.html": "f82825c6490757f4438f20f68c5e6f0aed5d6cabb2fa71c94964967646a88480",
+  "parallel/pristine/api/1c168adb00d208e42f93314529f1fa9c0427eb63233ceda95a5db52b7012a719.html": "19556a5c54544d991f20baafd4d044dfbd6d15e023838d14fe959577e0e25cbf",
+  "parallel/pristine/api/20202235c399832a3395a69e74addec97a679b41d4ff62a3ade3b286358ec42d.html": "deddb6edf316a67c8bce0cd052a5ef232f913357597b6ca3381d70914068a7e6",
+  "parallel/pristine/api/244b8435061420f6b2887681bbe2d24b18fc8f790a75c5bf16937bb8417e651a.html": "c67e35d8b0a03e412f5e79f8c6c94727a5312161faa43a477ed5c717f36945b3",
+  "parallel/pristine/api/37a6482867683ee3a8122b7132806c4dedca002f3b4481f17da8d14b9a2724cd.html": "563d8afbc8cfbeade8a73e97e5ef10666de82b7b4d78e3c517a71046452eaf9b",
+  "parallel/pristine/api/61255b6206b3fa7f29055367c4fc3f65ac1138d70977ed0166787f492f351326.html": "efe58cf9496b99e86207c39c2bf5aee27919de9457e59c8cf7c4c53bdc0b8369",
+  "parallel/pristine/api/7282bed9a11a4f95f953e27010c75140f638f55893b6532d73533f4321ddec0b.html": "494adeffecacd40602d5dcdeeab5057a7c9a2013fed942df7e84a4ece81ad0c7",
+  "parallel/pristine/api/7ad8dbe5dbed0dcda5e2fa713de5ddb5b6db23d8b7f4fc0ed2650b5b071107c7.html": "62c24f522e11a621c03ab85ed42956eb5846d15fe0839abe4041126314143bd7",
+  "parallel/pristine/api/8bec8757f662f0f3cab90d3c7cfbf69ce66e4e120b0f8fb911aa1022798b3edf.html": "cd51a0e4e5e666f9907facc28c2a1fcf03db69fd82c65b21bb519c0ff988684f",
+  "parallel/pristine/api/8c0ddf9edc32601182d4f9b87f85dc280a884a3c6e49b46244e0d41608dde048.html": "b553e3323824f6ce68fd780dd6164c29268b4d56e620eb86e68c566a4d528334",
+  "parallel/pristine/api/f6b1a520a9e0d54c9dc8eadc9a9840ef10717313cfbc5e13d1491fefb5074d3c.html": "ad611e8a288ce02591072eb5aa103a74554686336cd53782244ae7af72ad52d7",
+  "parallel/pristine/api/ff1789b2348ddbc2fce24d324818044ca7d12602a1f47b27d6834472f0c5f96b.html": "cf3b02dc9b349e78a81456f75a6e4a4fbf7452deb1bdc082243a6b93c6daa829",
+  "parallel/pristine/api/ff1f51bdc88ddff105542b5e621a9f793c40f314e8b46caa84fcf2c9cd39eb7e.html": "1c3073e31514bb16426ba22bcb358f0f44adc9402043a218b2918c85b7f7f2fe",
+  "parallel/pristine/api/gnatdoc.css": "e86c483e8a66f80bd653129c7ceeec99e63848ecfc308e98ea9de1693fd32e0e",
+  "parallel/pristine/api/index.html": "2f97332f8305e7b16ba904e07989b2b08fac1a1cbc3bf39788eeb9600a124683",
+  "parallel/source/src/aliases.adb": "6aa580665a6e9439ea04e23a1a99911724570e6f626aa73cf548aa7f4aca776f",
+  "parallel/source/src/aliases.ads": "da242912d4f053e42a606348672fb15b3c24a3b505676ec97391be8b07051a5a",
+  "parallel/source/src/boxes.adb": "5d2e00e3a89946a75d609c05fd501ef94c322afec2ece1b2e3afeb23ebe83aca",
+  "parallel/source/src/boxes.ads": "e83fb3eda402a9464eee28d8689022e5b7e8f066dc37795469b175818f065e49",
+  "parallel/source/src/crates.ads": "12d8b20eacf35c635998dae4289faac3efa75bd81a27d1fa0aabab6e47866ee5",
+  "parallel/source/src/expressions.adb": "61083fcebbb0c8fe0e8acb3b82e4a9b6bbff8e25f77cbe72c1ba7c27db94bd6f",
+  "parallel/source/src/expressions.ads": "ab4f28afb32a1ac79b90225f2a438eefef5dff133bcadc0fe924967406f9742c",
+  "parallel/source/src/forms.adb": "5d348e03dc2f24bd5f8bed98937e15ccc66f65fc8814244a94fa08f08373dcf2",
+  "parallel/source/src/forms.ads": "2d5625f90cc4da32c15907762d066f25109d72ae5c8fc03bc88c234cc27b0218",
+  "parallel/source/src/instances.adb": "1a096815ce244d23e4c3de2e6b4f1a8642f16b00a497e0f69b79dcb1bcce50ec",
+  "parallel/source/src/instances.ads": "b4afbd0f7dc4bb5e4705b4b9d2896df402193282e3b6ec15dd450a94026fe038",
+  "parallel/source/src/kinds.adb": "0dc1a74d1eac3e7a438b254d46a3d188f830309129e5da6b7117b69df400da99",
+  "parallel/source/src/kinds.ads": "2758732bfed5ee7b41a33b0e5f5ffeb6a6bb7f727f4cf8afdcd9f70fa320b020",
+  "parallel/source/src/lanes-parallel.adb": "fe35dcef3075f9f3b4a873acf751c12c40cf91eb1e2944d2956b5fb34bc69d70",
+  "parallel/source/src/lanes-parallel.ads": "f74036843add2346f3db896569d6a55985def74f73a4bd7cde6ccd9a2d97b930",
+  "parallel/source/src/lanes-users.adb": "c1ebe1e7b08e0571eb9d86abf0246e1c94842a25e5521cce42fa13532fe0aa7d",
+  "parallel/source/src/lanes-users.ads": "21cc8f902a4338f6ac7e52f06c32e5cd0944f41b4acd9f430ef98b20ac0ed7f5",
+  "parallel/source/src/lanes.ads": "164260f1671a532f53d8c6b2bd345df0b517e0172d2baa884712181f0f7288c4",
+  "parallel/source/src/letters.adb": "8fcdbc65413ebd9930873fd7f8dc5fa53b066e72831049410b547c3d7b6969c7",
+  "parallel/source/src/letters.ads": "747849a9c2b34b8bf891b0d3efa7d0829293a5c6518db758ae025db5ffe0b978",
+  "parallel/source/src/modes.adb": "83eed081a72be0a1d0c09cbe252b677b0c52eb3dd0f0b498bc73136300edbecf",
+  "parallel/source/src/modes.ads": "04a54098e6d9b977f9e7208c176b2b9e367ed1f41dc575c3db9e12f68a99874f",
+  "parallel/source/src/orders.ads": "7105675c4876a47bc073c43a8b2f9aad0bfb6c1f0ce6fd7775221684d938e49f",
+  "parallel/source/src/planner.adb": "d1603d0ac26834ecb96d9f67be18974c348232c6fb6b62189935bf1e19f4abb3",
+  "parallel/source/src/planner.ads": "d9623347b5aec84fb227a61b3cb5619580eaf914364e7cd773fb3c67454f9f65",
+  "parallel/source/src/quotes.adb": "38dee623da19bb08f0fe90b053310d2522a3897bf0bc033817e7a42445ce166c",
+  "parallel/source/src/quotes.ads": "42d0e2faff7bc7b1eac65d57256816868d7cd96c4e9438592acb60e13cc4c38b",
+  "some/pristine/api/00c25d6301a77f95f74139a93ae1ef46d07c0cb9db87cf24798778ec9e5ac8a9.html": "f5f587ca86ce181dd3b23901072dc039e77514a815f27aa237dc996783c276ca",
+  "some/pristine/api/19459a61f7d5232f0a1290d0803adbb9d1603b2c76c310a10151d9205f375a1d.html": "445a1e9063063176b0a597002341691a7e9f06f0fec329149678910766a54c0d",
+  "some/pristine/api/1c168adb00d208e42f93314529f1fa9c0427eb63233ceda95a5db52b7012a719.html": "417ef284654244e8fd84e3087f683fa224624f0f737db6b048cef3552d6e9aac",
+  "some/pristine/api/20202235c399832a3395a69e74addec97a679b41d4ff62a3ade3b286358ec42d.html": "ecabc890968aeb526fa337ce7cf267394f7ef14ae9152a497291d3a1ddb8ae61",
+  "some/pristine/api/244b8435061420f6b2887681bbe2d24b18fc8f790a75c5bf16937bb8417e651a.html": "d138b120dc4d1a2646529df6f654cf0457e8a68ddf8259b167500f36c85b4127",
+  "some/pristine/api/37a6482867683ee3a8122b7132806c4dedca002f3b4481f17da8d14b9a2724cd.html": "fb19c47d20b9db507096f4937bd1b97226f5de6efa97783e71a3eb0434743508",
+  "some/pristine/api/7282bed9a11a4f95f953e27010c75140f638f55893b6532d73533f4321ddec0b.html": "f94a8820e473640f33d3c4814f32d2b0c6ac6084815329766aa24169418c68df",
+  "some/pristine/api/8bec8757f662f0f3cab90d3c7cfbf69ce66e4e120b0f8fb911aa1022798b3edf.html": "f0d051becf5444ddb1a49238267c4520e8432b73ad215120037ce32979bcdf9a",
+  "some/pristine/api/8c0ddf9edc32601182d4f9b87f85dc280a884a3c6e49b46244e0d41608dde048.html": "679c39c28c9c4cb1a351da691b28140d52edce7f0ba9995268f7a85806aa2934",
+  "some/pristine/api/eaac6c6b8abe8568a4f8ed3514a21ea63b86e452b17362a821ed74e6fe1c95d9.html": "363239b1654dc7071e896b28bf82dc08cb3fa0313f9d7feb3e4dcd712cf8bb7b",
+  "some/pristine/api/f6b1a520a9e0d54c9dc8eadc9a9840ef10717313cfbc5e13d1491fefb5074d3c.html": "b197710872aec1e72fc9f3e2d0a0ad6d191404c4a5f0246096e2b1d6a63b980e",
+  "some/pristine/api/ff1789b2348ddbc2fce24d324818044ca7d12602a1f47b27d6834472f0c5f96b.html": "be6146657e4dc22ab4d1b558c12697a5cf7d66e531b3b0b97d1d23a6083b477a",
+  "some/pristine/api/ff1f51bdc88ddff105542b5e621a9f793c40f314e8b46caa84fcf2c9cd39eb7e.html": "164bf11cd900975b4816d5812f0310f95340c9a162c6b123c136cd498a198fec",
+  "some/pristine/api/gnatdoc.css": "e86c483e8a66f80bd653129c7ceeec99e63848ecfc308e98ea9de1693fd32e0e",
+  "some/pristine/api/index.html": "adab83ffdd9d728f92df2c4e755b5aa3c93a582031d74b880776b179b51a88cf",
+  "some/source/src/aliases.adb": "e6e8078667835b206b05bef763c092838db6443fd9ef49d3e1327bf211e548b0",
+  "some/source/src/aliases.ads": "f7d528371e236fd35eb328b03b1889ee169e927c193add13246993fe44766160",
+  "some/source/src/boxes.adb": "52b261d432c47749921620554f59df4e7987982a1f4da0876751496d03f7a85c",
+  "some/source/src/boxes.ads": "fabbb6d37284cfabf57a0dc2aff1ed7a80616f0d2573a47ca8c9738f03d43196",
+  "some/source/src/crates.ads": "a48d14e093e0978f078f817318206f9c2286bceaebef4c9e6c60d57c5d650199",
+  "some/source/src/forms.adb": "e7662f672e48f4cd8bc4c13618c963add2361cea577ffddd47ab1c315d778c46",
+  "some/source/src/forms.ads": "90acd0295d7c1a012011c3705e6f5cecc28506510ecb767e7f214c84dff93884",
+  "some/source/src/instances.adb": "ed8ff46dfe6e97cd2b5ac366a709aa9798d85566da941b7275b3e3b2f6b57ff6",
+  "some/source/src/instances.ads": "6fa764aa7cbc8a750835eaf0db83e12bad9959ce946de703604e9ebbcf1e56d4",
+  "some/source/src/kinds.adb": "0927b423a2fd1ebd2a28c425aad2cd70ba46b41811ad55454c0579b74da3b6a4",
+  "some/source/src/kinds.ads": "8b1dd5ba53ee8226e5b5573d1948afb62a3301ce46aaa3bc1b4cb6db95275d9a",
+  "some/source/src/lanes-some.adb": "13e57570bf7dee5108b5f6e17c04806f5686de6825b57db4ea8b1b91adaa5ecd",
+  "some/source/src/lanes-some.ads": "c5a3c9b15bfb801d987f28c745a6d7d3e20152d74c52ed55540656317fb2d28a",
+  "some/source/src/lanes-users.adb": "d73ae259bc25473baf8b6e730913c8e3c7b5346fb40bd6c6347fac2738a4fb70",
+  "some/source/src/lanes-users.ads": "765b85913df31b5c763eed88d19338cb1e8ab0c17412aa6550bb04e3dce9b66c",
+  "some/source/src/lanes.ads": "637ac45f95f76d1730ca1edf9fd74ddf98a6129facd17eb5319514a970f1d1e2",
+  "some/source/src/modes.adb": "bdc1c5eb31b2cbb1c50dfa79325d70f6ef0bc0b4c29d4fb8df6d4842476b6e0d",
+  "some/source/src/modes.ads": "1c954cfd17b3f8583566561e11e4445e56f68ba421f3379963bba36d987a602f",
+  "some/source/src/orders.ads": "891b4121d30b2d7c81178fb19150a5fe169b38fa3ff55f4abc899fd67590dd5a",
+  "some/source/src/planner.adb": "b9e0a42cab16b6805c2c44acfe6a98c71f1ed8f9d74876e9672f5165920e5d2a",
+  "some/source/src/planner.ads": "48cfbeac1977efe93089d96a68408207552e1adcbc7e3c10a1f051c8f2f2806b",
+  "some/source/src/quotes.adb": "7098ef177a684645322465c23f14b658e4141e6611036fa2aab10233fdbde0d0",
+  "some/source/src/quotes.ads": "af0a160d6ba4b1d5f7b80f38fa02c1eeda1d113dfc851524e3c72c5a93dbbd21",
+  "words.json": "be3c0de4a6847dfdb29ed6fedbf66000114c398e8bc30e809bf074f46a262aac"
+ },
+ "gnat": "gcc (Debian 14.2.0-19) 14.2.0",
+ "gnatdoc": "GNATdoc 26.0.0 (20260415)",
+ "gnatdoc_sha256": "d256f0ece2f181046dfeb3ce490d7aa5c994992550c78da14e9065d453aa52c5",
+ "normal_rc": 0,
+ "optimized_rc": 0,
+ "optimized_report_identical": true,
+ "positions": {
+  "accepted_though_illegal": [
+   [
+    "gnat2005",
+    "interface",
+    "loop-parameter"
+   ],
+   [
+    "gnat2005",
+    "overriding",
+    "loop-parameter"
+   ],
+   [
+    "gnat2005",
+    "synchronized",
+    "loop-parameter"
+   ],
+   [
+    "gnat2012",
+    "some",
+    "loop-parameter"
+   ],
+   [
+    "gnat2012",
+    "interface",
+    "loop-parameter"
+   ],
+   [
+    "gnat2012",
+    "overriding",
+    "loop-parameter"
+   ],
+   [
+    "gnat2012",
+    "synchronized",
+    "loop-parameter"
+   ],
+   [
+    "gnat2022",
+    "some",
+    "loop-parameter"
+   ],
+   [
+    "gnat2022",
+    "interface",
+    "loop-parameter"
+   ],
+   [
+    "gnat2022",
+    "overriding",
+    "loop-parameter"
+   ],
+   [
+    "gnat2022",
+    "synchronized",
+    "loop-parameter"
+   ]
+  ],
+  "checked": 525,
+  "gnat_accepts": 175,
+  "refused_though_legal": [],
+  "unsupported_for_every_name": [
+   "entry"
+  ]
+ },
+ "reserved": {
+  "parallel-default": {
+   "enhancer": {
+    "outcome": "reject",
+    "reason": "native declaration profile unmatched or swapped: Aliases.Alias at 9; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)"
+   },
+   "gnat": {
+    "errors": {},
+    "outcome": "accept",
+    "units": 27
+   },
+   "result": "pass"
+  },
+  "some-default": {
+   "enhancer": {
+    "outcome": "reject",
+    "reason": "native declaration profile unmatched or swapped: Aliases.Alias at 9; requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)"
+   },
+   "gnat": {
+    "errors": {
+     "aliases.adb": [
+      "aliases.adb:4:13: error: reserved word \"some\" cannot be used as identifier",
+      "aliases.adb:7:04: error: \"end Some;\" expected"
+     ],
+     "aliases.ads": [
+      "aliases.ads:8:13: error: reserved word \"some\" cannot be used as identifier",
+      "aliases.ads:13:59: error: name expected"
+     ],
+     "boxes.adb": [
+      "boxes.adb:4:26: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "boxes.ads": [
+      "boxes.ads:5:09: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "crates.ads": [
+      "crates.ads:9:09: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "forms.adb": [
+      "forms.adb:4:25: error: reserved word \"some\" cannot be used as identifier",
+      "forms.adb:7:04: error: \"end Some;\" expected"
+     ],
+     "forms.ads": [
+      "forms.ads:11:14: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "instances.adb": [
+      "instances.adb:6:13: error: missing \";\"",
+      "instances.adb:9:31: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "instances.ads": [
+      "instances.ads:9:12: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "kinds.adb": [
+      "kinds.adb:4:26: error: reserved word \"some\" cannot be used as identifier",
+      "kinds.adb:6:21: error: prefix of attribute must be a name"
+     ],
+     "kinds.ads": [
+      "kinds.ads:6:09: error: reserved word \"some\" cannot be used as identifier",
+      "kinds.ads:9:19: error: subtype indication expected"
+     ],
+     "lanes-some.adb": [
+      "lanes-some.adb:2:20: error: reserved word \"some\" cannot be used as identifier",
+      "lanes-some.adb:12:01: error: \"end Lanes.Some;\" expected"
+     ],
+     "lanes-some.ads": [
+      "lanes-some.ads:3:15: error: reserved word \"some\" cannot be used as identifier",
+      "lanes-some.ads:13:01: error: \"end Lanes.Some;\" expected"
+     ],
+     "lanes-users.adb": [
+      "lanes-users.adb:4:19: error: reserved word \"some\" cannot be used as identifier",
+      "lanes-users.adb:6:38: error: \".\" should be \";\""
+     ],
+     "lanes-users.ads": [
+      "lanes-users.ads:2:12: error: reserved word \"some\" cannot be used as identifier",
+      "lanes-users.ads:10:38: error: \".\" should be \";\""
+     ],
+     "modes.adb": [
+      "modes.adb:6:37: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "modes.ads": [
+      "modes.ads:6:30: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "orders.ads": [
+      "orders.ads:7:63: error: reserved word \"some\" cannot be used as identifier",
+      "orders.ads:30:07: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "planner.adb": [
+      "planner.adb:5:13: error: identifier expected",
+      "planner.adb:7:12: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "planner.ads": [
+      "planner.ads:13:07: error: reserved word \"some\" cannot be used as identifier",
+      "planner.ads:34:21: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "quotes.adb": [
+      "quotes.adb:5:34: error: reserved word \"some\" cannot be used as identifier",
+      "quotes.adb:8:19: error: binary operator expected"
+     ],
+     "quotes.ads": [
+      "quotes.ads:6:09: error: reserved word \"some\" cannot be used as identifier",
+      "quotes.ads:9:34: error: subtype indication expected"
+     ]
+    },
+    "outcome": "reject",
+    "units": 23
+   },
+   "result": "pass"
+  },
+  "some-gnat2012": {
+   "enhancer": {
+    "outcome": "reject",
+    "reason": "reserved word used as a name: aliases.ads:8: Some"
+   },
+   "gnat": {
+    "errors": {
+     "aliases.adb": [
+      "aliases.adb:4:13: error: reserved word \"some\" cannot be used as identifier",
+      "aliases.adb:7:04: error: \"end Some;\" expected"
+     ],
+     "aliases.ads": [
+      "aliases.ads:8:13: error: reserved word \"some\" cannot be used as identifier",
+      "aliases.ads:13:59: error: name expected"
+     ],
+     "boxes.adb": [
+      "boxes.adb:4:26: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "boxes.ads": [
+      "boxes.ads:5:09: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "crates.ads": [
+      "crates.ads:9:09: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "forms.adb": [
+      "forms.adb:4:25: error: reserved word \"some\" cannot be used as identifier",
+      "forms.adb:7:04: error: \"end Some;\" expected"
+     ],
+     "forms.ads": [
+      "forms.ads:11:14: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "instances.adb": [
+      "instances.adb:6:13: error: missing \";\"",
+      "instances.adb:9:31: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "instances.ads": [
+      "instances.ads:9:12: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "kinds.adb": [
+      "kinds.adb:4:26: error: reserved word \"some\" cannot be used as identifier",
+      "kinds.adb:6:21: error: prefix of attribute must be a name"
+     ],
+     "kinds.ads": [
+      "kinds.ads:6:09: error: reserved word \"some\" cannot be used as identifier",
+      "kinds.ads:9:19: error: subtype indication expected"
+     ],
+     "lanes-some.adb": [
+      "lanes-some.adb:2:20: error: reserved word \"some\" cannot be used as identifier",
+      "lanes-some.adb:12:01: error: \"end Lanes.Some;\" expected"
+     ],
+     "lanes-some.ads": [
+      "lanes-some.ads:3:15: error: reserved word \"some\" cannot be used as identifier",
+      "lanes-some.ads:13:01: error: \"end Lanes.Some;\" expected"
+     ],
+     "lanes-users.adb": [
+      "lanes-users.adb:4:19: error: reserved word \"some\" cannot be used as identifier",
+      "lanes-users.adb:6:38: error: \".\" should be \";\""
+     ],
+     "lanes-users.ads": [
+      "lanes-users.ads:2:12: error: reserved word \"some\" cannot be used as identifier",
+      "lanes-users.ads:10:38: error: \".\" should be \";\""
+     ],
+     "modes.adb": [
+      "modes.adb:6:37: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "modes.ads": [
+      "modes.ads:6:30: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "orders.ads": [
+      "orders.ads:7:63: error: reserved word \"some\" cannot be used as identifier",
+      "orders.ads:30:07: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "planner.adb": [
+      "planner.adb:5:13: error: identifier expected",
+      "planner.adb:7:12: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "planner.ads": [
+      "planner.ads:13:07: error: reserved word \"some\" cannot be used as identifier",
+      "planner.ads:34:21: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "quotes.adb": [
+      "quotes.adb:5:34: error: reserved word \"some\" cannot be used as identifier",
+      "quotes.adb:8:19: error: binary operator expected"
+     ],
+     "quotes.ads": [
+      "quotes.ads:6:09: error: reserved word \"some\" cannot be used as identifier",
+      "quotes.ads:9:34: error: subtype indication expected"
+     ]
+    },
+    "outcome": "reject",
+    "units": 23
+   },
+   "result": "pass"
+  },
+  "some-gnat2022": {
+   "enhancer": {
+    "outcome": "reject",
+    "reason": "reserved word used as a name: aliases.ads:8: Some"
+   },
+   "gnat": {
+    "errors": {
+     "aliases.adb": [
+      "aliases.adb:4:13: error: reserved word \"some\" cannot be used as identifier",
+      "aliases.adb:7:04: error: \"end Some;\" expected"
+     ],
+     "aliases.ads": [
+      "aliases.ads:8:13: error: reserved word \"some\" cannot be used as identifier",
+      "aliases.ads:13:59: error: name expected"
+     ],
+     "boxes.adb": [
+      "boxes.adb:4:26: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "boxes.ads": [
+      "boxes.ads:5:09: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "crates.ads": [
+      "crates.ads:9:09: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "forms.adb": [
+      "forms.adb:4:25: error: reserved word \"some\" cannot be used as identifier",
+      "forms.adb:7:04: error: \"end Some;\" expected"
+     ],
+     "forms.ads": [
+      "forms.ads:11:14: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "instances.adb": [
+      "instances.adb:6:13: error: missing \";\"",
+      "instances.adb:9:31: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "instances.ads": [
+      "instances.ads:9:12: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "kinds.adb": [
+      "kinds.adb:4:26: error: reserved word \"some\" cannot be used as identifier",
+      "kinds.adb:6:21: error: prefix of attribute must be a name"
+     ],
+     "kinds.ads": [
+      "kinds.ads:6:09: error: reserved word \"some\" cannot be used as identifier",
+      "kinds.ads:9:19: error: subtype indication expected"
+     ],
+     "lanes-some.adb": [
+      "lanes-some.adb:2:20: error: reserved word \"some\" cannot be used as identifier",
+      "lanes-some.adb:12:01: error: \"end Lanes.Some;\" expected"
+     ],
+     "lanes-some.ads": [
+      "lanes-some.ads:3:15: error: reserved word \"some\" cannot be used as identifier",
+      "lanes-some.ads:13:01: error: \"end Lanes.Some;\" expected"
+     ],
+     "lanes-users.adb": [
+      "lanes-users.adb:4:19: error: reserved word \"some\" cannot be used as identifier",
+      "lanes-users.adb:6:38: error: \".\" should be \";\""
+     ],
+     "lanes-users.ads": [
+      "lanes-users.ads:2:12: error: reserved word \"some\" cannot be used as identifier",
+      "lanes-users.ads:10:38: error: \".\" should be \";\""
+     ],
+     "modes.adb": [
+      "modes.adb:6:37: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "modes.ads": [
+      "modes.ads:6:30: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "orders.ads": [
+      "orders.ads:7:63: error: reserved word \"some\" cannot be used as identifier",
+      "orders.ads:30:07: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "planner.adb": [
+      "planner.adb:5:13: error: identifier expected",
+      "planner.adb:7:12: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "planner.ads": [
+      "planner.ads:13:07: error: reserved word \"some\" cannot be used as identifier",
+      "planner.ads:34:21: error: reserved word \"some\" cannot be used as identifier"
+     ],
+     "quotes.adb": [
+      "quotes.adb:5:34: error: reserved word \"some\" cannot be used as identifier",
+      "quotes.adb:8:19: error: binary operator expected"
+     ],
+     "quotes.ads": [
+      "quotes.ads:6:09: error: reserved word \"some\" cannot be used as identifier",
+      "quotes.ads:9:34: error: subtype indication expected"
+     ]
+    },
+    "outcome": "reject",
+    "units": 23
+   },
+   "result": "pass"
+  }
+ },
+ "result": "pass",
+ "sites": {
+  "parallel-gnat2012": {
+   "gnat": {
+    "errors": {},
+    "outcome": "accept",
+    "units": 27
+   },
+   "gnat_links": {
+    "agree": 24,
+    "bodies": 11,
+    "compile_failures": {},
+    "disagree": [],
+    "linked": 24,
+    "mode": "gnat2012",
+    "omitted": {
+     "no-qualified-package-body": 1,
+     "specification-abstract": 1,
+     "specification-expression": 1,
+     "specification-null": 1,
+     "specification-renaming": 1
+    },
+    "result": "pass"
+   },
+   "gnatdoc_reproduces_committed_pages": true,
+   "ordinary_name_has_the_same_links": true,
+   "publication": {
+    "destinations": [
+     [
+      "function",
+      "Aliases.Parallel",
+      8,
+      4,
+      null
+     ],
+     [
+      "function",
+      "Aliases.Alias",
+      13,
+      null,
+      "specification-renaming"
+     ],
+     [
+      "function",
+      "Boxes.Keep",
+      11,
+      null,
+      "no-qualified-package-body"
+     ],
+     [
+      "function",
+      "Expressions.Parallel",
+      8,
+      4,
+      null
+     ],
+     [
+      "function",
+      "Expressions.Any_Parallel",
+      13,
+      null,
+      "specification-expression"
+     ],
+     [
+      "function",
+      "Expressions.Checked",
+      19,
+      6,
+      null
+     ],
+     [
+      "procedure",
+      "Forms.Parallel",
+      11,
+      null,
+      "specification-abstract"
+     ],
+     [
+      "procedure",
+      "Forms.Parallel",
+      18,
+      4,
+      null
+     ],
+     [
+      "procedure",
+      "Forms.Parallel",
+      25,
+      null,
+      "specification-null"
+     ],
+     [
+      "function",
+      "Instances.Keep",
+      14,
+      4,
+      null
+     ],
+     [
+      "function",
+      "Instances.Open",
+      22,
+      9,
+      null
+     ],
+     [
+      "function",
+      "Kinds.Next",
+      14,
+      4,
+      null
+     ],
+     [
+      "function",
+      "Lanes.Parallel.Count",
+      11,
+      4,
+      null
+     ],
+     [
+      "function",
+      "Lanes.Users.Widen",
+      10,
+      6,
+      null
+     ],
+     [
+      "function",
+      "Letters.Get",
+      10,
+      4,
+      null
+     ],
+     [
+      "procedure",
+      "Modes.Choose",
+      10,
+      6,
+      null
+     ],
+     [
+      "function",
+      "Planner.Parallel",
+      19,
+      19,
+      null
+     ],
+     [
+      "function",
+      "Planner.Parallel",
+      25,
+      10,
+      null
+     ],
+     [
+      "procedure",
+      "Planner.PARALLEL",
+      29,
+      5,
+      null
+     ],
+     [
+      "procedure",
+      "Planner.Start",
+      34,
+      24,
+      null
+     ],
+     [
+      "function",
+      "Planner.Is_Parallel",
+      39,
+      32,
+      null
+     ],
+     [
+      "procedure",
+      "Planner.Finish",
+      42,
+      38,
+      null
+     ],
+     [
+      "function",
+      "Quotes.First",
+      13,
+      31,
+      null
+     ],
+     [
+      "function",
+      "Quotes.Next",
+      18,
+      23,
+      null
+     ],
+     [
+      "function",
+      "Quotes.Next",
+      24,
+      14,
+      null
+     ],
+     [
+      "function",
+      "Quotes.Is_Delimiter",
+      29,
+      5,
+      null
+     ],
+     [
+      "function",
+      "Quotes.Image",
+      34,
+      47,
+      null
+     ],
+     [
+      "function",
+      "Quotes.Both",
+      38,
+      41,
+      null
+     ],
+     [
+      "procedure",
+      "Quotes.Reset",
+      42,
+      36,
+      null
+     ]
+    ],
+    "idempotent": true,
+    "outcome": "accept",
+    "output_sha256": "fce39ef426b6aecdceb123a0cf1100b3a59e961b3a3769389388c210d8952324"
+   },
+   "result": "pass",
+   "second_copy_equal": true
+  },
+  "parallel-gnat2022": {
+   "gnat": {
+    "errors": {},
+    "outcome": "accept",
+    "units": 27
+   },
+   "gnat_links": {
+    "agree": 24,
+    "bodies": 11,
+    "compile_failures": {},
+    "disagree": [],
+    "linked": 24,
+    "mode": "gnat2022",
+    "omitted": {
+     "no-qualified-package-body": 1,
+     "specification-abstract": 1,
+     "specification-expression": 1,
+     "specification-null": 1,
+     "specification-renaming": 1
+    },
+    "result": "pass"
+   },
+   "gnatdoc_reproduces_committed_pages": true,
+   "ordinary_name_has_the_same_links": true,
+   "publication": {
+    "destinations": [
+     [
+      "function",
+      "Aliases.Parallel",
+      8,
+      4,
+      null
+     ],
+     [
+      "function",
+      "Aliases.Alias",
+      13,
+      null,
+      "specification-renaming"
+     ],
+     [
+      "function",
+      "Boxes.Keep",
+      11,
+      null,
+      "no-qualified-package-body"
+     ],
+     [
+      "function",
+      "Expressions.Parallel",
+      8,
+      4,
+      null
+     ],
+     [
+      "function",
+      "Expressions.Any_Parallel",
+      13,
+      null,
+      "specification-expression"
+     ],
+     [
+      "function",
+      "Expressions.Checked",
+      19,
+      6,
+      null
+     ],
+     [
+      "procedure",
+      "Forms.Parallel",
+      11,
+      null,
+      "specification-abstract"
+     ],
+     [
+      "procedure",
+      "Forms.Parallel",
+      18,
+      4,
+      null
+     ],
+     [
+      "procedure",
+      "Forms.Parallel",
+      25,
+      null,
+      "specification-null"
+     ],
+     [
+      "function",
+      "Instances.Keep",
+      14,
+      4,
+      null
+     ],
+     [
+      "function",
+      "Instances.Open",
+      22,
+      9,
+      null
+     ],
+     [
+      "function",
+      "Kinds.Next",
+      14,
+      4,
+      null
+     ],
+     [
+      "function",
+      "Lanes.Parallel.Count",
+      11,
+      4,
+      null
+     ],
+     [
+      "function",
+      "Lanes.Users.Widen",
+      10,
+      6,
+      null
+     ],
+     [
+      "function",
+      "Letters.Get",
+      10,
+      4,
+      null
+     ],
+     [
+      "procedure",
+      "Modes.Choose",
+      10,
+      6,
+      null
+     ],
+     [
+      "function",
+      "Planner.Parallel",
+      19,
+      19,
+      null
+     ],
+     [
+      "function",
+      "Planner.Parallel",
+      25,
+      10,
+      null
+     ],
+     [
+      "procedure",
+      "Planner.PARALLEL",
+      29,
+      5,
+      null
+     ],
+     [
+      "procedure",
+      "Planner.Start",
+      34,
+      24,
+      null
+     ],
+     [
+      "function",
+      "Planner.Is_Parallel",
+      39,
+      32,
+      null
+     ],
+     [
+      "procedure",
+      "Planner.Finish",
+      42,
+      38,
+      null
+     ],
+     [
+      "function",
+      "Quotes.First",
+      13,
+      31,
+      null
+     ],
+     [
+      "function",
+      "Quotes.Next",
+      18,
+      23,
+      null
+     ],
+     [
+      "function",
+      "Quotes.Next",
+      24,
+      14,
+      null
+     ],
+     [
+      "function",
+      "Quotes.Is_Delimiter",
+      29,
+      5,
+      null
+     ],
+     [
+      "function",
+      "Quotes.Image",
+      34,
+      47,
+      null
+     ],
+     [
+      "function",
+      "Quotes.Both",
+      38,
+      41,
+      null
+     ],
+     [
+      "procedure",
+      "Quotes.Reset",
+      42,
+      36,
+      null
+     ]
+    ],
+    "idempotent": true,
+    "outcome": "accept",
+    "output_sha256": "e0e47c3323c73825a884042e82d550a71bb3ebb57d9a74458e2291946bd192da"
+   },
+   "result": "pass",
+   "second_copy_equal": true
+  },
+  "some-gnat2005": {
+   "gnat": {
+    "errors": {},
+    "outcome": "accept",
+    "units": 23
+   },
+   "gnat_links": {
+    "agree": 21,
+    "bodies": 9,
+    "compile_failures": {},
+    "disagree": [],
+    "linked": 21,
+    "mode": "gnat2005",
+    "omitted": {
+     "no-qualified-package-body": 1,
+     "specification-abstract": 1,
+     "specification-null": 1,
+     "specification-renaming": 1
+    },
+    "result": "pass"
+   },
+   "gnatdoc_reproduces_committed_pages": true,
+   "ordinary_name_has_the_same_links": true,
+   "publication": {
+    "destinations": [
+     [
+      "function",
+      "Aliases.Some",
+      8,
+      4,
+      null
+     ],
+     [
+      "function",
+      "Aliases.Alias",
+      13,
+      null,
+      "specification-renaming"
+     ],
+     [
+      "function",
+      "Boxes.Keep",
+      11,
+      null,
+      "no-qualified-package-body"
+     ],
+     [
+      "procedure",
+      "Forms.Some",
+      11,
+      null,
+      "specification-abstract"
+     ],
+     [
+      "procedure",
+      "Forms.Some",
+      18,
+      4,
+      null
+     ],
+     [
+      "procedure",
+      "Forms.Some",
+      25,
+      null,
+      "specification-null"
+     ],
+     [
+      "function",
+      "Instances.Keep",
+      14,
+      4,
+      null
+     ],
+     [
+      "function",
+      "Instances.Open",
+      22,
+      9,
+      null
+     ],
+     [
+      "function",
+      "Kinds.Next",
+      14,
+      4,
+      null
+     ],
+     [
+      "function",
+      "Lanes.Some.Count",
+      11,
+      4,
+      null
+     ],
+     [
+      "function",
+      "Lanes.Users.Widen",
+      10,
+      6,
+      null
+     ],
+     [
+      "procedure",
+      "Modes.Choose",
+      10,
+      6,
+      null
+     ],
+     [
+      "function",
+      "Planner.Some",
+      19,
+      19,
+      null
+     ],
+     [
+      "function",
+      "Planner.Some",
+      25,
+      10,
+      null
+     ],
+     [
+      "procedure",
+      "Planner.SOME",
+      29,
+      5,
+      null
+     ],
+     [
+      "procedure",
+      "Planner.Start",
+      34,
+      24,
+      null
+     ],
+     [
+      "function",
+      "Planner.Is_Some",
+      39,
+      32,
+      null
+     ],
+     [
+      "procedure",
+      "Planner.Finish",
+      42,
+      38,
+      null
+     ],
+     [
+      "function",
+      "Quotes.First",
+      13,
+      31,
+      null
+     ],
+     [
+      "function",
+      "Quotes.Next",
+      18,
+      23,
+      null
+     ],
+     [
+      "function",
+      "Quotes.Next",
+      24,
+      14,
+      null
+     ],
+     [
+      "function",
+      "Quotes.Is_Delimiter",
+      29,
+      5,
+      null
+     ],
+     [
+      "function",
+      "Quotes.Image",
+      34,
+      47,
+      null
+     ],
+     [
+      "function",
+      "Quotes.Both",
+      38,
+      41,
+      null
+     ],
+     [
+      "procedure",
+      "Quotes.Reset",
+      42,
+      36,
+      null
+     ]
+    ],
+    "idempotent": true,
+    "outcome": "accept",
+    "output_sha256": "ec0fce315b84c0dc40a5bb1605c35d5d45d64c2f70c212c7af9b3bb1c62e02fe"
+   },
+   "result": "pass",
+   "second_copy_equal": true
+  }
+ },
+ "uses": {
+  "accepted_though_illegal": [],
+  "checked": 441,
+  "gnat_accepts": 147,
+  "refused_though_legal": [],
+  "unsupported_for_every_name": []
+ },
+ "words": {
+  "gcc (Debian 14.2.0-19) 14.2.0": {
+   "accepted_as_names": {
+    "gnat2005": [
+     "parallel",
+     "some"
+    ],
+    "gnat2012": [
+     "parallel"
+    ],
+    "gnat2022": [
+     "parallel"
+    ],
+    "gnat83": [
+     "abstract",
+     "aliased",
+     "interface",
+     "overriding",
+     "parallel",
+     "protected",
+     "requeue",
+     "some",
+     "synchronized",
+     "tagged",
+     "until"
+    ],
+    "gnat95": [
+     "interface",
+     "overriding",
+     "parallel",
+     "some",
+     "synchronized"
+    ]
+   },
+   "equals_engine_lists": true,
+   "result": "pass"
+  },
+  "gcc (GCC) 13.2.0": {
+   "accepted_as_names": {
+    "gnat2005": [
+     "parallel",
+     "some"
+    ],
+    "gnat2012": [
+     "parallel"
+    ],
+    "gnat2022": [
+     "parallel"
+    ],
+    "gnat83": [
+     "abstract",
+     "aliased",
+     "interface",
+     "overriding",
+     "parallel",
+     "protected",
+     "requeue",
+     "some",
+     "synchronized",
+     "tagged",
+     "until"
+    ],
+    "gnat95": [
+     "interface",
+     "overriding",
+     "parallel",
+     "some",
+     "synchronized"
+    ]
+   },
+   "equals_engine_lists": true,
+   "result": "pass"
+  },
+  "gcc (GCC) 14.2.0": {
+   "accepted_as_names": {
+    "gnat2005": [
+     "parallel",
+     "some"
+    ],
+    "gnat2012": [
+     "parallel"
+    ],
+    "gnat2022": [
+     "parallel"
+    ],
+    "gnat83": [
+     "abstract",
+     "aliased",
+     "interface",
+     "overriding",
+     "parallel",
+     "protected",
+     "requeue",
+     "some",
+     "synchronized",
+     "tagged",
+     "until"
+    ],
+    "gnat95": [
+     "interface",
+     "overriding",
+     "parallel",
+     "some",
+     "synchronized"
+    ]
+   },
+   "equals_engine_lists": true,
+   "result": "pass"
+  },
+  "gcc (GNAT-FSF-builds) 15.3.0": {
+   "accepted_as_names": {
+    "gnat2005": [
+     "parallel",
+     "some"
+    ],
+    "gnat2012": [
+     "parallel"
+    ],
+    "gnat2022": [
+     "parallel"
+    ],
+    "gnat83": [
+     "abstract",
+     "aliased",
+     "interface",
+     "overriding",
+     "parallel",
+     "protected",
+     "requeue",
+     "some",
+     "synchronized",
+     "tagged",
+     "until"
+    ],
+    "gnat95": [
+     "interface",
+     "overriding",
+     "parallel",
+     "some",
+     "synchronized"
+    ]
+   },
+   "equals_engine_lists": true,
+   "result": "pass"
+  },
+  "gcc (GNAT-FSF-builds) 16.1.0": {
+   "accepted_as_names": {
+    "gnat2005": [
+     "parallel",
+     "some"
+    ],
+    "gnat2012": [
+     "parallel"
+    ],
+    "gnat2022": [
+     "parallel"
+    ],
+    "gnat83": [
+     "abstract",
+     "aliased",
+     "interface",
+     "overriding",
+     "parallel",
+     "protected",
+     "requeue",
+     "some",
+     "synchronized",
+     "tagged",
+     "until"
+    ],
+    "gnat95": [
+     "interface",
+     "overriding",
+     "parallel",
+     "some",
+     "synchronized"
+    ]
+   },
+   "equals_engine_lists": true,
+   "result": "pass"
+  }
+ }
+}

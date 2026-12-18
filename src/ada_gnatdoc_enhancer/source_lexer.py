@@ -37,7 +37,7 @@ class Token:
     end: int
 
 
-def tokenize(text):
+def tokenize(text, reserved=KEYWORDS):
     tokens = []
     cursor, previous = 0, None
     while cursor < len(text):
@@ -52,7 +52,7 @@ def tokenize(text):
             previous = tokens[-1]
             cursor += 1
             continue
-        if kind == "identifier" and match[0].lower() in KEYWORDS:
+        if kind == "identifier" and match[0].lower() in reserved:
             kind = "keyword"
         tokens.append(Token(kind, match[0], match.start(), match.end()))
         if kind not in {"space", "comment"}:
@@ -77,14 +77,14 @@ def chains(tokens, start, stop):
         i = end
 
 
-def annotate(text, occurrences=()):
+def annotate(text, occurrences=(), reserved=KEYWORDS):
     """One canonical, balanced serialization; no generated metadata is trusted."""
     starts = {r["start"]: r for r in occurrences}
     ends = {r["end"]: r for r in occurrences}
     if len(starts) != len(occurrences) or len(ends) != len(occurrences):
         raise ValueError("duplicate example link span")
     output = []
-    for token in tokenize(text):
+    for token in tokenize(text, reserved):
         if token.start in starts:
             output.append('<a class="ada-reference" href="' + html.escape(starts[token.start]["href"], quote=True) + '">')
         escaped = html.escape(token.text)

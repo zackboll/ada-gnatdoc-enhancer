@@ -72,6 +72,12 @@ def tree_hashes(root: Path) -> dict[str, str]:
     return result
 
 
+def engine_hashes(root: Path) -> dict[str, str]:
+    """The source files only: bytecode that an earlier run left behind is not reproducible."""
+    return {name: value for name, value in tree_hashes(root).items()
+            if '__pycache__' not in name.split('/') and not name.endswith(('.pyc', '.pyo'))}
+
+
 def run(python: str, engine: Path, args: list[str], cwd: Path) -> subprocess.CompletedProcess:
     env = {k: v for k, v in os.environ.items() if k not in ('PYTHONPATH', 'PYTHONHOME')}
     env['PYTHONPATH'] = str(engine)
@@ -124,8 +130,8 @@ def main() -> int:
     base = args.corpora.resolve().parent
     work = args.workspace.resolve()
     work.mkdir(parents=True)
-    report = {'baseline_engine': tree_hashes(args.baseline.resolve()),
-              'candidate_engine': tree_hashes(args.candidate.resolve()), 'corpora': {}}
+    report = {'baseline_engine': engine_hashes(args.baseline.resolve()),
+              'candidate_engine': engine_hashes(args.candidate.resolve()), 'corpora': {}}
     report['baseline_engine_sha256'] = hashlib.sha256(json.dumps(report['baseline_engine'], sort_keys=True).encode()).hexdigest()
     report['candidate_engine_sha256'] = hashlib.sha256(json.dumps(report['candidate_engine'], sort_keys=True).encode()).hexdigest()
     del report['baseline_engine'], report['candidate_engine']

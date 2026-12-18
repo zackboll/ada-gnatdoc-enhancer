@@ -12,6 +12,7 @@ from pathlib import Path
 
 from .config import Config
 from .errors import EnhancementError
+from .language import RESERVED, check_names, reserved_words
 from .util import IDENT, QNAME, require
 
 HEADER = re.compile(r"(?im)^\s*(private\s+)?package\s+(" + QNAME + r")\s+(is\b|renames\b)")
@@ -304,9 +305,10 @@ class Package:
     public_types: dict[str, Declaration]
     declarations: list[Declaration]
     source: str
+    reserved: frozenset[str] = RESERVED
 
 
-def _one(path: Path) -> Package | None:
+def _one(path: Path, mode: str | None = None) -> Package | None:
     source = path.read_text(encoding='utf-8')
     masked = mask_ada(source)
     header = HEADER.search(masked)
@@ -319,6 +321,8 @@ def _one(path: Path) -> Package | None:
         raise EnhancementError(f"unsupported Ada library-unit header: {path}")
     if header[1]: return None
     name = header[2]
+    reserved = reserved_words(source, mode, path.name)
+    if mode is not None: check_names(source, reserved, path.name)
     context = masked[:header.start()]
     imports = set()
     for clause in re.finditer(r"(?ims)^\s*(?:private\s+|limited\s+)?with\s+([^;]+);", context):
@@ -335,7 +339,7 @@ def _one(path: Path) -> Package | None:
         key = decl.name.lower()
         require(key not in type_symbols, f"duplicate public type identity: {name}.{decl.name}")
         type_symbols[key] = decl
-    return Package(name, path, frozenset(imports), frozenset(uses), type_symbols, declarations, source)
+    return Package(name, path, frozenset(imports), frozenset(uses), type_symbols, declarations, source, reserved)
 
 
 def direct_callables(package: Package) -> tuple[str, ...]:
@@ -358,7 +362,7 @@ def packages(config: Config) -> dict[str, Package]:
     for folder in config.sources:
         for path in sorted((config.root / folder).rglob('*.ads')):
             require(not path.is_symlink(), f"symlink Ada source: {path}")
-            pkg = _one(path)
+            pkg = _one(path, config.language_mode)
             if pkg is None: continue
             key = pkg.name.lower()
             require(key not in results, f"duplicate Ada public package: {pkg.name}")

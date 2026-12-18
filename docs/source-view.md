@@ -290,7 +290,8 @@ This setting does not enable source browsing: the separately reviewed
 `syntax_highlighting = false` to render plain-text source HTML in either mode.
 Highlighting has no separate flag and cannot authorize body browsing.
 
-The existing display-only Ada lexer styles reserved words (case-insensitively),
+The existing display-only Ada lexer styles reserved words (case-insensitively;
+of Ada 2022, or of the [configured language mode](language-modes-publication-003.md)),
 comments, strings (including doubled quotes), character literals, numeric
 literals (including based literals and underscores), attributes and operators.
 Ordinary identifiers, whitespace and unclassified text remain unstyled. Unicode

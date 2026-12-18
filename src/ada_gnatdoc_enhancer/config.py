@@ -61,6 +61,7 @@ class Config:
     verified_examples: dict = field(default_factory=dict)
     resizable_sidebar: bool = False
     source_view: dict = field(default_factory=dict)
+    language_mode: str | None = None
 
 
 def load(root: Path, path: str) -> Config:
@@ -92,7 +93,7 @@ def load(root: Path, path: str) -> Config:
     version = gd.get("version", "26.0.0")
     require(version == "26.0.0", f"unsupported GNATdoc HTML version: {version}")
     src = raw.get("sources", {})
-    members(src, {"directories", "packages", "comment_style"}, "sources")
+    members(src, {"directories", "packages", "comment_style", "language_mode"}, "sources")
     names = words(src.get("directories", ["src"]), "source directories")
     require(bool(names), "at least one source directory required")
     for name in names:
@@ -101,6 +102,11 @@ def load(root: Path, path: str) -> Config:
     packages = words(src.get("packages", []), "expected packages")
     style = src.get("comment_style", "leading")
     require(style in ("leading", "trailing"), "comment_style must be leading or trailing")
+    language_mode = src.get("language_mode")
+    if "language_mode" in src:
+        from .language import MODES
+        require(isinstance(language_mode, str) and language_mode in MODES,
+                f"unsupported sources.language_mode: {language_mode!r}; supported: {', '.join(sorted(MODES))}")
     nav = raw.get("navigation", {})
     members(nav, {"mode", "categories", "symbol_bookmarks", "default_package", "resizable_sidebar"}, "navigation")
     resizable = nav.get('resizable_sidebar', False)
@@ -260,7 +266,7 @@ def load(root: Path, path: str) -> Config:
                   config_path.relative_to(root).as_posix() if custom_theme else None,
                   digest(config_bytes) if custom_theme else None, bookmarks, bool(search),
                   *(guide.get(option, False) for option in example_options), verified, resizable,
-                  source_view)
+                  source_view, language_mode)
     if custom_theme:
         from .theme import theme_asset
         theme_asset(config)

@@ -56,6 +56,7 @@ def pin_supplemental(root, config_path, native_manifest, native_sha256, output, 
     """Draft an explicit dependency pin for review, never infer authorization."""
     from ada_gnatdoc_enhancer.body_inventory import parse_private_library
     from ada_gnatdoc_enhancer.body_sources import MODE, path_name
+    from ada_gnatdoc_enhancer.language import reserved_words
 
     config = load(root, config_path)
     require(all(not p.is_symlink() for p in (root.absolute(), *root.absolute().parents)),
@@ -74,7 +75,8 @@ def pin_supplemental(root, config_path, native_manifest, native_sha256, output, 
         require(path.suffix == '.ads' and name.casefold() not in names and
                 sum(path.is_relative_to(d) for d in directories) == 1, 'invalid supplemental private-child path')
         raw = owned(config.root, name).read_bytes()
-        unit = parse_private_library(raw.decode('utf-8'))
+        text = raw.decode('utf-8')
+        unit = parse_private_library(text, reserved_words(text, config.language_mode, name))
         require(unit is not None and '.' in unit.name and unit.name not in units,
                 'invalid or duplicate supplemental private child: ' + name)
         children[name] = dict(package=unit.name, sha256=digest(raw))

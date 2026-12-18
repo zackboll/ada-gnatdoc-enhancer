@@ -91,7 +91,7 @@ def resolve(name, text, start, end, pkg, source, approved):
             if depth < 0:valid = False
         array_component = valid and depth == 0 and bool(re.fullmatch(r'\s*;', text[end:].strip()))
     if not array_component and not _current_type_context(text, start, end):return None
-    matches = [d for d in pkg.declarations if reconcile(d.signature, text) is not None]
+    matches = [d for d in pkg.declarations if reconcile(d.signature, text, reserved=pkg.reserved) is not None]
     if len(matches) != 1:return None
     declaration = matches[0]
     token = name.lower(); prefix = token.split('.')[0]

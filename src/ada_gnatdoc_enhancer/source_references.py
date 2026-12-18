@@ -11,6 +11,7 @@ from collections import defaultdict
 
 from .destinations import source_destinations
 from .inventory import HEADER, TYPE, SUBPROGRAM, mask_ada, packages, visible_prefix
+from .language import reserved_words
 from .source_lexer import tokenize, chains
 
 
@@ -23,7 +24,7 @@ def direct_lines(package):
     """
     header = HEADER.search(mask_ada(package.source))
     public = visible_prefix(package.source, header.end())
-    tokens = [t for t in tokenize(public) if t.kind not in {'space', 'comment'}]
+    tokens = [t for t in tokenize(public, package.reserved) if t.kind not in {'space', 'comment'}]
     words = [t.text.lower() for t in tokens]
     blocked, scopes, pending = [], [], None
     for i, word in enumerate(words):
@@ -57,6 +58,7 @@ def direct_lines(package):
 class References:
     def __init__(self, config, native):
         source = packages(config)
+        self.mode = config.language_mode
         self.root_name = config.default_package.split('.')[0].lower()
         self.packages = {key: '../api/' + p.path.name for key, p in native.pages.items()}
         self.package_sources = {key: p.path.relative_to(config.root).as_posix() for key, p in source.items()}
@@ -70,7 +72,9 @@ class References:
                 self.declarations[key].append(destination)
 
     def occurrences(self, text, name):
-        tokens = [t for t in tokenize(text) if t.kind not in {"space", "comment"}]
+        reserved = reserved_words(text, self.mode, name)
+        tokens = [t for t in tokenize(text, reserved)
+                  if t.kind not in {"space", "comment"}]
         words = [t.text.lower() for t in tokens]
         imports, packages, aliases = set(), [], {}
         # Only ordinary context clauses before the compilation unit header.
@@ -127,7 +131,7 @@ class References:
         def record(start, stop, identity, context, href, declaration=None, alias=None, qualification=None):
             first, last = tokens[start], tokens[stop - 1]
             if any(t.kind in {"comment", "string", "character"}
-                   for t in tokenize(text[first.start:last.end])):
+                   for t in tokenize(text[first.start:last.end], reserved)):
                 return
             owner = identity if context == "context-package" else identity.rpartition(".")[0]
             output.append({"source": name, "source_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
