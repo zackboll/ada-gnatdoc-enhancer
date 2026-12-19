@@ -30,7 +30,7 @@ def identities(log: str, packages:dict[str,Package]):
         # Refuse warnings not mapped to a declaration/package context.
         if candidates:
             d=max(candidates,key=lambda d:d.line)
-            identity=f"{p.name}: {d.kind} {d.name}: {normalized(d.signature)}"
+            identity=f"{p.name}: {d.kind} {d.name}: {normalized(d.signature, p.reserved)}"
         else:
             identity=f"{p.name}: package"
         values.append(f"{p.path.name}: {identity}: warning: {message.strip()}")

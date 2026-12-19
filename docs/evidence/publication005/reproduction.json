@@ -1,0 +1,408 @@
+{
+ "boundary": "The new tests, fixtures and qualifier of the tested commit, run with the engine of main. FAIL entries are failed assertions (including subtests). Every ERROR comes from an interface that main lacks.",
+ "per_package": {
+  "main": {
+   "ada2005": {
+    "Character_Defaults": {
+     "body links": 0,
+     "expected": 2,
+     "public": 2,
+     "published": 0,
+     "search entries": 0,
+     "specification links": 0,
+     "unexpected omission": 2,
+     "unresolved": 0
+    },
+    "Parallel_Literals": {
+     "body links": 0,
+     "expected": 3,
+     "public": 6,
+     "published": 0,
+     "search entries": 0,
+     "specification links": 0,
+     "unexpected omission": 3,
+     "unresolved": 0
+    },
+    "Some_Literals": {
+     "body links": 1,
+     "expected": 3,
+     "public": 6,
+     "published": 3,
+     "search entries": 3,
+     "specification links": 3,
+     "unexpected omission": 0,
+     "unresolved": 0
+    }
+   },
+   "site": {
+    "Character_Defaults": {
+     "body links": 0,
+     "expected": 2,
+     "public": 2,
+     "published": 0,
+     "search entries": 0,
+     "specification links": 0,
+     "unexpected omission": 2,
+     "unresolved": 0
+    },
+    "Entity_Kinds": {
+     "body links": 0,
+     "expected": 13,
+     "public": 18,
+     "published": 0,
+     "search entries": 0,
+     "specification links": 0,
+     "unexpected omission": 12,
+     "unresolved": 0
+    },
+    "Identifier_Controls": {
+     "body links": 1,
+     "expected": 15,
+     "public": 15,
+     "published": 15,
+     "search entries": 12,
+     "specification links": 15,
+     "unexpected omission": 0,
+     "unresolved": 0
+    },
+    "Literal_Users": {
+     "body links": 0,
+     "expected": 3,
+     "public": 3,
+     "published": 0,
+     "search entries": 0,
+     "specification links": 0,
+     "unexpected omission": 3,
+     "unresolved": 0
+    },
+    "Parallel_Literals": {
+     "body links": 0,
+     "expected": 3,
+     "public": 6,
+     "published": 0,
+     "search entries": 0,
+     "specification links": 0,
+     "unexpected omission": 3,
+     "unresolved": 0
+    },
+    "Qualified_Literals": {
+     "body links": 0,
+     "expected": 27,
+     "public": 35,
+     "published": 0,
+     "search entries": 0,
+     "specification links": 0,
+     "unexpected omission": 27,
+     "unresolved": 0
+    },
+    "Some_Literals": {
+     "body links": 1,
+     "expected": 3,
+     "public": 6,
+     "published": 3,
+     "search entries": 3,
+     "specification links": 3,
+     "unexpected omission": 0,
+     "unresolved": 0
+    }
+   }
+  },
+  "tested": {
+   "ada2005": {
+    "Character_Defaults": {
+     "body links": 1,
+     "expected": 2,
+     "public": 2,
+     "published": 2,
+     "search entries": 2,
+     "specification links": 2,
+     "unexpected omission": 0,
+     "unresolved": 0
+    },
+    "Parallel_Literals": {
+     "body links": 1,
+     "expected": 3,
+     "public": 6,
+     "published": 3,
+     "search entries": 3,
+     "specification links": 3,
+     "unexpected omission": 0,
+     "unresolved": 0
+    },
+    "Some_Literals": {
+     "body links": 1,
+     "expected": 3,
+     "public": 6,
+     "published": 3,
+     "search entries": 3,
+     "specification links": 3,
+     "unexpected omission": 0,
+     "unresolved": 0
+    }
+   },
+   "site": {
+    "Character_Defaults": {
+     "body links": 1,
+     "expected": 2,
+     "public": 2,
+     "published": 2,
+     "search entries": 2,
+     "specification links": 2,
+     "unexpected omission": 0,
+     "unresolved": 0
+    },
+    "Entity_Kinds": {
+     "body links": 1,
+     "expected": 13,
+     "public": 18,
+     "published": 12,
+     "search entries": 12,
+     "specification links": 12,
+     "unexpected omission": 0,
+     "unresolved": 0
+    },
+    "Identifier_Controls": {
+     "body links": 1,
+     "expected": 15,
+     "public": 15,
+     "published": 15,
+     "search entries": 12,
+     "specification links": 15,
+     "unexpected omission": 0,
+     "unresolved": 0
+    },
+    "Literal_Users": {
+     "body links": 1,
+     "expected": 3,
+     "public": 3,
+     "published": 3,
+     "search entries": 3,
+     "specification links": 3,
+     "unexpected omission": 0,
+     "unresolved": 0
+    },
+    "Parallel_Literals": {
+     "body links": 1,
+     "expected": 3,
+     "public": 6,
+     "published": 3,
+     "search entries": 3,
+     "specification links": 3,
+     "unexpected omission": 0,
+     "unresolved": 0
+    },
+    "Qualified_Literals": {
+     "body links": 2,
+     "expected": 27,
+     "public": 35,
+     "published": 27,
+     "search entries": 25,
+     "specification links": 27,
+     "unexpected omission": 0,
+     "unresolved": 0
+    },
+    "Some_Literals": {
+     "body links": 1,
+     "expected": 3,
+     "public": 6,
+     "published": 3,
+     "search entries": 3,
+     "specification links": 3,
+     "unexpected omission": 0,
+     "unresolved": 0
+    }
+   }
+  }
+ },
+ "qualifier_with_engine_of_main": {
+  "cases": {
+   "ambiguous-identity": {
+    "enhancer": "accept",
+    "expected": "reject",
+    "result": "fail"
+   },
+   "comment-between-tick-and-parenthesis": {
+    "enhancer": "accept",
+    "expected": "accept",
+    "result": "fail"
+   },
+   "declaration-missing-from-entity-list": {
+    "enhancer": "accept",
+    "expected": "reject",
+    "result": "fail"
+   },
+   "documented-declaration-not-in-source": {
+    "enhancer": "accept",
+    "expected": "reject",
+    "result": "fail"
+   },
+   "duplicate-entity": {
+    "enhancer": "accept",
+    "expected": "reject",
+    "result": "fail"
+   },
+   "incomplete-qualified-expression": {
+    "enhancer": "accept",
+    "expected": "reject",
+    "result": "fail"
+   },
+   "incorrect-signature": {
+    "enhancer": "accept",
+    "expected": "reject",
+    "result": "fail"
+   },
+   "malformed-character-literal": {
+    "enhancer": "accept",
+    "expected": "reject",
+    "result": "fail"
+   },
+   "some-reserved-without-pragma": {
+    "enhancer": "reject",
+    "expected": "reject",
+    "result": "pass"
+   },
+   "source-declaration-not-documented": {
+    "enhancer": "accept",
+    "expected": "reject",
+    "result": "fail"
+   },
+   "swapped-entity-list": {
+    "enhancer": "accept",
+    "expected": "reject",
+    "result": "fail"
+   },
+   "swapped-sections": {
+    "enhancer": "accept",
+    "expected": "reject",
+    "result": "fail"
+   },
+   "tick-after-reserved-word": {
+    "enhancer": "accept",
+    "expected": "accept",
+    "result": "fail"
+   },
+   "tick-separated-by-spaces": {
+    "enhancer": "accept",
+    "expected": "accept",
+    "result": "fail"
+   },
+   "unbalanced-delimiter": {
+    "enhancer": "accept",
+    "expected": "reject",
+    "result": "fail"
+   },
+   "unknown-entity-category": {
+    "enhancer": "accept",
+    "expected": "reject",
+    "result": "fail"
+   },
+   "unterminated-string": {
+    "enhancer": "accept",
+    "expected": "reject",
+    "result": "fail"
+   }
+  },
+  "rc": 1,
+  "result": "fail",
+  "sites": {
+   "ada2005": {
+    "default_mode": {
+     "outcome": "reject",
+     "reason": "unsupported package body boundary: src/parallel_literals.adb"
+    },
+    "published_without_error": {
+     "gnat2005": "accept",
+     "gnat2012": "accept",
+     "gnat2022": "accept"
+    },
+    "result": "fail",
+    "totals": {
+     "body links": 1,
+     "expected": 8,
+     "explicit omission: unsupported-or-unresolved-profile": 1,
+     "not inventoried: enumeration literal": 6,
+     "public": 14,
+     "published": 3,
+     "search entries": 3,
+     "specification links": 3,
+     "unexpected omission": 5,
+     "unresolved": 0
+    }
+   },
+   "site": {
+    "default_mode": {
+     "outcome": "reject",
+     "reason": "unsupported package body boundary: src/parallel_literals.adb"
+    },
+    "published_without_error": {
+     "gnat2012": "accept",
+     "gnat2022": "accept"
+    },
+    "result": "fail",
+    "totals": {
+     "body links": 2,
+     "expected": 66,
+     "explicit omission: constant outside a flat package": 1,
+     "explicit omission: specification-expression": 2,
+     "explicit omission: unsupported-or-unresolved-profile": 8,
+     "not inventoried: enumeration literal": 14,
+     "not inventoried: exception": 1,
+     "not inventoried: generic instance": 1,
+     "not inventoried: generic subprogram": 1,
+     "not inventoried: operator": 1,
+     "not inventoried: variable": 1,
+     "public": 85,
+     "published": 18,
+     "search entries": 15,
+     "specification links": 18,
+     "unexpected omission": 47,
+     "unresolved": 0
+    }
+   }
+  }
+ },
+ "tests_on_main": {
+  "assertion_failures": [
+   "test_a_lost_declaration_is_never_published_silently",
+   "test_a_malformed_specification_is_rejected_with_its_line",
+   "test_a_tick_after_all_delta_or_digits",
+   "test_coverage_reports_a_missing_declaration",
+   "test_coverage_reports_a_missing_search_entry",
+   "test_coverage_reports_a_wrong_line",
+   "test_every_gnat_declaration_is_published_or_omitted_for_a_reason",
+   "test_every_literal_in_every_position",
+   "test_highlighting_marks_the_literal_not_the_tick",
+   "test_identity_keeps_the_literal",
+   "test_masking_keeps_every_delimiter_and_offset",
+   "test_profile_tokens_are_balanced",
+   "test_published_changes_are_rejected",
+   "test_recorded_cases",
+   "test_the_comment_case_keeps_every_following_line",
+   "test_the_fixture_inventory_is_gnats",
+   "test_the_language_modes_give_the_same_destinations",
+   "test_the_reported_package"
+  ],
+  "errors_by_cause": {
+   "AttributeError: module 'ada_gnatdoc_enhancer.native_html' has no attribute 'native_declarations'": [
+    "test_a_changed_entity_list_is_rejected",
+    "test_a_failed_inventory_is_not_published_without_an_entity_list",
+    "test_a_page_without_an_entity_list_has_no_evidence",
+    "test_the_documented_declarations"
+   ],
+   "AttributeError: module 'ada_gnatdoc_enhancer.source_lexer' has no attribute 'malformed'": [
+    "test_a_reserved_word_is_reported_with_its_mode",
+    "test_reasons"
+   ],
+   "ImportError: cannot import name 'declaration_inventory' from 'ada_gnatdoc_enhancer.inventory'": [
+    "test_a_failure_is_reported_not_swallowed"
+   ],
+   "TypeError: public_declarations() takes 1 positional argument but 2 were given": [
+    "test_a_name_in_its_mode"
+   ]
+  },
+  "ran": 29,
+  "rc": 1,
+  "result": "FAILED (failures=84, errors=25)"
+ },
+ "tests_on_tested_commit": "all pass"
+}

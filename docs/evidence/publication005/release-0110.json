@@ -1,0 +1,735 @@
+{
+ "cause": "After PR #52 the release qualifier still ran with --repository \"$GITHUB_WORKSPACE\", so a later main revision was checked as if it were the v0.1.10 candidate. Its runtime check is strict: the runtime tree must equal frozen main ece4ffc apart from the two version lines. PUBLICATION-005 changes 17 runtime files; authored.py is the first in git order.",
+ "control_unchanged_checker_on_pinned_candidate": {
+  "result": [
+   "17 complete profiles: version-only against 3 authorities",
+   "rc=0"
+  ],
+  "subject": "clean checkout of 9dbc8bc91a0f916d033c62a5f2e106bf44036e2a with its own scripts and engine"
+ },
+ "hosted_failure": {
+  "failed_step": "Official v0.1.9 and frozen-main version-only parity of every disabled profile (v0.1.10)",
+  "head": "659f874d8e9428dcf7ae33254cc5cb9e8cb0caab",
+  "runs": [
+   {
+    "error": [
+     "ValueError: unclassified runtime package delta: src/ada_gnatdoc_enhancer/authored.py"
+    ],
+    "event": "push",
+    "examples_browser_job": 155611730244,
+    "exit": [
+     "##[error]Process completed with exit code 1."
+    ],
+    "last_step_command": "actions/upload-artifact@v4",
+    "run": 50433278706,
+    "steps_started": 8
+   },
+   {
+    "error": [
+     "ValueError: unclassified runtime package delta: src/ada_gnatdoc_enhancer/authored.py"
+    ],
+    "event": "pull_request",
+    "examples_browser_job": 155611742403,
+    "exit": [
+     "##[error]Process completed with exit code 1."
+    ],
+    "last_step_command": "actions/upload-artifact@v4",
+    "run": 50433282830,
+    "steps_started": 8
+   }
+  ],
+  "skipped_steps": [
+   "Official byte parity and opt-in source/native qualification",
+   "Chromium static examples, clipboard, focus and legacy presentation",
+   "Predetermined independent captures and rendered visual negative controls",
+   "Compiler-verified production Core homepage and mixed-guide controls",
+   "Complete source-backed MEL portal in Chromium (no production fallback)"
+  ]
+ },
+ "job": {
+  "commit": "30dfb07db8bea8e99d0cf30b9ebbbd1d1655e718",
+  "how": "every run: block of the job, read from the workflow of the commit and run in order with RUNNER_TEMP and GITHUB_WORKSPACE set, on a clean clone. Replaced: the dependency installation (the same pip install, Chromium from the local Playwright cache) and the wheel acquisition (venvs installed from the same sha256-checked v0.1.7, v0.1.8 and v0.1.9 release wheels).",
+  "job": "examples-browser",
+  "steps": [
+   {
+    "if": null,
+    "name": "actions/checkout@v4",
+    "status": "not run (action)"
+   },
+   {
+    "if": null,
+    "name": "actions/setup-python@v5",
+    "status": "not run (action)"
+   },
+   {
+    "if": null,
+    "name": "Install enhancer and optional browser qualification tool",
+    "rc": 0,
+    "status": "replaced: same pip install without playwright install (local Chromium cache)"
+   },
+   {
+    "if": null,
+    "name": "Capture evidence and readiness regressions (normal and optimized)",
+    "rc": 0,
+    "seconds": 6,
+    "status": "run"
+   },
+   {
+    "if": null,
+    "name": "Declaration-projection Chromium navigation and tamper detection (normal and optimized)",
+    "rc": 0,
+    "seconds": 427,
+    "status": "run"
+   },
+   {
+    "if": null,
+    "name": "Acquire independently pinned official baseline (not a publication)",
+    "rc": 0,
+    "status": "replaced: venvs installed from the same sha256-checked release wheels"
+   },
+   {
+    "if": null,
+    "name": "Official v0.1.9 and frozen-main version-only parity of every disabled profile (pinned v0.1.10 candidate)",
+    "rc": 0,
+    "seconds": 825,
+    "status": "run"
+   },
+   {
+    "if": null,
+    "name": "Classified runtime delta and version-only parity of every disabled profile (successor of v0.1.10)",
+    "rc": 0,
+    "seconds": 854,
+    "status": "run"
+   },
+   {
+    "if": null,
+    "name": "Official byte parity and opt-in source/native qualification",
+    "rc": 0,
+    "seconds": 1164,
+    "status": "run"
+   },
+   {
+    "if": null,
+    "name": "Chromium static examples, clipboard, focus and legacy presentation",
+    "rc": 0,
+    "seconds": 15,
+    "status": "run"
+   },
+   {
+    "if": "${{ !cancelled() && steps.frozen-example-inputs.outcome == 'success' }}",
+    "name": "Predetermined independent captures and rendered visual negative controls",
+    "rc": 0,
+    "seconds": 41,
+    "status": "run"
+   },
+   {
+    "if": "${{ !cancelled() && steps.frozen-example-inputs.outcome == 'success' }}",
+    "name": "Compiler-verified production Core homepage and mixed-guide controls",
+    "rc": 0,
+    "seconds": 17,
+    "status": "run"
+   },
+   {
+    "if": "${{ !cancelled() && steps.frozen-example-inputs.outcome == 'success' }}",
+    "name": "Complete source-backed MEL portal in Chromium (no production fallback)",
+    "rc": 0,
+    "seconds": 26,
+    "status": "run"
+   },
+   {
+    "if": "always()",
+    "name": "Retain structured comparisons and representative screenshots",
+    "status": "not run (action)"
+   }
+  ],
+  "tree": "5e24fd8d867c1c3bac913b8ec7b0597fcf585c79"
+ },
+ "local_reproduction": {
+  "command": "the hosted command, with the same pinned authorities",
+  "error": "ValueError: unclassified runtime package delta: src/ada_gnatdoc_enhancer/authored.py",
+  "rc": 1,
+  "subject": "clean checkout of 659f874d8e9428dcf7ae33254cc5cb9e8cb0caab",
+  "workspace_created": false
+ },
+ "mutation": {
+  "control": {
+   "module": {
+    "ran": 18,
+    "summary": "OK"
+   },
+   "suite": {
+    "ran": 1118,
+    "summary": "OK (skipped=12)"
+   }
+  },
+  "mutants": {
+   "engine-unchecked": {
+    "module": "FAILED (failures=1)",
+    "outcome": "detected"
+   },
+   "historical-current-workspace-accepted": {
+    "module": "FAILED (failures=1)",
+    "outcome": "detected"
+   },
+   "historical-runtime-unchecked": {
+    "module": "FAILED (failures=1)",
+    "outcome": "detected"
+   },
+   "historical-subject-not-pinned": {
+    "module": "FAILED (failures=1)",
+    "outcome": "detected"
+   },
+   "qualify-binds-after-render": {
+    "module": "FAILED (failures=2)",
+    "outcome": "detected"
+   },
+   "qualify-skips-engine": {
+    "module": "FAILED (failures=2)",
+    "outcome": "detected"
+   },
+   "release-dirt-ignored": {
+    "module": "FAILED (failures=1)",
+    "outcome": "detected"
+   },
+   "release-identity-unchecked": {
+    "module": "FAILED (failures=2)",
+    "outcome": "detected"
+   },
+   "runtime-accepts-any-version": {
+    "module": "FAILED (failures=1)",
+    "outcome": "detected"
+   },
+   "runtime-ignores-inventory": {
+    "module": "FAILED (failures=1, errors=1)",
+    "outcome": "detected"
+   },
+   "runtime-ignores-one-file": {
+    "module": "FAILED (failures=3)",
+    "outcome": "detected"
+   },
+   "successor-any-path": {
+    "module": "FAILED (failures=1)",
+    "outcome": "detected"
+   },
+   "successor-classification-ignored": {
+    "module": "FAILED (failures=8)",
+    "outcome": "detected"
+   },
+   "successor-delta-unchecked": {
+    "module": "FAILED (failures=1)",
+    "outcome": "detected"
+   },
+   "successor-ignores-before-state": {
+    "module": "FAILED (failures=1)",
+    "outcome": "detected"
+   },
+   "successor-ignores-inventory": {
+    "module": "FAILED (failures=2)",
+    "outcome": "detected"
+   },
+   "successor-ignores-unclassified-files": {
+    "module": "FAILED (failures=4)",
+    "outcome": "detected"
+   },
+   "successor-release-not-pinned": {
+    "module": "FAILED (failures=1)",
+    "outcome": "detected"
+   },
+   "successor-release-parity-unchecked": {
+    "module": "FAILED (failures=1)",
+    "outcome": "detected"
+   }
+  },
+  "rule": "detected only by failed assertions with the control test count; the control passes the module and the complete suite",
+  "totals": {
+   "detected": 19
+  }
+ },
+ "published_release": {
+  "commit": "9dbc8bc91a0f916d033c62a5f2e106bf44036e2a",
+  "draft": false,
+  "equals_pinned_release": true,
+  "note": "published by the owner while R1 was in progress; this change is not part of it",
+  "prerelease": false,
+  "published_at": "2026-12-19T03:22:07Z",
+  "tag": "v0.1.10",
+  "tag_object": "e4f686ba80b6514e62de655d40756258643b2dcd",
+  "target": "9dbc8bc91a0f916d033c62a5f2e106bf44036e2a",
+  "tree": "75b4918e6a66670fd7ce1181ed208ca6f93043b9"
+ },
+ "regression_tests": [
+  "test_release_candidate_is_version_only_and_any_other_runtime_delta_fails",
+  "test_historical_qualification_accepts_only_the_pinned_clean_candidate",
+  "test_successor_must_be_exactly_the_classified_delta",
+  "test_classifications_apply_in_order_to_the_release_candidate",
+  "test_successor_subject_binds_the_pinned_candidate_and_its_parity",
+  "test_engine_must_be_imported_from_the_qualified_repository",
+  "test_qualification_binds_engine_and_subject_before_rendering",
+  "test_classification_ends_at_this_tree"
+ ],
+ "release_candidate": {
+  "profiles": {
+   "core": {
+    "enabled": [
+     "frozen",
+     "official",
+     "previous"
+    ],
+    "none": [
+     "frozen",
+     "official",
+     "previous"
+    ],
+    "site": [
+     "frozen",
+     "official",
+     "previous"
+    ],
+    "symbol": [
+     "frozen",
+     "official",
+     "previous"
+    ]
+   },
+   "core-resize": {
+    "site": [
+     "frozen",
+     "official",
+     "previous"
+    ]
+   },
+   "core-search": {
+    "enabled": [
+     "frozen",
+     "official",
+     "previous"
+    ],
+    "site": [
+     "frozen",
+     "official",
+     "previous"
+    ]
+   },
+   "geometry": {
+    "enabled": [
+     "frozen",
+     "official",
+     "previous"
+    ],
+    "site": [
+     "frozen",
+     "official",
+     "previous"
+    ]
+   },
+   "imgproc": {
+    "enabled": [
+     "frozen",
+     "official",
+     "previous"
+    ],
+    "site": [
+     "frozen",
+     "official",
+     "previous"
+    ]
+   },
+   "incoming-instance": {
+    "site": [
+     "frozen",
+     "official",
+     "previous"
+    ]
+   },
+   "mel": {
+    "site": [
+     "frozen",
+     "official",
+     "previous"
+    ]
+   },
+   "mel-search": {
+    "site": [
+     "frozen",
+     "official",
+     "previous"
+    ]
+   },
+   "mel-source-blocks": {
+    "site": [
+     "frozen",
+     "official",
+     "previous"
+    ]
+   },
+   "no-theme": {
+    "site": [
+     "frozen",
+     "official",
+     "previous"
+    ]
+   },
+   "operations": {
+    "site": [
+     "frozen",
+     "official",
+     "previous"
+    ]
+   }
+  },
+  "subject": {
+   "mode": "release-candidate",
+   "release_candidate": {
+    "commit": "9dbc8bc91a0f916d033c62a5f2e106bf44036e2a",
+    "tree": "75b4918e6a66670fd7ce1181ed208ca6f93043b9"
+   }
+  }
+ },
+ "successor": {
+  "changed_files_against_each_authority": {
+   "core-resize/site": {
+    "frozen": [
+     "api/presentation.json"
+    ],
+    "official": [
+     "api/presentation.json"
+    ],
+    "previous": [
+     "api/presentation.json"
+    ]
+   },
+   "core-search/enabled": {
+    "frozen": [
+     "api/presentation.json"
+    ],
+    "official": [
+     "api/presentation.json"
+    ],
+    "previous": [
+     "api/presentation.json"
+    ]
+   },
+   "core-search/site": {
+    "frozen": [
+     "api/presentation.json"
+    ],
+    "official": [
+     "api/presentation.json"
+    ],
+    "previous": [
+     "api/presentation.json"
+    ]
+   },
+   "core/enabled": {
+    "frozen": [
+     "api/presentation.json"
+    ],
+    "official": [
+     "api/presentation.json"
+    ],
+    "previous": [
+     "api/presentation.json"
+    ]
+   },
+   "core/none": {
+    "frozen": [
+     "api/presentation.json"
+    ],
+    "official": [
+     "api/presentation.json"
+    ],
+    "previous": [
+     "api/presentation.json"
+    ]
+   },
+   "core/site": {
+    "frozen": [
+     "api/presentation.json"
+    ],
+    "official": [
+     "api/presentation.json"
+    ],
+    "previous": [
+     "api/presentation.json"
+    ]
+   },
+   "core/symbol": {
+    "frozen": [
+     "api/presentation.json"
+    ],
+    "official": [
+     "api/presentation.json"
+    ],
+    "previous": [
+     "api/presentation.json"
+    ]
+   },
+   "geometry/enabled": {
+    "frozen": [
+     "api/presentation.json"
+    ],
+    "official": [
+     "api/presentation.json"
+    ],
+    "previous": [
+     "api/presentation.json"
+    ]
+   },
+   "geometry/site": {
+    "frozen": [
+     "api/presentation.json"
+    ],
+    "official": [
+     "api/presentation.json"
+    ],
+    "previous": [
+     "api/presentation.json"
+    ]
+   },
+   "imgproc/enabled": {
+    "frozen": [
+     "api/presentation.json"
+    ],
+    "official": [
+     "api/presentation.json"
+    ],
+    "previous": [
+     "api/presentation.json"
+    ]
+   },
+   "imgproc/site": {
+    "frozen": [
+     "api/presentation.json"
+    ],
+    "official": [
+     "api/presentation.json"
+    ],
+    "previous": [
+     "api/presentation.json"
+    ]
+   },
+   "incoming-instance/site": {
+    "frozen": [
+     "api/presentation.json"
+    ],
+    "official": [
+     "api/presentation.json"
+    ],
+    "previous": [
+     "api/presentation.json"
+    ]
+   },
+   "mel-search/site": {
+    "frozen": [
+     "api/presentation.json"
+    ],
+    "official": [
+     "api/presentation.json"
+    ],
+    "previous": [
+     "api/presentation.json"
+    ]
+   },
+   "mel-source-blocks/site": {
+    "frozen": [
+     "api/presentation.json"
+    ],
+    "official": [
+     "api/presentation.json"
+    ],
+    "previous": [
+     "api/presentation.json"
+    ]
+   },
+   "mel/site": {
+    "frozen": [
+     "api/presentation.json"
+    ],
+    "official": [
+     "api/presentation.json"
+    ],
+    "previous": [
+     "api/presentation.json"
+    ]
+   },
+   "no-theme/site": {
+    "frozen": [
+     "api/presentation.json"
+    ],
+    "official": [
+     "api/presentation.json"
+    ],
+    "previous": [
+     "api/presentation.json"
+    ]
+   },
+   "operations/site": {
+    "frozen": [
+     "api/presentation.json"
+    ],
+    "official": [
+     "api/presentation.json"
+    ],
+    "previous": [
+     "api/presentation.json"
+    ]
+   }
+  },
+  "output_byte_identical_to_release_candidate": {
+   "core-resize/site": true,
+   "core-search/enabled": true,
+   "core-search/site": true,
+   "core/enabled": true,
+   "core/none": true,
+   "core/site": true,
+   "core/symbol": true,
+   "geometry/enabled": true,
+   "geometry/site": true,
+   "imgproc/enabled": true,
+   "imgproc/site": true,
+   "incoming-instance/site": true,
+   "mel-search/site": true,
+   "mel-source-blocks/site": true,
+   "mel/site": true,
+   "no-theme/site": true,
+   "operations/site": true
+  },
+  "profiles": {
+   "core": {
+    "enabled": [
+     "frozen",
+     "official",
+     "previous"
+    ],
+    "none": [
+     "frozen",
+     "official",
+     "previous"
+    ],
+    "site": [
+     "frozen",
+     "official",
+     "previous"
+    ],
+    "symbol": [
+     "frozen",
+     "official",
+     "previous"
+    ]
+   },
+   "core-resize": {
+    "site": [
+     "frozen",
+     "official",
+     "previous"
+    ]
+   },
+   "core-search": {
+    "enabled": [
+     "frozen",
+     "official",
+     "previous"
+    ],
+    "site": [
+     "frozen",
+     "official",
+     "previous"
+    ]
+   },
+   "geometry": {
+    "enabled": [
+     "frozen",
+     "official",
+     "previous"
+    ],
+    "site": [
+     "frozen",
+     "official",
+     "previous"
+    ]
+   },
+   "imgproc": {
+    "enabled": [
+     "frozen",
+     "official",
+     "previous"
+    ],
+    "site": [
+     "frozen",
+     "official",
+     "previous"
+    ]
+   },
+   "incoming-instance": {
+    "site": [
+     "frozen",
+     "official",
+     "previous"
+    ]
+   },
+   "mel": {
+    "site": [
+     "frozen",
+     "official",
+     "previous"
+    ]
+   },
+   "mel-search": {
+    "site": [
+     "frozen",
+     "official",
+     "previous"
+    ]
+   },
+   "mel-source-blocks": {
+    "site": [
+     "frozen",
+     "official",
+     "previous"
+    ]
+   },
+   "no-theme": {
+    "site": [
+     "frozen",
+     "official",
+     "previous"
+    ]
+   },
+   "operations": {
+    "site": [
+     "frozen",
+     "official",
+     "previous"
+    ]
+   }
+  },
+  "subject": {
+   "classified_runtime_changes": {
+    "GNATDOC-PUBLICATION-005": [
+     "src/ada_gnatdoc_enhancer/authored.py",
+     "src/ada_gnatdoc_enhancer/destinations.py",
+     "src/ada_gnatdoc_enhancer/examples.py",
+     "src/ada_gnatdoc_enhancer/external_types.py",
+     "src/ada_gnatdoc_enhancer/generic_instances.py",
+     "src/ada_gnatdoc_enhancer/instance_references.py",
+     "src/ada_gnatdoc_enhancer/inventory.py",
+     "src/ada_gnatdoc_enhancer/native_html.py",
+     "src/ada_gnatdoc_enhancer/profiles.py",
+     "src/ada_gnatdoc_enhancer/search.py",
+     "src/ada_gnatdoc_enhancer/source_lexer.py",
+     "src/ada_gnatdoc_enhancer/source_references.py",
+     "src/ada_gnatdoc_enhancer/source_view.py",
+     "src/ada_gnatdoc_enhancer/symbols.py",
+     "src/ada_gnatdoc_enhancer/syntax.py",
+     "src/ada_gnatdoc_enhancer/verified_examples.py",
+     "src/ada_gnatdoc_enhancer/warnings.py"
+    ]
+   },
+   "mode": "successor",
+   "release_candidate": {
+    "commit": "9dbc8bc91a0f916d033c62a5f2e106bf44036e2a",
+    "tree": "75b4918e6a66670fd7ce1181ed208ca6f93043b9"
+   }
+  }
+ }
+}

@@ -1,7 +1,10 @@
 """Fail-closed v0.1.10 comparison contracts, without compilers or release downloads."""
+import hashlib
 import importlib
 import json
 from pathlib import Path
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -14,6 +17,7 @@ with patch.object(sys, 'path', [str(Path(__file__).resolve().parents[1]/'scripts
     package = importlib.import_module('compare_body_package_resolution')
     aliases = importlib.import_module('compare_body_aliased_formals')
     importlib.import_module('qualify_source_return')
+    release_qualifier = importlib.import_module('qualify_release_019_0110')
 
 
 class ReleaseParity(unittest.TestCase):
@@ -161,6 +165,8 @@ class ReleaseParity(unittest.TestCase):
         self.assertEqual((authorities.HISTORICAL, authorities.HISTORICAL_TREE),
                          ('7a4765c7b1e7ce72c07d7055c7d24bc0ff2aa3a7', '511345ba616a4a814b52d32969b025787ee0c288'))
         self.assertIn(repr(authorities.OFFICIAL_WHEEL), authorities.OFFICIAL_CHECK)
+        self.assertEqual((authorities.RELEASE, authorities.RELEASE_TREE),
+                         ('9dbc8bc91a0f916d033c62a5f2e106bf44036e2a', '75b4918e6a66670fd7ce1181ed208ca6f93043b9'))
 
     def test_frozen_check_accepts_only_pinned_authorities(self):
         identities = {}
@@ -183,6 +189,190 @@ class ReleaseParity(unittest.TestCase):
                 identities[str(self.old)] = (commit, tree)
                 with self.subTest(commit=commit), self.assertRaisesRegex(ValueError, 'unknown frozen main'):
                     authorities.check_frozen(self.old, commit, tree)
+
+
+def sha(text):
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+@unittest.skipIf(shutil.which('git') is None, 'git is required')
+class RuntimeSubjects(unittest.TestCase):
+    """Historical v0.1.10 qualification stays version-only; a successor needs an exact classification."""
+
+    AUTHORED = 'src/ada_gnatdoc_enhancer/authored.py'
+    INIT = 'src/ada_gnatdoc_enhancer/__init__.py'
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory(); self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.frozen = self.tree('frozen', '0.1.9')
+        self.release = self.tree('release', '0.1.10')
+        self.identities = {self.frozen: (authorities.FROZEN, authorities.TREE),
+                           self.release: (authorities.RELEASE, authorities.RELEASE_TREE)}
+        self.dirty = set()
+
+    def tree(self, name, version, changes=None):
+        root = self.root/name
+        files = {'pyproject.toml': f'[project]\nname = "ada-gnatdoc-enhancer"\nversion = "{version}"\n',
+                 self.INIT: f'"""Enhancer."""\n__version__ = "{version}"\n',
+                 self.AUTHORED: 'AUTHORED = 1\n', 'src/ada_gnatdoc_enhancer/inventory.py': 'INVENTORY = 1\n',
+                 'README.md': 'not runtime\n', **(changes or {})}
+        for name, text in files.items():
+            if text is not None:
+                (root/name).parent.mkdir(parents=True, exist_ok=True)
+                (root/name).write_text(text)
+        subprocess.run(['git', 'init', '-q', str(root)], check=True)
+        subprocess.run(['git', '-C', str(root), 'add', '-A'], check=True)
+        return root
+
+    def git(self, root, *args):
+        # Commit identities are simulated; the runtime inventory comes from real git indexes.
+        if args[0] == 'rev-parse':
+            return '\n'.join(self.identities.get(Path(root), ('0'*40, '1'*40))).encode() + b'\n'
+        if args[0] == 'status':
+            return b'?? stray\n' if Path(root) in self.dirty else b''
+        return subprocess.check_output(['git', '-C', str(root), *args])
+
+    def rejects(self, message, check, *args, **kwargs):
+        with patch.object(authorities, 'git', self.git), self.assertRaisesRegex(ValueError, message):
+            check(*args, **kwargs)
+
+    def accepts(self, check, *args, **kwargs):
+        with patch.object(authorities, 'git', self.git):
+            return check(*args, **kwargs)
+
+    def classified(self, *changes):
+        return tuple((f'CHANGE-{n}', files) for n, files in enumerate(changes))
+
+    def test_release_candidate_is_version_only_and_any_other_runtime_delta_fails(self):
+        self.accepts(authorities.check_runtime, self.frozen, self.release)
+        # The hosted failure: a reviewed later change is still a delta for the release candidate.
+        later = self.tree('later', '0.1.10', {self.AUTHORED: 'AUTHORED = 2\n'})
+        self.rejects('unclassified runtime package delta: '+self.AUTHORED, authorities.check_runtime, self.frozen, later)
+        for name, changes, message in (
+                ('byte', {self.AUTHORED: 'AUTHORED = 1 \n'}, 'delta: '+self.AUTHORED),
+                ('version', {self.INIT: '"""Enhancer."""\n__version__ = "0.1.11"\n'}, 'delta: '+self.INIT),
+                ('added', {'src/ada_gnatdoc_enhancer/extra.py': ''}, 'inventory changed'),
+                ('removed', {'src/ada_gnatdoc_enhancer/inventory.py': None}, 'inventory changed')):
+            with self.subTest(name):
+                self.rejects(message, authorities.check_runtime, self.frozen, self.tree(name, '0.1.10', changes))
+        # A non-runtime file is outside the comparison.
+        self.accepts(authorities.check_runtime, self.frozen, self.tree('docs', '0.1.10', {'README.md': 'other\n'}))
+
+    def test_historical_qualification_accepts_only_the_pinned_clean_candidate(self):
+        self.assertEqual(self.accepts(release_qualifier.subject, self.release, self.frozen)['mode'], 'release-candidate')
+        later = self.tree('later', '0.1.10', {self.AUTHORED: 'AUTHORED = 2\n'})
+        self.rejects('wrong pinned v0.1.10 release candidate', release_qualifier.subject, later, self.frozen)
+        # Even under the pinned identity, the runtime tree must be version-only.
+        self.identities[later] = (authorities.RELEASE, authorities.RELEASE_TREE)
+        self.rejects('unclassified runtime package delta: '+self.AUTHORED, release_qualifier.subject, later, self.frozen)
+        self.dirty.add(self.release)
+        self.rejects('dirty pinned v0.1.10 release candidate', release_qualifier.subject, self.release, self.frozen)
+        self.dirty.clear()
+        self.identities[self.frozen] = (authorities.PREVIOUS, authorities.PREVIOUS_TREE)
+        self.rejects('wrong frozen', release_qualifier.subject, self.release, self.frozen)
+
+    def test_successor_must_be_exactly_the_classified_delta(self):
+        change = {self.AUTHORED: (sha('AUTHORED = 1\n'), sha('AUTHORED = 2\n'))}
+        successors = self.classified(change)
+        good = self.tree('good', '0.1.10', {self.AUTHORED: 'AUTHORED = 2\n'})
+        self.accepts(authorities.check_successor, self.release, good, successors)
+        for name, changes, message in (
+                ('unclassified file', {self.AUTHORED: 'AUTHORED = 2\n',
+                                       'src/ada_gnatdoc_enhancer/inventory.py': 'INVENTORY = 2\n'},
+                 'delta: src/ada_gnatdoc_enhancer/inventory.py'),
+                ('other content', {self.AUTHORED: 'AUTHORED = 3\n'}, 'delta: '+self.AUTHORED),
+                ('change missing', {}, 'delta: '+self.AUTHORED),
+                ('version line', {self.AUTHORED: 'AUTHORED = 2\n',
+                                  self.INIT: '"""Enhancer."""\n__version__ = "0.1.11"\n'}, 'delta: '+self.INIT),
+                ('added file', {self.AUTHORED: 'AUTHORED = 2\n', 'src/ada_gnatdoc_enhancer/extra.py': ''},
+                 'inventory change'),
+                ('removed file', {self.AUTHORED: 'AUTHORED = 2\n', 'src/ada_gnatdoc_enhancer/inventory.py': None},
+                 'inventory change')):
+            with self.subTest(name):
+                self.rejects(message, authorities.check_successor, self.release,
+                             self.tree(name.replace(' ', '-'), '0.1.10', changes), successors)
+        # No classification: the successor check is as strict as the release candidate check.
+        self.rejects('delta: '+self.AUTHORED, authorities.check_successor, self.release, good, ())
+
+    def test_classifications_apply_in_order_to_the_release_candidate(self):
+        first = {self.AUTHORED: (sha('AUTHORED = 1\n'), sha('AUTHORED = 2\n'))}
+        second = {self.AUTHORED: (sha('AUTHORED = 2\n'), sha('AUTHORED = 3\n')),
+                  'src/ada_gnatdoc_enhancer/extra.py': (None, sha('EXTRA = 1\n')),
+                  'src/ada_gnatdoc_enhancer/inventory.py': (sha('INVENTORY = 1\n'), None)}
+        later = self.tree('later', '0.1.10', {self.AUTHORED: 'AUTHORED = 3\n',
+                                             'src/ada_gnatdoc_enhancer/extra.py': 'EXTRA = 1\n',
+                                             'src/ada_gnatdoc_enhancer/inventory.py': None})
+        self.accepts(authorities.check_successor, self.release, later, self.classified(first, second))
+        self.rejects('classification CHANGE-0 does not apply', authorities.check_successor, self.release, later,
+                     self.classified(second, first))
+        for name, files, message in (
+                ('outside runtime', {'README.md': (sha('not runtime\n'), sha('x'))}, 'outside the runtime tree'),
+                ('no change', {self.AUTHORED: (sha('AUTHORED = 1\n'),) * 2}, 'malformed'),
+                ('not a digest', {self.AUTHORED: (sha('AUTHORED = 1\n'), 'AUTHORED = 2')}, 'malformed')):
+            with self.subTest(name):
+                self.rejects(message, authorities.check_successor, self.release, later, self.classified(files))
+        self.rejects('duplicate', authorities.check_successor, self.release, later,
+                     (('SAME', first), ('SAME', second)))
+
+    def test_successor_subject_binds_the_pinned_candidate_and_its_parity(self):
+        successors = self.classified({self.AUTHORED: (sha('AUTHORED = 1\n'), sha('AUTHORED = 2\n'))})
+        later = self.tree('later', '0.1.10', {self.AUTHORED: 'AUTHORED = 2\n'})
+        with patch.object(authorities, 'SUCCESSORS', successors), \
+                patch.object(release_qualifier, 'check_successor',
+                             lambda r, c: authorities.check_successor(r, c, successors)):
+            self.assertEqual(self.accepts(release_qualifier.subject, later, self.frozen, self.release)['mode'],
+                             'successor')
+            rogue = self.tree('rogue', '0.1.10', {self.AUTHORED: 'AUTHORED = 2\n',
+                                                  'src/ada_gnatdoc_enhancer/inventory.py': 'INVENTORY = 2\n'})
+            self.rejects('unclassified runtime package delta: src/ada_gnatdoc_enhancer/inventory.py',
+                         release_qualifier.subject, rogue, self.frozen, self.release)
+            # The release candidate given to a successor must itself be the pinned one, version-only.
+            self.rejects('wrong pinned v0.1.10 release candidate', release_qualifier.subject, later, self.frozen, later)
+            self.identities[later] = (authorities.RELEASE, authorities.RELEASE_TREE)
+            self.rejects('unclassified runtime package delta', release_qualifier.subject, later, self.frozen, later)
+
+    def test_engine_must_be_imported_from_the_qualified_repository(self):
+        module = type(sys)('ada_gnatdoc_enhancer')
+        with patch.dict(sys.modules, {'ada_gnatdoc_enhancer': module}):
+            module.__file__ = str(self.release/'src/ada_gnatdoc_enhancer/__init__.py')
+            authorities.check_engine(self.release)
+            with self.assertRaisesRegex(ValueError, 'not imported from the qualified repository'):
+                authorities.check_engine(self.frozen)
+
+    def test_qualification_binds_engine_and_subject_before_rendering(self):
+        workspace = self.root/'sites'
+
+        def refuse(*args, **kwargs):
+            raise ValueError('refused')
+
+        def unreachable(*args, **kwargs):
+            raise AssertionError('rendered before the subject was bound')
+
+        for name in ('check_engine', 'subject'):
+            with self.subTest(name), patch.object(release_qualifier, name, refuse), \
+                    patch.object(release_qualifier, 'check_engine' if name == 'subject' else 'subject',
+                                 lambda *a, **k: {'mode': 'test'}), \
+                    patch.object(release_qualifier, 'render', unreachable), \
+                    patch.object(release_qualifier, 'profiles', unreachable), \
+                    self.assertRaisesRegex(ValueError, 'refused'):
+                release_qualifier.qualify(self.release, workspace, self.frozen, Path(sys.executable),
+                                          release=self.release if name == 'subject' else None)
+            self.assertFalse(workspace.exists())
+
+    def test_classification_ends_at_this_tree(self):
+        # Each classified runtime file has, in this tree, the content its last classification records.
+        root = Path(__file__).resolve().parents[1]
+        final = {}
+        for _, files in authorities.SUCCESSORS:
+            final.update({name: after for name, (_, after) in files.items()})
+        self.assertTrue(final)
+        for name, after in sorted(final.items()):
+            with self.subTest(name):
+                path = root/name
+                self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest() if path.exists() else None, after)
+        self.assertNotIn(self.INIT, final)
+        self.assertNotIn('pyproject.toml', final)
 
 
 if __name__ == '__main__':

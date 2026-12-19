@@ -1,0 +1,473 @@
+{
+ "control": {
+  "assertion_failures": [],
+  "errors": [],
+  "outcome": "survived",
+  "ran": 29,
+  "rc": 0
+ },
+ "control_whole_suite": {
+  "assertion_failures": [],
+  "errors": [],
+  "outcome": "survived",
+  "ran": 1118,
+  "rc": 0
+ },
+ "method": "One exact substitution per copy of the tested tree, run with test_character_literals (Chromium tests skipped). detected: same test count as the passing unmutated control and at least one assertion failure. error-only, survived and infrastructure (no result, import, setup or copy failure, other test count) are reported separately and are not detections. Mutants that are not detected are run again with the whole suite. runner_checks are deliberate faults that must be classified as infrastructure.",
+ "mutants": {
+  "boundary-lost-after-literal": {
+   "assertion_failures": [
+    "test_a_failure_is_reported_not_swallowed",
+    "test_a_name_in_its_mode",
+    "test_coverage_reports_a_missing_declaration",
+    "test_coverage_reports_a_missing_search_entry",
+    "test_coverage_reports_a_wrong_line",
+    "test_every_gnat_declaration_is_published_or_omitted_for_a_reason",
+    "test_every_literal_in_every_position",
+    "test_masking_keeps_every_delimiter_and_offset",
+    "test_published_changes_are_rejected",
+    "test_recorded_cases",
+    "test_the_comment_case_keeps_every_following_line",
+    "test_the_file_pragma_decides",
+    "test_the_fixture_inventory_is_gnats",
+    "test_the_reported_package"
+   ],
+   "errors": [
+    "test_the_language_modes_give_the_same_destinations"
+   ],
+   "file": "src/ada_gnatdoc_enhancer/inventory.py",
+   "new": "            extra = token.kind == 'character' and token.end < len(text)\n            out[token.start:token.end + extra] = ' ' * (token.end - token.start + extra)\n",
+   "old": "            out[token.start:token.end] = ' ' * (token.end - token.start)\n",
+   "outcome": "detected",
+   "ran": 29,
+   "rc": 1
+  },
+  "dangling-tick-accepted": {
+   "assertion_failures": [
+    "test_a_reserved_word_is_reported_with_its_mode",
+    "test_reasons"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/source_lexer.py",
+   "new": "            if False:\n                pending =",
+   "old": "            if token.text == \"'\":\n                pending =",
+   "outcome": "detected",
+   "ran": 29,
+   "rc": 1
+  },
+  "declaration-silently-omitted": {
+   "assertion_failures": [
+    "test_a_failure_is_reported_not_swallowed",
+    "test_a_name_in_its_mode",
+    "test_coverage_reports_a_missing_declaration",
+    "test_coverage_reports_a_missing_search_entry",
+    "test_coverage_reports_a_wrong_line",
+    "test_every_gnat_declaration_is_published_or_omitted_for_a_reason",
+    "test_every_literal_in_every_position",
+    "test_published_changes_are_rejected",
+    "test_recorded_cases",
+    "test_the_comment_case_keeps_every_following_line"
+   ],
+   "errors": [
+    "test_the_language_modes_give_the_same_destinations"
+   ],
+   "file": "src/ada_gnatdoc_enhancer/inventory.py",
+   "new": "    return [d for d in declaration_inventory(raw, reserved)[0] if \"'('\" not in d.signature]\n",
+   "old": "    return declaration_inventory(raw, reserved)[0]\n",
+   "outcome": "detected",
+   "ran": 29,
+   "rc": 1
+  },
+  "entity-list-incomplete-accepted": {
+   "assertion_failures": [
+    "test_a_changed_entity_list_is_rejected",
+    "test_recorded_cases"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/native_html.py",
+   "new": "    require(True,",
+   "old": "    require(set(listed) == set(sections),",
+   "outcome": "detected",
+   "ran": 29,
+   "rc": 1
+  },
+  "failed-inventory-accepted": {
+   "assertion_failures": [
+    "test_a_failed_inventory_is_not_published_without_an_entity_list"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/native_html.py",
+   "new": "        require(True or not page.sections,",
+   "old": "        require(package.inventory_error is None or not page.sections,",
+   "outcome": "detected",
+   "ran": 29,
+   "rc": 1
+  },
+  "highlight-tick-as-literal": {
+   "assertion_failures": [
+    "test_a_tick_after_all_delta_or_digits",
+    "test_highlighting_marks_the_literal_not_the_tick"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/syntax.py",
+   "new": "            if False:",
+   "old": "            if kind=='character' and tick():",
+   "outcome": "detected",
+   "ran": 29,
+   "rc": 1
+  },
+  "identity-lowercases-literals": {
+   "assertion_failures": [
+    "test_a_tick_after_all_delta_or_digits",
+    "test_identity_keeps_the_literal"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/inventory.py",
+   "new": "    return ' '.join(t if t.startswith('\"') else t.lower() for t in terms)",
+   "old": "    return ' '.join(t if t.startswith(('\"',\"'\")) else t.lower() for t in terms)",
+   "outcome": "detected",
+   "ran": 29,
+   "rc": 1
+  },
+  "identity-tick-as-literal": {
+   "assertion_failures": [
+    "test_a_tick_after_all_delta_or_digits",
+    "test_identity_keeps_the_literal"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/inventory.py",
+   "new": "        if False:",
+   "old": "        if len(term)==3 and term[0]==\"'\" and terms and tick_after_lexeme(terms[-1],reserved):",
+   "outcome": "detected",
+   "ran": 29,
+   "rc": 1
+  },
+  "language-mode-ignored-by-inventory": {
+   "assertion_failures": [
+    "test_coverage_reports_a_missing_declaration",
+    "test_coverage_reports_a_missing_search_entry",
+    "test_coverage_reports_a_wrong_line",
+    "test_every_gnat_declaration_is_published_or_omitted_for_a_reason",
+    "test_published_changes_are_rejected",
+    "test_recorded_cases",
+    "test_the_comment_case_keeps_every_following_line",
+    "test_the_fixture_inventory_is_gnats"
+   ],
+   "errors": [
+    "test_the_language_modes_give_the_same_destinations"
+   ],
+   "file": "src/ada_gnatdoc_enhancer/inventory.py",
+   "new": "    declarations, failure = declaration_inventory(source)\n",
+   "old": "    declarations, failure = declaration_inventory(source, reserved)\n",
+   "outcome": "detected",
+   "ran": 29,
+   "rc": 1
+  },
+  "language-mode-ignored-by-lexical-check": {
+   "assertion_failures": [
+    "test_a_failed_inventory_is_not_published_without_an_entity_list",
+    "test_a_lost_declaration_is_never_published_silently",
+    "test_coverage_reports_a_missing_declaration",
+    "test_coverage_reports_a_missing_search_entry",
+    "test_coverage_reports_a_wrong_line",
+    "test_every_gnat_declaration_is_published_or_omitted_for_a_reason",
+    "test_published_changes_are_rejected",
+    "test_recorded_cases",
+    "test_the_comment_case_keeps_every_following_line"
+   ],
+   "errors": [
+    "test_the_file_pragma_decides",
+    "test_the_fixture_inventory_is_gnats",
+    "test_the_language_modes_give_the_same_destinations"
+   ],
+   "file": "src/ada_gnatdoc_enhancer/inventory.py",
+   "new": "    broken = malformed(source)\n",
+   "old": "    broken = malformed(source, reserved)\n",
+   "outcome": "detected",
+   "ran": 29,
+   "rc": 1
+  },
+  "lexical-check-not-run": {
+   "assertion_failures": [
+    "test_a_malformed_specification_is_rejected_with_its_line",
+    "test_recorded_cases",
+    "test_the_language_modes_give_the_same_destinations"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/inventory.py",
+   "new": "    broken = None\n",
+   "old": "    broken = malformed(source, reserved)\n",
+   "outcome": "detected",
+   "ran": 29,
+   "rc": 1
+  },
+  "literals-as-delimiters": {
+   "assertion_failures": [
+    "test_a_character_literal_where_no_tick_can_be",
+    "test_a_failure_is_reported_not_swallowed",
+    "test_a_name_in_its_mode",
+    "test_coverage_reports_a_missing_declaration",
+    "test_coverage_reports_a_missing_search_entry",
+    "test_coverage_reports_a_wrong_line",
+    "test_every_gnat_declaration_is_published_or_omitted_for_a_reason",
+    "test_every_literal_in_every_position",
+    "test_masking_keeps_every_delimiter_and_offset",
+    "test_published_changes_are_rejected",
+    "test_recorded_cases",
+    "test_the_comment_case_keeps_every_following_line",
+    "test_the_file_pragma_decides",
+    "test_the_fixture_inventory_is_gnats"
+   ],
+   "errors": [
+    "test_the_language_modes_give_the_same_destinations"
+   ],
+   "file": "src/ada_gnatdoc_enhancer/inventory.py",
+   "new": "        if token.kind in ('string',) or comments",
+   "old": "        if token.kind in ('string', 'character') or comments",
+   "outcome": "detected",
+   "ran": 29,
+   "rc": 1
+  },
+  "mode-hint-dropped": {
+   "assertion_failures": [
+    "test_a_reserved_word_is_reported_with_its_mode",
+    "test_the_language_modes_give_the_same_destinations"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/source_lexer.py",
+   "new": "        if False:",
+   "old": "        if suspect is not None and suspect[0] <= offset:",
+   "outcome": "detected",
+   "ran": 29,
+   "rc": 1
+  },
+  "native-source-discrepancy-ignored": {
+   "assertion_failures": [
+    "test_a_lost_declaration_is_never_published_silently",
+    "test_recorded_cases"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/native_html.py",
+   "new": "        require(True or not lost,\n",
+   "old": "        require(not lost,\n",
+   "outcome": "detected",
+   "ran": 29,
+   "rc": 1
+  },
+  "operators-counted-as-documented": {
+   "assertion_failures": [
+    "test_coverage_reports_a_missing_declaration",
+    "test_coverage_reports_a_missing_search_entry",
+    "test_coverage_reports_a_wrong_line",
+    "test_every_gnat_declaration_is_published_or_omitted_for_a_reason",
+    "test_published_changes_are_rejected",
+    "test_recorded_cases",
+    "test_the_comment_case_keeps_every_following_line",
+    "test_the_documented_declarations"
+   ],
+   "errors": [
+    "test_the_language_modes_give_the_same_destinations"
+   ],
+   "file": "src/ada_gnatdoc_enhancer/native_html.py",
+   "new": "            True and",
+   "old": "            NAME.match(sections[anchor].name) and",
+   "outcome": "detected",
+   "ran": 29,
+   "rc": 1
+  },
+  "profile-tick-as-literal": {
+   "assertion_failures": [
+    "test_coverage_reports_a_missing_declaration",
+    "test_coverage_reports_a_missing_search_entry",
+    "test_coverage_reports_a_wrong_line",
+    "test_every_gnat_declaration_is_published_or_omitted_for_a_reason",
+    "test_profile_tokens_are_balanced",
+    "test_published_changes_are_rejected",
+    "test_recorded_cases",
+    "test_the_comment_case_keeps_every_following_line"
+   ],
+   "errors": [
+    "test_a_tick_after_all_delta_or_digits",
+    "test_the_language_modes_give_the_same_destinations"
+   ],
+   "file": "src/ada_gnatdoc_enhancer/profiles.py",
+   "new": "        if False:",
+   "old": "        if match.lastgroup=='character' and result and tick_after_lexeme(result[-1],reserved):",
+   "outcome": "detected",
+   "ran": 29,
+   "rc": 1
+  },
+  "qualifier-accepts-wrong-line": {
+   "assertion_failures": [
+    "test_coverage_reports_a_wrong_line"
+   ],
+   "errors": [],
+   "file": "scripts/qualify_character_literals.py",
+   "new": "            checks['specification link'] = [v[1] for v in views[:1]] == [specification[1]]\n",
+   "old": "            checks['specification link'] = views[:1] == [specification]\n",
+   "outcome": "detected",
+   "ran": 29,
+   "rc": 1
+  },
+  "qualifier-ignores-omission": {
+   "assertion_failures": [
+    "test_coverage_reports_a_missing_declaration"
+   ],
+   "errors": [],
+   "file": "scripts/qualify_character_literals.py",
+   "new": "                    pass\n",
+   "old": "                    problems.append(f'{where}: not published')\n",
+   "outcome": "detected",
+   "ran": 29,
+   "rc": 1
+  },
+  "qualifier-ignores-search": {
+   "assertion_failures": [
+    "test_coverage_reports_a_missing_search_entry"
+   ],
+   "errors": [],
+   "file": "scripts/qualify_character_literals.py",
+   "new": "                checks['one search entry'] = True or len(records) == 1 and",
+   "old": "                checks['one search entry'] = len(records) == 1 and",
+   "outcome": "detected",
+   "ran": 29,
+   "rc": 1
+  },
+  "restore-tick-defect": {
+   "assertion_failures": [
+    "test_a_failed_inventory_is_not_published_without_an_entity_list",
+    "test_a_failure_is_reported_not_swallowed",
+    "test_a_name_in_its_mode",
+    "test_a_tick_after_all_delta_or_digits",
+    "test_coverage_reports_a_missing_declaration",
+    "test_coverage_reports_a_missing_search_entry",
+    "test_coverage_reports_a_wrong_line",
+    "test_every_gnat_declaration_is_published_or_omitted_for_a_reason",
+    "test_every_literal_in_every_position",
+    "test_masking_keeps_every_delimiter_and_offset",
+    "test_published_changes_are_rejected",
+    "test_recorded_cases",
+    "test_the_comment_case_keeps_every_following_line",
+    "test_the_fixture_inventory_is_gnats",
+    "test_the_reported_package"
+   ],
+   "errors": [
+    "test_the_language_modes_give_the_same_destinations"
+   ],
+   "file": "src/ada_gnatdoc_enhancer/inventory.py",
+   "new": "    out = list(text)\n    i = 0\n    while i < len(text):\n        if text[i:i+2] == '--':\n            end = text.find('\\n', i)\n            if end < 0:\n                end = len(text)\n            if comments:\n                for j in range(i, end): out[j] = ' '\n            i = end\n        elif text[i] == '\"':\n            start = i\n            i += 1\n            while i < len(text):\n                if text[i] == '\"':\n                    if text[i:i+2] == '\"\"': i += 2; continue\n                    i += 1\n                    break\n                i += 1\n            for j in range(start, i):\n                if text[j] != '\\n': out[j] = ' '\n        elif text[i] == \"'\" and i+2 < len(text) and text[i+2] == \"'\":\n            for j in range(i, i+3): out[j] = ' '\n            i += 3\n        else:\n            i += 1\n    return ''.join(out)\n",
+   "old": "    out = list(text)\n    for token in tokenize(text, reserved):\n        if token.kind in ('string', 'character') or comments and token.kind == 'comment':\n            out[token.start:token.end] = ' ' * (token.end - token.start)\n    return ''.join(out)\n",
+   "outcome": "detected",
+   "ran": 29,
+   "rc": 1
+  },
+  "search-entry-silently-omitted": {
+   "assertion_failures": [
+    "test_coverage_reports_a_missing_search_entry",
+    "test_coverage_reports_a_wrong_line",
+    "test_every_gnat_declaration_is_published_or_omitted_for_a_reason",
+    "test_the_language_modes_give_the_same_destinations"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/search.py",
+   "new": "            if \"Character'(\" in decl.signature: continue\n            name = package.name + '.' + decl.name\n",
+   "old": "            name = package.name + '.' + decl.name\n",
+   "outcome": "detected",
+   "ran": 29,
+   "rc": 1
+  },
+  "shared-rule-ignores-reserved-words": {
+   "assertion_failures": [
+    "test_a_tick_after_all_delta_or_digits"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/source_lexer.py",
+   "new": "        return text.lower() not in reserved",
+   "old": "        return text.lower() not in reserved or text.lower() in TICK_AFTER_WORDS",
+   "outcome": "detected",
+   "ran": 29,
+   "rc": 1
+  },
+  "specification-link-silently-omitted": {
+   "assertion_failures": [
+    "test_coverage_reports_a_missing_search_entry",
+    "test_coverage_reports_a_wrong_line",
+    "test_every_gnat_declaration_is_published_or_omitted_for_a_reason",
+    "test_published_changes_are_rejected",
+    "test_the_language_modes_give_the_same_destinations"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/source_view.py",
+   "new": "        if entry['kind'] in ('procedure', 'function'): link = ''\n        if 'body_line' in entry:\n            link += ' ' + anchor(",
+   "old": "        if 'body_line' in entry:\n            link += ' ' + anchor(",
+   "outcome": "detected",
+   "ran": 29,
+   "rc": 1
+  },
+  "tick-after-reserved-word-is-literal": {
+   "assertion_failures": [
+    "test_a_tick_after_all_delta_or_digits",
+    "test_reasons",
+    "test_recorded_cases"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/source_lexer.py",
+   "new": "                                     False)",
+   "old": "                                     previous.kind == \"keyword\" and previous.text.lower() in TICK_AFTER_WORDS)",
+   "outcome": "detected",
+   "ran": 29,
+   "rc": 1
+  },
+  "unknown-entity-category-accepted": {
+   "assertion_failures": [
+    "test_a_changed_entity_list_is_rejected",
+    "test_recorded_cases"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/native_html.py",
+   "new": "        require(True,",
+   "old": "        require(category in SUPPORTED_CATEGORIES | OTHER_CATEGORIES,",
+   "outcome": "detected",
+   "ran": 29,
+   "rc": 1
+  },
+  "unterminated-string-accepted": {
+   "assertion_failures": [
+    "test_reasons",
+    "test_recorded_cases"
+   ],
+   "errors": [],
+   "file": "src/ada_gnatdoc_enhancer/source_lexer.py",
+   "new": "        if False:",
+   "old": "        if token.kind == \"plain\" and token.text == '\"':",
+   "outcome": "detected",
+   "ran": 29,
+   "rc": 1
+  },
+  "wrong-source-line-published": {
+   "assertion_failures": [
+    "test_coverage_reports_a_missing_declaration",
+    "test_coverage_reports_a_missing_search_entry",
+    "test_coverage_reports_a_wrong_line",
+    "test_every_gnat_declaration_is_published_or_omitted_for_a_reason"
+   ],
+   "errors": [
+    "test_the_language_modes_give_the_same_destinations"
+   ],
+   "file": "src/ada_gnatdoc_enhancer/source_view.py",
+   "new": "anchor=d.section.anchor, line=d.declaration.line)",
+   "old": "anchor=d.section.anchor, line=d.declaration.source_line)",
+   "outcome": "detected",
+   "ran": 29,
+   "rc": 1
+  }
+ },
+ "runner_checks": {
+  "mutation that does not apply": "infrastructure",
+  "scripts missing": "infrastructure",
+  "syntax error in the engine": "infrastructure"
+ },
+ "totals": {
+  "detected": 27
+ }
+}

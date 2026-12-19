@@ -1,0 +1,271 @@
+{
+ "first_commit": {
+  "base": "ece4ffc4b4739a7dd8d4d484b56878c8c06690c6",
+  "commit": "9a52ae6c61c3b76bb47bbf045034ca0e4efe7fd7",
+  "correction": "second commit: one shared rule, source_lexer.tick_after and tick_after_lexeme, with all, delta and digits, for the lexer, the lexical check, masking, identity, profile tokens and highlighting; the GNAT-backed case tick-after-reserved-word; unit tests that fail on the first commit by assertion",
+  "qualifier_with_its_engine": {
+   "failing_cases": {
+    "tick-after-reserved-word": {
+     "outcome": "reject",
+     "reason": "malformed Ada lexical element: entity_kinds.ads:29: apostrophe is neither a character literal nor a tick"
+    }
+   },
+   "result": "fail",
+   "sites": {
+    "ada2005": "pass",
+    "site": "pass"
+   }
+  },
+  "stages_finished_before_stop": {
+   "corpora": 0,
+   "exports": 0,
+   "onmain": 1
+  },
+  "stopped_because": "Review of the committed change found that the new lexical check rejected legal specifications: GNAT's scanner (scng.adb) also reads a tick after the reserved words all, delta and digits (A.all'Access), and the first commit did not. No corpus specification has that form, so the corpus scans and every stage that had finished passed.",
+  "tree": "1c48157a1425e699c0ea495e338291e3be264e4e"
+ },
+ "merge_of_main": {
+  "base": "9dbc8bc91a0f916d033c62a5f2e106bf44036e2a",
+  "browser_checks": 72,
+  "browser_nonzero": [],
+  "commit": "ae1511d0ee676d36f84a57728ab13474f92ecc54",
+  "complete": true,
+  "delivered_head": {
+   "base": "9dbc8bc91a0f916d033c62a5f2e106bf44036e2a",
+   "browser_checks": 72,
+   "browser_nonzero": [],
+   "commit": "659f874d8e9428dcf7ae33254cc5cb9e8cb0caab",
+   "complete": true,
+   "equal_to_merge": {
+    "comparison/comparison.json": true,
+    "language-modes/qualification.json": true,
+    "literals/qualification.json": true,
+    "mel-pinned-main.json": true,
+    "mel-pinned-mode.json": true,
+    "renamings/qualification.json": true,
+    "table-current.json": true,
+    "table-latest.json": true,
+    "table-refreshed.json": true,
+    "table-retained-default.json": true,
+    "table-retained.json": true
+   },
+   "hosted_failure": "examples-browser failed in both runs, in the v0.1.10 release step: \"unclassified runtime package delta: src/ada_gnatdoc_enhancer/authored.py\". Its later steps were skipped. See release-0110.json.",
+   "hosted_runs": [
+    {
+     "event": "push",
+     "head": "659f874d8e9428dcf7ae33254cc5cb9e8cb0caab",
+     "jobs": {
+      "examples-browser": "failure",
+      "search-browser": "success",
+      "source-view-browser": "success",
+      "test (3.11)": "success",
+      "test (3.12)": "success",
+      "test (3.13)": "success",
+      "wheel (3.11)": "success",
+      "wheel (3.12)": "success",
+      "wheel (3.13)": "success"
+     },
+     "run": 50433278706
+    },
+    {
+     "event": "pull_request",
+     "head": "659f874d8e9428dcf7ae33254cc5cb9e8cb0caab",
+     "jobs": {
+      "examples-browser": "failure",
+      "search-browser": "success",
+      "source-view-browser": "success",
+      "test (3.11)": "success",
+      "test (3.12)": "success",
+      "test (3.13)": "success",
+      "wheel (3.11)": "success",
+      "wheel (3.12)": "success",
+      "wheel (3.13)": "success"
+     },
+     "run": 50433282830
+    }
+   ],
+   "mutation_totals": {
+    "detected": 27
+   },
+   "stages": 55,
+   "stages_nonzero": {
+    "literals-main": 1,
+    "onmain": 1
+   },
+   "tree": "cce72ec9188ff29d8e371a3ff6957c45b5c069e4"
+  },
+  "event": "PR #52 (the v0.1.10 candidate, frozen on ece4ffc) was merged into main at 2026-12-18T23:59:01Z, after PR #55 was opened at 61a109c (2026-12-18T22:27:30Z). main moved from ece4ffc to 9dbc8bc; its engine changed only in the version line.",
+  "expected_nonzero": "onmain and literals-main, as before",
+  "harness_error": {
+   "cause": "the harness passed the arguments of the script before the merge (official 0.1.8 wheel, no frozen main); argument validation stopped it before anything was qualified. The stage was rerun with the official 0.1.9 wheel and frozen main and passed.",
+   "error": "ada_gnatdoc_enhancer.errors.EnhancementError: official wheel interpreter and frozen main required",
+   "rc": 1,
+   "stage": "source-view"
+  },
+  "mutation_totals": {
+   "detected": 27
+  },
+  "parents": [
+   "61a109c1f2d342a64f0cc253f4ee4bd37ad233dc",
+   "9dbc8bc91a0f916d033c62a5f2e106bf44036e2a"
+  ],
+  "stages": 55,
+  "stages_nonzero": {
+   "literals-main": 1,
+   "onmain": 1
+  },
+  "superseded_because": "R1: the v0.1.10 release qualification is bound to its pinned candidate, and later main is qualified as its successor",
+  "tree": "c22ed8b7c2f53ce8479df1fdae2ad00fc716ccdd",
+  "union": "every file changed by one side only keeps that side content; README.md and docs/compatibility.md keep both changes"
+ },
+ "reused": "nothing: every stage was run again on the tested commit",
+ "second_commit": {
+  "base": "ece4ffc4b4739a7dd8d4d484b56878c8c06690c6",
+  "commit": "ce681c4a48dba1cc8f8e6cc5de052f87494e6da2",
+  "complete": true,
+  "correction": "third commit, tests only: a missed rejection now fails an assertion (assertIsNotNone before reading the reason); a failed inventory on a page without an entity list must be rejected with its reason; the qualifier must report a removed search entry. Each of the three mutants then fails by assertion.",
+  "expected_nonzero": {
+   "literals-main": "the qualifier must fail with the engine of main",
+   "onmain": "the new tests must fail on the engine of main"
+  },
+  "mutation_totals": {
+   "detected": 24,
+   "error-only": 1,
+   "survived": 2
+  },
+  "not_detected_by_assertion": {
+   "dangling-tick-accepted": {
+    "errors": [
+     "test_a_reserved_word_is_reported_with_its_mode",
+     "test_reasons"
+    ],
+    "outcome": "error-only",
+    "whole_suite": "error-only"
+   },
+   "failed-inventory-accepted": {
+    "errors": [],
+    "outcome": "survived",
+    "whole_suite": "survived"
+   },
+   "qualifier-ignores-search": {
+    "errors": [],
+    "outcome": "survived",
+    "whole_suite": "survived"
+   }
+  },
+  "stages_with_exit_status": {
+   "browser (54 checks)": 0,
+   "comparison": 0,
+   "controls-enumerations": 0,
+   "controls-markers": 0,
+   "corpora": 0,
+   "exports": 0,
+   "language-modes": 0,
+   "language-modes-O": 0,
+   "language-modes-equal": 0,
+   "links-current": 0,
+   "links-refreshed": 0,
+   "links-retained": 0,
+   "literals": 0,
+   "literals-O": 0,
+   "literals-equal": 0,
+   "literals-main": 1,
+   "mel-pinned-default": 0,
+   "mel-pinned-main": 0,
+   "mel-pinned-mode": 0,
+   "mode-on": 0,
+   "mutation": 0,
+   "onmain": 1,
+   "package-3.11": 0,
+   "package-3.12": 0,
+   "package-3.13": 0,
+   "probes-current": 0,
+   "probes-main-current": 0,
+   "probes-main-refreshed": 0,
+   "probes-main-retained": 0,
+   "probes-main-retained-default": 0,
+   "probes-refreshed": 0,
+   "probes-retained": 0,
+   "probes-retained-default": 0,
+   "renamings": 0,
+   "renamings-O": 0,
+   "renamings-equal": 0,
+   "source-return": 0,
+   "source-view": 0,
+   "survey": 0,
+   "unit-3.11": 0,
+   "unit-3.11-O": 0,
+   "unit-3.12": 0,
+   "unit-3.12-O": 0,
+   "unit-3.13": 0,
+   "unit-3.13-O": 0
+  },
+  "tree": "e511c698de5ac6127f86816b0b9824c08bd2f449"
+ },
+ "third_commit": {
+  "base": "ece4ffc4b4739a7dd8d4d484b56878c8c06690c6",
+  "browser_checks": 72,
+  "browser_nonzero": [],
+  "commit": "1fe7f1200cc24923c1a8c4ada45b27321a44036f",
+  "complete": true,
+  "delivered_head": {
+   "base": "ece4ffc4b4739a7dd8d4d484b56878c8c06690c6",
+   "browser_checks": 72,
+   "browser_nonzero": [],
+   "commit": "61a109c1f2d342a64f0cc253f4ee4bd37ad233dc",
+   "complete": true,
+   "equal_to_tested": {
+    "comparison/comparison.json": true,
+    "language-modes/qualification.json": true,
+    "literals/qualification.json": true,
+    "mel-pinned-main.json": true,
+    "mel-pinned-mode.json": true,
+    "renamings/qualification.json": true,
+    "table-current.json": true,
+    "table-latest.json": true,
+    "table-refreshed.json": true,
+    "table-retained-default.json": true,
+    "table-retained.json": true
+   },
+   "mutation_totals": {
+    "detected": 27
+   },
+   "stages": 48,
+   "stages_nonzero": {
+    "literals-main": 1,
+    "onmain": 1
+   },
+   "tree": "9f60f574847da61c9d7bceb4ee26f768a7057123"
+  },
+  "expected_nonzero": "onmain and literals-main: the new tests and the qualifier must fail with the engine of main",
+  "hosted_runs_of_delivered_head": {
+   "conclusion": "success, 9/9 jobs each",
+   "pull_request": 50401629334,
+   "push": 50401510860
+  },
+  "latest_framework_in_these_runs": {
+   "commit": "ed03dc9ee437c1d32347ee1b30955434cab0b5cf",
+   "equal_to_main": true,
+   "table": {
+    "body_links": 1223,
+    "native_documented": 2724,
+    "packages": 178,
+    "published_declarations": 2874,
+    "search_found": 2724,
+    "unresolved": 0
+   },
+   "tree": "7f064c13f1ca0e3d74291bd3e774389291740bb5",
+   "unexpected_omissions": 0
+  },
+  "mutation_totals": {
+   "detected": 27
+  },
+  "stages": 48,
+  "stages_nonzero": {
+   "literals-main": 1,
+   "onmain": 1
+  },
+  "superseded_because": "main advanced (PR #52) after delivery; the merge was qualified again",
+  "tree": "9a30147a3255f62e40875dc97c7f85e9c253643a"
+ }
+}
