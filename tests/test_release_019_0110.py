@@ -503,16 +503,17 @@ class RuntimeSubjects(unittest.TestCase):
         # The caches that importing this repository's engine writes, as qualification does.
         root = Path(__file__).resolve().parents[1]
         copy = self.root/'engine'
-        names = [raw.decode() for raw in subprocess.check_output(
-            ['git', '-C', str(root), 'ls-files', '-z', '--', 'src', 'pyproject.toml']).split(b'\0')[:-1]]
-        for name in names:
-            (copy/name).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(root/name, copy/name)
+        # The source archive and sdist ship the package but no checkout metadata.
+        # Copy only the engine, not caches or an editable install's sibling egg-info.
+        package = Path('src/ada_gnatdoc_enhancer')
+        shutil.copytree(root/package, copy/package, ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
+        shutil.copyfile(root/'pyproject.toml', copy/'pyproject.toml')
+        names = [p for p in copy.rglob('*') if p.is_file()]
         subprocess.run(['git', 'init', '-q', str(copy)], check=True)
         subprocess.run(['git', '-C', str(copy), 'add', '-A'], check=True)
         subprocess.run(['git', '-C', str(copy), '-c', 'user.name=test', '-c', 'user.email=test@example.com',
                         '-c', 'commit.gpgsign=false', 'commit', '-q', '-m', 'engine'], check=True)
-        modules = len([n for n in names if n.endswith('.py')])
+        modules = sum(p.suffix == '.py' for p in names)
         for flags in ([], ['-O'], ['-OO']):
             subprocess.run([sys.executable, *flags, '-c', 'import pkgutil, importlib, importlib.util, '
                             'ada_gnatdoc_enhancer as a\n'
