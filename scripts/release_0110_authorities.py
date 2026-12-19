@@ -11,12 +11,22 @@ revision of main is qualified as its successor instead: its runtime tree must
 be the candidate's with exactly the reviewed changes in SUCCESSORS
 (check_successor), and its disabled profiles stay version-only against the
 same authorities.
+
+Both subjects are judged by what is on disk, not only by what git lists
+(check_inputs, GNATDOC-PUBLICATION-005-R2): every file under the import
+root `src` must be a committed runtime file with its committed bytes, or
+bytecode that is exactly its committed source compiled.
 """
 import hashlib
+import importlib.util
+import marshal
 import os
 from pathlib import Path
+import re
+import stat
 import subprocess
 import sys
+import types
 
 from compare_release_016_017 import require
 
@@ -68,7 +78,8 @@ SUCCESSORS = (
             '9ebd98850f60383b099ab2f82a28edc04916875d008b398d95235caae7c1cd59'),
         'src/ada_gnatdoc_enhancer/native_html.py': (
             'a66b1fd4e4c2c1360d915dfe2644f31b35495264cd13436ca2eb749fef60dfae',
-            '32af032419dba5f19dff19f42248dd24dfbd71a30fc782b260fd3201327b1be4'),
+            # R2: a failed inventory is rejected whatever the page lists (reviewed R1: 32af0324…).
+            '7cb8d3b22e6d1e8e6b88414f8674fdb290d604063d98419de767d701f07959b5'),
         'src/ada_gnatdoc_enhancer/profiles.py': (
             '72d79612c3302d22c119eb36ef086c0277294e8fa37ec7860b0a39c12e4821c4',
             'd566f74cf04cfff9b998685b48b17f18042fa7219cdb083b0d4cd31fce57d7c2'),
@@ -148,15 +159,128 @@ def check_release(path):
     require(git(path, 'rev-parse', 'HEAD', 'HEAD^{tree}').decode().splitlines() == [RELEASE, RELEASE_TREE],
             'wrong pinned v0.1.10 release candidate commit/tree')
     require(not git(path, 'status', '--porcelain', '--untracked-files=all'), 'dirty pinned v0.1.10 release candidate')
+    # git status does not list ignored files: an ignored module would still run.
+    check_inputs(path)
+
+
+# Everything on disk below `src` can be imported or read as package data or
+# metadata once `src` is on sys.path, whether git tracks it, ignores it or not.
+RUNTIME_ROOTS = ('src', 'pyproject.toml')
+# Packaging configuration that setuptools would read next to pyproject.toml.
+# None is tracked; none may be present.
+PACKAGING = ('setup.py', 'setup.cfg')
+
+
+def committed(root):
+    """The committed runtime files (path -> blob id) of HEAD: the whole import root and the project metadata."""
+    result = {}
+    for entry in git(root, 'ls-tree', '-r', '-z', 'HEAD', '--', *RUNTIME_ROOTS).split(b'\0')[:-1]:
+        info, name = entry.decode().split('\t', 1)
+        mode, kind, blob = info.split(' ')
+        require(kind == 'blob' and mode in ('100644', '100755'), 'unsupported committed runtime entry: '+name)
+        result[name] = blob
+    return result
 
 
 def runtime_files(root):
-    return [raw.decode() for raw in
-            git(root, 'ls-files', '-z', '--', 'src/ada_gnatdoc_enhancer', 'pyproject.toml').split(b'\0')[:-1]]
+    return sorted(committed(root))
+
+
+# The only files that may be there without being committed: CPython's bytecode
+# cache of a committed module (PEP 3147/488), `<dir>/__pycache__/<module>.<tag>[.opt-N].pyc`.
+BYTECODE = re.compile(r'(?P<dir>(?:[^/]+/)*)__pycache__/(?P<module>[^./]+)\.(?P<tag>[a-z][a-z0-9_]*-[0-9]+)'
+                      r'(?:\.opt-(?P<opt>[12]))?\.pyc')
+# Every field of a code object but co_filename, which the import system
+# replaces with the source path when it loads a cache (_imp._fix_co_filename).
+CODE_FIELDS = ('co_argcount', 'co_posonlyargcount', 'co_kwonlyargcount', 'co_nlocals', 'co_stacksize', 'co_flags',
+               'co_code', 'co_consts', 'co_names', 'co_varnames', 'co_freevars', 'co_cellvars', 'co_name',
+               'co_qualname', 'co_firstlineno', 'co_linetable', 'co_exceptiontable')
+
+
+def canonical(value):
+    """A comparable image of compiled code (code == code ignores co_qualname and co_stacksize)."""
+    if isinstance(value, types.CodeType):
+        return ('code', *(canonical(getattr(value, field)) for field in CODE_FIELDS))
+    if isinstance(value, tuple):
+        return ('tuple', *(canonical(item) for item in value))
+    if isinstance(value, frozenset):
+        return ('frozenset', *sorted((canonical(item) for item in value), key=repr))
+    return (type(value).__name__, repr(value))
+
+
+def check_bytecode(path, source, optimize):
+    """A cache of this interpreter is loaded instead of its source: it must be exactly its source's code."""
+    data = path.read_bytes()
+    require(data[:4] == importlib.util.MAGIC_NUMBER and len(data) > 16,
+            'runtime bytecode is not of this interpreter: '+str(path))
+    try:
+        code = marshal.loads(data[16:])
+    except (EOFError, ValueError, TypeError) as error:
+        raise ValueError('unreadable runtime bytecode: '+str(path)) from error
+    expected = compile(source.read_bytes(), str(source), 'exec', dont_inherit=True, optimize=optimize)
+    require(isinstance(code, types.CodeType) and canonical(code) == canonical(expected),
+            'runtime bytecode does not match its source: '+str(path))
+
+
+def check_inputs(root):
+    """Every runtime input on disk is a committed runtime file with its committed bytes, or verified bytecode.
+
+    The files are found by walking the tree, not by asking git, so untracked
+    and ignored files count. Bytecode of a committed module is accepted only
+    where it cannot change what runs: a cache of this interpreter must be its
+    source compiled at its optimization level; a cache of another interpreter
+    is never read by this one. Anything else under `src` (a module, an asset,
+    a sourceless .pyc, package metadata such as an editable install's
+    *.egg-info, a symlink, a directory without committed files) is rejected,
+    as are uncommitted changes and packaging configuration next to
+    pyproject.toml. Returns what was accepted.
+    """
+    root = Path(root)
+    recorded = committed(root)
+    require('pyproject.toml' in recorded, 'uncommitted project metadata: pyproject.toml')
+    for name in (*RUNTIME_ROOTS, *PACKAGING):
+        require(not (root/name).is_symlink(), 'symlink runtime input: '+name)
+    for name in PACKAGING:
+        require(not (root/name).exists(), 'unexpected packaging configuration: '+name)
+    require((root/'src').is_dir() and (root/'pyproject.toml').is_file(), 'missing runtime root')
+    folders = {Path(name).parent.as_posix() for name in recorded}
+    folders |= {parent.as_posix() for name in folders for parent in Path(name).parents}
+    found = ['pyproject.toml']
+    for folder, dirs, files in os.walk(root/'src'):
+        here = Path(folder).relative_to(root).as_posix()
+        require(here in folders or Path(here).name == '__pycache__' and Path(here).parent.as_posix() in folders
+                and not dirs, 'unexpected runtime directory: '+here)
+        for name in dirs + files:
+            require(not (Path(folder)/name).is_symlink(), f'symlink runtime input: {here}/{name}')
+        for name in files:
+            require(stat.S_ISREG((Path(folder)/name).lstat().st_mode), f'special runtime input: {here}/{name}')
+            found.append(f'{here}/{name}')
+    summary = {'committed': 0, 'bytecode_verified': 0, 'bytecode_other_interpreters': {}}
+    for name in sorted(found):
+        if name in recorded:
+            data = (root/name).read_bytes()
+            algorithm = hashlib.sha1 if len(recorded[name]) == 40 else hashlib.sha256
+            require(algorithm(b'blob %d\0' % len(data) + data).hexdigest() == recorded[name],
+                    'uncommitted runtime modification: '+name)
+            summary['committed'] += 1
+            continue
+        cache = BYTECODE.fullmatch(name)
+        source = cache and cache['dir'] + cache['module'] + '.py'
+        require(cache is not None and source in recorded, 'unexpected runtime input: '+name)
+        if cache['tag'] == sys.implementation.cache_tag:
+            check_bytecode(root/name, root/source, int(cache['opt'] or 0))
+            summary['bytecode_verified'] += 1
+        else:
+            others = summary['bytecode_other_interpreters']
+            others[cache['tag']] = others.get(cache['tag'], 0) + 1
+    missing = sorted(set(recorded) - set(found))
+    require(not missing, 'committed runtime input missing: '+', '.join(missing))
+    return summary
 
 
 def check_successor(release, candidate, successors=SUCCESSORS):
     """A later revision's runtime tree is the release candidate's with exactly the classified changes."""
+    check_inputs(candidate)
     expected = {name: hashlib.sha256((release/name).read_bytes()).hexdigest() for name in runtime_files(release)}
     require(len({change for change, _ in successors}) == len(successors), 'duplicate runtime change classification')
     for change, files in successors:

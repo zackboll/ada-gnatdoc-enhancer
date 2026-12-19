@@ -1,8 +1,11 @@
 """Fail-closed v0.1.10 comparison contracts, without compilers or release downloads."""
 import hashlib
 import importlib
+import importlib.util
 import json
+import os
 from pathlib import Path
+import py_compile
 import shutil
 import subprocess
 import sys
@@ -223,6 +226,9 @@ class RuntimeSubjects(unittest.TestCase):
                 (root/name).write_text(text)
         subprocess.run(['git', 'init', '-q', str(root)], check=True)
         subprocess.run(['git', '-C', str(root), 'add', '-A'], check=True)
+        # The runtime inventory is the committed tree; the commit identity itself is simulated.
+        subprocess.run(['git', '-C', str(root), '-c', 'user.name=test', '-c', 'user.email=test@example.com',
+                        '-c', 'commit.gpgsign=false', 'commit', '-q', '-m', name], check=True)
         return root
 
     def git(self, root, *args):
@@ -359,6 +365,185 @@ class RuntimeSubjects(unittest.TestCase):
                 release_qualifier.qualify(self.release, workspace, self.frozen, Path(sys.executable),
                                           release=self.release if name == 'subject' else None)
             self.assertFalse(workspace.exists())
+
+    # GNATDOC-PUBLICATION-005-R2 (P3): runtime inputs that git does not list.
+
+    def successor(self, name='candidate', changes=None):
+        """A correctly classified successor and its classification."""
+        successors = self.classified({self.AUTHORED: (sha('AUTHORED = 1\n'), sha('AUTHORED = 2\n'))})
+        return self.tree(name, '0.1.10', {self.AUTHORED: 'AUTHORED = 2\n', **(changes or {})}), successors
+
+    def test_untracked_or_ignored_runtime_inputs_are_rejected(self):
+        tag = sys.implementation.cache_tag
+        for label, files, message in (
+                ('untracked python module', {'src/ada_gnatdoc_enhancer/extra.py': 'X = 1\n'},
+                 'unexpected runtime input: src/ada_gnatdoc_enhancer/extra.py'),
+                ('untracked runtime asset', {'src/ada_gnatdoc_enhancer/assets/extra.js': 'x\n'},
+                 'unexpected runtime directory: src/ada_gnatdoc_enhancer/assets'),
+                ('untracked asset beside a module', {'src/ada_gnatdoc_enhancer/gnatdoc-extra.css': 'x\n'},
+                 'unexpected runtime input: src/ada_gnatdoc_enhancer/gnatdoc-extra.css'),
+                ('untracked module outside the package', {'src/sitecustomize.py': 'X = 1\n'},
+                 'unexpected runtime input: src/sitecustomize.py'),
+                ('ignored module', {'src/ada_gnatdoc_enhancer/build/hidden.py': 'X = 1\n'},
+                 'unexpected runtime directory: src/ada_gnatdoc_enhancer/build'),
+                ('ignored package metadata', {'src/ada_gnatdoc_enhancer.egg-info/PKG-INFO': 'Name: x\n'},
+                 'unexpected runtime directory: src/ada_gnatdoc_enhancer.egg-info'),
+                ('ignored sourceless bytecode', {'src/ada_gnatdoc_enhancer/extra.pyc': ''},
+                 'unexpected runtime input: src/ada_gnatdoc_enhancer/extra.pyc'),
+                ('ignored cache of an untracked module', {f'src/ada_gnatdoc_enhancer/__pycache__/extra.{tag}.pyc': ''},
+                 'unexpected runtime input'),
+                ('ignored packaging configuration', {'setup.py': 'import setuptools\n'},
+                 'unexpected packaging configuration: setup.py')):
+            with self.subTest(label):
+                candidate, successors = self.successor(label.replace(' ', '-'),
+                                                       {'.gitignore': 'build/\n*.egg-info/\n*.pyc\nsetup.py\n'})
+                self.accepts(authorities.check_successor, self.release, candidate, successors)
+                for name, text in files.items():
+                    (candidate/name).parent.mkdir(parents=True, exist_ok=True)
+                    (candidate/name).write_text(text)
+                if label.startswith('ignored'):
+                    # Hidden from git status and git ls-files by an ignore rule.
+                    self.assertEqual(subprocess.check_output(['git', '-C', str(candidate), 'status', '--porcelain',
+                                                              '--untracked-files=all']), b'')
+                self.assertEqual(subprocess.check_output(['git', '-C', str(candidate), 'ls-files', 'src']),
+                                 subprocess.check_output(['git', '-C', str(self.release), 'ls-files', 'src']))
+                self.rejects(message, authorities.check_successor, self.release, candidate, successors)
+
+    def test_tracked_runtime_changes_are_rejected_committed_or_not(self):
+        candidate, successors = self.successor()
+        for label, change, message in (
+                ('uncommitted modification', lambda: (candidate/self.AUTHORED).write_text('AUTHORED = 9\n'),
+                 'uncommitted runtime modification: '+self.AUTHORED),
+                ('uncommitted removal', lambda: (candidate/'src/ada_gnatdoc_enhancer/inventory.py').unlink(),
+                 'committed runtime input missing: src/ada_gnatdoc_enhancer/inventory.py'),
+                ('uncommitted project metadata', lambda: (candidate/'pyproject.toml').write_text('[project]\n'),
+                 'uncommitted runtime modification: pyproject.toml')):
+            with self.subTest(label):
+                subprocess.run(['git', '-C', str(candidate), 'checkout', '-q', '--', '.'], check=True)
+                self.accepts(authorities.check_successor, self.release, candidate, successors)
+                change()
+                self.rejects(message, authorities.check_successor, self.release, candidate, successors)
+        # Committed additions, modifications and removals need their classification.
+        for label, changes, message in (
+                ('addition', {'src/ada_gnatdoc_enhancer/extra.py': 'X = 1\n'}, 'inventory change'),
+                ('modification', {'src/ada_gnatdoc_enhancer/inventory.py': 'INVENTORY = 2\n'},
+                 'delta: src/ada_gnatdoc_enhancer/inventory.py'),
+                ('removal', {'src/ada_gnatdoc_enhancer/inventory.py': None}, 'inventory change'),
+                ('addition outside the package', {'src/other/__init__.py': ''}, 'inventory change')):
+            with self.subTest('committed ' + label):
+                self.rejects(message, authorities.check_successor, self.release,
+                             self.successor('committed-' + label.replace(' ', '-'), changes)[0], successors)
+
+    def test_classification_hashes_must_be_exact(self):
+        candidate, _ = self.successor()
+        good = (sha('AUTHORED = 1\n'), sha('AUTHORED = 2\n'))
+        self.accepts(authorities.check_successor, self.release, candidate, self.classified({self.AUTHORED: good}))
+        for label, states, message in (
+                ('wrong before', (sha('AUTHORED = 0\n'), good[1]), 'classification CHANGE-0 does not apply'),
+                ('wrong after', (good[0], sha('AUTHORED = 3\n')), 'delta: '+self.AUTHORED),
+                ('upper-case digest', (good[0], good[1].upper()), 'malformed'),
+                ('short digest', (good[0], good[1][:63]), 'malformed'),
+                ('added instead of changed', (None, good[1]), 'does not apply'),
+                ('removed instead of changed', (good[0], None), 'inventory change')):
+            with self.subTest(label):
+                self.rejects(message, authorities.check_successor, self.release, candidate,
+                             self.classified({self.AUTHORED: states}))
+
+    def cache(self, root, module, optimize, text=None):
+        """Write the cache the import system would write for `module` (compiled from `text` if given)."""
+        source = root/module
+        target = Path(importlib.util.cache_from_source(str(source), optimization=optimize or ''))
+        compiled = source
+        if text is not None:
+            compiled = self.root/'other'/source.name
+            compiled.parent.mkdir(parents=True, exist_ok=True)
+            compiled.write_text(text)
+        py_compile.compile(str(compiled), cfile=str(target), optimize=optimize, doraise=True)
+        return target
+
+    def test_generated_bytecode_is_accepted_only_when_it_is_its_source(self):
+        module = 'src/ada_gnatdoc_enhancer/inventory.py'
+        source = 'class Inventory:\n    def count(self):\n        assert self\n        return 1\n'
+        candidate = self.tree('bytecode', '0.1.10', {self.AUTHORED: 'AUTHORED = 2\n', module: source})
+        successors = self.classified({self.AUTHORED: (sha('AUTHORED = 1\n'), sha('AUTHORED = 2\n')),
+                                      module: (sha('INVENTORY = 1\n'), sha(source))})
+        for optimize in (0, 1, 2):
+            self.cache(candidate, module, optimize)
+        # A cache of another interpreter is never read by this one.
+        (candidate/'src/ada_gnatdoc_enhancer/__pycache__/inventory.cpython-30.pyc').write_bytes(b'not read')
+        summary = self.accepts(authorities.check_inputs, candidate)
+        self.assertEqual((summary['bytecode_verified'], summary['bytecode_other_interpreters']), (3, {'cpython-30': 1}))
+        self.accepts(authorities.check_successor, self.release, candidate, successors)
+        for label, text in (('other code', source.replace('return 1', 'return 2')),
+                            ('other qualified name', source.replace('class Inventory', 'class Other')),
+                            ('other optimization level', None)):
+            for optimize in (0, 1):
+                with self.subTest(label, optimize=optimize):
+                    target = self.cache(candidate, module, optimize, text)
+                    if text is None:
+                        # The -O cache holds the unoptimized code, or the reverse.
+                        target.write_bytes(self.cache(candidate, module, 1 - optimize).read_bytes())
+                    self.rejects('does not match its source', authorities.check_successor, self.release, candidate,
+                                 successors)
+                    self.cache(candidate, module, optimize)
+                    self.accepts(authorities.check_successor, self.release, candidate, successors)
+        target = Path(importlib.util.cache_from_source(str(candidate/module), optimization=''))
+        for label, data, message in (('truncated', target.read_bytes()[:20], 'unreadable runtime bytecode'),
+                                     ('wrong magic', b'\0\0\0\0' + target.read_bytes()[4:], 'not of this interpreter')):
+            with self.subTest(label):
+                target.write_bytes(data)
+                self.rejects(message, authorities.check_successor, self.release, candidate, successors)
+        self.cache(candidate, module, 0)
+        (target.parent/'nested').mkdir()
+        self.rejects('unexpected runtime directory', authorities.check_successor, self.release, candidate, successors)
+        (target.parent/'nested').rmdir()
+        self.accepts(authorities.check_successor, self.release, candidate, successors)
+
+    def test_imported_bytecode_of_the_real_engine_is_accepted(self):
+        # The caches that importing this repository's engine writes, as qualification does.
+        root = Path(__file__).resolve().parents[1]
+        copy = self.root/'engine'
+        names = [raw.decode() for raw in subprocess.check_output(
+            ['git', '-C', str(root), 'ls-files', '-z', '--', 'src', 'pyproject.toml']).split(b'\0')[:-1]]
+        for name in names:
+            (copy/name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(root/name, copy/name)
+        subprocess.run(['git', 'init', '-q', str(copy)], check=True)
+        subprocess.run(['git', '-C', str(copy), 'add', '-A'], check=True)
+        subprocess.run(['git', '-C', str(copy), '-c', 'user.name=test', '-c', 'user.email=test@example.com',
+                        '-c', 'commit.gpgsign=false', 'commit', '-q', '-m', 'engine'], check=True)
+        modules = len([n for n in names if n.endswith('.py')])
+        for flags in ([], ['-O'], ['-OO']):
+            subprocess.run([sys.executable, *flags, '-c', 'import pkgutil, importlib, importlib.util, '
+                            'ada_gnatdoc_enhancer as a\n'
+                            'for m in pkgutil.walk_packages(a.__path__, a.__name__ + "."):\n'
+                            '    if m.name.endswith("__main__"): importlib.util.find_spec(m.name).loader.get_code(m.name)\n'
+                            '    else: importlib.import_module(m.name)'],
+                           cwd=self.root, check=True, stdout=subprocess.DEVNULL,
+                           env={**{k: v for k, v in os.environ.items() if not k.startswith('PYTHON')},
+                                'PYTHONPATH': str(copy/'src'), 'PYTHONNOUSERSITE': '1'})
+        summary = authorities.check_inputs(copy)
+        self.assertEqual(summary, {'committed': len(names), 'bytecode_verified': 3 * modules,
+                                   'bytecode_other_interpreters': {}})
+
+    def test_symlinked_runtime_inputs_are_rejected(self):
+        candidate, successors = self.successor()
+        (candidate/'src/ada_gnatdoc_enhancer/linked.py').symlink_to(candidate/self.AUTHORED)
+        self.rejects('symlink runtime input', authorities.check_successor, self.release, candidate, successors)
+
+    def test_the_historical_subject_has_no_hidden_runtime_input(self):
+        self.assertEqual(self.accepts(release_qualifier.subject, self.release, self.frozen)['mode'],
+                         'release-candidate')
+        hidden = self.release/'src/ada_gnatdoc_enhancer.egg-info/top_level.txt'
+        hidden.parent.mkdir()
+        hidden.write_text('ada_gnatdoc_enhancer\n')
+        # The simulated git status reports the release clean, as an ignore rule would.
+        self.rejects('unexpected runtime directory', release_qualifier.subject, self.release, self.frozen)
+        candidate, successors = self.successor()
+        with patch.object(release_qualifier, 'check_successor',
+                          lambda r, c: authorities.check_successor(r, c, successors)):
+            self.rejects('unexpected runtime directory', release_qualifier.subject, candidate, self.frozen,
+                         self.release)
 
     def test_classification_ends_at_this_tree(self):
         # Each classified runtime file has, in this tree, the content its last classification records.

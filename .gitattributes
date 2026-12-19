@@ -27,4 +27,5 @@ tests/language-fixtures/*/pristine/** -text -whitespace
 tests/enumeration-fixtures/variants/trailing-space.ads -whitespace
 # GNATDOC-PUBLICATION-005 GNATdoc 26.0.0 output (byte evidence).
 tests/character-literal-fixtures/*/pristine/** -text -whitespace
+# (Includes empty/pristine, GNATDOC-PUBLICATION-005-R2.)
 tests/character-literal-fixtures/cases/** -text -whitespace

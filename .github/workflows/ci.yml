@@ -437,7 +437,11 @@ jobs:
           git worktree add --detach "$RUNNER_TEMP/examples-release-0110" 9dbc8bc91a0f916d033c62a5f2e106bf44036e2a
           PYTHONPATH="$RUNNER_TEMP/examples-release-0110/src" python scripts/qualify_release_019_0110.py --repository "$RUNNER_TEMP/examples-release-0110" --workspace "$RUNNER_TEMP/release-0110-sites" --frozen-main "$RUNNER_TEMP/examples-release-feature-main" --previous-main "$RUNNER_TEMP/examples-release-r1-main" --official-python "$RUNNER_TEMP/official-019-env/bin/python"
       - name: Classified runtime delta and version-only parity of every disabled profile (successor of v0.1.10)
-        run: python scripts/qualify_release_019_0110.py --repository "$GITHUB_WORKSPACE" --release-candidate "$RUNNER_TEMP/examples-release-0110" --workspace "$RUNNER_TEMP/release-0110-successor-sites" --frozen-main "$RUNNER_TEMP/examples-release-feature-main" --previous-main "$RUNNER_TEMP/examples-release-r1-main" --official-python "$RUNNER_TEMP/official-019-env/bin/python"
+        run: |
+          # The editable install above writes package metadata under src; the
+          # successor is a clean checkout of this exact commit, as the candidate is.
+          git worktree add --detach "$RUNNER_TEMP/examples-release-successor" HEAD
+          PYTHONPATH="$RUNNER_TEMP/examples-release-successor/src" python scripts/qualify_release_019_0110.py --repository "$RUNNER_TEMP/examples-release-successor" --release-candidate "$RUNNER_TEMP/examples-release-0110" --workspace "$RUNNER_TEMP/release-0110-successor-sites" --frozen-main "$RUNNER_TEMP/examples-release-feature-main" --previous-main "$RUNNER_TEMP/examples-release-r1-main" --official-python "$RUNNER_TEMP/official-019-env/bin/python"
       - name: Official byte parity and opt-in source/native qualification
         id: frozen-example-inputs
         run: |

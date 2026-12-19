@@ -407,5 +407,169 @@ class Publication(unittest.TestCase):
         self.assertIn('declaration boundaries not established: Character_Defaults', result['reason'])
 
 
+EMPTY = FIXTURES / 'empty'
+FAILURE = 'unsupported or unbalanced Ada declaration scope'
+
+
+class FailedInventory(unittest.TestCase):
+    """GNATDOC-PUBLICATION-005-R2 (P2): a failed inventory is never an empty one.
+
+    Whatever the native page lists, sections or not, entity list or not, a
+    package whose declaration boundaries could not be established is
+    rejected: nothing is pinned, enhanced or recorded, and the native pages
+    are left as they were. A package whose inventory succeeded may be empty.
+    """
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.temp = Path(temp.name)
+
+    def failed(self, label, page_edit):
+        """The `incomplete-qualified-expression` sources with the Character_Defaults page edited."""
+        case = CASES['incomplete-qualified-expression']
+        source = QUALIFIER.case_source(case, self.temp / label / 'source')
+        pages = QUALIFIER.case_pages(case, self.temp / label / 'pages')
+        page = next(p for p in (pages / 'api').glob('*.html')
+                    if '<h1>Character_Defaults</h1>' in p.read_text(encoding='utf-8'))
+        text = page.read_text(encoding='utf-8')
+        page.write_bytes(page_edit(text, text[:text.index('<h2>Entities</h2>')]).encode('utf-8'))
+        return source, pages, page
+
+    def rejected(self, label, page_edit, message):
+        source, pages, page = self.failed(label, page_edit)
+        self.assertEqual(_one(source / 'character_defaults.ads', 'gnat2022').inventory_error, FAILURE)
+        before = QUALIFIER.tree(pages)
+        work = self.temp / label / 'work'
+        result = QUALIFIER.publish(source, pages, 'gnat2022', work)
+        self.assertEqual(result['outcome'], 'reject', result)
+        self.assertIn(message, result['reason'])
+        # No pin, no enhancement, no completion record; the native publication is unchanged.
+        self.assertFalse((work / 'root/native-bodies.json').exists())
+        self.assertFalse((work / 'root/enhance.toml').exists())
+        self.assertEqual(QUALIFIER.tree(work / 'site'), before)
+        self.assertEqual(QUALIFIER.tree(pages), before)
+        return page
+
+    def test_failed_inventory_with_native_sections(self):
+        page = self.rejected('sections', lambda text, head: text,
+                             'public declarations documented by GNATdoc are missing from the source inventory: '
+                             'Character_Defaults: Get, Put (declaration boundaries not established: ' + FAILURE)
+        self.assertEqual(len(native_page(page).sections), 2)
+
+    def test_failed_inventory_with_an_empty_entity_list(self):
+        page = self.rejected('empty-list', lambda text, head: head + '<h2>Entities</h2><h2>Description</h2>',
+                             'declaration boundaries not established: Character_Defaults: ' + FAILURE)
+        self.assertEqual((native_page(page).sections, native_html.native_declarations(native_page(page))), ([], {}))
+
+    def test_failed_inventory_without_an_entity_list(self):
+        page = self.rejected('no-list', lambda text, head: head + '<h2>Description</h2>',
+                             'declaration boundaries not established: Character_Defaults: ' + FAILURE)
+        self.assertEqual((native_page(page).sections, native_html.native_declarations(native_page(page))), ([], None))
+
+    def test_the_snapshot_itself_rejects_a_failed_inventory(self):
+        # Below the qualifier: the engine's own check and its complete diagnostic.
+        from ada_gnatdoc_enhancer.config import load
+        for label, edit in (('empty-list', lambda text, head: head + '<h2>Entities</h2><h2>Description</h2>'),
+                            ('no-list', lambda text, head: head + '<h2>Description</h2>')):
+            with self.subTest(label):
+                source, pages, _ = self.failed('snapshot-' + label, edit)
+                root = self.temp / ('snapshot-' + label) / 'root'
+                shutil.copytree(source, root / 'src')
+                packages = sorted(INVENTORY)
+                (root / 'plain.toml').write_text(QUALIFIER.configuration(packages, 'gnat2022'), encoding='utf-8')
+                with self.assertRaisesRegex(EnhancementError, '^declaration boundaries not established: '
+                                            'Character_Defaults: ' + FAILURE + '$'):
+                    native_html.snapshot(load(root, 'plain.toml'), pages)
+
+    def empty(self, label, page_edit=None):
+        """GNATdoc 26.0.0's pages of two packages that declare nothing, beside Character_Defaults."""
+        pages = self.temp / label / 'pages'
+        shutil.copytree(EMPTY / 'pristine', pages)
+        edited = []
+        for page in sorted((pages / 'api').glob('*.html')):
+            text = page.read_text(encoding='utf-8')
+            if page_edit and ('<h1>Empty_Package</h1>' in text or '<h1>Pure_Empty</h1>' in text):
+                page.write_bytes(page_edit(text).encode('utf-8'))
+                edited.append(page)
+        result = QUALIFIER.publish(EMPTY / 'source/src', pages, 'gnat2022', self.temp / label / 'work')
+        return result, edited
+
+    def test_successfully_inventoried_empty_packages(self):
+        for name in ('empty_package.ads', 'pure_empty.ads'):
+            package = _one(EMPTY / 'source/src' / name, 'gnat2022')
+            self.assertEqual((package.declarations, package.inventory_error), ([], None))
+        for label, edit in (('with an empty entity list', None),
+                            ('without an entity list', lambda text: text.replace('<h2>Entities</h2>', '', 1))):
+            with self.subTest(label):
+                result, edited = self.empty(label.replace(' ', '-'), edit)
+                self.assertEqual([native_html.native_declarations(native_page(p)) for p in edited],
+                                 [None, None] if edit else [])
+                self.assertEqual(result['outcome'], 'accept', result.get('reason'))
+                self.assertTrue(result['idempotent'])
+                site = self.temp / label.replace(' ', '-') / 'work/site/api'
+                search = json.loads((site / 'gnatdoc-search-index.json').read_text(encoding='utf-8'))['records']
+                view = json.loads((site / 'presentation.json').read_text(encoding='utf-8'))['source_view']
+                found = {d[1]: d for d in result['destinations']}
+                self.assertEqual(sorted(found), ['Character_Defaults', 'Character_Defaults.Get',
+                                                 'Character_Defaults.Put', 'Empty_Package', 'Pure_Empty'])
+                # An empty package keeps its package-level destination and search entry, and nothing else.
+                self.assertEqual((found['Empty_Package'][2], found['Pure_Empty'][2]), (1, 3))
+                units = {u['package']: u for u in view['files']}
+                for package in ('Empty_Package', 'Pure_Empty'):
+                    self.assertEqual([d['name'] for d in units[package]['declarations']], [package])
+                    self.assertEqual([r['kind'] for r in search if r['name'].split('.')[0] == package], ['package'])
+                # The package beside them keeps its declarations, lines, anchors and body destination.
+                self.assertEqual(found['Character_Defaults.Put'][2:],
+                                 [3, 'fb9a3da30673259bf67ba41c5787d6c1d8f819a6ea0a49f609237a60d777b709', None,
+                                  'unsupported-or-unresolved-profile'])
+                self.assertEqual(found['Character_Defaults.Get'][2:],
+                                 [6, '0d2acac9955d95276fef757cc9be24067ea6df1643617f6e5ca04f2263cc7ffc', 11, None])
+                self.assertEqual(sorted(r['name'] for r in search if r['name'].startswith('Character_Defaults.')),
+                                 ['Character_Defaults.Get', 'Character_Defaults.Put'])
+                self.assertEqual([b['source'] for b in view['bodies']], ['src/character_defaults.adb'])
+
+    def test_the_empty_fixture_is_gnats_and_gnatdocs(self):
+        # Character_Defaults is the site's own page: GNATdoc rendered it identically beside the empty packages.
+        self.assertEqual((EMPTY / 'pristine/api' / page_of('Character_Defaults').name).read_bytes(),
+                         page_of('Character_Defaults').read_bytes())
+        self.assertEqual((EMPTY / 'pristine/api/gnatdoc.css').read_bytes(), (PRISTINE / 'api/gnatdoc.css').read_bytes())
+        for name in ('character_defaults.ads', 'character_defaults.adb'):
+            self.assertEqual((EMPTY / 'source/src' / name).read_bytes(), (SOURCE / name).read_bytes())
+        empty = [p for p in (EMPTY / 'pristine/api').glob('*.html') if 'Entities</h2><h2>Description' in p.read_text()]
+        self.assertEqual(sorted(native_page(p).package for p in empty), ['Empty_Package', 'Pure_Empty'])
+        self.assertTrue(all(native_page(p).sections == [] for p in empty))
+
+    def test_qualified_literals_and_the_declarations_after_them(self):
+        result = QUALIFIER.publish(SOURCE, PRISTINE, 'gnat2022', self.temp / 'site')
+        self.assertEqual(result['outcome'], 'accept', result.get('reason'))
+        self.assertTrue(result['idempotent'])
+        report = QUALIFIER.coverage(self.temp / 'site', SOURCE, INVENTORY, PRISTINE)
+        self.assertEqual(report['problems'], [])
+        found = {d[1]: d for d in result['destinations']}
+        # Each literal form, and the ordinary declarations that follow the last of them.
+        for name, line in (('Qualified_Literals.Put_Open', 8), ('Qualified_Literals.Put_Close', None),
+                           ('Qualified_Literals.Put_Quotation', None), ('Qualified_Literals.Put_Apostrophe', None),
+                           ('Qualified_Literals.Last', 64), ('Character_Defaults.Get', 6)):
+            with self.subTest(name):
+                self.assertIn(name, found)
+                if line is not None:
+                    self.assertEqual(found[name][2], line)
+        self.assertEqual(found['Qualified_Literals.Last'][4], 85)
+        search = {r['name'] for r in json.loads((self.temp / 'site/site/api/gnatdoc-search-index.json')
+                                                .read_text(encoding='utf-8'))['records']}
+        for package in ('Qualified_Literals', 'Character_Defaults', 'Literal_Users', 'Identifier_Controls'):
+            counts = report['packages'][package]['counts']
+            with self.subTest(package):
+                self.assertEqual(counts['published'], counts['expected'])
+                self.assertNotIn('unexpected omission', counts)
+                # Every GNAT declaration but a constant has its search entry (constants are never indexed);
+                # overloads such as the three Mark have one each.
+                expected = [f"{package}.{r['name']}" for r in INVENTORY[package]
+                            if r['expected'] and r['kind'] != 'constant']
+                self.assertLessEqual(set(expected), search)
+                self.assertEqual(counts['search entries'], len(expected))
+
+
 if __name__ == '__main__':
     unittest.main()

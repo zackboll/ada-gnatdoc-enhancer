@@ -10,6 +10,8 @@ repository. Nothing here comes from another project.
 | `ada2005/pristine/api` | GNATdoc output for the three units that GNAT also accepts with `-gnat2005`: `character_defaults`, `parallel_literals`, `some_literals` |
 | `gnat-inventory.json` | GNAT's public declarations of each specification, classified (see below) |
 | `cases.json` | Changed sources, decided by GNAT and the enhancer, and changed pages |
+| `empty/source/src` | PUBLICATION-005-R2: `Character_Defaults` (unchanged) and two packages that declare nothing, `Empty_Package` and `Pure_Empty` (a comment and `pragma Pure`). GNAT accepts each unit with `-gnat2022`, `-gnat2012` and `-gnat2005`. |
+| `empty/pristine/api` | GNATdoc 26.0.0 (20260415) output for `empty/source/src`, unchanged. The two empty pages have an empty entity list; the `Character_Defaults` page is byte-identical to the site's. |
 | `cases/<id>/api` | GNATdoc's pages for a changed source, where they differ from `site/pristine` |
 
 The packages:

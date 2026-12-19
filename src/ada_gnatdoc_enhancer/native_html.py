@@ -170,8 +170,10 @@ def snapshot(config: Config, site: Path) -> NativeSite:
                 f"{package.name}: {', '.join(lost)}" +
                 (f" (declaration boundaries not established: {package.inventory_error})"
                  if package.inventory_error else ''))
-        # A failed inventory is never published as an empty one, whatever the page lists.
-        require(package.inventory_error is None or not page.sections,
+        # A failed inventory is never published as an empty one, whatever the page
+        # lists: a page without sections or without an entity list is no evidence
+        # that the package declares nothing. Only a successful inventory may be empty.
+        require(package.inventory_error is None,
                 f"declaration boundaries not established: {package.name}: {package.inventory_error}")
     return NativeSite(api, index, (api / 'gnatdoc.css').read_bytes(), records, nav_items, profile_matches)
 
