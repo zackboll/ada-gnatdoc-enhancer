@@ -333,7 +333,8 @@ first runtime file that PUBLICATION-005 changes, `authored.py`, was reported:
 after the merge, the workspace is a later revision, not the release candidate.
 
 The release qualification is now bound to its subject, as v0.1.9's was after
-its release (`examples-release-019`):
+its release (`examples-release-019`). While R1 was in progress, the owner
+published v0.1.10 from that same commit; the pinned candidate is the release.
 
 * **Historical.** The CI step checks out the pinned candidate `9dbc8bc` in its
   own worktree and imports its engine. The qualifier refuses another commit or

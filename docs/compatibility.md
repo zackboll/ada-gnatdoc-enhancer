@@ -234,9 +234,9 @@ three cases:
 * a specification contains a quotation mark or apostrophe that no lexical rule
   explains.
 
-Output for sites accepted before is byte-identical. Releases up to 0.1.9, and
-the unpublished v0.1.10 candidate, publish an affected package without its
-declarations and without a message. See
+Output for sites accepted before is byte-identical. Releases up to and including
+0.1.10 publish an affected package without its declarations and without a
+message. See
 `docs/qualified-character-literals-publication-005.md`.
 
 ## GNATDOC-006 generic-instance presentation (historical)

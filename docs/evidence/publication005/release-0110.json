@@ -245,6 +245,18 @@
    "detected": 19
   }
  },
+ "published_release": {
+  "commit": "9dbc8bc91a0f916d033c62a5f2e106bf44036e2a",
+  "draft": false,
+  "equals_pinned_release": true,
+  "note": "published by the owner while R1 was in progress; this change is not part of it",
+  "prerelease": false,
+  "published_at": "2026-12-19T03:22:07Z",
+  "tag": "v0.1.10",
+  "tag_object": "e4f686ba80b6514e62de655d40756258643b2dcd",
+  "target": "9dbc8bc91a0f916d033c62a5f2e106bf44036e2a",
+  "tree": "75b4918e6a66670fd7ce1181ed208ca6f93043b9"
+ },
  "regression_tests": [
   "test_release_candidate_is_version_only_and_any_other_runtime_delta_fails",
   "test_historical_qualification_accepts_only_the_pinned_clean_candidate",

@@ -68,15 +68,15 @@ is claimed or linked. See
 [cross-package renamings](docs/cross-package-renamings-publication-004.md).
 These changes are part of the unpublished v0.1.10 candidate; none is released.
 
-### Qualified character literals (after the v0.1.10 candidate)
+### Qualified character literals (after v0.1.10)
 
 GNATDOC-PUBLICATION-005 reads `Character'('A')` in a specification as a
 qualified expression, so the package's declarations keep their source links and
 search entries. A callable, type or subtype that GNATdoc documents can no longer
 be left out of them while publication succeeds. See
 [qualified character literals](docs/qualified-character-literals-publication-005.md).
-The v0.1.10 candidate, frozen on `main` before this change, does not contain
-it; it is not released.
+Official v0.1.10 was published from `9dbc8bc`, before this change, and does not
+contain it. This change is not released.
 
 Offline full-documentation search is available through the versioned opt-in
 `[search]` configuration. See [documentation search](docs/documentation-search.md)

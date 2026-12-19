@@ -75,6 +75,8 @@ How to read the results:
   qualified from the beginning. No stage of an earlier run was reused.
 * **`release-0110.json`.** The hosted error was reproduced locally with the
   same command. The unchanged checker passes on the pinned candidate `9dbc8bc`.
+  The owner published v0.1.10 from that commit while R1 was in progress
+  (`published_release`).
   With R1, the job's steps all pass locally, including the five that the
   failure had skipped. The successor's 17 disabled profiles differ from each
   authority only in `api/presentation.json` (the version line), and they are
