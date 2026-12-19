@@ -1,6 +1,6 @@
 {
- "base_main_commit": "ece4ffc4b4739a7dd8d4d484b56878c8c06690c6",
- "base_main_tree": "e032592fdc1fe2c921d3919d418988d80fe52484",
+ "base_main_commit": "9dbc8bc91a0f916d033c62a5f2e106bf44036e2a",
+ "base_main_tree": "75b4918e6a66670fd7ce1181ed208ca6f93043b9",
  "corpora": {
   "boundary": "The seven retained configurations of PUBLICATION-001, verified before use against its committed evidence.",
   "verified": {
@@ -41,7 +41,7 @@
    }
   }
  },
- "evidence_source": "git archive 1fe7f1200cc24923c1a8c4ada45b27321a44036f, not the working tree; tests run with -B",
+ "evidence_source": "git archive ae1511d0ee676d36f84a57728ab13474f92ecc54, not the working tree; tests run with -B",
  "framework": {
   "current": {
    "commit": "e904cdedf6a646710958104e0b12f26aa0e31c5d",
@@ -50,10 +50,10 @@
    "tree": "0b5e039e40579dd232bb63fbef84bc00425ae95d"
   },
   "latest": {
-   "commit": "ed03dc9ee437c1d32347ee1b30955434cab0b5cf",
-   "export_blobs": 897,
+   "commit": "373891aef459653c1d95fe57f2d36678f84ba740",
+   "export_blobs": 914,
    "export_equals_git_objects": true,
-   "tree": "7f064c13f1ca0e3d74291bd3e774389291740bb5"
+   "tree": "d2cd8ab789dcc7fa51b73e1d7023e6c766840c7d"
   },
   "refreshed": {
    "commit": "f7c5b6ad15f8a1df5a6e7b06a4389d13f0821035",
@@ -69,7 +69,7 @@
   }
  },
  "framework_repository": "https://github.com/zackboll/ada-market-framework",
- "framework_roles": "retained: input of PUBLICATION-001 to -004. current: framework main qualified by PUBLICATION-004. refreshed: framework main pinned for this work (after PR #72). latest: framework main after PR #73, merged during the final run; it adds two public specifications to backtest.",
+ "framework_roles": "retained: input of PUBLICATION-001 to -004. current: framework main qualified by PUBLICATION-004. refreshed: framework main pinned for this work (after PR #72). latest: framework main at the start of the final run of the merge, after PR #73 (two public specifications in backtest) and PR #74 (one in optimization). ed03dc9 (after PR #73 only) was qualified in the earlier runs, see history.json.",
  "gnat": [
   "gcc (Debian 14.2.0-19) 14.2.0",
   "gcc (GCC) 13.2.0",
@@ -87,9 +87,9 @@
  },
  "release_campaign": "PR #52 (v0.1.10) inspected, not modified",
  "src_tree": {
-  "main": "b95a1a63338aa4a63f99347bfb2df5d1bdc29910",
-  "tested": "a46b742417234579a93c72b4db5b0ae9d662d419"
+  "main": "57471778c203b5b871df457c6c8ec67b1d4d103b",
+  "tested": "d7043710351ee17d3449090afbf5c1fb729e070d"
  },
- "tested_commit": "1fe7f1200cc24923c1a8c4ada45b27321a44036f",
- "tested_tree": "9a30147a3255f62e40875dc97c7f85e9c253643a"
+ "tested_commit": "ae1511d0ee676d36f84a57728ab13474f92ecc54",
+ "tested_tree": "c22ed8b7c2f53ce8479df1fdae2ad00fc716ccdd"
 }

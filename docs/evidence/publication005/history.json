@@ -24,7 +24,18 @@
   "stopped_because": "Review of the committed change found that the new lexical check rejected legal specifications: GNAT's scanner (scng.adb) also reads a tick after the reserved words all, delta and digits (A.all'Access), and the first commit did not. No corpus specification has that form, so the corpus scans and every stage that had finished passed.",
   "tree": "1c48157a1425e699c0ea495e338291e3be264e4e"
  },
- "reused": "nothing: every stage was run again on the tested commit",
+ "merge_of_main": {
+  "event": "PR #52 (the v0.1.10 candidate, frozen on ece4ffc) was merged into main at 2026-12-18T23:59:01Z, after PR #55 was opened at 61a109c (2026-12-18T22:27:30Z). main moved from ece4ffc to 9dbc8bc; its engine changed only in the version line.",
+  "merge": {
+   "commit": "ae1511d0ee676d36f84a57728ab13474f92ecc54",
+   "parents": [
+    "61a109c1f2d342a64f0cc253f4ee4bd37ad233dc",
+    "9dbc8bc91a0f916d033c62a5f2e106bf44036e2a"
+   ]
+  },
+  "union": "every file changed by one side only keeps that side content; README.md and docs/compatibility.md keep both changes"
+ },
+ "reused": "nothing: every stage was run again on the tested merge commit",
  "second_commit": {
   "base": "ece4ffc4b4739a7dd8d4d484b56878c8c06690c6",
   "commit": "ce681c4a48dba1cc8f8e6cc5de052f87494e6da2",
@@ -108,5 +119,70 @@
   },
   "tree": "e511c698de5ac6127f86816b0b9824c08bd2f449"
  },
- "src_and_scripts_identical_second_to_tested": true
+ "third_commit": {
+  "base": "ece4ffc4b4739a7dd8d4d484b56878c8c06690c6",
+  "browser_checks": 72,
+  "browser_nonzero": [],
+  "commit": "1fe7f1200cc24923c1a8c4ada45b27321a44036f",
+  "complete": true,
+  "delivered_head": {
+   "base": "ece4ffc4b4739a7dd8d4d484b56878c8c06690c6",
+   "browser_checks": 72,
+   "browser_nonzero": [],
+   "commit": "61a109c1f2d342a64f0cc253f4ee4bd37ad233dc",
+   "complete": true,
+   "equal_to_tested": {
+    "comparison/comparison.json": true,
+    "language-modes/qualification.json": true,
+    "literals/qualification.json": true,
+    "mel-pinned-main.json": true,
+    "mel-pinned-mode.json": true,
+    "renamings/qualification.json": true,
+    "table-current.json": true,
+    "table-latest.json": true,
+    "table-refreshed.json": true,
+    "table-retained-default.json": true,
+    "table-retained.json": true
+   },
+   "mutation_totals": {
+    "detected": 27
+   },
+   "stages": 48,
+   "stages_nonzero": {
+    "literals-main": 1,
+    "onmain": 1
+   },
+   "tree": "9f60f574847da61c9d7bceb4ee26f768a7057123"
+  },
+  "expected_nonzero": "onmain and literals-main: the new tests and the qualifier must fail with the engine of main",
+  "hosted_runs_of_delivered_head": {
+   "conclusion": "success, 9/9 jobs each",
+   "pull_request": 50401629334,
+   "push": 50401510860
+  },
+  "latest_framework_in_these_runs": {
+   "commit": "ed03dc9ee437c1d32347ee1b30955434cab0b5cf",
+   "equal_to_main": true,
+   "table": {
+    "body_links": 1223,
+    "native_documented": 2724,
+    "packages": 178,
+    "published_declarations": 2874,
+    "search_found": 2724,
+    "unresolved": 0
+   },
+   "tree": "7f064c13f1ca0e3d74291bd3e774389291740bb5",
+   "unexpected_omissions": 0
+  },
+  "mutation_totals": {
+   "detected": 27
+  },
+  "stages": 48,
+  "stages_nonzero": {
+   "literals-main": 1,
+   "onmain": 1
+  },
+  "superseded_because": "main advanced (PR #52) after delivery; the merge was qualified again",
+  "tree": "9a30147a3255f62e40875dc97c7f85e9c253643a"
+ }
 }

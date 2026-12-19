@@ -30,7 +30,9 @@ end Character_Defaults;
 GNAT 14.2 accepts both units. GNATdoc 26.0.0 documents `Put` and `Get`, each
 under its own heading and in its entity list. With the engine of `main` at
 `ece4ffc4b4739a7dd8d4d484b56878c8c06690c6`, schema-2 source browsing and
-`language_mode = "gnat2022"`, `pin`, `enhance` and `verify` all succeed, and:
+`language_mode = "gnat2022"`, `pin`, `enhance` and `verify` all succeed, and the
+results below follow. `main` at `9dbc8bc91a0f916d033c62a5f2e106bf44036e2a`
+(PR #52) changes only the engine's version line and gives the same results.
 
 | What | Result on `main` |
 | --- | --- |
@@ -257,15 +259,18 @@ both by the engine of `main` and by this change:
 * `e73e82c`, retained from PUBLICATION-001 to -004;
 * `e904cde`, qualified by PUBLICATION-004;
 * `f7c5b6a`, framework `main` when this work was pinned;
-* `ed03dc9`, framework `main` after PR #73, merged during the final run. It adds
-  two public specifications.
+* `373891a`, framework `main` after PRs #73 and #74, when the final run started.
+  It adds three public specifications: two in `backtest` and the generic package
+  `Market.Optimization.Intraday_Sweeps`. The earlier runs used `ed03dc9`, after
+  PR #73 only, with the same results: 178 packages, 2,724 of 2,724 published, no
+  unexpected omission, no unresolved.
 
 | Revision | Schema 2 | Packages | Documented by GNATdoc | Published (and constants) | Unexpected omissions | Unresolved | Search | Body links, GNAT-confirmed | Equal to `main` |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `e73e82c` | 9/9 | 126 | 1,808 | 1,808 (+75) | 0 | 0 | 1,808/1,808 | 801/801 | 9/9 |
 | `e904cde` | 9/9 | 166 | 2,457 | 2,457 (+90) | 0 | 0 | 2,457/2,457 | 1,103/1,103 | 9/9 |
 | `f7c5b6a` | 9/9 | 172 | 2,634 | 2,634 (+150) | 0 | 0 | 2,634/2,634 | 1,187/1,187 | 9/9 |
-| `ed03dc9` | 9/9 | 178 | 2,724 | 2,724 (+150) | 0 | 0 | 2,724/2,724 | 1,223/1,223 | 9/9 |
+| `373891a` | 9/9 | 180 | 2,792 | 2,792 (+150) | 0 | 0 | 2,792/2,792 | 1,223/1,223 | 9/9 |
 
 "Documented by GNATdoc" counts the callables, types and subtypes in the entity
 lists of the original pages, read without the engine. Every one is published with
@@ -273,7 +278,10 @@ its own anchor, specification link and search entry. Every callable has a body
 link or an omission reason (`specification-abstract`,
 `unsupported-or-unresolved-profile`, `no-qualified-package-body`,
 `specification-renaming`, all as on `main`). GNAT's cross-reference confirms
-every body link.
+every body link. The callables of `Intraday_Sweeps` have no body link, with
+`no-qualified-package-body`: it is a generic package, and the engine does not
+take a generic package's body for an ordinary body. That is the existing generic
+limit, as on `main`.
 
 No framework specification contains a qualified character literal or another
 form whose reading changed, so every site is byte-identical to the one `main`
@@ -287,19 +295,23 @@ remedy is the setting.
 
 ## Regression and mutation
 
-* The complete suite, 1,100 tests, passes on Python 3.11, 3.12 and 3.13, each
+* The complete suite, 1,110 tests, passes on Python 3.11, 3.12 and 3.13, each
   normally and with `-O`; on 3.13 with the live Chromium tests. The wheel and the
   wheel rebuilt from the sdist pass the installed tests on each version.
 * The seven retained configurations of PUBLICATION-001 (the framework at
   `e73e82c`, OpenCV Core in four configurations, and MEL Bridge in two) are
   byte-identical to `main`.
-* MEL Bridge `e108396`: 1,107 of 1,108 callables have a body link, with outputs
-  equal to PUBLICATION-004's.
+* MEL Bridge `e108396`: 1,107 of 1,108 callables have a body link, with output
+  byte-identical to `main`'s.
 * The fixtures and qualifiers of PUBLICATION-001 to -004 pass with unchanged
-  results. The language-mode report is byte-identical to `main`'s, and the
-  renaming site is identical to PUBLICATION-004's. The source-view browser
-  qualification and the SOURCE-RETURN-001 qualifier (every source page has its
-  verified return link) also pass.
+  results. Each was also run with the engine of `main`. The language-mode,
+  marker and enumeration reports are byte-identical to `main`'s. The renaming
+  report is too, apart from its Chromium section, which only this change runs.
+  The marker and enumeration reports differ from PUBLICATION-002's in one digest:
+  that of a site that records the enhancer version, which is 0.1.10 since PR #52.
+  The source-view browser qualification and the SOURCE-RETURN-001 qualifier
+  (every source page has its verified return link) also pass. Both now compare
+  against frozen `main` `ece4ffc`, as `main` requires from 0.1.10 on.
 * 27 mutations, one at a time, each fail at least one test by assertion, with the
   same test count as an unmutated control that passes. They include the nine
   that the task requires: restoring the defect, literals as delimiters, lost

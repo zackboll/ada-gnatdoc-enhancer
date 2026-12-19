@@ -1,4 +1,5 @@
 {
+ "browser": "Chromium is run only with this change; with the engine of main the qualifier runs without --browser",
  "cases": {
   "ambiguous-use-visible": "pass",
   "attribute-target": "pass",
@@ -24,10 +25,16 @@
   "same-package-standard-prefix-missing": "pass",
   "swapped-sections": "pass"
  },
+ "cases_equal_to_main": true,
  "optimized_rc": 0,
  "optimized_report_identical": true,
  "rc": 0,
+ "report_equal_to_main_apart_from_browser": true,
  "result": "pass",
  "site": "pass",
- "site_output_equal_to_publication004": true
+ "site_output_equal_to_main": true,
+ "with_engine_of_main": {
+  "rc": 0,
+  "result": "pass"
+ }
 }

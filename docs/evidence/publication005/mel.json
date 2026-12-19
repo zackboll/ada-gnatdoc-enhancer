@@ -4,11 +4,7 @@
   "default": true,
   "mode": false
  },
- "equal_to_publication004": {
-  "default": true,
-  "main": true,
-  "mode": true
- },
+ "mode": "main publishes without the setting; mode differs from it only by the setting, as in PUBLICATION-004",
  "runs": {
   "default": {
    "body_links": 1107,
@@ -108,7 +104,7 @@
    ],
    "files": 154,
    "mode": null,
-   "output_sha256": "e68d94f04a48fd5c0bbbccd45bbe85c39682561aa7887559ac664e6ad6d22bbe"
+   "output_sha256": "2a5410bbb45b0dfa97960b8296f3699c3d8972a729a06e4e398f9e8e709e6b16"
   },
   "main": {
    "body_links": 1107,
@@ -208,7 +204,7 @@
    ],
    "files": 154,
    "mode": null,
-   "output_sha256": "e68d94f04a48fd5c0bbbccd45bbe85c39682561aa7887559ac664e6ad6d22bbe"
+   "output_sha256": "2a5410bbb45b0dfa97960b8296f3699c3d8972a729a06e4e398f9e8e709e6b16"
   },
   "mode": {
    "body_links": 1107,
@@ -308,7 +304,7 @@
    ],
    "files": 154,
    "mode": "gnat2022",
-   "output_sha256": "6b9317c24655ca83b97a22cb1859809ff3366dd41c7543ad556abe8fdaa7e516"
+   "output_sha256": "ece9d43569ba6ea3c31291b29778e895a2fe32f4166253ae07377fc02d4c151f"
   }
  }
 }

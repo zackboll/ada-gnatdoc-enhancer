@@ -10,7 +10,7 @@
   "assertion_failures": [],
   "errors": [],
   "outcome": "survived",
-  "ran": 1100,
+  "ran": 1110,
   "rc": 0
  },
  "method": "One exact substitution per copy of the tested tree, run with test_character_literals (Chromium tests skipped). detected: same test count as the passing unmutated control and at least one assertion failure. error-only, survived and infrastructure (no result, import, setup or copy failure, other test count) are reported separately and are not detections. Mutants that are not detected are run again with the whole suite. runner_checks are deliberate faults that must be classified as infrastructure.",

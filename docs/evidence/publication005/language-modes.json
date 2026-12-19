@@ -24,12 +24,12 @@
   "reserved-type": "pass",
   "wrong-end": "pass"
  },
- "main_report": "The same qualifier in the PUBLICATION-004 final run of 37312edb819b8efd9624a05872568b607ae35fbe, whose tree e032592fdc1fe2c921d3919d418988d80fe52484 is the tree of main. The PUBLICATION-003-R1 outputs differ since PR #53 changed source pages.",
+ "main_report": "The same qualifier with the engine of main, in the same run. The PUBLICATION-003-R1 outputs differ since PR #53 changed source pages.",
  "optimized_rc": 0,
  "optimized_report_identical": true,
  "rc": 0,
  "report_equal_to_main": true,
- "report_sha256": "0d52aee6c61fd0cec3a2a3b664d352043df5641c3e0119701be829dc6f870aba",
+ "report_sha256": "c6e6fbf387548f110f9dc913b03a6810269796b417a614ebccf1fe4fd3f97a2a",
  "result": "pass",
  "site_outputs_equal_to_publication003_r1": {
   "parallel-gnat2012": false,
