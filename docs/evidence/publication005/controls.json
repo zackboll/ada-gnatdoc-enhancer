@@ -204,11 +204,6 @@
   "checks": 1944,
   "command": "qualify_source_view.py --browser with the official 0.1.9 wheel as baseline and frozen main ece4ffc4b4739a7dd8d4d484b56878c8c06690c6, as main requires from v0.1.10 on",
   "external_requests": 0,
-  "first_attempt": {
-   "cause": "the harness passed the arguments of the script before the merge (official 0.1.8 wheel, no frozen main); it stopped at argument validation and qualified nothing. The stage was then run with the required arguments.",
-   "error": "ada_gnatdoc_enhancer.errors.EnhancementError: official wheel interpreter and frozen main required",
-   "rc": 1
-  },
   "navigation": 20,
   "rc": 0,
   "runtime_errors": 0

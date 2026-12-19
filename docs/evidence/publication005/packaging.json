@@ -15,8 +15,8 @@
     "wheel_record_hashes_and_sizes_verified": true
    },
    "dist_sha256": {
-    "ada_gnatdoc_enhancer-0.1.10-py3-none-any.whl": "ece2eb64f1dfecf3cec51bf5ba29c2f2f17075353f9c779c8732b7139f3c61e3",
-    "ada_gnatdoc_enhancer-0.1.10.tar.gz": "cf599b4496833b9d77daa657bf6675c1489d3422d1dbf488f7885fb4e7a666aa"
+    "ada_gnatdoc_enhancer-0.1.10-py3-none-any.whl": "ca242057c3dc562978470f9f0f434367418c2e86098c8fa2ec75a7284db23cec",
+    "ada_gnatdoc_enhancer-0.1.10.tar.gz": "03423df1743d0fb653f0aaf599bb5d001e90a148c317c72d999c84f255bd7c68"
    },
    "installed": {
     "sdist": {
@@ -36,29 +36,29 @@
    },
    "installed_tests_normal_and_optimized": {
     "sdist": [
-     "Ran 169 tests in 38.804s",
+     "Ran 169 tests in 35.684s",
      "OK (skipped=6)",
-     "Ran 169 tests in 35.569s",
+     "Ran 169 tests in 35.046s",
      "OK (skipped=6)",
-     "Ran 29 tests in 8.957s",
+     "Ran 29 tests in 8.450s",
      "OK",
-     "Ran 29 tests in 8.936s",
+     "Ran 29 tests in 8.497s",
      "OK"
     ],
     "wheel": [
-     "Ran 169 tests in 41.489s",
+     "Ran 169 tests in 38.614s",
      "OK (skipped=6)",
-     "Ran 169 tests in 40.991s",
+     "Ran 169 tests in 36.899s",
      "OK (skipped=6)",
-     "Ran 29 tests in 9.485s",
+     "Ran 29 tests in 8.659s",
      "OK",
-     "Ran 29 tests in 10.822s",
+     "Ran 29 tests in 9.061s",
      "OK"
     ]
    },
    "rc": 0,
    "sdist_rebuilt_wheel_sha256": {
-    "ada_gnatdoc_enhancer-0.1.10-py3-none-any.whl": "4162b53f11cfdd0c5426f81f02f9c1cc3f23d796099d69af21c54e1ee5c80461"
+    "ada_gnatdoc_enhancer-0.1.10-py3-none-any.whl": "50c808bae7bbd36d93f3e492a8968c88a700ac790aa3cc311c00895b041c76c9"
    }
   },
   "3.12": {
@@ -74,8 +74,8 @@
     "wheel_record_hashes_and_sizes_verified": true
    },
    "dist_sha256": {
-    "ada_gnatdoc_enhancer-0.1.10-py3-none-any.whl": "568a4409cb499c1151647628e2ca280b4c7714ebc7e04b9aa047a7a6cb6add7b",
-    "ada_gnatdoc_enhancer-0.1.10.tar.gz": "9e963c9738601e6db0224131ce10fbb26d7650f15c65bec265848bfcb2f5e178"
+    "ada_gnatdoc_enhancer-0.1.10-py3-none-any.whl": "6d2ab3c70e84476c3a5bc4de490f9aba450763fb87423ccb0cf51dc24f1fa715",
+    "ada_gnatdoc_enhancer-0.1.10.tar.gz": "1b7ffd29b313e3ec0bf4da7270ed7992714773d6540676529d86be441995aea9"
    },
    "installed": {
     "sdist": {
@@ -95,29 +95,29 @@
    },
    "installed_tests_normal_and_optimized": {
     "sdist": [
-     "Ran 169 tests in 35.401s",
+     "Ran 169 tests in 34.238s",
      "OK (skipped=6)",
-     "Ran 169 tests in 34.481s",
+     "Ran 169 tests in 33.974s",
      "OK (skipped=6)",
-     "Ran 29 tests in 8.780s",
+     "Ran 29 tests in 8.860s",
      "OK",
-     "Ran 29 tests in 8.762s",
+     "Ran 29 tests in 8.656s",
      "OK"
     ],
     "wheel": [
-     "Ran 169 tests in 36.511s",
+     "Ran 169 tests in 33.979s",
      "OK (skipped=6)",
-     "Ran 169 tests in 37.143s",
+     "Ran 169 tests in 34.123s",
      "OK (skipped=6)",
-     "Ran 29 tests in 8.710s",
+     "Ran 29 tests in 8.598s",
      "OK",
-     "Ran 29 tests in 8.855s",
+     "Ran 29 tests in 8.637s",
      "OK"
     ]
    },
    "rc": 0,
    "sdist_rebuilt_wheel_sha256": {
-    "ada_gnatdoc_enhancer-0.1.10-py3-none-any.whl": "940c6b46a3765732b78b094dce44ec44328aae788b8416b4713d398905796a93"
+    "ada_gnatdoc_enhancer-0.1.10-py3-none-any.whl": "8695431669aa27ff33ed7331ffb018b3de8b91fbebc1cc67c94b19a7a81c14bb"
    }
   },
   "3.13": {
@@ -133,8 +133,8 @@
     "wheel_record_hashes_and_sizes_verified": true
    },
    "dist_sha256": {
-    "ada_gnatdoc_enhancer-0.1.10-py3-none-any.whl": "810538f9f46ba6039ce38655e7c75ab4f0f4676171416c9c3801b974ad4fd559",
-    "ada_gnatdoc_enhancer-0.1.10.tar.gz": "130768e67de71943f5ea0f4a7076c53c0f13050581a5ca3ed8401611248192a4"
+    "ada_gnatdoc_enhancer-0.1.10-py3-none-any.whl": "344e48bb4d60f7f3e6a0e1a6e1fd33019aed81b07d20350387aef91c69ab9d98",
+    "ada_gnatdoc_enhancer-0.1.10.tar.gz": "17b2f07606f877462709ae1b44fb4c034d9c46c15f274842d574008b2ffb1dc6"
    },
    "installed": {
     "sdist": {
@@ -154,29 +154,29 @@
    },
    "installed_tests_normal_and_optimized": {
     "sdist": [
-     "Ran 169 tests in 32.780s",
+     "Ran 169 tests in 32.578s",
      "OK (skipped=6)",
-     "Ran 169 tests in 33.040s",
+     "Ran 169 tests in 32.505s",
      "OK (skipped=6)",
-     "Ran 29 tests in 7.921s",
+     "Ran 29 tests in 8.170s",
      "OK",
-     "Ran 29 tests in 8.013s",
+     "Ran 29 tests in 8.586s",
      "OK"
     ],
     "wheel": [
-     "Ran 169 tests in 32.179s",
+     "Ran 169 tests in 32.728s",
      "OK (skipped=6)",
-     "Ran 169 tests in 35.187s",
+     "Ran 169 tests in 32.802s",
      "OK (skipped=6)",
-     "Ran 29 tests in 8.604s",
+     "Ran 29 tests in 8.281s",
      "OK",
-     "Ran 29 tests in 8.041s",
+     "Ran 29 tests in 8.222s",
      "OK"
     ]
    },
    "rc": 0,
    "sdist_rebuilt_wheel_sha256": {
-    "ada_gnatdoc_enhancer-0.1.10-py3-none-any.whl": "51cf376f59a0a05fe33b624c9720b516712cd749132e306efe7183da28011cdf"
+    "ada_gnatdoc_enhancer-0.1.10-py3-none-any.whl": "f650e9b3c4908d0665c041450ebc315cdd937be3d9cbb819aa2467f735609125"
    }
   }
  }

@@ -25,17 +25,100 @@
   "tree": "1c48157a1425e699c0ea495e338291e3be264e4e"
  },
  "merge_of_main": {
-  "event": "PR #52 (the v0.1.10 candidate, frozen on ece4ffc) was merged into main at 2026-12-18T23:59:01Z, after PR #55 was opened at 61a109c (2026-12-18T22:27:30Z). main moved from ece4ffc to 9dbc8bc; its engine changed only in the version line.",
-  "merge": {
-   "commit": "ae1511d0ee676d36f84a57728ab13474f92ecc54",
-   "parents": [
-    "61a109c1f2d342a64f0cc253f4ee4bd37ad233dc",
-    "9dbc8bc91a0f916d033c62a5f2e106bf44036e2a"
-   ]
+  "base": "9dbc8bc91a0f916d033c62a5f2e106bf44036e2a",
+  "browser_checks": 72,
+  "browser_nonzero": [],
+  "commit": "ae1511d0ee676d36f84a57728ab13474f92ecc54",
+  "complete": true,
+  "delivered_head": {
+   "base": "9dbc8bc91a0f916d033c62a5f2e106bf44036e2a",
+   "browser_checks": 72,
+   "browser_nonzero": [],
+   "commit": "659f874d8e9428dcf7ae33254cc5cb9e8cb0caab",
+   "complete": true,
+   "equal_to_merge": {
+    "comparison/comparison.json": true,
+    "language-modes/qualification.json": true,
+    "literals/qualification.json": true,
+    "mel-pinned-main.json": true,
+    "mel-pinned-mode.json": true,
+    "renamings/qualification.json": true,
+    "table-current.json": true,
+    "table-latest.json": true,
+    "table-refreshed.json": true,
+    "table-retained-default.json": true,
+    "table-retained.json": true
+   },
+   "hosted_failure": "examples-browser failed in both runs, in the v0.1.10 release step: \"unclassified runtime package delta: src/ada_gnatdoc_enhancer/authored.py\". Its later steps were skipped. See release-0110.json.",
+   "hosted_runs": [
+    {
+     "event": "push",
+     "head": "659f874d8e9428dcf7ae33254cc5cb9e8cb0caab",
+     "jobs": {
+      "examples-browser": "failure",
+      "search-browser": "success",
+      "source-view-browser": "success",
+      "test (3.11)": "success",
+      "test (3.12)": "success",
+      "test (3.13)": "success",
+      "wheel (3.11)": "success",
+      "wheel (3.12)": "success",
+      "wheel (3.13)": "success"
+     },
+     "run": 50433278706
+    },
+    {
+     "event": "pull_request",
+     "head": "659f874d8e9428dcf7ae33254cc5cb9e8cb0caab",
+     "jobs": {
+      "examples-browser": "failure",
+      "search-browser": "success",
+      "source-view-browser": "success",
+      "test (3.11)": "success",
+      "test (3.12)": "success",
+      "test (3.13)": "success",
+      "wheel (3.11)": "success",
+      "wheel (3.12)": "success",
+      "wheel (3.13)": "success"
+     },
+     "run": 50433282830
+    }
+   ],
+   "mutation_totals": {
+    "detected": 27
+   },
+   "stages": 55,
+   "stages_nonzero": {
+    "literals-main": 1,
+    "onmain": 1
+   },
+   "tree": "cce72ec9188ff29d8e371a3ff6957c45b5c069e4"
   },
+  "event": "PR #52 (the v0.1.10 candidate, frozen on ece4ffc) was merged into main at 2026-12-18T23:59:01Z, after PR #55 was opened at 61a109c (2026-12-18T22:27:30Z). main moved from ece4ffc to 9dbc8bc; its engine changed only in the version line.",
+  "expected_nonzero": "onmain and literals-main, as before",
+  "harness_error": {
+   "cause": "the harness passed the arguments of the script before the merge (official 0.1.8 wheel, no frozen main); argument validation stopped it before anything was qualified. The stage was rerun with the official 0.1.9 wheel and frozen main and passed.",
+   "error": "ada_gnatdoc_enhancer.errors.EnhancementError: official wheel interpreter and frozen main required",
+   "rc": 1,
+   "stage": "source-view"
+  },
+  "mutation_totals": {
+   "detected": 27
+  },
+  "parents": [
+   "61a109c1f2d342a64f0cc253f4ee4bd37ad233dc",
+   "9dbc8bc91a0f916d033c62a5f2e106bf44036e2a"
+  ],
+  "stages": 55,
+  "stages_nonzero": {
+   "literals-main": 1,
+   "onmain": 1
+  },
+  "superseded_because": "R1: the v0.1.10 release qualification is bound to its pinned candidate, and later main is qualified as its successor",
+  "tree": "c22ed8b7c2f53ce8479df1fdae2ad00fc716ccdd",
   "union": "every file changed by one side only keeps that side content; README.md and docs/compatibility.md keep both changes"
  },
- "reused": "nothing: every stage was run again on the tested merge commit",
+ "reused": "nothing: every stage was run again on the tested commit",
  "second_commit": {
   "base": "ece4ffc4b4739a7dd8d4d484b56878c8c06690c6",
   "commit": "ce681c4a48dba1cc8f8e6cc5de052f87494e6da2",

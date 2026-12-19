@@ -41,7 +41,7 @@
    }
   }
  },
- "evidence_source": "git archive ae1511d0ee676d36f84a57728ab13474f92ecc54, not the working tree; tests run with -B",
+ "evidence_source": "git archive 30dfb07db8bea8e99d0cf30b9ebbbd1d1655e718, not the working tree; tests run with -B",
  "framework": {
   "current": {
    "commit": "e904cdedf6a646710958104e0b12f26aa0e31c5d",
@@ -90,6 +90,6 @@
   "main": "57471778c203b5b871df457c6c8ec67b1d4d103b",
   "tested": "d7043710351ee17d3449090afbf5c1fb729e070d"
  },
- "tested_commit": "ae1511d0ee676d36f84a57728ab13474f92ecc54",
- "tested_tree": "c22ed8b7c2f53ce8479df1fdae2ad00fc716ccdd"
+ "tested_commit": "30dfb07db8bea8e99d0cf30b9ebbbd1d1655e718",
+ "tested_tree": "5e24fd8d867c1c3bac913b8ec7b0597fcf585c79"
 }

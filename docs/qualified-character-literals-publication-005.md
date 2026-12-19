@@ -295,7 +295,7 @@ remedy is the setting.
 
 ## Regression and mutation
 
-* The complete suite, 1,110 tests, passes on Python 3.11, 3.12 and 3.13, each
+* The complete suite, 1,118 tests, passes on Python 3.11, 3.12 and 3.13, each
   normally and with `-O`; on 3.13 with the live Chromium tests. The wheel and the
   wheel rebuilt from the sdist pass the installed tests on each version.
 * The seven retained configurations of PUBLICATION-001 (the framework at
@@ -355,6 +355,20 @@ change, another version line, or an added or removed runtime file still fails
 the historical check; so does a non-pinned or dirty subject. A successor fails
 with an unclassified file, other content, a missing change, a reordered
 classification, or a classification outside the runtime tree.
+
+Results, recorded in `evidence/publication005/release-0110.json`:
+
+* The hosted error was reproduced locally with the hosted command.
+* The unchanged checker, run from the pinned candidate's own scripts, passes on
+  it: 17 profiles, version-only against three authorities.
+* With R1, every step of `examples-browser` passes when run locally from the
+  workflow text, including the five that the failure had skipped.
+* The successor's 17 profiles differ from each authority only in the version
+  line of `api/presentation.json`, and they are byte-identical to the pinned
+  candidate's.
+* Each of the 19 mutants of these checks fails an assertion: three in the
+  unchanged `check_runtime`, which no test covered before, and sixteen in the
+  new bindings. The unmutated control passes.
 
 ## Limits
 

@@ -1,13 +1,16 @@
 # GNATDOC-PUBLICATION-005 evidence
 
-Produced on 2026-12-18 from `git archive` of the tested commit
-`ae1511d0ee676d36f84a57728ab13474f92ecc54` (tree
-`c22ed8b7c2f53ce8479df1fdae2ad00fc716ccdd`), not from a working tree. It merges
-the base, `main` at `9dbc8bc91a0f916d033c62a5f2e106bf44036e2a`, into the change.
-`main` moved there from `ece4ffc4b4739a7dd8d4d484b56878c8c06690c6` (PR #54) when
-PR #52, the v0.1.10 candidate, was merged after this change was first delivered.
-The engine of `9dbc8bc` differs from `ece4ffc` only in its version line. The
-commit that updates this directory changes only documentation and evidence.
+Produced on 2026-12-19 from `git archive` of the tested commit
+`30dfb07db8bea8e99d0cf30b9ebbbd1d1655e718` (tree
+`5e24fd8d867c1c3bac913b8ec7b0597fcf585c79`), not from a working tree. Its base
+is `main` at `9dbc8bc91a0f916d033c62a5f2e106bf44036e2a`, which `ae1511d` merged
+into the change. `main` moved there from
+`ece4ffc4b4739a7dd8d4d484b56878c8c06690c6` (PR #54) when PR #52, the v0.1.10
+candidate, was merged after this change was first delivered. The engine of
+`9dbc8bc` differs from `ece4ffc` only in its version line. `30dfb07` (R1) binds
+the v0.1.10 release qualification to that candidate and qualifies this change as
+its successor (`release-0110.json`). It changes no runtime file. The commit
+that updates this directory changes only documentation and evidence.
 
 | File | Content |
 | --- | --- |
@@ -23,6 +26,7 @@ commit that updates this directory changes only documentation and evidence.
 | `unit.json` | Complete suite on Python 3.11, 3.12 and 3.13, normal and `-O`, with live Chromium tests on 3.13 |
 | `mutation.json` | 27 mutations with an unmutated control and runner checks: all detected by failed assertions |
 | `packaging.json` | Wheel and sdist builds, content audits and installed tests per Python version |
+| `release-0110.json` | R1: the hosted failure of the v0.1.10 release step, its local reproduction, the unchanged checker on the pinned candidate, the `examples-browser` job run locally step by step, release-candidate and successor results, 19 mutation controls |
 
 How to read the results:
 
@@ -64,8 +68,19 @@ How to read the results:
   beginning. In that run, the first source-view attempt failed at argument
   validation: the harness still passed the arguments that the script took
   before the merge. It was rerun with the official 0.1.9 wheel and frozen
-  `main`, as the merged script requires (`controls.json`). No stage of an
-  earlier run was reused.
+  `main`, as the merged script requires. Its documentation commit (`659f874`)
+  was qualified again with the same results. Hosted CI then failed in
+  `examples-browser`: the v0.1.10 release step treated this branch as the
+  release candidate. R1 (`30dfb07`) corrects the subject of that step and was
+  qualified from the beginning. No stage of an earlier run was reused.
+* **`release-0110.json`.** The hosted error was reproduced locally with the
+  same command. The unchanged checker passes on the pinned candidate `9dbc8bc`.
+  With R1, the job's steps all pass locally, including the five that the
+  failure had skipped. The successor's 17 disabled profiles differ from each
+  authority only in `api/presentation.json` (the version line), and they are
+  byte-identical to the pinned candidate's. Each of the 19 mutants of the
+  release checks fails an assertion. The unmutated control passes the module
+  (18 tests) and the complete suite.
 * **`language-modes.json`, `renamings.json`.** The language-mode report is
   byte-identical to the one that the engine of `main` produces in the same run.
   It differs from PUBLICATION-003-R1, because PR #53 changed the source pages.
