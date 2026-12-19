@@ -1,6 +1,34 @@
 # Auditable release preparation and later publication
 
-## GNATDOC-REL-021: v0.1.9 preparation only (current)
+## GNATDOC-REL-022: v0.1.10 preparation only (current)
+
+Refresh `main` and confirm PRs #51, #53 and #54 in merged main
+`ece4ffc4b4739a7dd8d4d484b56878c8c06690c6` (tree
+`e032592fdc1fe2c921d3919d418988d80fe52484`). Request an integration freeze; if
+`main` advances, report `INTEGRATION_STALE` instead of requalifying
+automatically. Independently acquire all four official v0.1.9 assets, verify
+their digests and the annotated tag, and check that no v0.1.10 tag or release
+exists. Preserve the BODY-006 integration evidence from historical main
+`7a4765c7b1e7ce72c07d7055c7d24bc0ff2aa3a7`. Follow the
+[v0.1.10 release record](release-0.1.10-qualification.md) for authorities,
+the change inventory, permitted publication differences and the gates.
+
+The only runtime change from frozen merged main is the version literal
+(`release_0110_authorities.check_runtime`). Reuse hash-verified immutable
+historical inputs instead of reconstructing them. Run the compiler,
+dual-authority, Chromium, BROWSER-001, 18-cell distribution and upgrade gates
+against the exact committed candidate; build wheel and sdist from a clean
+`git archive`; record provenance with
+`scripts/record_candidate_provenance.py --qualification`.
+
+Open one non-draft PR against refreshed main. Require both exact-head hosted
+workflows, verify the synthetic merge tree and audit downloaded artifacts.
+Request independent technical review. Keep `publication_authorized: false`;
+no approval on your own behalf, auto-merge, merge, tag, release, registry
+upload or consumer change. Publication and downstream adoption are separately
+authorized tasks that rebuild and requalify from approved merged main.
+
+## Historical GNATDOC-REL-021: v0.1.9 preparation (subsequently published)
 
 Refresh `main` and verify PR #40's reviewed tree and all nine jobs of the exact
 merged-main run. Independently acquire all four v0.1.8 assets, verify their

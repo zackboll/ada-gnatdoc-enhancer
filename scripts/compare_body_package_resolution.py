@@ -1,13 +1,19 @@
-"""BODY-004B byte projection; historical comparisons retain their old contract."""
+"""BODY-004B byte projection; historical comparisons retain their old contract.
+
+Baselines are always v0.1.9 engines. With ``release=True`` the candidate is the
+v0.1.10 release engine and the projection additionally applies exactly the
+release-version line transition of ``compare_release_019_0110``.
+"""
 from compare_expression_destinations import project_additions
 from compare_release_016_017 import files, require
 from compare_release_017_018 import MANIFEST, manifest, sha
+from compare_release_019_0110 import advance
 
 
 TRANSITIONS = {'unsupported-or-unresolved-profile', 'unsupported-or-nonconformant-body-profile'}
 
 
-def compare(baseline, candidate, *, schema, authorized=None, backlinks=None):
+def compare(baseline, candidate, *, schema, authorized=None, release=False, backlinks=None):
     old, new = files(baseline), files(candidate)
     require(old.keys() == new.keys() and MANIFEST in old, 'publication file inventory changed')
     a = manifest(old[MANIFEST], '0.1.9')
@@ -36,6 +42,8 @@ def compare(baseline, candidate, *, schema, authorized=None, backlinks=None):
                 'oracle has a destination collision')
     wanted = project_additions(old, a, schema=schema, destinations=destinations, omission=omissions,
                                kinds=('procedure', 'function'))
+    if release:
+        wanted[MANIFEST] = advance(wanted[MANIFEST])
     if backlinks is not None:
         from qualify_source_return import project_backlinks
         wanted = project_backlinks(wanted, backlinks)

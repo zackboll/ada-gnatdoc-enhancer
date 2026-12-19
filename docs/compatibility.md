@@ -2,12 +2,13 @@
 
 ## Current preparation boundary
 
-See [v0.1.9 qualification](release-0.1.9-qualification.md) and the
-[release compatibility matrix](release-compatibility.md). Source browsing stays
-off by default. Schema 1 supports specifications; schema 2 is an explicit opt-in
-to complete, source-authorized implementation bodies, now with verified links
-to supported expression completions. Source/native verification
-is unchanged, and consumer adoption is separate from this preparation.
+See the [v0.1.10 release record](release-0.1.10-qualification.md) and the
+[release compatibility matrix](release-compatibility.md). Official v0.1.9 is
+the latest published release. Source browsing stays off by default. Schema 1
+supports specifications; schema 2 is an explicit opt-in to complete,
+source-authorized implementation bodies, with verified links to supported
+ordinary and expression completions. Source/native verification is unchanged,
+and consumer adoption is separate from this preparation.
 
 ## Historical v0.1.6 preparation boundary
 
@@ -193,10 +194,9 @@ GNATdoc 26.0.0 can leave lines with a lone comma in an abbreviated
 enumeration (more than ten literals). `enumeration-first-eight-last-lone-commas`
 accepts them only if the native lines equal GNATdoc's own abbreviation of the
 source declaration. Other excess commas, aspects and layouts stay rejected,
-and the existing abbreviation rule is unchanged. Schema-2 source browsing does
-not support a package body that declares a subprogram named `Parallel`. See
-`docs/enumeration-commas-publication-002.md`. (Since GNATDOC-PUBLICATION-003 it
-does, if the project sets `sources.language_mode`.)
+and the existing abbreviation rule is unchanged. See
+`docs/enumeration-commas-publication-002.md`. For an identifier such as
+`Parallel`, select the supported GNAT mode described below.
 
 ## GNATDOC-PUBLICATION-003 language modes
 
@@ -222,16 +222,22 @@ is byte-identical. Releases up to 0.1.9 reject such a declaration. See
 
 ## GNATDOC-PUBLICATION-005 qualified character literals
 
-Every reader of Ada text now takes an apostrophe after a name, a literal, a
-closing bracket or `all`, `delta` or `digits` for a tick, as GNAT does. So `Character'('A')` in a
-specification no longer removes the declarations of its package from the source
-view and the search index. Publication is rejected when GNATdoc 26's entity list
-documents a callable, type or subtype that is not in the source inventory, when
-a package's declaration boundaries cannot be established, or when a
-specification contains a quotation mark or apostrophe that no lexical rule
-explains. Output for sites accepted before is byte-identical. Releases up to
-0.1.9 published an affected package without its declarations and without a
-message. See `docs/qualified-character-literals-publication-005.md`.
+Every reader of Ada text now takes an apostrophe for a tick after a name, a
+literal, a closing bracket, or `all`, `delta` or `digits`, as GNAT does. So
+`Character'('A')` in a specification no longer removes the declarations of its
+package from the source view and the search index. Publication is rejected in
+three cases:
+
+* GNATdoc 26's entity list documents a callable, type or subtype that is not in
+  the source inventory;
+* a package's declaration boundaries cannot be established;
+* a specification contains a quotation mark or apostrophe that no lexical rule
+  explains.
+
+Output for sites accepted before is byte-identical. Releases up to 0.1.9, and
+the unpublished v0.1.10 candidate, publish an affected package without its
+declarations and without a message. See
+`docs/qualified-character-literals-publication-005.md`.
 
 ## GNATDOC-006 generic-instance presentation (historical)
 

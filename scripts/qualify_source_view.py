@@ -2,7 +2,8 @@
 """Complete retained GNATdoc 26 MEL/Core source publications and Chromium gates.
 
 No consumer changes or fresh compiler/GNATdoc acquisition. --baseline-python
-must use the independently hash-checked official v0.1.8 wheel.
+must use the independently hash-checked official v0.1.9 wheel. The historical
+v0.1.8 highlighting gate is reproduced by the frozen main copy of this script.
 """
 from __future__ import annotations
 
@@ -72,13 +73,20 @@ def compare_source_outputs(old, candidate, highlighted):
                 baseline_sha256=before, candidate_sha256=after)
 
 
-def prepare(repository, workspace, baseline_python):
-    from compare_release_018_019 import compare
+def prepare(repository, workspace, baseline_python, frozen_main=None):
+    from compare_release_019_0110 import compare
     from qualify_source_return import configured_authority, coverage
-    from release_019_authorities import OFFICIAL_CHECK
+    from release_0110_authorities import CANDIDATE, check_frozen, render
 
     inventory = {}
-    require(__version__ == '0.1.9', 'wrong candidate source-view version')
+    require(__version__ == CANDIDATE, 'wrong candidate source-view version')
+    if frozen_main:
+        check_frozen(frozen_main)
+    engines = {}
+    if baseline_python:
+        engines['official'] = dict(official=baseline_python)
+    if frozen_main:
+        engines['frozen'] = dict(frozen=frozen_main)
     for name, filename in (('mel', 'docs/gnatdoc-enhance.toml'), ('core', 'default.toml')):
         print('Qualifying '+name, flush=True)
         fixture = repository/'tests/real-fixtures'/('search-' + name)
@@ -89,17 +97,14 @@ def prepare(repository, workspace, baseline_python):
         config = load(root, filename)
         disabled = workspace/(name+'-disabled'); shutil.copytree(fixture/'pristine', disabled)
         enhance(config, disabled); verify(config, disabled)
-        parity = None
-        if baseline_python:
-            old = workspace/(name+'-baseline'); shutil.copytree(fixture/'pristine', old)
-            code = OFFICIAL_CHECK + ('from pathlib import Path; from ada_gnatdoc_enhancer.config import load; '
+        parity = {}
+        for authority, engine in engines.items():
+            old = workspace/f'{name}-{authority}-disabled'; shutil.copytree(fixture/'pristine', old)
+            code = ('\nfrom pathlib import Path; from ada_gnatdoc_enhancer.config import load; '
                     'from ada_gnatdoc_enhancer.pipeline import enhance, verify; '
                     f'c=load(Path({str(root)!r}), {filename!r}); p=Path({str(old)!r}); enhance(c,p); verify(c,p)')
-            env = dict(os.environ)
-            env.pop('PYTHONPATH', None)
-            subprocess.run([str(baseline_python), '-c', code],
-                           cwd=workspace, env=env, check=True)
-            parity = compare(old, disabled, authority='official', schema=0)
+            render(code, workspace, **engine)
+            parity[authority] = compare(old, disabled, authority=authority, schema=0)
         evidence = dict(schema_version=1, files={n: d for n, d in hashes(fixture/'pristine').items()
                         if n.endswith('.html') or n == 'api/gnatdoc.css'}, sources={
                         p.path.relative_to(root).as_posix(): digest(p.path.read_bytes())
@@ -112,23 +117,26 @@ def prepare(repository, workspace, baseline_python):
         # qualification uses the same validated contract as the TOML loader.
         config = replace(config, source_view=options, search=True, resizable_sidebar=True)
         compatibility = {}
-        if baseline_python:
+        if engines:
             for highlight in (False, True):
                 label = 'highlighted' if highlight else 'plain'
-                old = workspace/(name+'-official-'+label)
                 candidate = workspace/(name+'-candidate-'+label)
-                for output in (old, candidate): shutil.copytree(fixture/'pristine', output)
-                code = ('from pathlib import Path; from dataclasses import replace; '
+                shutil.copytree(fixture/'pristine', candidate)
+                enhance(replace(config, highlight=highlight), candidate)
+                verify(replace(config, highlight=highlight), candidate)
+                compatibility[label] = {}
+                for authority, engine in engines.items():
+                    old = workspace/f'{name}-{authority}-{label}'
+                    shutil.copytree(fixture/'pristine', old)
+                    code = ('\nfrom pathlib import Path; from dataclasses import replace; '
                         'from ada_gnatdoc_enhancer.config import load; '
                         'from ada_gnatdoc_enhancer.pipeline import enhance, verify; '
                         f'c=replace(load(Path({str(root)!r}), {filename!r}), '
                         f'source_view={options!r}, search=True, resizable_sidebar=True, highlight={highlight!r}); '
                         f'p=Path({str(old)!r}); enhance(c,p); verify(c,p)')
-                subprocess.run([str(baseline_python), '-c', OFFICIAL_CHECK+code],
-                               cwd=workspace, env=env, check=True)
-                enhance(replace(config, highlight=highlight), candidate)
-                verify(replace(config, highlight=highlight), candidate)
-                compatibility[label] = compare(old, candidate, authority='official', schema=1, backlinks=backlinks)
+                    render(code, workspace, **engine)
+                    compatibility[label][authority] = compare(old, candidate, authority=authority, schema=1,
+                                                              backlinks=backlinks if authority == 'official' else None)
         site = workspace/name; shutil.copytree(fixture/'pristine', site)
         stats = enhance(config, site); verify(config, site)
         returns = coverage(site, root, backlinks)
@@ -460,7 +468,8 @@ if __name__ == '__main__':
     parser.add_argument('--repository', type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument('--workspace', type=Path, required=True)
     parser.add_argument('--baseline-python', type=Path,
-                        help='interpreter with the independently verified official v0.1.8 wheel')
+                        help='interpreter with the independently verified official v0.1.9 wheel')
+    parser.add_argument('--frozen-main', type=Path, help='worktree of frozen feature-complete main')
     parser.add_argument('--browser', action='store_true')
     parser.add_argument('--browser-only', action='store_true')
     args = parser.parse_args()
@@ -468,7 +477,8 @@ if __name__ == '__main__':
         inventory = json.loads((args.workspace/'publication.json').read_text())
     else:
         args.workspace.mkdir(parents=True, exist_ok=False)
-        require(args.baseline_python is not None, 'official wheel interpreter required')
-        inventory = prepare(args.repository, args.workspace, args.baseline_python)
+        require(args.baseline_python is not None and args.frozen_main is not None,
+                'official wheel interpreter and frozen main required')
+        inventory = prepare(args.repository, args.workspace, args.baseline_python.absolute(), args.frozen_main.resolve())
     if args.browser or args.browser_only: browser(args.workspace, inventory)
     print(json.dumps({name: data['counts'] for name, data in inventory.items()}))

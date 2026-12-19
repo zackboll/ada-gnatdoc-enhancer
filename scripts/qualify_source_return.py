@@ -307,11 +307,15 @@ def browser(site, expected, output):
     return result
 
 
-def retained(repository, workspace, starting_main, official_python):
+def retained(repository, workspace, starting_main, official_python, frozen_main=None):
     """Rebuild retained, authenticated fixtures with each of the three engines."""
     from ada_gnatdoc_enhancer.pipeline import enhance, verify
     from pin_source_view import pin
     from qualify_body_navigation import BASELINE, commands_overlay
+    if frozen_main:
+        from compare_release_019_0110 import advance, compare as compare_release
+        from release_0110_authorities import check_frozen, render
+        check_frozen(frozen_main)
 
     require(subprocess.check_output(['git', '-C', str(starting_main), 'rev-parse', 'HEAD', 'HEAD^{tree}'])
             .decode().splitlines() == [START, START_TREE], 'wrong starting main identity')
@@ -379,8 +383,20 @@ def retained(repository, workspace, starting_main, official_python):
             initial = inventory(candidate)
             require(enhance(config, candidate)['mode'] == 'verified' and
                     initial == inventory(candidate) == inventory(rebuilt), 'return publication not deterministic')
+            if frozen_main:
+                frozen = work/f'frozen-{label}'
+                shutil.copytree(pristine, frozen)
+                render('\n'+code+f'p = Path({str(frozen)!r}); enhance(config, p); verify(config, p)',
+                       work, frozen=frozen_main)
+                historical = project_backlinks(files(baseline), expected)
+                historical[MANIFEST] = advance(historical[MANIFEST])
+                require(historical == files(candidate), 'unclassified pre-return main publication delta')
+                comparison = compare_release(frozen, candidate, authority='frozen', schema=schema)
+                comparison['historical_source_returns'] = len(expected)
+            else:
+                comparison = compare(baseline, candidate, expected)
             results[name][label] = dict(
-                comparison=compare(baseline, candidate, expected),
+                comparison=comparison,
                 official_sha256=inventory(official), official=coverage(official, root, expected),
                 baseline=coverage(baseline, root, expected), candidate=coverage(candidate, root, expected))
             require(results[name][label]['candidate']['verified_backlinks'] == len(expected),
@@ -400,13 +416,18 @@ def main():
     parser.add_argument('--retained', type=Path, help='qualify the retained Core, MEL and Scheduling fixtures here')
     parser.add_argument('--starting-main', type=Path)
     parser.add_argument('--official-python', type=Path)
+    parser.add_argument('--frozen-main', type=Path)
     args = parser.parse_args()
     if args.retained:
         if args.starting_main is None or args.official_python is None:
             parser.error('--retained requires --starting-main and --official-python')
+        from ada_gnatdoc_enhancer import __version__
+        require(__version__ != '0.1.10' or args.frozen_main is not None,
+                'v0.1.10 retained qualification requires frozen main')
         args.retained.mkdir(parents=True)
         retained(Path(__file__).resolve().parents[1], args.retained.resolve(),
-                 args.starting_main.resolve(), args.official_python.absolute())
+                 args.starting_main.resolve(), args.official_python.absolute(),
+                 args.frozen_main.resolve() if args.frozen_main else None)
         return
     if not all((args.root, args.config, args.pristine, args.baseline, args.candidate)):
         parser.error('provide --retained or all of --root, --config, --pristine, --baseline and --candidate')

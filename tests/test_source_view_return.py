@@ -17,7 +17,8 @@ from _helper import Fixture
 
 with patch.object(sys, 'path', [str(Path(__file__).resolve().parents[1]/'scripts'), *sys.path]):
     from qualify_source_return import authority, backlink_mutations, coverage, compare
-    from compare_release_018_019 import compare as compare_release
+    from compare_release_018_019 import compare as compare_historical
+    from compare_release_019_0110 import compare as compare_release
 
 
 class ReturnLinks(unittest.TestCase):
@@ -133,14 +134,29 @@ class ReturnLinks(unittest.TestCase):
                     enhance(config, old)
                 baseline = old/'api/presentation.json'
                 original = json.loads(baseline.read_bytes())
-                original['enhancer_version'] = '0.1.8'
+                original['enhancer_version'] = '0.1.9'
                 baseline.write_text(sorted_json(original))
                 enhance(config, new); verify(config, new)
+                # The historical gate stays pinned to the historical versions.
+                historical_old, historical_new = (self.root/f'{label}-{schema}'
+                                                   for label in ('v018', 'v019'))
+                for site, historical, version in ((old, historical_old, '0.1.8'), (new, historical_new, '0.1.9')):
+                    shutil.copytree(site, historical)
+                    path = historical/'api/presentation.json'
+                    data = json.loads(path.read_bytes())
+                    data['enhancer_version'] = version
+                    path.write_text(sorted_json(data))
+                compare_historical(historical_old, historical_new, authority='official', schema=schema,
+                                   backlinks=self.expected)
+                for label in backlink_mutations(historical_new, self.expected):
+                    with self.subTest(historical_mutation=label), self.assertRaisesRegex(ValueError, 'unclassified v0.1.9'):
+                        compare_historical(historical_old, historical_new, authority='official', schema=schema,
+                                           backlinks=self.expected)
                 compare_release(old, new, authority='official', schema=schema, backlinks=self.expected)
-                with self.assertRaisesRegex(ValueError, 'unclassified v0.1.9'):
+                with self.assertRaisesRegex(ValueError, 'unclassified v0.1.10'):
                     compare_release(old, new, authority='official', schema=schema)
                 for label in backlink_mutations(new, self.expected):
-                    with self.subTest(mutation=label), self.assertRaisesRegex(ValueError, 'unclassified v0.1.9'):
+                    with self.subTest(mutation=label), self.assertRaisesRegex(ValueError, 'unclassified v0.1.10'):
                         compare_release(old, new, authority='official', schema=schema, backlinks=self.expected)
                 # A correctly placed hyperlink must not bless a different line number.
                 name = next(iter(self.expected))
@@ -152,5 +168,5 @@ class ReturnLinks(unittest.TestCase):
                 data = json.loads(manifest.read_bytes())
                 data['output_sha256'][name] = digest(raw)
                 manifest.write_text(sorted_json(data))
-                with self.assertRaisesRegex(ValueError, 'unclassified v0.1.9'):
+                with self.assertRaisesRegex(ValueError, 'unclassified v0.1.10'):
                     compare_release(old, new, authority='official', schema=schema, backlinks=self.expected)
