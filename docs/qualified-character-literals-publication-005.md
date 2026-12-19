@@ -322,6 +322,40 @@ remedy is the setting.
 * With the engine of `main`, the new tests fail: 84 assertion failures. 25 errors
   come from interfaces that `main` lacks.
 
+## Release qualification after v0.1.10 (R1)
+
+PR #52 merged the v0.1.10 candidate into `main` as `9dbc8bc` while this change
+was under review. Its `examples-browser` job ran the v0.1.10 release qualifier
+on the checked-out workspace. That qualifier requires the runtime tree to equal
+frozen `main` `ece4ffc` apart from the two version lines. On this branch, the
+first runtime file that PUBLICATION-005 changes, `authored.py`, was reported:
+`unclassified runtime package delta`. The check was right. Its subject was not:
+after the merge, the workspace is a later revision, not the release candidate.
+
+The release qualification is now bound to its subject, as v0.1.9's was after
+its release (`examples-release-019`):
+
+* **Historical.** The CI step checks out the pinned candidate `9dbc8bc` in its
+  own worktree and imports its engine. The qualifier refuses another commit or
+  tree, a dirty checkout, or an engine imported from elsewhere. `check_runtime`
+  and every comparison are unchanged, so the candidate is still version-only
+  against official v0.1.9, frozen `main` and the R1 authority.
+* **Successor.** A second step qualifies the workspace with
+  `--release-candidate`. The pinned candidate is checked first, as above. The
+  workspace's runtime tree must then equal the candidate's with exactly the
+  reviewed changes in `release_0110_authorities.SUCCESSORS` applied. For
+  PUBLICATION-005 these are the 17 files it changes, each with its sha256
+  before and after. Any other file or content, and any added or removed file,
+  is an unclassified delta. The workspace's retained disabled profiles must
+  then be version-only against the same three authorities. PUBLICATION-005
+  changes none of them.
+
+`tests/test_release_019_0110.py` holds the controls. A later revision, a byte
+change, another version line, or an added or removed runtime file still fails
+the historical check; so does a non-pinned or dirty subject. A successor fails
+with an unclassified file, other content, a missing change, a reordered
+classification, or a classification outside the runtime tree.
+
 ## Limits
 
 * The entity-list check needs GNATdoc 26's page layout. A page without the list
