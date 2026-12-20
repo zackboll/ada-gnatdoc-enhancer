@@ -33,9 +33,10 @@ def public_symbols(config, native):
     for key, package in sorted(source.items()):
         if 'internal' in key.split('.'):
             continue
-        header = HEADER.search(mask_ada(package.source))
+        header = HEADER.search(mask_ada(package.source, reserved=package.reserved))
         require(header is not None, 'missing symbol owner header')
-        public = mask_ada(visible_prefix(package.source, header.end()))
+        public = mask_ada(visible_prefix(package.source, header.end(), package.reserved),
+                          reserved=package.reserved)
         # The historical scanner's line boundary is not a scope proof: Ada
         # permits PRIVATE on the same line. Public partial views end private;
         # and must not be confused with the private-part boundary.

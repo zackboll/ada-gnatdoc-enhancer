@@ -18,7 +18,7 @@ from urllib.parse import urlsplit
 
 from .inventory import normalized, packages
 from .destinations import source_destinations
-from .language import reserved_words
+from .language import RESERVED, reserved_words
 from .util import digest, inside, regular, require
 from .validation import Page, css_safe
 
@@ -308,14 +308,15 @@ def api_destinations(config, native):
 def verify_anchors(config, data, native):
     evidence = json.loads(source(config, data['anchors']), object_pairs_hook=unique)
     require(isinstance(evidence, dict) and evidence, 'missing native anchor evidence')
-    actual = {(p.package, p.path.name, s.anchor, normalized(s.code).rstrip(' ;'))
+    modes = {pkg.name: pkg.reserved for pkg in packages(config).values()}
+    actual = {(p.package, p.path.name, s.anchor, normalized(s.code, modes.get(p.package, RESERVED)).rstrip(' ;'))
               for p in native.pages.values() for s in p.sections}
     qualified = set()
     for identity, entry in evidence.items():
         require(isinstance(entry, dict) and set(entry) == {'page', 'anchor', 'signature'},
                 'invalid native anchor evidence')
         item = (identity.split(':', 1)[0], entry['page'], entry['anchor'],
-                normalized(entry['signature']).rstrip(' ;'))
+                normalized(entry['signature'], modes.get(identity.split(':', 1)[0], RESERVED)).rstrip(' ;'))
         require(item in actual and item not in qualified, 'swapped/incorrect native anchor evidence')
         qualified.add(item)
     require(qualified == actual, 'incomplete native anchor evidence')

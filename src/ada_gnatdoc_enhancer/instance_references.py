@@ -57,9 +57,9 @@ def targets(config, source, native, sections=None):
 
 
 @lru_cache(maxsize=128)
-def public_scope(text):
+def public_scope(text, reserved):
     """Bounded ordinary public scope; no aliases, use clauses or implicit scopes."""
-    code = mask_ada(text); header = HEADER.search(code)
+    code = mask_ada(text, reserved=reserved); header = HEADER.search(code)
     if not header or header[1] or header[3].lower() != 'is':return None
     context = code[:header.start()]
     if re.search(r'\bgeneric\b', context, re.I):return None
@@ -79,7 +79,7 @@ def resolve(name, text, start, end, pkg, source, approved):
     # RANGE inside a complete array index constraint is not an expression
     # context for the following OF type mark. Admit only balanced index syntax
     # and the final component type, not arbitrary text following RANGE.
-    before = mask_ada(text)[:start]
+    before = mask_ada(text, reserved=pkg.reserved)[:start]
     array = re.fullmatch(r'\s*type\s+' + IDENT + r'\s+is\s+array\s*\((.*)\)\s+of\s+',
                          before, re.I | re.S)
     array_component = False
@@ -90,7 +90,7 @@ def resolve(name, text, start, end, pkg, source, approved):
             elif char == ')':depth -= 1
             if depth < 0:valid = False
         array_component = valid and depth == 0 and bool(re.fullmatch(r'\s*;', text[end:].strip()))
-    if not array_component and not _current_type_context(text, start, end):return None
+    if not array_component and not _current_type_context(text, start, end, pkg.reserved):return None
     matches = [d for d in pkg.declarations if reconcile(d.signature, text, reserved=pkg.reserved) is not None]
     if len(matches) != 1:return None
     declaration = matches[0]
@@ -98,7 +98,7 @@ def resolve(name, text, start, end, pkg, source, approved):
     owner = token.rpartition('.')[0]; scope = pkg.name.lower(); scopes = []
     while scope:
         if scope not in source:return None
-        admitted = public_scope(source[scope].source)
+        admitted = public_scope(source[scope].source, source[scope].reserved)
         if admitted is None:return None
         # Decline every bare use of the prefix in the public region, including
         # objects, enum literals, discriminants, formals and comma declarations.
@@ -108,8 +108,8 @@ def resolve(name, text, start, end, pkg, source, approved):
             if not body[occurrence.end():].lstrip().startswith('.') and not body[:occurrence.start()].rstrip().endswith('.'):
                 return None
         scopes.append(scope); scope = scope.rpartition('.')[0]
-    context, body = public_scope(pkg.source)
-    if mask_ada(declaration.signature).strip() not in body:return None
+    context, body = public_scope(pkg.source, pkg.reserved)
+    if mask_ada(declaration.signature, reserved=pkg.reserved).strip() not in body:return None
     imports = set()
     # Only ordinary WITH clauses grant this new authority, never private or
     # limited context, package suffix matching, or inherited USE visibility.

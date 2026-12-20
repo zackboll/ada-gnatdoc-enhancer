@@ -430,11 +430,22 @@ jobs:
           echo "62089381b58853a2737c53ad7c3207bc7b6e0e2ff4f006167faa357250e9d811  $RUNNER_TEMP/official-019/ada_gnatdoc_enhancer-0.1.9-py3-none-any.whl" | sha256sum --check
           python -m venv "$RUNNER_TEMP/official-019-env"
           "$RUNNER_TEMP/official-019-env/bin/python" -m pip install "$RUNNER_TEMP/official-019/"*.whl markdown-it-py==3.0.0 mdurl==0.1.2
-      - name: Official v0.1.9 and frozen-main version-only parity of every disabled profile (v0.1.10)
+      - name: Official v0.1.9 and frozen-main version-only parity of every disabled profile (pinned v0.1.10 candidate)
         run: |
           git worktree add --detach "$RUNNER_TEMP/examples-release-feature-main" ece4ffc4b4739a7dd8d4d484b56878c8c06690c6
           git worktree add --detach "$RUNNER_TEMP/examples-release-r1-main" 36528746b2d27d9e1b901522dbfd0863b5212f27
-          python scripts/qualify_release_019_0110.py --repository "$GITHUB_WORKSPACE" --workspace "$RUNNER_TEMP/release-0110-sites" --frozen-main "$RUNNER_TEMP/examples-release-feature-main" --previous-main "$RUNNER_TEMP/examples-release-r1-main" --official-python "$RUNNER_TEMP/official-019-env/bin/python"
+          git worktree add --detach "$RUNNER_TEMP/examples-release-0110" 9dbc8bc91a0f916d033c62a5f2e106bf44036e2a
+          # Use the worktree's engine with guide dependencies only. Do not expose
+          # the earlier editable install's source or distribution metadata.
+          python -m venv "$RUNNER_TEMP/release-parity-env"
+          "$RUNNER_TEMP/release-parity-env/bin/python" -m pip install markdown-it-py==3.0.0 mdurl==0.1.2
+          PYTHONPATH="$RUNNER_TEMP/examples-release-0110/src" "$RUNNER_TEMP/release-parity-env/bin/python" scripts/qualify_release_019_0110.py --repository "$RUNNER_TEMP/examples-release-0110" --workspace "$RUNNER_TEMP/release-0110-sites" --frozen-main "$RUNNER_TEMP/examples-release-feature-main" --previous-main "$RUNNER_TEMP/examples-release-r1-main" --official-python "$RUNNER_TEMP/official-019-env/bin/python"
+      - name: Classified runtime delta and version-only parity of every disabled profile (successor of v0.1.10)
+        run: |
+          # The editable install above writes package metadata under src; the
+          # successor is a clean checkout of this exact commit, as the candidate is.
+          git worktree add --detach "$RUNNER_TEMP/examples-release-successor" HEAD
+          PYTHONPATH="$RUNNER_TEMP/examples-release-successor/src" "$RUNNER_TEMP/release-parity-env/bin/python" scripts/qualify_release_019_0110.py --repository "$RUNNER_TEMP/examples-release-successor" --release-candidate "$RUNNER_TEMP/examples-release-0110" --workspace "$RUNNER_TEMP/release-0110-successor-sites" --frozen-main "$RUNNER_TEMP/examples-release-feature-main" --previous-main "$RUNNER_TEMP/examples-release-r1-main" --official-python "$RUNNER_TEMP/official-019-env/bin/python"
       - name: Official byte parity and opt-in source/native qualification
         id: frozen-example-inputs
         run: |
@@ -471,6 +482,9 @@ jobs:
             ${{ runner.temp }}/example-sites/*.json
             ${{ runner.temp }}/historical-example-sites/*.json
             ${{ runner.temp }}/release-0110-sites/release-compatibility.json
+            ${{ runner.temp }}/release-0110-sites/subject.json
+            ${{ runner.temp }}/release-0110-successor-sites/release-compatibility.json
+            ${{ runner.temp }}/release-0110-successor-sites/subject.json
             ${{ runner.temp }}/verified-example-evidence/results.json
             ${{ runner.temp }}/verified-example-evidence/*.png
             ${{ runner.temp }}/source-block-browser/browser.json

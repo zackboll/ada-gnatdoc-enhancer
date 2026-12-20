@@ -47,7 +47,8 @@ class Text(HTMLParser):
 
 def flat_public(package):
     """Compatibility view of proven direct declarations, not a scope veto."""
-    return '\n'.join(mask_ada(d.signature) for d in public_declarations(package.source))
+    return '\n'.join(mask_ada(d.signature, reserved=package.reserved)
+                     for d in public_declarations(package.source, package.reserved))
 
 
 def records(config, native, guides):
@@ -69,15 +70,15 @@ def records(config, native, guides):
         page = native.pages[key]
         result.append(dict(kind='package', name=package.name, label=package.name,
                            href=page.path.name, text=''))
-        public = set(public_declarations(package.source))
+        public = set(public_declarations(package.source, package.reserved))
         for d in destinations[key]:
             decl = d.declaration
             if decl.kind not in ('type', 'subtype', 'function', 'procedure'):
                 continue
             # Exact source identity includes location, kind and full signature.
-            # Identical text in a nested/private scope grants no authority.
-            if decl not in public:
-                continue
+            # Identical text in a nested/private scope grants no authority, and
+            # a proven public declaration never loses its entry silently.
+            require(decl in public, f'search entry lacks its public source declaration: {package.name}.{decl.name}')
             name = package.name + '.' + decl.name
             label = name + (f' (overload {d.ordinal}/{d.total})' if d.total > 1 else '')
             code = ' '.join(re.sub(r'(?m)^\s*--[^\n]*', '', decl.signature).split())

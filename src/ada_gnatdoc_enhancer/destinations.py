@@ -45,9 +45,9 @@ def source_destinations(config, native, source=None):
         require(page.package.lower() == key, 'swapped native destination package')
         callables = direct_callables(pkg)
         declarations = list(pkg.declarations)
-        masked = mask_ada(pkg.source); header = HEADER.search(masked)
-        public = visible_prefix(pkg.source, header.end())
-        public_mask = mask_ada(public)
+        masked = mask_ada(pkg.source, reserved=pkg.reserved); header = HEADER.search(masked)
+        public = visible_prefix(pkg.source, header.end(), pkg.reserved)
+        public_mask = mask_ada(public, reserved=pkg.reserved)
         if callables:
             for match in re.finditer(r'(?im)^\s*([A-Za-z][A-Za-z0-9_]*)\s*:\s*constant\b', public_mask):
                 end = last_semicolon(public_mask, match.start())
