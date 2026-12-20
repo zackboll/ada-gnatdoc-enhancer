@@ -1,0 +1,2443 @@
+{
+ "body": {
+  "compact_rows_equal_tracked_callables_json": true,
+  "compiler": "GNATMAKE 16.1.0",
+  "compiler_ledger_sha256": "d08abc9de9a62768a3084d3aca3f35ad1d4b71ecced2d40e653b3444f4db8772",
+  "ledger_identical_to_publication005_r2": true,
+  "ledgers_identical_between_modes": true,
+  "mel_browser": {
+   "checks": 344,
+   "chromium": "156.0.8078.4",
+   "external_requests": 0,
+   "failed_requests": 0,
+   "http_errors": 0,
+   "journeys": 112,
+   "replaced_restorations": 39,
+   "runtime_errors": 0,
+   "token_checks": 224
+  },
+  "negative_controls": [
+   "dropped-callable",
+   "duplicate-callable",
+   "forged-native-body-link",
+   "linked-renaming",
+   "shifted-destination",
+   "swapped-overloads"
+  ],
+  "pinned_mel": {
+   "default": {
+    "body_links": 1107,
+    "callables": 1108,
+    "destinations_sha256": "fd4ab6ec13694d7f6232b623f18bf7a0f917e2fbcce1a1a97e5537bce9f4a6ae",
+    "differs_from_retained_body005_publication": [
+     "api/presentation.json",
+     "api/source/ada/src/ams-mel-ir-buffer.adb.html",
+     "api/source/ada/src/ams-mel-ir-buffer.ads.html",
+     "api/source/ada/src/ams-mel-ir-c2-common.adb.html",
+     "api/source/ada/src/ams-mel-ir-c2-common.ads.html",
+     "api/source/ada/src/ams-mel-ir-c2-metadata.adb.html",
+     "api/source/ada/src/ams-mel-ir-c2-metadata.ads.html",
+     "api/source/ada/src/ams-mel-ir-c2-system_data.adb.html",
+     "api/source/ada/src/ams-mel-ir-c2-system_data.ads.html",
+     "api/source/ada/src/ams-mel-ir-c2.adb.html",
+     "api/source/ada/src/ams-mel-ir-c2.ads.html",
+     "api/source/ada/src/ams-mel-ir-calibration_configuration.adb.html",
+     "api/source/ada/src/ams-mel-ir-calibration_configuration.ads.html",
+     "api/source/ada/src/ams-mel-ir-calibration_status.adb.html",
+     "api/source/ada/src/ams-mel-ir-calibration_status.ads.html",
+     "api/source/ada/src/ams-mel-ir-camera.adb.html",
+     "api/source/ada/src/ams-mel-ir-camera.ads.html",
+     "api/source/ada/src/ams-mel-ir-camera_protection.adb.html",
+     "api/source/ada/src/ams-mel-ir-camera_protection.ads.html",
+     "api/source/ada/src/ams-mel-ir-channel-metadata.adb.html",
+     "api/source/ada/src/ams-mel-ir-channel-metadata.ads.html",
+     "api/source/ada/src/ams-mel-ir-channel.adb.html",
+     "api/source/ada/src/ams-mel-ir-channel.ads.html",
+     "api/source/ada/src/ams-mel-ir-discovery.adb.html",
+     "api/source/ada/src/ams-mel-ir-discovery.ads.html",
+     "api/source/ada/src/ams-mel-ir-erase.adb.html",
+     "api/source/ada/src/ams-mel-ir-erase.ads.html",
+     "api/source/ada/src/ams-mel-ir-health_status-metadata.adb.html",
+     "api/source/ada/src/ams-mel-ir-health_status-metadata.ads.html",
+     "api/source/ada/src/ams-mel-ir-health_status.adb.html",
+     "api/source/ada/src/ams-mel-ir-health_status.ads.html",
+     "api/source/ada/src/ams-mel-ir-image-checkouts.adb.html",
+     "api/source/ada/src/ams-mel-ir-image-checkouts.ads.html",
+     "api/source/ada/src/ams-mel-ir-image-metadata.adb.html",
+     "api/source/ada/src/ams-mel-ir-image-metadata.ads.html",
+     "api/source/ada/src/ams-mel-ir-image.adb.html",
+     "api/source/ada/src/ams-mel-ir-image.ads.html",
+     "api/source/ada/src/ams-mel-ir-instrumentation-metadata.adb.html",
+     "api/source/ada/src/ams-mel-ir-instrumentation-metadata.ads.html",
+     "api/source/ada/src/ams-mel-ir-instrumentation.adb.html",
+     "api/source/ada/src/ams-mel-ir-instrumentation.ads.html",
+     "api/source/ada/src/ams-mel-ir-line_of_sight_quaternion.ads.html",
+     "api/source/ada/src/ams-mel-ir-nuc.ads.html",
+     "api/source/ada/src/ams-mel-ir-optical_distortion_map.adb.html",
+     "api/source/ada/src/ams-mel-ir-optical_distortion_map.ads.html",
+     "api/source/ada/src/ams-mel-ir-scheduling-commands.adb.html",
+     "api/source/ada/src/ams-mel-ir-scheduling-commands.ads.html",
+     "api/source/ada/src/ams-mel-ir-scheduling-metadata.adb.html",
+     "api/source/ada/src/ams-mel-ir-scheduling-metadata.ads.html",
+     "api/source/ada/src/ams-mel-ir-scheduling.adb.html",
+     "api/source/ada/src/ams-mel-ir-scheduling.ads.html",
+     "api/source/ada/src/ams-mel-ir-stacked_image.adb.html",
+     "api/source/ada/src/ams-mel-ir-stacked_image.ads.html",
+     "api/source/ada/src/ams-mel-ir-track-metadata.adb.html",
+     "api/source/ada/src/ams-mel-ir-track-metadata.ads.html",
+     "api/source/ada/src/ams-mel-ir-track-system_data.adb.html",
+     "api/source/ada/src/ams-mel-ir-track-system_data.ads.html",
+     "api/source/ada/src/ams-mel-ir-track-updates.adb.html",
+     "api/source/ada/src/ams-mel-ir-track-updates.ads.html",
+     "api/source/ada/src/ams-mel-ir-track.adb.html",
+     "api/source/ada/src/ams-mel-ir-track.ads.html",
+     "api/source/ada/src/ams-mel-ir.adb.html",
+     "api/source/ada/src/ams-mel-ir.ads.html",
+     "api/source/ada/src/ams-mel-rf-admin.adb.html",
+     "api/source/ada/src/ams-mel-rf-admin.ads.html",
+     "api/source/ada/src/ams-mel-rf-c2-data_pipes.adb.html",
+     "api/source/ada/src/ams-mel-rf-c2-data_pipes.ads.html",
+     "api/source/ada/src/ams-mel-rf-c2-element_groups.adb.html",
+     "api/source/ada/src/ams-mel-rf-c2-element_groups.ads.html",
+     "api/source/ada/src/ams-mel-rf-c2-interval_status.adb.html",
+     "api/source/ada/src/ams-mel-rf-c2-interval_status.ads.html",
+     "api/source/ada/src/ams-mel-rf-c2-local_functions.adb.html",
+     "api/source/ada/src/ams-mel-rf-c2-local_functions.ads.html",
+     "api/source/ada/src/ams-mel-rf-c2-transmit_power.adb.html",
+     "api/source/ada/src/ams-mel-rf-c2-transmit_power.ads.html",
+     "api/source/ada/src/ams-mel-rf-c2-virtual_aperture_notifications.adb.html",
+     "api/source/ada/src/ams-mel-rf-c2-virtual_aperture_notifications.ads.html",
+     "api/source/ada/src/ams-mel-rf-c2-virtual_aperture_queries.adb.html",
+     "api/source/ada/src/ams-mel-rf-c2-virtual_aperture_queries.ads.html",
+     "api/source/ada/src/ams-mel-rf-c2.adb.html",
+     "api/source/ada/src/ams-mel-rf-c2.ads.html",
+     "api/source/ada/src/ams-mel-rf-product_rx.adb.html",
+     "api/source/ada/src/ams-mel-rf-product_rx.ads.html",
+     "api/source/ada/src/ams-mel-rf.adb.html",
+     "api/source/ada/src/ams-mel-rf.ads.html",
+     "api/source/ada/src/ams-mel-status.adb.html",
+     "api/source/ada/src/ams-mel-status.ads.html",
+     "api/source/ada/src/ams-mel.adb.html",
+     "api/source/ada/src/ams-mel.ads.html",
+     "api/source/ada/src/ams.ads.html"
+    ],
+    "files": 154,
+    "mode": null,
+    "output_sha256": "2a5410bbb45b0dfa97960b8296f3699c3d8972a729a06e4e398f9e8e709e6b16"
+   },
+   "gnat2022": {
+    "body_links": 1107,
+    "callables": 1108,
+    "destinations_sha256": "fd4ab6ec13694d7f6232b623f18bf7a0f917e2fbcce1a1a97e5537bce9f4a6ae",
+    "differs_from_retained_body005_publication": [
+     "api/presentation.json",
+     "api/source/ada/src/ams-mel-ir-buffer.adb.html",
+     "api/source/ada/src/ams-mel-ir-buffer.ads.html",
+     "api/source/ada/src/ams-mel-ir-c2-common.adb.html",
+     "api/source/ada/src/ams-mel-ir-c2-common.ads.html",
+     "api/source/ada/src/ams-mel-ir-c2-metadata.adb.html",
+     "api/source/ada/src/ams-mel-ir-c2-metadata.ads.html",
+     "api/source/ada/src/ams-mel-ir-c2-system_data.adb.html",
+     "api/source/ada/src/ams-mel-ir-c2-system_data.ads.html",
+     "api/source/ada/src/ams-mel-ir-c2.adb.html",
+     "api/source/ada/src/ams-mel-ir-c2.ads.html",
+     "api/source/ada/src/ams-mel-ir-calibration_configuration.adb.html",
+     "api/source/ada/src/ams-mel-ir-calibration_configuration.ads.html",
+     "api/source/ada/src/ams-mel-ir-calibration_status.adb.html",
+     "api/source/ada/src/ams-mel-ir-calibration_status.ads.html",
+     "api/source/ada/src/ams-mel-ir-camera.adb.html",
+     "api/source/ada/src/ams-mel-ir-camera.ads.html",
+     "api/source/ada/src/ams-mel-ir-camera_protection.adb.html",
+     "api/source/ada/src/ams-mel-ir-camera_protection.ads.html",
+     "api/source/ada/src/ams-mel-ir-channel-metadata.adb.html",
+     "api/source/ada/src/ams-mel-ir-channel-metadata.ads.html",
+     "api/source/ada/src/ams-mel-ir-channel.adb.html",
+     "api/source/ada/src/ams-mel-ir-channel.ads.html",
+     "api/source/ada/src/ams-mel-ir-discovery.adb.html",
+     "api/source/ada/src/ams-mel-ir-discovery.ads.html",
+     "api/source/ada/src/ams-mel-ir-erase.adb.html",
+     "api/source/ada/src/ams-mel-ir-erase.ads.html",
+     "api/source/ada/src/ams-mel-ir-health_status-metadata.adb.html",
+     "api/source/ada/src/ams-mel-ir-health_status-metadata.ads.html",
+     "api/source/ada/src/ams-mel-ir-health_status.adb.html",
+     "api/source/ada/src/ams-mel-ir-health_status.ads.html",
+     "api/source/ada/src/ams-mel-ir-image-checkouts.adb.html",
+     "api/source/ada/src/ams-mel-ir-image-checkouts.ads.html",
+     "api/source/ada/src/ams-mel-ir-image-metadata.adb.html",
+     "api/source/ada/src/ams-mel-ir-image-metadata.ads.html",
+     "api/source/ada/src/ams-mel-ir-image.adb.html",
+     "api/source/ada/src/ams-mel-ir-image.ads.html",
+     "api/source/ada/src/ams-mel-ir-instrumentation-metadata.adb.html",
+     "api/source/ada/src/ams-mel-ir-instrumentation-metadata.ads.html",
+     "api/source/ada/src/ams-mel-ir-instrumentation.adb.html",
+     "api/source/ada/src/ams-mel-ir-instrumentation.ads.html",
+     "api/source/ada/src/ams-mel-ir-line_of_sight_quaternion.ads.html",
+     "api/source/ada/src/ams-mel-ir-nuc.ads.html",
+     "api/source/ada/src/ams-mel-ir-optical_distortion_map.adb.html",
+     "api/source/ada/src/ams-mel-ir-optical_distortion_map.ads.html",
+     "api/source/ada/src/ams-mel-ir-scheduling-commands.adb.html",
+     "api/source/ada/src/ams-mel-ir-scheduling-commands.ads.html",
+     "api/source/ada/src/ams-mel-ir-scheduling-metadata.adb.html",
+     "api/source/ada/src/ams-mel-ir-scheduling-metadata.ads.html",
+     "api/source/ada/src/ams-mel-ir-scheduling.adb.html",
+     "api/source/ada/src/ams-mel-ir-scheduling.ads.html",
+     "api/source/ada/src/ams-mel-ir-stacked_image.adb.html",
+     "api/source/ada/src/ams-mel-ir-stacked_image.ads.html",
+     "api/source/ada/src/ams-mel-ir-track-metadata.adb.html",
+     "api/source/ada/src/ams-mel-ir-track-metadata.ads.html",
+     "api/source/ada/src/ams-mel-ir-track-system_data.adb.html",
+     "api/source/ada/src/ams-mel-ir-track-system_data.ads.html",
+     "api/source/ada/src/ams-mel-ir-track-updates.adb.html",
+     "api/source/ada/src/ams-mel-ir-track-updates.ads.html",
+     "api/source/ada/src/ams-mel-ir-track.adb.html",
+     "api/source/ada/src/ams-mel-ir-track.ads.html",
+     "api/source/ada/src/ams-mel-ir.adb.html",
+     "api/source/ada/src/ams-mel-ir.ads.html",
+     "api/source/ada/src/ams-mel-rf-admin.adb.html",
+     "api/source/ada/src/ams-mel-rf-admin.ads.html",
+     "api/source/ada/src/ams-mel-rf-c2-data_pipes.adb.html",
+     "api/source/ada/src/ams-mel-rf-c2-data_pipes.ads.html",
+     "api/source/ada/src/ams-mel-rf-c2-element_groups.adb.html",
+     "api/source/ada/src/ams-mel-rf-c2-element_groups.ads.html",
+     "api/source/ada/src/ams-mel-rf-c2-interval_status.adb.html",
+     "api/source/ada/src/ams-mel-rf-c2-interval_status.ads.html",
+     "api/source/ada/src/ams-mel-rf-c2-local_functions.adb.html",
+     "api/source/ada/src/ams-mel-rf-c2-local_functions.ads.html",
+     "api/source/ada/src/ams-mel-rf-c2-transmit_power.adb.html",
+     "api/source/ada/src/ams-mel-rf-c2-transmit_power.ads.html",
+     "api/source/ada/src/ams-mel-rf-c2-virtual_aperture_notifications.adb.html",
+     "api/source/ada/src/ams-mel-rf-c2-virtual_aperture_notifications.ads.html",
+     "api/source/ada/src/ams-mel-rf-c2-virtual_aperture_queries.adb.html",
+     "api/source/ada/src/ams-mel-rf-c2-virtual_aperture_queries.ads.html",
+     "api/source/ada/src/ams-mel-rf-c2.adb.html",
+     "api/source/ada/src/ams-mel-rf-c2.ads.html",
+     "api/source/ada/src/ams-mel-rf-product_rx.adb.html",
+     "api/source/ada/src/ams-mel-rf-product_rx.ads.html",
+     "api/source/ada/src/ams-mel-rf.adb.html",
+     "api/source/ada/src/ams-mel-rf.ads.html",
+     "api/source/ada/src/ams-mel-status.adb.html",
+     "api/source/ada/src/ams-mel-status.ads.html",
+     "api/source/ada/src/ams-mel.adb.html",
+     "api/source/ada/src/ams-mel.ads.html",
+     "api/source/ada/src/ams.ads.html"
+    ],
+    "files": 154,
+    "mode": "gnat2022",
+    "output_sha256": "ece9d43569ba6ea3c31291b29778e895a2fe32f4166253ae07377fc02d4c151f"
+   }
+  },
+  "retained_identical_to_publication005_r2": true,
+  "retained_report_sha256": "9af0c6a3cdda8f961de3804cebca62a6aceb208cb9dccfd9879f7a5ca91ffbb7",
+  "summary": {
+   "additions": 113,
+   "callables": 1108,
+   "expression": 637,
+   "introduced": {
+    "BODY-004A": 46,
+    "BODY-004B": 51,
+    "BODY-004C": 2,
+    "BODY-005": 14,
+    "omitted": 1,
+    "v0.1.9": 994
+   },
+   "official_preserved": 994,
+   "omissions": 1,
+   "ordinary": 470,
+   "renaming": 1,
+   "stages": {
+    "BODY-004A": 1040,
+    "BODY-004B": 1091,
+    "BODY-004C": 1093,
+    "BODY-005": 1107,
+    "v0.1.9": 994
+   },
+   "type_components": {
+    "anonymous-access-to-subprogram": 9,
+    "compiler-verified-type-identity": 1990,
+    "standard-descriptor-and-spelling-equivalence": 627
+   },
+   "unpinned": 1105,
+   "unpinned_omissions": {
+    "ambiguous-body-candidates": 2,
+    "specification-renaming": 1
+   },
+   "verified": 1107
+  }
+ },
+ "browsers": {
+  "capture-evidence/results.json": {
+   "cases": 134,
+   "equal": 126,
+   "result": "pass",
+   "sha256": "8fc72e9076384e75f2875bb5835868687e52e8c09c3941c3981c98f80abbf0a8"
+  },
+  "mel-search-evidence/browser.json": {
+   "result": "pass",
+   "sha256": "86b77521841a1d33a61c28bf0786a7c9b6f0ac4fd7abfeb1b65914805d53f318"
+  },
+  "resize-evidence/browser.json": {
+   "result": "pass",
+   "sha256": "36fb4bc3659c9548e87f78ce19df80485e6f3ce925ea69be3afb7077a3921609"
+  },
+  "search-evidence/browser-search.json": {
+   "result": "pass",
+   "sha256": "fa331518c5284699fbafd517becb140982efa5f221f7a15dff31982927b212e8"
+  },
+  "source-block-browser/browser.json": {
+   "result": "pass",
+   "sha256": "0ba76926a20a215e033a3c773b300b44132a458991137869b958029ae262b0e0"
+  },
+  "source-return/publication.json": {
+   "result": "pass",
+   "sha256": "a2e3df49c929f080829b52d142acd7e045f3b04d274c15bb8dfd8d7c13f676cc"
+  },
+  "source-view-candidate/browser.json": {
+   "result": "pass",
+   "sha256": "f251b6d02661483737a52cef46a8e0654e061e0f9f74595f5fcec5a571aae45b"
+  },
+  "verified-example-evidence/results.json": {
+   "result": "pass",
+   "sha256": "d8030822a5cdb2aa8f1c690215c4cbe814815c64357e09b2a56967346856877a"
+  }
+ },
+ "combined_controls_per_cell": {
+  "dist-3.11-dist-normal": 16,
+  "dist-3.11-dist-optimized": 16,
+  "dist-3.11-rebuilt-normal": 16,
+  "dist-3.11-rebuilt-optimized": 16,
+  "dist-3.12-dist-normal": 16,
+  "dist-3.12-dist-optimized": 16,
+  "dist-3.12-rebuilt-normal": 16,
+  "dist-3.12-rebuilt-optimized": 16,
+  "dist-3.13-dist-normal": 16,
+  "dist-3.13-dist-optimized": 16,
+  "dist-3.13-rebuilt-normal": 16,
+  "dist-3.13-rebuilt-optimized": 16,
+  "suite-3.11-normal": 16,
+  "suite-3.11-optimized": 16,
+  "suite-3.12-normal": 16,
+  "suite-3.12-optimized": 16,
+  "suite-3.13-normal": 16,
+  "suite-3.13-optimized": 16
+ },
+ "conflicts_resolved": [
+  "src/ada_gnatdoc_enhancer/inventory.py",
+  "src/ada_gnatdoc_enhancer/native_html.py",
+  "src/ada_gnatdoc_enhancer/search.py",
+  "src/ada_gnatdoc_enhancer/source_references.py",
+  "src/ada_gnatdoc_enhancer/syntax.py",
+  ".github/workflows/ci.yml"
+ ],
+ "excluded_attempts": {
+  "body-audit wrapper": "all substeps exited 0; the trailing comparison read a non-GNAT16 summary path (normal/ instead of gnat16-normal/); fixed path, comparison rerun alone as body-audit-comparison-r1 (exit 0); no campaign rerun",
+  "browser-gates/examples first launch": "driver interpreter lacked PyYAML; failed at import before any step (logs/failed-launch); relaunched with driver-env (PyYAML 6.0.2 parser only)",
+  "full-suite-py313": "working-tree pre-check with bare python3.13: Ran 1154, errors=58, all ModuleNotFoundError markdown_it (declared dependency absent); superseded by the exact-commit matrix"
+ },
+ "exit_codes": {
+  "body-audit": 1,
+  "body-audit-comparison": 1,
+  "body-audit-comparison-r1": 0,
+  "body-audit-gnat16-normal": 0,
+  "body-audit-gnat16-optimized": 0,
+  "body-audit-mel-gnat2022": 0,
+  "body-audit-retained-normal": 0,
+  "body-audit-retained-optimized": 0,
+  "character_literals-normal": 0,
+  "character_literals-optimized": 0,
+  "dist-3.11": 0,
+  "dist-3.11-dist-conformance": 0,
+  "dist-3.11-dist-installed": 0,
+  "dist-3.11-dist-normal": 0,
+  "dist-3.11-dist-optimized": 0,
+  "dist-3.11-rebuilt-conformance": 0,
+  "dist-3.11-rebuilt-installed": 0,
+  "dist-3.11-rebuilt-normal": 0,
+  "dist-3.11-rebuilt-optimized": 0,
+  "dist-3.12": 0,
+  "dist-3.12-dist-conformance": 0,
+  "dist-3.12-dist-installed": 0,
+  "dist-3.12-dist-normal": 0,
+  "dist-3.12-dist-optimized": 0,
+  "dist-3.12-rebuilt-conformance": 0,
+  "dist-3.12-rebuilt-installed": 0,
+  "dist-3.12-rebuilt-normal": 0,
+  "dist-3.12-rebuilt-optimized": 0,
+  "dist-3.13": 0,
+  "dist-3.13-dist-conformance": 0,
+  "dist-3.13-dist-installed": 0,
+  "dist-3.13-dist-normal": 0,
+  "dist-3.13-dist-optimized": 0,
+  "dist-3.13-rebuilt-conformance": 0,
+  "dist-3.13-rebuilt-installed": 0,
+  "dist-3.13-rebuilt-normal": 0,
+  "dist-3.13-rebuilt-optimized": 0,
+  "enumeration-layout-survey": 0,
+  "enumerations-normal": 0,
+  "enumerations-optimized": 0,
+  "examples": 0,
+  "examples-02": 0,
+  "examples-03": 0,
+  "examples-04": 0,
+  "examples-05": 0,
+  "examples-06": 0,
+  "examples-07": 0,
+  "examples-08": 0,
+  "examples-09": 0,
+  "examples-10": 0,
+  "examples-11": 0,
+  "examples-12": 0,
+  "examples-13": 0,
+  "framework": 0,
+  "inherited-mutations": 0,
+  "language_modes-normal": 0,
+  "language_modes-optimized": 0,
+  "markers-normal": 0,
+  "markers-optimized": 0,
+  "mel-worktree": 0,
+  "publication": 0,
+  "r1-mutations": 0,
+  "release-replay": 0,
+  "renamings-normal": 0,
+  "renamings-optimized": 0,
+  "retained-publication": 0,
+  "retained-publication-audit": 0,
+  "retained-publication-comparison": 0,
+  "retained-publication-inputs": 0,
+  "retained-publication-language-mode": 0,
+  "search-browser": 0,
+  "search-browser-02": 0,
+  "search-browser-03": 0,
+  "search-browser-04": 0,
+  "search-browser-05": 0,
+  "source-view-browser": 0,
+  "source-view-browser-02": 0,
+  "source-view-browser-03": 0,
+  "source-view-browser-04": 0,
+  "source-view-browser-05": 0,
+  "source-view-browser-06": 0,
+  "source-view-browser-07": 0,
+  "source-view-browser-08": 0,
+  "source-view-browser-09": 0,
+  "source-view-browser-10": 0,
+  "source-view-browser-11": 0,
+  "source-view-browser-12": 0,
+  "source-view-browser-13": 0,
+  "source-view-browser-14": 0,
+  "source-view-browser-15": 0,
+  "source-view-browser-16": 0,
+  "source-view-browser-17": 0,
+  "source-view-browser-18": 0,
+  "suite-3.11": 0,
+  "suite-3.11-normal": 0,
+  "suite-3.11-optimized": 0,
+  "suite-3.12": 0,
+  "suite-3.12-normal": 0,
+  "suite-3.12-optimized": 0,
+  "suite-3.13": 0,
+  "suite-3.13-normal": 0,
+  "suite-3.13-optimized": 0
+ },
+ "fixtures": {
+  "character_literals": {
+   "cases": 17,
+   "identical_between_modes": true,
+   "identical_to_publication005_r2": true,
+   "sha256": "11ccd6cee6d8ed52a90f63529f95914e3c4ad48bc28ebd1d0266757d08a411c4"
+  },
+  "enumeration-layout-survey": {
+   "identical_to_publication005_r2": true,
+   "result": "pass",
+   "sha256": "581493fc587b09e5dbc95e8b60f000464b91bb0c7c1b2bbb4946c0d46f50f3e5"
+  },
+  "enumerations": {
+   "cases": 19,
+   "identical_between_modes": true,
+   "identical_to_publication005_r2": true,
+   "sha256": "6e94d09e6e5435d591b8e1a0ae5154eb1b9ba4b1918584fe8bb559c31b3a8493"
+  },
+  "language_modes": {
+   "cases": 23,
+   "identical_between_modes": true,
+   "identical_to_publication005_r2": true,
+   "sha256": "c6e6fbf387548f110f9dc913b03a6810269796b417a614ebccf1fe4fd3f97a2a"
+  },
+  "markers": {
+   "cases": 18,
+   "identical_between_modes": true,
+   "identical_to_publication005_r2": true,
+   "sha256": "996d6af8629e6fc79cb47374777dec9301d5864842dbf2e30867a2ace0ec1a12"
+  },
+  "renamings": {
+   "cases": 23,
+   "identical_between_modes": true,
+   "identical_to_publication005_r2": true,
+   "sha256": "e4ba61eedf8fc3dbb3addc2d5f0f25fc50d7f7d247e63e42e4a965dd03d772d4"
+  }
+ },
+ "framework": {
+  "identical_to_publication005_r2": true,
+  "outputs": 45,
+  "records": {
+   "current/backtest": {
+    "blobs": 835,
+    "compiler": {
+     "agree": 184,
+     "bodies": 23,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 184,
+     "mode": "gnat2022",
+     "omitted": {
+      "specification-abstract": 21,
+      "unsupported-or-unresolved-profile": 16
+     },
+     "result": "pass"
+    },
+    "files": 79,
+    "framework_commit": "e904cdedf6a646710958104e0b12f26aa0e31c5d",
+    "framework_tree": "0b5e039e40579dd232bb63fbef84bc00425ae95d",
+    "language_mode": "gnat2022",
+    "schema": 2,
+    "sha256": "83d17edc09ab3beb9c183f2c4d1de397890677c9822218bae0c0c2b0a977774d",
+    "successful_empty_inventories": [
+     "Market"
+    ]
+   },
+   "current/collection": {
+    "blobs": 835,
+    "compiler": {
+     "agree": 46,
+     "bodies": 5,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 46,
+     "mode": "gnat2022",
+     "omitted": {
+      "specification-abstract": 14,
+      "unsupported-or-unresolved-profile": 4
+     },
+     "result": "pass"
+    },
+    "files": 25,
+    "framework_commit": "e904cdedf6a646710958104e0b12f26aa0e31c5d",
+    "framework_tree": "0b5e039e40579dd232bb63fbef84bc00425ae95d",
+    "language_mode": "gnat2022",
+    "schema": 2,
+    "sha256": "d834eb65f23eaed958749bb49fb06c902b660e936c3980abce134f1ac21e4934",
+    "successful_empty_inventories": [
+     "Market"
+    ]
+   },
+   "current/optimization": {
+    "blobs": 835,
+    "compiler": {
+     "agree": 221,
+     "bodies": 25,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 221,
+     "mode": "gnat2022",
+     "omitted": {
+      "no-qualified-package-body": 28,
+      "specification-abstract": 21,
+      "unsupported-or-unresolved-profile": 17
+     },
+     "result": "pass"
+    },
+    "files": 89,
+    "framework_commit": "e904cdedf6a646710958104e0b12f26aa0e31c5d",
+    "framework_tree": "0b5e039e40579dd232bb63fbef84bc00425ae95d",
+    "language_mode": "gnat2022",
+    "schema": 2,
+    "sha256": "4a923c7feeb1eb7aa5412d089273b7cbd66144c2d2c0c6a50d163e9a36df74ed",
+    "successful_empty_inventories": [
+     "Market"
+    ]
+   },
+   "current/reference-strategies": {
+    "blobs": 835,
+    "compiler": {
+     "agree": 138,
+     "bodies": 22,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 138,
+     "mode": "gnat2022",
+     "omitted": {
+      "specification-abstract": 20,
+      "unsupported-or-unresolved-profile": 8
+     },
+     "result": "pass"
+    },
+    "files": 78,
+    "framework_commit": "e904cdedf6a646710958104e0b12f26aa0e31c5d",
+    "framework_tree": "0b5e039e40579dd232bb63fbef84bc00425ae95d",
+    "language_mode": "gnat2022",
+    "schema": 2,
+    "sha256": "4d6cc516a2eac8fbe84bf5780d17bf2456936f88b7fb815b331da4cc7907a167",
+    "successful_empty_inventories": [
+     "Market",
+     "Market.Reference"
+    ]
+   },
+   "current/replay": {
+    "blobs": 835,
+    "compiler": {
+     "agree": 77,
+     "bodies": 7,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 77,
+     "mode": "gnat2022",
+     "omitted": {
+      "specification-abstract": 14,
+      "unsupported-or-unresolved-profile": 8
+     },
+     "result": "pass"
+    },
+    "files": 31,
+    "framework_commit": "e904cdedf6a646710958104e0b12f26aa0e31c5d",
+    "framework_tree": "0b5e039e40579dd232bb63fbef84bc00425ae95d",
+    "language_mode": "gnat2022",
+    "schema": 2,
+    "sha256": "3fa5e3edaa74aa5661ee6c9231cad9513489c7913277496ac055aab0c306def2",
+    "successful_empty_inventories": [
+     "Market"
+    ]
+   },
+   "current/storage-interface": {
+    "blobs": 835,
+    "compiler": {
+     "agree": 26,
+     "bodies": 3,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 26,
+     "mode": "gnat2022",
+     "omitted": {
+      "specification-abstract": 14
+     },
+     "result": "pass"
+    },
+    "files": 19,
+    "framework_commit": "e904cdedf6a646710958104e0b12f26aa0e31c5d",
+    "framework_tree": "0b5e039e40579dd232bb63fbef84bc00425ae95d",
+    "language_mode": "gnat2022",
+    "schema": 2,
+    "sha256": "f981a627b26d083937517f94f833fc67df24746bd3026a88002f37c8fbedb825",
+    "successful_empty_inventories": [
+     "Market"
+    ]
+   },
+   "current/storage-sqlite": {
+    "blobs": 835,
+    "compiler": {
+     "agree": 38,
+     "bodies": 4,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 38,
+     "mode": "gnat2022",
+     "omitted": {
+      "specification-abstract": 14,
+      "unsupported-or-unresolved-profile": 3
+     },
+     "result": "pass"
+    },
+    "files": 22,
+    "framework_commit": "e904cdedf6a646710958104e0b12f26aa0e31c5d",
+    "framework_tree": "0b5e039e40579dd232bb63fbef84bc00425ae95d",
+    "language_mode": "gnat2022",
+    "schema": 2,
+    "sha256": "c40b2944f9bb98acf2421b7808e20bba183eb1b33e0884aac06ed239757fc5e0",
+    "successful_empty_inventories": [
+     "Market"
+    ]
+   },
+   "current/strategies": {
+    "blobs": 835,
+    "compiler": {
+     "agree": 92,
+     "bodies": 11,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 92,
+     "mode": "gnat2022",
+     "omitted": {
+      "specification-abstract": 20,
+      "unsupported-or-unresolved-profile": 8
+     },
+     "result": "pass"
+    },
+    "files": 43,
+    "framework_commit": "e904cdedf6a646710958104e0b12f26aa0e31c5d",
+    "framework_tree": "0b5e039e40579dd232bb63fbef84bc00425ae95d",
+    "language_mode": "gnat2022",
+    "schema": 2,
+    "sha256": "a012aa89fc21b678ad12ae60f8e6b3ae5a64867151f103ec49cc67f48e2128e5",
+    "successful_empty_inventories": [
+     "Market"
+    ]
+   },
+   "current/validation": {
+    "blobs": 835,
+    "compiler": {
+     "agree": 281,
+     "bodies": 39,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 281,
+     "mode": "gnat2022",
+     "omitted": {
+      "no-qualified-package-body": 104,
+      "specification-abstract": 21,
+      "specification-renaming": 1,
+      "unsupported-or-unresolved-profile": 23
+     },
+     "result": "pass"
+    },
+    "files": 157,
+    "framework_commit": "e904cdedf6a646710958104e0b12f26aa0e31c5d",
+    "framework_tree": "0b5e039e40579dd232bb63fbef84bc00425ae95d",
+    "language_mode": "gnat2022",
+    "schema": 2,
+    "sha256": "8e882a6e499b8055ada95db6ba7b82431a9614bb30499939625652fd3238474f",
+    "successful_empty_inventories": [
+     "Market",
+     "Market.Validation"
+    ]
+   },
+   "latest/backtest": {
+    "blobs": 914,
+    "compiler": {
+     "agree": 224,
+     "bodies": 27,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 224,
+     "mode": "gnat2022",
+     "omitted": {
+      "specification-abstract": 22,
+      "unsupported-or-unresolved-profile": 20
+     },
+     "result": "pass"
+    },
+    "files": 91,
+    "framework_commit": "373891aef459653c1d95fe57f2d36678f84ba740",
+    "framework_tree": "d2cd8ab789dcc7fa51b73e1d7023e6c766840c7d",
+    "language_mode": "gnat2022",
+    "schema": 2,
+    "sha256": "bef7613cceb9f3a405a12e7a9cafc4b191bdd178184d92d51d98a838b498cc15",
+    "successful_empty_inventories": [
+     "Market"
+    ]
+   },
+   "latest/collection": {
+    "blobs": 914,
+    "compiler": {
+     "agree": 46,
+     "bodies": 5,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 46,
+     "mode": "gnat2022",
+     "omitted": {
+      "specification-abstract": 14,
+      "unsupported-or-unresolved-profile": 4
+     },
+     "result": "pass"
+    },
+    "files": 25,
+    "framework_commit": "373891aef459653c1d95fe57f2d36678f84ba740",
+    "framework_tree": "d2cd8ab789dcc7fa51b73e1d7023e6c766840c7d",
+    "language_mode": "gnat2022",
+    "schema": 2,
+    "sha256": "d834eb65f23eaed958749bb49fb06c902b660e936c3980abce134f1ac21e4934",
+    "successful_empty_inventories": [
+     "Market"
+    ]
+   },
+   "latest/optimization": {
+    "blobs": 914,
+    "compiler": {
+     "agree": 261,
+     "bodies": 29,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 261,
+     "mode": "gnat2022",
+     "omitted": {
+      "no-qualified-package-body": 54,
+      "specification-abstract": 22,
+      "unsupported-or-unresolved-profile": 21
+     },
+     "result": "pass"
+    },
+    "files": 103,
+    "framework_commit": "373891aef459653c1d95fe57f2d36678f84ba740",
+    "framework_tree": "d2cd8ab789dcc7fa51b73e1d7023e6c766840c7d",
+    "language_mode": "gnat2022",
+    "schema": 2,
+    "sha256": "fba637605cd52f6b8682150886f36f49bd29639b268db0bf76de59626df5f4e7",
+    "successful_empty_inventories": [
+     "Market"
+    ]
+   },
+   "latest/reference-strategies": {
+    "blobs": 914,
+    "compiler": {
+     "agree": 138,
+     "bodies": 22,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 138,
+     "mode": "gnat2022",
+     "omitted": {
+      "specification-abstract": 20,
+      "unsupported-or-unresolved-profile": 8
+     },
+     "result": "pass"
+    },
+    "files": 78,
+    "framework_commit": "373891aef459653c1d95fe57f2d36678f84ba740",
+    "framework_tree": "d2cd8ab789dcc7fa51b73e1d7023e6c766840c7d",
+    "language_mode": "gnat2022",
+    "schema": 2,
+    "sha256": "4d6cc516a2eac8fbe84bf5780d17bf2456936f88b7fb815b331da4cc7907a167",
+    "successful_empty_inventories": [
+     "Market",
+     "Market.Reference"
+    ]
+   },
+   "latest/replay": {
+    "blobs": 914,
+    "compiler": {
+     "agree": 77,
+     "bodies": 7,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 77,
+     "mode": "gnat2022",
+     "omitted": {
+      "specification-abstract": 14,
+      "unsupported-or-unresolved-profile": 8
+     },
+     "result": "pass"
+    },
+    "files": 31,
+    "framework_commit": "373891aef459653c1d95fe57f2d36678f84ba740",
+    "framework_tree": "d2cd8ab789dcc7fa51b73e1d7023e6c766840c7d",
+    "language_mode": "gnat2022",
+    "schema": 2,
+    "sha256": "3fa5e3edaa74aa5661ee6c9231cad9513489c7913277496ac055aab0c306def2",
+    "successful_empty_inventories": [
+     "Market"
+    ]
+   },
+   "latest/storage-interface": {
+    "blobs": 914,
+    "compiler": {
+     "agree": 26,
+     "bodies": 3,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 26,
+     "mode": "gnat2022",
+     "omitted": {
+      "specification-abstract": 14
+     },
+     "result": "pass"
+    },
+    "files": 19,
+    "framework_commit": "373891aef459653c1d95fe57f2d36678f84ba740",
+    "framework_tree": "d2cd8ab789dcc7fa51b73e1d7023e6c766840c7d",
+    "language_mode": "gnat2022",
+    "schema": 2,
+    "sha256": "f981a627b26d083937517f94f833fc67df24746bd3026a88002f37c8fbedb825",
+    "successful_empty_inventories": [
+     "Market"
+    ]
+   },
+   "latest/storage-sqlite": {
+    "blobs": 914,
+    "compiler": {
+     "agree": 38,
+     "bodies": 4,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 38,
+     "mode": "gnat2022",
+     "omitted": {
+      "specification-abstract": 14,
+      "unsupported-or-unresolved-profile": 3
+     },
+     "result": "pass"
+    },
+    "files": 22,
+    "framework_commit": "373891aef459653c1d95fe57f2d36678f84ba740",
+    "framework_tree": "d2cd8ab789dcc7fa51b73e1d7023e6c766840c7d",
+    "language_mode": "gnat2022",
+    "schema": 2,
+    "sha256": "c40b2944f9bb98acf2421b7808e20bba183eb1b33e0884aac06ed239757fc5e0",
+    "successful_empty_inventories": [
+     "Market"
+    ]
+   },
+   "latest/strategies": {
+    "blobs": 914,
+    "compiler": {
+     "agree": 92,
+     "bodies": 11,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 92,
+     "mode": "gnat2022",
+     "omitted": {
+      "specification-abstract": 20,
+      "unsupported-or-unresolved-profile": 8
+     },
+     "result": "pass"
+    },
+    "files": 43,
+    "framework_commit": "373891aef459653c1d95fe57f2d36678f84ba740",
+    "framework_tree": "d2cd8ab789dcc7fa51b73e1d7023e6c766840c7d",
+    "language_mode": "gnat2022",
+    "schema": 2,
+    "sha256": "a012aa89fc21b678ad12ae60f8e6b3ae5a64867151f103ec49cc67f48e2128e5",
+    "successful_empty_inventories": [
+     "Market"
+    ]
+   },
+   "latest/validation": {
+    "blobs": 914,
+    "compiler": {
+     "agree": 321,
+     "bodies": 43,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 321,
+     "mode": "gnat2022",
+     "omitted": {
+      "no-qualified-package-body": 130,
+      "specification-abstract": 22,
+      "specification-renaming": 1,
+      "unsupported-or-unresolved-profile": 27
+     },
+     "result": "pass"
+    },
+    "files": 171,
+    "framework_commit": "373891aef459653c1d95fe57f2d36678f84ba740",
+    "framework_tree": "d2cd8ab789dcc7fa51b73e1d7023e6c766840c7d",
+    "language_mode": "gnat2022",
+    "schema": 2,
+    "sha256": "7e8686ec1ada11097e9a62166222111aec48afe8d22466f5ed27fcd8b06d45c7",
+    "successful_empty_inventories": [
+     "Market",
+     "Market.Validation"
+    ]
+   },
+   "refreshed/backtest": {
+    "blobs": 880,
+    "compiler": {
+     "agree": 212,
+     "bodies": 25,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 212,
+     "mode": "gnat2022",
+     "omitted": {
+      "specification-abstract": 22,
+      "unsupported-or-unresolved-profile": 17
+     },
+     "result": "pass"
+    },
+    "files": 85,
+    "framework_commit": "f7c5b6ad15f8a1df5a6e7b06a4389d13f0821035",
+    "framework_tree": "f4c7cec57de1bd8d81a7640edaa7225e51049da6",
+    "language_mode": "gnat2022",
+    "schema": 2,
+    "sha256": "b526817cb4c5985adf57f5bb5d20f542f1dbb66802c9f1861f3505d242c99911",
+    "successful_empty_inventories": [
+     "Market"
+    ]
+   },
+   "refreshed/collection": {
+    "blobs": 880,
+    "compiler": {
+     "agree": 46,
+     "bodies": 5,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 46,
+     "mode": "gnat2022",
+     "omitted": {
+      "specification-abstract": 14,
+      "unsupported-or-unresolved-profile": 4
+     },
+     "result": "pass"
+    },
+    "files": 25,
+    "framework_commit": "f7c5b6ad15f8a1df5a6e7b06a4389d13f0821035",
+    "framework_tree": "f4c7cec57de1bd8d81a7640edaa7225e51049da6",
+    "language_mode": "gnat2022",
+    "schema": 2,
+    "sha256": "d834eb65f23eaed958749bb49fb06c902b660e936c3980abce134f1ac21e4934",
+    "successful_empty_inventories": [
+     "Market"
+    ]
+   },
+   "refreshed/optimization": {
+    "blobs": 880,
+    "compiler": {
+     "agree": 249,
+     "bodies": 27,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 249,
+     "mode": "gnat2022",
+     "omitted": {
+      "no-qualified-package-body": 28,
+      "specification-abstract": 22,
+      "unsupported-or-unresolved-profile": 18
+     },
+     "result": "pass"
+    },
+    "files": 95,
+    "framework_commit": "f7c5b6ad15f8a1df5a6e7b06a4389d13f0821035",
+    "framework_tree": "f4c7cec57de1bd8d81a7640edaa7225e51049da6",
+    "language_mode": "gnat2022",
+    "schema": 2,
+    "sha256": "436b2d2e2b25803d3281415f4c4e22d3f28743eae6cdb330efcd9e01ce8854d9",
+    "successful_empty_inventories": [
+     "Market"
+    ]
+   },
+   "refreshed/reference-strategies": {
+    "blobs": 880,
+    "compiler": {
+     "agree": 138,
+     "bodies": 22,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 138,
+     "mode": "gnat2022",
+     "omitted": {
+      "specification-abstract": 20,
+      "unsupported-or-unresolved-profile": 8
+     },
+     "result": "pass"
+    },
+    "files": 78,
+    "framework_commit": "f7c5b6ad15f8a1df5a6e7b06a4389d13f0821035",
+    "framework_tree": "f4c7cec57de1bd8d81a7640edaa7225e51049da6",
+    "language_mode": "gnat2022",
+    "schema": 2,
+    "sha256": "4d6cc516a2eac8fbe84bf5780d17bf2456936f88b7fb815b331da4cc7907a167",
+    "successful_empty_inventories": [
+     "Market",
+     "Market.Reference"
+    ]
+   },
+   "refreshed/replay": {
+    "blobs": 880,
+    "compiler": {
+     "agree": 77,
+     "bodies": 7,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 77,
+     "mode": "gnat2022",
+     "omitted": {
+      "specification-abstract": 14,
+      "unsupported-or-unresolved-profile": 8
+     },
+     "result": "pass"
+    },
+    "files": 31,
+    "framework_commit": "f7c5b6ad15f8a1df5a6e7b06a4389d13f0821035",
+    "framework_tree": "f4c7cec57de1bd8d81a7640edaa7225e51049da6",
+    "language_mode": "gnat2022",
+    "schema": 2,
+    "sha256": "3fa5e3edaa74aa5661ee6c9231cad9513489c7913277496ac055aab0c306def2",
+    "successful_empty_inventories": [
+     "Market"
+    ]
+   },
+   "refreshed/storage-interface": {
+    "blobs": 880,
+    "compiler": {
+     "agree": 26,
+     "bodies": 3,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 26,
+     "mode": "gnat2022",
+     "omitted": {
+      "specification-abstract": 14
+     },
+     "result": "pass"
+    },
+    "files": 19,
+    "framework_commit": "f7c5b6ad15f8a1df5a6e7b06a4389d13f0821035",
+    "framework_tree": "f4c7cec57de1bd8d81a7640edaa7225e51049da6",
+    "language_mode": "gnat2022",
+    "schema": 2,
+    "sha256": "f981a627b26d083937517f94f833fc67df24746bd3026a88002f37c8fbedb825",
+    "successful_empty_inventories": [
+     "Market"
+    ]
+   },
+   "refreshed/storage-sqlite": {
+    "blobs": 880,
+    "compiler": {
+     "agree": 38,
+     "bodies": 4,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 38,
+     "mode": "gnat2022",
+     "omitted": {
+      "specification-abstract": 14,
+      "unsupported-or-unresolved-profile": 3
+     },
+     "result": "pass"
+    },
+    "files": 22,
+    "framework_commit": "f7c5b6ad15f8a1df5a6e7b06a4389d13f0821035",
+    "framework_tree": "f4c7cec57de1bd8d81a7640edaa7225e51049da6",
+    "language_mode": "gnat2022",
+    "schema": 2,
+    "sha256": "c40b2944f9bb98acf2421b7808e20bba183eb1b33e0884aac06ed239757fc5e0",
+    "successful_empty_inventories": [
+     "Market"
+    ]
+   },
+   "refreshed/strategies": {
+    "blobs": 880,
+    "compiler": {
+     "agree": 92,
+     "bodies": 11,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 92,
+     "mode": "gnat2022",
+     "omitted": {
+      "specification-abstract": 20,
+      "unsupported-or-unresolved-profile": 8
+     },
+     "result": "pass"
+    },
+    "files": 43,
+    "framework_commit": "f7c5b6ad15f8a1df5a6e7b06a4389d13f0821035",
+    "framework_tree": "f4c7cec57de1bd8d81a7640edaa7225e51049da6",
+    "language_mode": "gnat2022",
+    "schema": 2,
+    "sha256": "a012aa89fc21b678ad12ae60f8e6b3ae5a64867151f103ec49cc67f48e2128e5",
+    "successful_empty_inventories": [
+     "Market"
+    ]
+   },
+   "refreshed/validation": {
+    "blobs": 880,
+    "compiler": {
+     "agree": 309,
+     "bodies": 41,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 309,
+     "mode": "gnat2022",
+     "omitted": {
+      "no-qualified-package-body": 104,
+      "specification-abstract": 22,
+      "specification-renaming": 1,
+      "unsupported-or-unresolved-profile": 24
+     },
+     "result": "pass"
+    },
+    "files": 163,
+    "framework_commit": "f7c5b6ad15f8a1df5a6e7b06a4389d13f0821035",
+    "framework_tree": "f4c7cec57de1bd8d81a7640edaa7225e51049da6",
+    "language_mode": "gnat2022",
+    "schema": 2,
+    "sha256": "74ffc654b44c811cd762e5c312fc9b3e4279236fe996cdbfccdc9f504637686a",
+    "successful_empty_inventories": [
+     "Market",
+     "Market.Validation"
+    ]
+   },
+   "retained-default/backtest": {
+    "blobs": 698,
+    "files": 61,
+    "framework_commit": "e73e82ca548cf6b2e2ffc56ad778f72ed68d1cfd",
+    "framework_tree": "86e3cc7415f09ca47fd052021ac23c92854067da",
+    "language_mode": null,
+    "schema": 2,
+    "sha256": "366231ee2a14455469bf6cefbabfcd6424215f62443d1f8f628fa06a5a66010d"
+   },
+   "retained-default/collection": {
+    "blobs": 698,
+    "files": 22,
+    "framework_commit": "e73e82ca548cf6b2e2ffc56ad778f72ed68d1cfd",
+    "framework_tree": "86e3cc7415f09ca47fd052021ac23c92854067da",
+    "language_mode": null,
+    "schema": 2,
+    "sha256": "fd2e8d0f4fbc7a5843d0990dc98aa6d777f57af81546f369c18ba8ba58da1de0"
+   },
+   "retained-default/optimization": {
+    "blobs": 698,
+    "files": 29,
+    "framework_commit": "e73e82ca548cf6b2e2ffc56ad778f72ed68d1cfd",
+    "framework_tree": "86e3cc7415f09ca47fd052021ac23c92854067da",
+    "language_mode": null,
+    "schema": null,
+    "sha256": "20cf4aae2d18151c6ac3dcf56f2273c7f26a7e5d49486e20fe9a02c36b9f1725"
+   },
+   "retained-default/reference-strategies": {
+    "blobs": 698,
+    "files": 66,
+    "framework_commit": "e73e82ca548cf6b2e2ffc56ad778f72ed68d1cfd",
+    "framework_tree": "86e3cc7415f09ca47fd052021ac23c92854067da",
+    "language_mode": null,
+    "schema": 2,
+    "sha256": "3730b6b882ff05ffa0b13299193136bad306d221f0e6f1f1f35bce3dd497bab9"
+   },
+   "retained-default/replay": {
+    "blobs": 698,
+    "files": 25,
+    "framework_commit": "e73e82ca548cf6b2e2ffc56ad778f72ed68d1cfd",
+    "framework_tree": "86e3cc7415f09ca47fd052021ac23c92854067da",
+    "language_mode": null,
+    "schema": 2,
+    "sha256": "dde2389c7a0aa4bf727b10e7ae641971f00c170d4bb836d323057e386de75072"
+   },
+   "retained-default/storage-interface": {
+    "blobs": 698,
+    "files": 19,
+    "framework_commit": "e73e82ca548cf6b2e2ffc56ad778f72ed68d1cfd",
+    "framework_tree": "86e3cc7415f09ca47fd052021ac23c92854067da",
+    "language_mode": null,
+    "schema": 2,
+    "sha256": "c9cd433602d516a6780ca593ce104fb3779329cea2d016fd70e062a7d0618b63"
+   },
+   "retained-default/storage-sqlite": {
+    "blobs": 698,
+    "files": 22,
+    "framework_commit": "e73e82ca548cf6b2e2ffc56ad778f72ed68d1cfd",
+    "framework_tree": "86e3cc7415f09ca47fd052021ac23c92854067da",
+    "language_mode": null,
+    "schema": 2,
+    "sha256": "4f4fc8aafb37c06ee5ac4161d1e2dd68424b07edcef4a3526e07fafee25d9c4f"
+   },
+   "retained-default/strategies": {
+    "blobs": 698,
+    "files": 31,
+    "framework_commit": "e73e82ca548cf6b2e2ffc56ad778f72ed68d1cfd",
+    "framework_tree": "86e3cc7415f09ca47fd052021ac23c92854067da",
+    "language_mode": null,
+    "schema": 2,
+    "sha256": "15b6fbc849ad78ef0ebf1fa04a456d793ad773ed63040b8ab87e4b877697630d"
+   },
+   "retained-default/validation": {
+    "blobs": 698,
+    "files": 45,
+    "framework_commit": "e73e82ca548cf6b2e2ffc56ad778f72ed68d1cfd",
+    "framework_tree": "86e3cc7415f09ca47fd052021ac23c92854067da",
+    "language_mode": null,
+    "schema": null,
+    "sha256": "7339874a16d2f49b3372a7f179dfb40b18916a74078a2285a45666950e0409ef"
+   },
+   "retained/backtest": {
+    "blobs": 698,
+    "compiler": {
+     "agree": 125,
+     "bodies": 17,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 125,
+     "mode": "gnat2022",
+     "omitted": {
+      "specification-abstract": 17,
+      "unsupported-or-unresolved-profile": 10
+     },
+     "result": "pass"
+    },
+    "files": 61,
+    "framework_commit": "e73e82ca548cf6b2e2ffc56ad778f72ed68d1cfd",
+    "framework_tree": "86e3cc7415f09ca47fd052021ac23c92854067da",
+    "language_mode": "gnat2022",
+    "schema": 2,
+    "sha256": "09c37d7066d77ef699b1c52e8373687e49125aeddae854c4623464bf81ced1f2",
+    "successful_empty_inventories": [
+     "Market"
+    ]
+   },
+   "retained/collection": {
+    "blobs": 698,
+    "compiler": {
+     "agree": 36,
+     "bodies": 4,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 36,
+     "mode": "gnat2022",
+     "omitted": {
+      "specification-abstract": 13,
+      "unsupported-or-unresolved-profile": 2
+     },
+     "result": "pass"
+    },
+    "files": 22,
+    "framework_commit": "e73e82ca548cf6b2e2ffc56ad778f72ed68d1cfd",
+    "framework_tree": "86e3cc7415f09ca47fd052021ac23c92854067da",
+    "language_mode": "gnat2022",
+    "schema": 2,
+    "sha256": "1c04131fa0e2e097837af88f432a8086281fe1ed18c60d03337143c7bb6f748a",
+    "successful_empty_inventories": [
+     "Market"
+    ]
+   },
+   "retained/optimization": {
+    "blobs": 698,
+    "compiler": {
+     "agree": 159,
+     "bodies": 19,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 159,
+     "mode": "gnat2022",
+     "omitted": {
+      "no-qualified-package-body": 23,
+      "specification-abstract": 17,
+      "unsupported-or-unresolved-profile": 11
+     },
+     "result": "pass"
+    },
+    "files": 71,
+    "framework_commit": "e73e82ca548cf6b2e2ffc56ad778f72ed68d1cfd",
+    "framework_tree": "86e3cc7415f09ca47fd052021ac23c92854067da",
+    "language_mode": "gnat2022",
+    "schema": 2,
+    "sha256": "30e1ac80a924b21c70fc69995f5f83d90b0689ddde1fe050ff93d0a8346707e1",
+    "successful_empty_inventories": [
+     "Market"
+    ]
+   },
+   "retained/reference-strategies": {
+    "blobs": 698,
+    "compiler": {
+     "agree": 108,
+     "bodies": 18,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 108,
+     "mode": "gnat2022",
+     "omitted": {
+      "specification-abstract": 16,
+      "unsupported-or-unresolved-profile": 4
+     },
+     "result": "pass"
+    },
+    "files": 66,
+    "framework_commit": "e73e82ca548cf6b2e2ffc56ad778f72ed68d1cfd",
+    "framework_tree": "86e3cc7415f09ca47fd052021ac23c92854067da",
+    "language_mode": "gnat2022",
+    "schema": 2,
+    "sha256": "33cea19ae0f37b0a2eae974ee18bcafb4aff73e0afa639cc78410012d9501a54",
+    "successful_empty_inventories": [
+     "Market",
+     "Market.Reference"
+    ]
+   },
+   "retained/replay": {
+    "blobs": 698,
+    "compiler": {
+     "agree": 53,
+     "bodies": 5,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 53,
+     "mode": "gnat2022",
+     "omitted": {
+      "specification-abstract": 13,
+      "unsupported-or-unresolved-profile": 4
+     },
+     "result": "pass"
+    },
+    "files": 25,
+    "framework_commit": "e73e82ca548cf6b2e2ffc56ad778f72ed68d1cfd",
+    "framework_tree": "86e3cc7415f09ca47fd052021ac23c92854067da",
+    "language_mode": "gnat2022",
+    "schema": 2,
+    "sha256": "848c7d1b22ee0d4fb72f5341f04afc6191ede93c8e8afe86bd213e832670ecb8",
+    "successful_empty_inventories": [
+     "Market"
+    ]
+   },
+   "retained/storage-interface": {
+    "blobs": 698,
+    "compiler": {
+     "agree": 26,
+     "bodies": 3,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 26,
+     "mode": "gnat2022",
+     "omitted": {
+      "specification-abstract": 13
+     },
+     "result": "pass"
+    },
+    "files": 19,
+    "framework_commit": "e73e82ca548cf6b2e2ffc56ad778f72ed68d1cfd",
+    "framework_tree": "86e3cc7415f09ca47fd052021ac23c92854067da",
+    "language_mode": "gnat2022",
+    "schema": 2,
+    "sha256": "3126cee7e7a9cba4e45bd526630196e2ff5ca6f4c8fed96892e8c77c0276b10a",
+    "successful_empty_inventories": [
+     "Market"
+    ]
+   },
+   "retained/storage-sqlite": {
+    "blobs": 698,
+    "compiler": {
+     "agree": 37,
+     "bodies": 4,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 37,
+     "mode": "gnat2022",
+     "omitted": {
+      "specification-abstract": 13,
+      "unsupported-or-unresolved-profile": 3
+     },
+     "result": "pass"
+    },
+    "files": 22,
+    "framework_commit": "e73e82ca548cf6b2e2ffc56ad778f72ed68d1cfd",
+    "framework_tree": "86e3cc7415f09ca47fd052021ac23c92854067da",
+    "language_mode": "gnat2022",
+    "schema": 2,
+    "sha256": "10f2579d3aa2f35a5d0305d314ca2d2ae2921f315d17f115b7e12deeb0ac4ebb",
+    "successful_empty_inventories": [
+     "Market"
+    ]
+   },
+   "retained/strategies": {
+    "blobs": 698,
+    "compiler": {
+     "agree": 62,
+     "bodies": 7,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 62,
+     "mode": "gnat2022",
+     "omitted": {
+      "specification-abstract": 16,
+      "unsupported-or-unresolved-profile": 4
+     },
+     "result": "pass"
+    },
+    "files": 31,
+    "framework_commit": "e73e82ca548cf6b2e2ffc56ad778f72ed68d1cfd",
+    "framework_tree": "86e3cc7415f09ca47fd052021ac23c92854067da",
+    "language_mode": "gnat2022",
+    "schema": 2,
+    "sha256": "82eb5d3658929ae84901ea031680c762962b4714e1b1866c8ddc3d0cf2fe18c9",
+    "successful_empty_inventories": [
+     "Market"
+    ]
+   },
+   "retained/validation": {
+    "blobs": 698,
+    "compiler": {
+     "agree": 195,
+     "bodies": 26,
+     "compile_failures": {},
+     "disagree": [],
+     "linked": 195,
+     "mode": "gnat2022",
+     "omitted": {
+      "no-qualified-package-body": 74,
+      "specification-abstract": 17,
+      "unsupported-or-unresolved-profile": 14
+     },
+     "result": "pass"
+    },
+    "files": 110,
+    "framework_commit": "e73e82ca548cf6b2e2ffc56ad778f72ed68d1cfd",
+    "framework_tree": "86e3cc7415f09ca47fd052021ac23c92854067da",
+    "language_mode": "gnat2022",
+    "schema": 2,
+    "sha256": "85fdb19914620881082701d5a7989d8aaf86dfc03c8f1863011e750755169276",
+    "successful_empty_inventories": [
+     "Market",
+     "Market.Validation"
+    ]
+   }
+  }
+ },
+ "incorporated_main": "b510c98c112b6dc3e8eecf1a65a6277f1134e85f",
+ "incorporated_pr55_head": "0badcc8748c984be561744871d66060c67232c1c",
+ "item": "GNATDOC-PUBLICATION-006-R1",
+ "mandatory_exit_records": 100,
+ "mutations": {
+  "dedicated_p2_p3": {
+   "normal": {
+    "P2-inventory-only-with-entity-list": {
+     "failures": 4,
+     "rc": 1
+    },
+    "P3-no-compiled-source-equivalence": {
+     "failures": 6,
+     "rc": 1
+    },
+    "P3-skip-tree-walk-on-release": {
+     "failures": 1,
+     "rc": 1
+    },
+    "P3-skip-tree-walk-on-successor": {
+     "failures": 20,
+     "rc": 1
+    }
+   },
+   "optimized": {
+    "P2-inventory-only-with-entity-list": {
+     "failures": 4,
+     "rc": 1
+    },
+    "P3-no-compiled-source-equivalence": {
+     "failures": 6,
+     "rc": 1
+    },
+    "P3-skip-tree-walk-on-release": {
+     "failures": 1,
+     "rc": 1
+    },
+    "P3-skip-tree-walk-on-successor": {
+     "failures": 20,
+     "rc": 1
+    }
+   }
+  },
+  "evidence_sha256": "2d8bdc6ff036bbe2bca220f03181db8972f165f0fcb9b53088e298fc25546a14",
+  "publication": {
+   "control_tests": 36,
+   "detected": 27,
+   "runner_faults_classified_infrastructure": [
+    "preimage missing",
+    "scripts missing",
+    "syntax error"
+   ],
+   "total": 27
+  },
+  "release": {
+   "control_tests": 25,
+   "detected": 19,
+   "total": 19
+  },
+  "translated": {
+   "language-mode-ignored-by-inventory": "preimage moved from the removed PUBLICATION-005 declaration_inventory call in _one to the single walk_declarations call; the same reserved-word argument is dropped; every preimage asserted unique before running"
+  }
+ },
+ "opencl": {
+  "browser_json_identical_to_committed": true,
+  "commit": "610728ca84865e96f92fa5420e7414cd34aecffd",
+  "differences_from_committed_opencl_json": 0,
+  "modes_identical": true,
+  "qualification_sha256": "473f4832ceb160d8b4610b2637704461de0215fd7234cfe99e1a0b64337f5548",
+  "screenshots": 16,
+  "tree": "b8807d02127f6c72e5adf111c29d42036ee45ef4"
+ },
+ "packaging": {
+  "3.11": {
+   "archives": {
+    "rebuilt_wheel": {
+     "bytes": 182879,
+     "name": "ada_gnatdoc_enhancer-0.1.10-py3-none-any.whl",
+     "sha256": "f36e6ad548b37a126232da92f37099ab7d8023a3e22d349f2982475203feded8"
+    },
+    "sdist": {
+     "bytes": 6905807,
+     "name": "ada_gnatdoc_enhancer-0.1.10.tar.gz",
+     "sha256": "62bf6f30e59fe8fed7f5c3919ee09f0e15ddedb9d545d3b5bb9189d89d318ef0"
+    },
+    "wheel": {
+     "bytes": 182879,
+     "name": "ada_gnatdoc_enhancer-0.1.10-py3-none-any.whl",
+     "sha256": "c64d23f4808239df9b543c90a11303a253a1ad78e2588e4ee6e24175ad837778"
+    }
+   },
+   "bytecode_entries": 0,
+   "module_asset_payload_sha256": "a27d539202d76806a68f3ee464ddf3bfab5b343c94fecaf4983f005761bf8f3b",
+   "module_payload_and_record_audit_passed": true,
+   "optional_guides_dependencies": [
+    "markdown-it-py==3.0.0; extra == \"guides\"",
+    "mdurl==0.1.2; extra == \"guides\""
+   ],
+   "runtime_dependencies": [],
+   "sdist_files": 2309,
+   "strict_twine_passed": 3,
+   "wheel_files": 64
+  },
+  "3.12": {
+   "archives": {
+    "rebuilt_wheel": {
+     "bytes": 182879,
+     "name": "ada_gnatdoc_enhancer-0.1.10-py3-none-any.whl",
+     "sha256": "3dc6e3a24b882fb25096218f7fcc40a8ce15713ba4913f863e59716baa887525"
+    },
+    "sdist": {
+     "bytes": 6905501,
+     "name": "ada_gnatdoc_enhancer-0.1.10.tar.gz",
+     "sha256": "3e5b073aa66888b99607566d5bce6aba7542451aa55a570fac8d8502ef7678ed"
+    },
+    "wheel": {
+     "bytes": 182879,
+     "name": "ada_gnatdoc_enhancer-0.1.10-py3-none-any.whl",
+     "sha256": "40591bb73abcca886f1963f4e87bc68a538bb840afae383983a68973638f153d"
+    }
+   },
+   "bytecode_entries": 0,
+   "module_asset_payload_sha256": "a27d539202d76806a68f3ee464ddf3bfab5b343c94fecaf4983f005761bf8f3b",
+   "module_payload_and_record_audit_passed": true,
+   "optional_guides_dependencies": [
+    "markdown-it-py==3.0.0; extra == \"guides\"",
+    "mdurl==0.1.2; extra == \"guides\""
+   ],
+   "runtime_dependencies": [],
+   "sdist_files": 2309,
+   "strict_twine_passed": 3,
+   "wheel_files": 64
+  },
+  "3.13": {
+   "archives": {
+    "rebuilt_wheel": {
+     "bytes": 182879,
+     "name": "ada_gnatdoc_enhancer-0.1.10-py3-none-any.whl",
+     "sha256": "0b485f90be975aac38d7b087ed71ec7f8082ec64602633eb8b464c57c7c200b9"
+    },
+    "sdist": {
+     "bytes": 6905584,
+     "name": "ada_gnatdoc_enhancer-0.1.10.tar.gz",
+     "sha256": "fd4fa90831067713b9d2e6309d8e117e9e17140208edd643cf74ecc09be2d625"
+    },
+    "wheel": {
+     "bytes": 182879,
+     "name": "ada_gnatdoc_enhancer-0.1.10-py3-none-any.whl",
+     "sha256": "40591bb73abcca886f1963f4e87bc68a538bb840afae383983a68973638f153d"
+    }
+   },
+   "bytecode_entries": 0,
+   "module_asset_payload_sha256": "a27d539202d76806a68f3ee464ddf3bfab5b343c94fecaf4983f005761bf8f3b",
+   "module_payload_and_record_audit_passed": true,
+   "optional_guides_dependencies": [
+    "markdown-it-py==3.0.0; extra == \"guides\"",
+    "mdurl==0.1.2; extra == \"guides\""
+   ],
+   "runtime_dependencies": [],
+   "sdist_files": 2309,
+   "strict_twine_passed": 3,
+   "wheel_files": 64
+  }
+ },
+ "parents": [
+  "71c5958cdd8f7a5bab4f3e1748698c779b662ad7",
+  "b510c98c112b6dc3e8eecf1a65a6277f1134e85f"
+ ],
+ "previous_head": "71c5958cdd8f7a5bab4f3e1748698c779b662ad7",
+ "publication001_retained": {
+  "baseline_engine_sha256": "3eec245c7f7d3707397a7c1de5fbbb118c515ac91e7cb4a0de1648aba52efc3d",
+  "candidate_engine_sha256": "a27d539202d76806a68f3ee464ddf3bfab5b343c94fecaf4983f005761bf8f3b",
+  "corpora": {
+   "core-default": {
+    "baseline": {
+     "audit": {
+      "rows_sha256": "6a3af5b9fd8613e5809a42918535e793abae09bbf99b8afabee732769bad288c",
+      "rules": {
+       "exact": 1261,
+       "expression-function-profile": 1
+      },
+      "version": "0.1.10"
+     },
+     "audit_diagnostics": "",
+     "audit_rc": 0,
+     "enhance_rc": 0,
+     "output_files": 207,
+     "output_sha256": "e1281067af03eab3508e23afc059d9d700bdfdd3b4743f1f3054ed6c6612b96e",
+     "tail": "",
+     "verify_rc": 0
+    },
+    "candidate": {
+     "audit": {
+      "rows_sha256": "6a3af5b9fd8613e5809a42918535e793abae09bbf99b8afabee732769bad288c",
+      "rules": {
+       "exact": 1261,
+       "expression-function-profile": 1
+      },
+      "version": "0.1.10"
+     },
+     "audit_diagnostics": "",
+     "audit_rc": 0,
+     "enhance_rc": 0,
+     "output_files": 207,
+     "output_sha256": "e1281067af03eab3508e23afc059d9d700bdfdd3b4743f1f3054ed6c6612b96e",
+     "tail": "",
+     "verify_rc": 0
+    },
+    "config": "default.toml",
+    "identical": true,
+    "inputs_preserved": true,
+    "pristine_files": 197,
+    "pristine_sha256": "c55f3621b5454f5e4967ddf8ab097b8fe4c7312d2092551e9446ca78e4ac35ff",
+    "result": "pass",
+    "same_audit": true
+   },
+   "core-disabled": {
+    "baseline": {
+     "audit": {
+      "rows_sha256": "6a3af5b9fd8613e5809a42918535e793abae09bbf99b8afabee732769bad288c",
+      "rules": {
+       "exact": 1261,
+       "expression-function-profile": 1
+      },
+      "version": "0.1.10"
+     },
+     "audit_diagnostics": "",
+     "audit_rc": 0,
+     "enhance_rc": 0,
+     "output_files": 207,
+     "output_sha256": "3a2952212b233ca940ebcb9941d7b55cb3f62e761485fc545d23010b5fb743ac",
+     "tail": "",
+     "verify_rc": 0
+    },
+    "candidate": {
+     "audit": {
+      "rows_sha256": "6a3af5b9fd8613e5809a42918535e793abae09bbf99b8afabee732769bad288c",
+      "rules": {
+       "exact": 1261,
+       "expression-function-profile": 1
+      },
+      "version": "0.1.10"
+     },
+     "audit_diagnostics": "",
+     "audit_rc": 0,
+     "enhance_rc": 0,
+     "output_files": 207,
+     "output_sha256": "3a2952212b233ca940ebcb9941d7b55cb3f62e761485fc545d23010b5fb743ac",
+     "tail": "",
+     "verify_rc": 0
+    },
+    "config": "disabled.toml",
+    "identical": true,
+    "inputs_preserved": true,
+    "pristine_files": 197,
+    "pristine_sha256": "c55f3621b5454f5e4967ddf8ab097b8fe4c7312d2092551e9446ca78e4ac35ff",
+    "result": "pass",
+    "same_audit": true
+   },
+   "core-qualification": {
+    "baseline": {
+     "audit": {
+      "rows_sha256": "6a3af5b9fd8613e5809a42918535e793abae09bbf99b8afabee732769bad288c",
+      "rules": {
+       "exact": 1261,
+       "expression-function-profile": 1
+      },
+      "version": "0.1.10"
+     },
+     "audit_diagnostics": "",
+     "audit_rc": 0,
+     "enhance_rc": 0,
+     "output_files": 207,
+     "output_sha256": "5de06dd24231de718e441aef0de6a7d8d8cd7a9948736c06b61bbdd2eba202f9",
+     "tail": "",
+     "verify_rc": 0
+    },
+    "candidate": {
+     "audit": {
+      "rows_sha256": "6a3af5b9fd8613e5809a42918535e793abae09bbf99b8afabee732769bad288c",
+      "rules": {
+       "exact": 1261,
+       "expression-function-profile": 1
+      },
+      "version": "0.1.10"
+     },
+     "audit_diagnostics": "",
+     "audit_rc": 0,
+     "enhance_rc": 0,
+     "output_files": 207,
+     "output_sha256": "5de06dd24231de718e441aef0de6a7d8d8cd7a9948736c06b61bbdd2eba202f9",
+     "tail": "",
+     "verify_rc": 0
+    },
+    "config": "qualification.toml",
+    "identical": true,
+    "inputs_preserved": true,
+    "pristine_files": 197,
+    "pristine_sha256": "c55f3621b5454f5e4967ddf8ab097b8fe4c7312d2092551e9446ca78e4ac35ff",
+    "result": "pass",
+    "same_audit": true
+   },
+   "core-schema2": {
+    "baseline": {
+     "audit": {
+      "rows_sha256": "6a3af5b9fd8613e5809a42918535e793abae09bbf99b8afabee732769bad288c",
+      "rules": {
+       "exact": 1261,
+       "expression-function-profile": 1
+      },
+      "version": "0.1.10"
+     },
+     "audit_diagnostics": "",
+     "audit_rc": 0,
+     "enhance_rc": 0,
+     "output_files": 404,
+     "output_sha256": "0a65c9a940c9b8cba48d3fee897734c2f116481a2de7975597b9dbd384a84742",
+     "tail": "",
+     "verify_rc": 0
+    },
+    "candidate": {
+     "audit": {
+      "rows_sha256": "6a3af5b9fd8613e5809a42918535e793abae09bbf99b8afabee732769bad288c",
+      "rules": {
+       "exact": 1261,
+       "expression-function-profile": 1
+      },
+      "version": "0.1.10"
+     },
+     "audit_diagnostics": "",
+     "audit_rc": 0,
+     "enhance_rc": 0,
+     "output_files": 404,
+     "output_sha256": "0a65c9a940c9b8cba48d3fee897734c2f116481a2de7975597b9dbd384a84742",
+     "tail": "",
+     "verify_rc": 0
+    },
+    "config": "publication-001-schema2.toml",
+    "identical": true,
+    "inputs_preserved": true,
+    "pristine_files": 197,
+    "pristine_sha256": "c55f3621b5454f5e4967ddf8ab097b8fe4c7312d2092551e9446ca78e4ac35ff",
+    "result": "pass",
+    "same_audit": true
+   },
+   "market-framework-e73e82c": {
+    "baseline": {
+     "audit": {
+      "rows_sha256": "8e8784ec260cf37dc5c7953a0696fa97c8b888339c3119bf6263dbaef06ad7c5",
+      "rules": {
+       "exact": 74
+      },
+      "version": "0.1.10"
+     },
+     "audit_diagnostics": "",
+     "audit_rc": 0,
+     "enhance_rc": 0,
+     "output_files": 81,
+     "output_sha256": "e8aa3559aac5ec05d098b5149005606fb62b884ad04d13c5b3ece80bfc383a85",
+     "tail": "",
+     "verify_rc": 0
+    },
+    "candidate": {
+     "audit": {
+      "rows_sha256": "8e8784ec260cf37dc5c7953a0696fa97c8b888339c3119bf6263dbaef06ad7c5",
+      "rules": {
+       "exact": 74
+      },
+      "version": "0.1.10"
+     },
+     "audit_diagnostics": "",
+     "audit_rc": 0,
+     "enhance_rc": 0,
+     "output_files": 81,
+     "output_sha256": "e8aa3559aac5ec05d098b5149005606fb62b884ad04d13c5b3ece80bfc383a85",
+     "tail": "",
+     "verify_rc": 0
+    },
+    "config": "docs/gnatdoc/enhance.toml",
+    "identical": true,
+    "inputs_preserved": true,
+    "pristine_files": 12,
+    "pristine_sha256": "47afd3c3a941398e4eb29bc7de21ede57c0fc83afacc5ff50fb7279a3f41e7ab",
+    "result": "pass",
+    "same_audit": true
+   },
+   "mel": {
+    "baseline": {
+     "audit": {
+      "rows_sha256": "974693a33dd8c27310f2ab27ac62ad1fd3d3cd4b3d7338cb45cf25262277968d",
+      "rules": {
+       "enumeration-first-eight-last": 10,
+       "exact": 1436,
+       "record-convention-aspect": 2,
+       "subprogram-renaming-profile": 1
+      },
+      "version": "0.1.10"
+     },
+     "audit_diagnostics": "",
+     "audit_rc": 0,
+     "enhance_rc": 0,
+     "output_files": 49,
+     "output_sha256": "634d45edbfc17b88fd04f2a248ef1412d986364f6c007a61aca38d77fd7fc060",
+     "tail": "",
+     "verify_rc": 0
+    },
+    "candidate": {
+     "audit": {
+      "rows_sha256": "974693a33dd8c27310f2ab27ac62ad1fd3d3cd4b3d7338cb45cf25262277968d",
+      "rules": {
+       "enumeration-first-eight-last": 10,
+       "exact": 1436,
+       "record-convention-aspect": 2,
+       "subprogram-renaming-profile": 1
+      },
+      "version": "0.1.10"
+     },
+     "audit_diagnostics": "",
+     "audit_rc": 0,
+     "enhance_rc": 0,
+     "output_files": 49,
+     "output_sha256": "634d45edbfc17b88fd04f2a248ef1412d986364f6c007a61aca38d77fd7fc060",
+     "tail": "",
+     "verify_rc": 0
+    },
+    "config": "docs/gnatdoc-enhance.toml",
+    "identical": true,
+    "inputs_preserved": true,
+    "pristine_files": 44,
+    "pristine_sha256": "50a07f93353fab7c56c378a05e738130049bc1e1ff49668f5fc703998eedce6d",
+    "result": "pass",
+    "same_audit": true
+   },
+   "mel-schema2": {
+    "baseline": {
+     "audit": {
+      "rows_sha256": "974693a33dd8c27310f2ab27ac62ad1fd3d3cd4b3d7338cb45cf25262277968d",
+      "rules": {
+       "enumeration-first-eight-last": 10,
+       "exact": 1436,
+       "record-convention-aspect": 2,
+       "subprogram-renaming-profile": 1
+      },
+      "version": "0.1.10"
+     },
+     "audit_diagnostics": "",
+     "audit_rc": 0,
+     "enhance_rc": 0,
+     "output_files": 131,
+     "output_sha256": "61dbc9e66bfeb63b680b495f953839095694ffbc81c10281fe61f2ac2b563c6f",
+     "tail": "",
+     "verify_rc": 0
+    },
+    "candidate": {
+     "audit": {
+      "rows_sha256": "974693a33dd8c27310f2ab27ac62ad1fd3d3cd4b3d7338cb45cf25262277968d",
+      "rules": {
+       "enumeration-first-eight-last": 10,
+       "exact": 1436,
+       "record-convention-aspect": 2,
+       "subprogram-renaming-profile": 1
+      },
+      "version": "0.1.10"
+     },
+     "audit_diagnostics": "",
+     "audit_rc": 0,
+     "enhance_rc": 0,
+     "output_files": 131,
+     "output_sha256": "61dbc9e66bfeb63b680b495f953839095694ffbc81c10281fe61f2ac2b563c6f",
+     "tail": "",
+     "verify_rc": 0
+    },
+    "config": "publication-001-schema2.toml",
+    "identical": true,
+    "inputs_preserved": true,
+    "pristine_files": 44,
+    "pristine_sha256": "50a07f93353fab7c56c378a05e738130049bc1e1ff49668f5fc703998eedce6d",
+    "result": "pass",
+    "same_audit": true
+   }
+  },
+  "inputs": {
+   "core-default": {
+    "equals_committed_evidence": true,
+    "pristine_sha256": "c55f3621b5454f5e4967ddf8ab097b8fe4c7312d2092551e9446ca78e4ac35ff",
+    "source_tree_sha256": "ed1482058c6b259360a7615d483448661bb9fcefd735fe3e27ea53107a9fbc9c"
+   },
+   "core-disabled": {
+    "equals_committed_evidence": true,
+    "pristine_sha256": "c55f3621b5454f5e4967ddf8ab097b8fe4c7312d2092551e9446ca78e4ac35ff",
+    "source_tree_sha256": "ed1482058c6b259360a7615d483448661bb9fcefd735fe3e27ea53107a9fbc9c"
+   },
+   "core-qualification": {
+    "equals_committed_evidence": true,
+    "pristine_sha256": "c55f3621b5454f5e4967ddf8ab097b8fe4c7312d2092551e9446ca78e4ac35ff",
+    "source_tree_sha256": "ed1482058c6b259360a7615d483448661bb9fcefd735fe3e27ea53107a9fbc9c"
+   },
+   "core-schema2": {
+    "equals_committed_evidence": true,
+    "pristine_sha256": "c55f3621b5454f5e4967ddf8ab097b8fe4c7312d2092551e9446ca78e4ac35ff",
+    "source_tree_sha256": "ed1482058c6b259360a7615d483448661bb9fcefd735fe3e27ea53107a9fbc9c"
+   },
+   "market-framework-e73e82c": {
+    "equals_committed_evidence": true,
+    "pristine_sha256": "47afd3c3a941398e4eb29bc7de21ede57c0fc83afacc5ff50fb7279a3f41e7ab",
+    "source_tree_sha256": "718a23808f6971c557054a8b13159b67ec92c0920f48eb4e36ca32e803d31761"
+   },
+   "mel": {
+    "equals_committed_evidence": true,
+    "pristine_sha256": "50a07f93353fab7c56c378a05e738130049bc1e1ff49668f5fc703998eedce6d",
+    "source_tree_sha256": "77a141761814f0f167931236d8c1a6f8f2fb9ae01778632e77ee5899d82adb3b"
+   },
+   "mel-schema2": {
+    "equals_committed_evidence": true,
+    "pristine_sha256": "50a07f93353fab7c56c378a05e738130049bc1e1ff49668f5fc703998eedce6d",
+    "source_tree_sha256": "77a141761814f0f167931236d8c1a6f8f2fb9ae01778632e77ee5899d82adb3b"
+   }
+  },
+  "language_mode_output_sha256": {
+   "core-default/None": "e1281067af03eab3508e23afc059d9d700bdfdd3b4743f1f3054ed6c6612b96e",
+   "core-default/gnat2022": "a0750a48aa7e72be74a997e88b965d9f426b2fece33c2ac36738b37f1d1e249e",
+   "core-disabled/None": "3a2952212b233ca940ebcb9941d7b55cb3f62e761485fc545d23010b5fb743ac",
+   "core-disabled/gnat2022": "7557bbee6e922988ac19aedf6b82dfdff8e718bb9a45413b0d2815aa7d01ed0e",
+   "core-qualification/None": "5de06dd24231de718e441aef0de6a7d8d8cd7a9948736c06b61bbdd2eba202f9",
+   "core-qualification/gnat2022": "fae620de8a21d32c3bd60e8d8f8a4ec7dfe0c2d9475432209ebebe171b7d766a",
+   "core-schema2/None": "0a65c9a940c9b8cba48d3fee897734c2f116481a2de7975597b9dbd384a84742",
+   "core-schema2/gnat2022": "78475faba31167c414848115443917bede5554db1ff620c219de8a6d86cd54b1",
+   "market-framework-e73e82c/None": "e8aa3559aac5ec05d098b5149005606fb62b884ad04d13c5b3ece80bfc383a85",
+   "market-framework-e73e82c/gnat2022": "e302844d140ad735396ecc4e72620fccf929c5a9d33a6d29ec0e8750d9c1e709",
+   "mel-schema2/None": "61dbc9e66bfeb63b680b495f953839095694ffbc81c10281fe61f2ac2b563c6f",
+   "mel-schema2/gnat2022": "433e73d22b356f1403b6377a857d04cf3ceb69e1197484e88ed0f52b50bcf81f",
+   "mel/None": "634d45edbfc17b88fd04f2a248ef1412d986364f6c007a61aca38d77fd7fc060",
+   "mel/gnat2022": "b18a5f088af00fbc516edfdfa22641793db58485960e51be4eff2a9f6d94dcfb"
+  },
+  "language_modes": {
+   "core-default": {
+    "None": {
+     "callable_body_links": 0,
+     "callables_without": 0,
+     "schema": null
+    },
+    "differing_files": [
+     "api/presentation.json"
+    ],
+    "files": 207,
+    "gnat2022": {
+     "callable_body_links": 0,
+     "callables_without": 0,
+     "schema": null
+    }
+   },
+   "core-disabled": {
+    "None": {
+     "callable_body_links": 0,
+     "callables_without": 0,
+     "schema": null
+    },
+    "differing_files": [
+     "api/presentation.json"
+    ],
+    "files": 207,
+    "gnat2022": {
+     "callable_body_links": 0,
+     "callables_without": 0,
+     "schema": null
+    }
+   },
+   "core-qualification": {
+    "None": {
+     "callable_body_links": 0,
+     "callables_without": 0,
+     "schema": null
+    },
+    "differing_files": [
+     "api/presentation.json"
+    ],
+    "files": 207,
+    "gnat2022": {
+     "callable_body_links": 0,
+     "callables_without": 0,
+     "schema": null
+    }
+   },
+   "core-schema2": {
+    "None": {
+     "callable_body_links": 272,
+     "callables_without": 775,
+     "schema": 2
+    },
+    "differing_files": [
+     "api/presentation.json"
+    ],
+    "files": 404,
+    "gnat2022": {
+     "callable_body_links": 272,
+     "callables_without": 775,
+     "schema": 2
+    }
+   },
+   "market-framework-e73e82c": {
+    "None": {
+     "callable_body_links": 55,
+     "callables_without": 0,
+     "schema": 2
+    },
+    "differing_files": [
+     "api/presentation.json",
+     "guides/example-continuous.html",
+     "guides/example-optimization-account.html",
+     "guides/example-optimization-fixed.html",
+     "guides/example-sensitivity.html",
+     "guides/example-validation.html"
+    ],
+    "files": 81,
+    "gnat2022": {
+     "callable_body_links": 55,
+     "callables_without": 0,
+     "schema": 2
+    }
+   },
+   "mel": {
+    "None": {
+     "callable_body_links": 0,
+     "callables_without": 0,
+     "schema": null
+    },
+    "differing_files": [
+     "api/presentation.json"
+    ],
+    "files": 49,
+    "gnat2022": {
+     "callable_body_links": 0,
+     "callables_without": 0,
+     "schema": null
+    }
+   },
+   "mel-schema2": {
+    "None": {
+     "callable_body_links": 1025,
+     "callables_without": 3,
+     "schema": 2
+    },
+    "differing_files": [
+     "api/presentation.json"
+    ],
+    "files": 131,
+    "gnat2022": {
+     "callable_body_links": 1025,
+     "callables_without": 3,
+     "schema": 2
+    }
+   }
+  }
+ },
+ "release_candidate": "9dbc8bc91a0f916d033c62a5f2e106bf44036e2a",
+ "release_parity": {
+  "comparisons": {
+   "historical": {
+    "authorities": 3,
+    "profiles": 17,
+    "report_sha256": "3fa253fe6a5843dc3af264624672f66d089a4807e34d531ea58c7203d95488b7"
+   },
+   "successor": {
+    "authorities": 3,
+    "profiles": 17,
+    "report_sha256": "3fa253fe6a5843dc3af264624672f66d089a4807e34d531ea58c7203d95488b7"
+   }
+  },
+  "historical_authorities": {
+   "frozen": "ece4ffc",
+   "official": "v0.1.9",
+   "previous": "3652874"
+  },
+  "identical_to_publication005_r2": true,
+  "preflights": {
+   "historical": {
+    "dependencies": [
+     "release-parity-env/lib/python3.13/site-packages/markdown_it/__init__.py",
+     "release-parity-env/lib/python3.13/site-packages/mdurl/__init__.py"
+    ],
+    "editable_metadata_visible": false,
+    "engine": "examples-release-0110/src/ada_gnatdoc_enhancer/__init__.py",
+    "head": "9dbc8bc91a0f916d033c62a5f2e106bf44036e2a",
+    "runtime": {
+     "bytecode_other_interpreters": {},
+     "bytecode_verified": 0,
+     "committed": 58
+    },
+    "tree": "75b4918e6a66670fd7ce1181ed208ca6f93043b9"
+   },
+   "successor": {
+    "dependencies": [
+     "release-parity-env/lib/python3.13/site-packages/markdown_it/__init__.py",
+     "release-parity-env/lib/python3.13/site-packages/mdurl/__init__.py"
+    ],
+    "editable_metadata_visible": false,
+    "engine": "examples-release-successor/src/ada_gnatdoc_enhancer/__init__.py",
+    "head": "f1c7be6e61bf327ead32aae0e3cc45ef56ad93da",
+    "runtime": {
+     "bytecode_other_interpreters": {},
+     "bytecode_verified": 0,
+     "committed": 59
+    },
+    "tree": "a1d91be80e998dabb1eebfda91a697999f54fbf0"
+   }
+  },
+  "publication_file_count": 3021,
+  "publication_sha256": "9cf708a908edd317b409889c7626da5fbd51aed780a51139925f3d84eae58b53",
+  "release_and_successor_identical": true,
+  "retained_17_profiles_exact_v0110_bytes": true
+ },
+ "reuse": {
+  "all-other-campaigns": "regenerated on exact f1c7be6; byte-identity to PUBLICATION-005 R2 is checked, not assumed",
+  "chromium-opencl": "regenerated at R1",
+  "opencl": "regenerated at R1; reuse not needed"
+ },
+ "schema": 1,
+ "skip_sets": {
+  "live Chromium and Pillow enabled": [
+   "'requires isolated official v0.1.10 wheel'"
+  ],
+  "opt-in Chromium and optional Pillow absent": [
+   "'Pillow is an optional diagnostics tool'",
+   "'opt-in live Chromium tests'",
+   "'requires isolated official v0.1.10 wheel'"
+  ]
+ },
+ "suites": {
+  "dist-3.11-dist-normal": {
+   "exit": 0,
+   "interpreter": "3.11.17",
+   "passed": 1145,
+   "ran": 1159,
+   "skip_reasons": {
+    "'Pillow is an optional diagnostics tool'": 1,
+    "'opt-in live Chromium tests'": 12,
+    "'requires isolated official v0.1.10 wheel'": 1
+   },
+   "skip_set": "opt-in Chromium and optional Pillow absent",
+   "skipped": 14
+  },
+  "dist-3.11-dist-optimized": {
+   "exit": 0,
+   "interpreter": "3.11.17",
+   "passed": 1145,
+   "ran": 1159,
+   "skip_reasons": {
+    "'Pillow is an optional diagnostics tool'": 1,
+    "'opt-in live Chromium tests'": 12,
+    "'requires isolated official v0.1.10 wheel'": 1
+   },
+   "skip_set": "opt-in Chromium and optional Pillow absent",
+   "skipped": 14
+  },
+  "dist-3.11-rebuilt-normal": {
+   "exit": 0,
+   "interpreter": "3.11.17",
+   "passed": 1145,
+   "ran": 1159,
+   "skip_reasons": {
+    "'Pillow is an optional diagnostics tool'": 1,
+    "'opt-in live Chromium tests'": 12,
+    "'requires isolated official v0.1.10 wheel'": 1
+   },
+   "skip_set": "opt-in Chromium and optional Pillow absent",
+   "skipped": 14
+  },
+  "dist-3.11-rebuilt-optimized": {
+   "exit": 0,
+   "interpreter": "3.11.17",
+   "passed": 1145,
+   "ran": 1159,
+   "skip_reasons": {
+    "'Pillow is an optional diagnostics tool'": 1,
+    "'opt-in live Chromium tests'": 12,
+    "'requires isolated official v0.1.10 wheel'": 1
+   },
+   "skip_set": "opt-in Chromium and optional Pillow absent",
+   "skipped": 14
+  },
+  "dist-3.12-dist-normal": {
+   "exit": 0,
+   "interpreter": "3.12.15",
+   "passed": 1145,
+   "ran": 1159,
+   "skip_reasons": {
+    "'Pillow is an optional diagnostics tool'": 1,
+    "'opt-in live Chromium tests'": 12,
+    "'requires isolated official v0.1.10 wheel'": 1
+   },
+   "skip_set": "opt-in Chromium and optional Pillow absent",
+   "skipped": 14
+  },
+  "dist-3.12-dist-optimized": {
+   "exit": 0,
+   "interpreter": "3.12.15",
+   "passed": 1145,
+   "ran": 1159,
+   "skip_reasons": {
+    "'Pillow is an optional diagnostics tool'": 1,
+    "'opt-in live Chromium tests'": 12,
+    "'requires isolated official v0.1.10 wheel'": 1
+   },
+   "skip_set": "opt-in Chromium and optional Pillow absent",
+   "skipped": 14
+  },
+  "dist-3.12-rebuilt-normal": {
+   "exit": 0,
+   "interpreter": "3.12.15",
+   "passed": 1145,
+   "ran": 1159,
+   "skip_reasons": {
+    "'Pillow is an optional diagnostics tool'": 1,
+    "'opt-in live Chromium tests'": 12,
+    "'requires isolated official v0.1.10 wheel'": 1
+   },
+   "skip_set": "opt-in Chromium and optional Pillow absent",
+   "skipped": 14
+  },
+  "dist-3.12-rebuilt-optimized": {
+   "exit": 0,
+   "interpreter": "3.12.15",
+   "passed": 1145,
+   "ran": 1159,
+   "skip_reasons": {
+    "'Pillow is an optional diagnostics tool'": 1,
+    "'opt-in live Chromium tests'": 12,
+    "'requires isolated official v0.1.10 wheel'": 1
+   },
+   "skip_set": "opt-in Chromium and optional Pillow absent",
+   "skipped": 14
+  },
+  "dist-3.13-dist-normal": {
+   "exit": 0,
+   "interpreter": "3.13.16",
+   "passed": 1145,
+   "ran": 1159,
+   "skip_reasons": {
+    "'Pillow is an optional diagnostics tool'": 1,
+    "'opt-in live Chromium tests'": 12,
+    "'requires isolated official v0.1.10 wheel'": 1
+   },
+   "skip_set": "opt-in Chromium and optional Pillow absent",
+   "skipped": 14
+  },
+  "dist-3.13-dist-optimized": {
+   "exit": 0,
+   "interpreter": "3.13.16",
+   "passed": 1145,
+   "ran": 1159,
+   "skip_reasons": {
+    "'Pillow is an optional diagnostics tool'": 1,
+    "'opt-in live Chromium tests'": 12,
+    "'requires isolated official v0.1.10 wheel'": 1
+   },
+   "skip_set": "opt-in Chromium and optional Pillow absent",
+   "skipped": 14
+  },
+  "dist-3.13-rebuilt-normal": {
+   "exit": 0,
+   "interpreter": "3.13.16",
+   "passed": 1145,
+   "ran": 1159,
+   "skip_reasons": {
+    "'Pillow is an optional diagnostics tool'": 1,
+    "'opt-in live Chromium tests'": 12,
+    "'requires isolated official v0.1.10 wheel'": 1
+   },
+   "skip_set": "opt-in Chromium and optional Pillow absent",
+   "skipped": 14
+  },
+  "dist-3.13-rebuilt-optimized": {
+   "exit": 0,
+   "interpreter": "3.13.16",
+   "passed": 1145,
+   "ran": 1159,
+   "skip_reasons": {
+    "'Pillow is an optional diagnostics tool'": 1,
+    "'opt-in live Chromium tests'": 12,
+    "'requires isolated official v0.1.10 wheel'": 1
+   },
+   "skip_set": "opt-in Chromium and optional Pillow absent",
+   "skipped": 14
+  },
+  "suite-3.11-normal": {
+   "exit": 0,
+   "interpreter": "3.11.17",
+   "passed": 1145,
+   "ran": 1159,
+   "skip_reasons": {
+    "'Pillow is an optional diagnostics tool'": 1,
+    "'opt-in live Chromium tests'": 12,
+    "'requires isolated official v0.1.10 wheel'": 1
+   },
+   "skip_set": "opt-in Chromium and optional Pillow absent",
+   "skipped": 14
+  },
+  "suite-3.11-optimized": {
+   "exit": 0,
+   "interpreter": "3.11.17",
+   "passed": 1145,
+   "ran": 1159,
+   "skip_reasons": {
+    "'Pillow is an optional diagnostics tool'": 1,
+    "'opt-in live Chromium tests'": 12,
+    "'requires isolated official v0.1.10 wheel'": 1
+   },
+   "skip_set": "opt-in Chromium and optional Pillow absent",
+   "skipped": 14
+  },
+  "suite-3.12-normal": {
+   "exit": 0,
+   "interpreter": "3.12.15",
+   "passed": 1145,
+   "ran": 1159,
+   "skip_reasons": {
+    "'Pillow is an optional diagnostics tool'": 1,
+    "'opt-in live Chromium tests'": 12,
+    "'requires isolated official v0.1.10 wheel'": 1
+   },
+   "skip_set": "opt-in Chromium and optional Pillow absent",
+   "skipped": 14
+  },
+  "suite-3.12-optimized": {
+   "exit": 0,
+   "interpreter": "3.12.15",
+   "passed": 1145,
+   "ran": 1159,
+   "skip_reasons": {
+    "'Pillow is an optional diagnostics tool'": 1,
+    "'opt-in live Chromium tests'": 12,
+    "'requires isolated official v0.1.10 wheel'": 1
+   },
+   "skip_set": "opt-in Chromium and optional Pillow absent",
+   "skipped": 14
+  },
+  "suite-3.13-normal": {
+   "exit": 0,
+   "interpreter": "3.13.16",
+   "passed": 1158,
+   "ran": 1159,
+   "skip_reasons": {
+    "'requires isolated official v0.1.10 wheel'": 1
+   },
+   "skip_set": "live Chromium and Pillow enabled",
+   "skipped": 1
+  },
+  "suite-3.13-optimized": {
+   "exit": 0,
+   "interpreter": "3.13.16",
+   "passed": 1158,
+   "ran": 1159,
+   "skip_reasons": {
+    "'requires isolated official v0.1.10 wheel'": 1
+   },
+   "skip_set": "live Chromium and Pillow enabled",
+   "skipped": 1
+  }
+ },
+ "superseded_local_commits": {
+  "47e8e8b": "same tree a1d91be but recorded only 71c5958 as parent; replaced by f1c7be6 (commit-tree with both parents) before any push; never published"
+ },
+ "tested_commit": "f1c7be6e61bf327ead32aae0e3cc45ef56ad93da",
+ "tested_tree": "a1d91be80e998dabb1eebfda91a697999f54fbf0"
+}

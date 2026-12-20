@@ -71,3 +71,41 @@ sections. The two generic pages link to lines 48 and 90 of the same
 declaration sections are preserved without source destinations. Schema 2
 publishes 11 implementations, with 38 verified callable body destinations
 and 139 callable body omissions. The documentation search has 323 records.
+
+## Integration with PUBLICATION-005 (R1)
+
+Both publication contracts apply to every package, library or nested:
+
+* One declaration walker establishes boundaries. It uses the source lexer, so
+  a qualified character literal such as `Character'('(')` never ends a
+  declaration or a nested scope early. Reserved words are those of the file's
+  language mode.
+* A library package whose boundaries cannot be established records the reason
+  and is rejected before publication. This happens whatever its native page
+  lists: declaration sections, an empty entity list, or no entity list. If the
+  failure occurs after a supported nested generic has been claimed, the whole
+  specification is rejected; a nested owner is never published empty because
+  of a failed walk. A successfully inventoried empty package, enclosing or
+  nested, is accepted.
+* GNATdoc's native entity list is checked against the source inventory for
+  every page. Nested pages additionally require exact entity categories, the
+  GNATdoc 26 destination identity of each declaration, and ownership of every
+  native section.
+
+`tests/test_nested_character_literals.py` exercises both features on one
+GNAT 14.2-compiled fixture, `tests/nested-package-fixtures/combined`. Its
+`pristine` directory is the committed GNATdoc 26.0.0 output; the live test
+regenerates it and requires identical bytes. The controls cover:
+
+* qualified literals in nested callables and the declarations after them;
+* same-name, identical-profile sibling declarations;
+* empty enclosing and nested packages;
+* failed inventory with sections, with an empty entity list, without an entity
+  list, and inside a nested owner;
+* unsupported formal ownership;
+* swapped sibling anchors;
+* missing, duplicated and exchanged nested pages, and a permuted index;
+* a forged or stale shared-specification pin, and a wrong published source line.
+
+Each rejected case leaves the native bytes unchanged and writes no pin or
+publication manifest.

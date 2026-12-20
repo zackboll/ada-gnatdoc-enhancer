@@ -52,7 +52,10 @@ replace the candidate; each is qualified as its successor
   against official v0.1.9, frozen main and the R1 authority.
 
 A change to the runtime tree after the candidate therefore adds its entry to
-`SUCCESSORS` (GNATDOC-PUBLICATION-005 is the first). This release
+`SUCCESSORS` (GNATDOC-PUBLICATION-005 is the first). Entries apply in merge
+order: GNATDOC-PUBLICATION-006 records every "before" hash from the merged
+PUBLICATION-005 runtime (`b510c98`), not from the candidate, and leaves the
+PUBLICATION-005 entry unchanged. This release
 qualification covers the pinned candidate only; it does not cover assets built
 from a later main.
 
