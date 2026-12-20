@@ -106,7 +106,7 @@ def visible_prefix(raw: str, start: int) -> str:
 
 def public_declarations(raw: str) -> list[Declaration]:
     """Compatibility view of the library specification's direct declarations."""
-    return walk_declarations(raw)[0]
+    return walk_declarations(raw, reserved=RESERVED)[0]
 
 
 @dataclass
@@ -298,7 +298,8 @@ def walk_declarations(raw: str, *, nested=False, reserved=RESERVED, excluded=Non
         spelling = re.match(r'(?:not\s+overriding\s+|overriding\s+)?' + kind +
                             r'\s+(' + IDENT + r')', masked[begin:], re.I)
         need(spelling is not None)
-        need(name == spelling[1].lower() and name not in reserved)
+        if destination is not result:
+            need(name == spelling[1].lower() and name not in reserved)
         # Retain the historical source inventory's associated leading comments
         # and blank lines (and therefore existing search text/profile evidence).
         begin = historical_starts.get(begin + spelling.end(), begin)

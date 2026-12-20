@@ -294,13 +294,11 @@ def transform_page(original: str, pkg: Package, source: dict[str,Package],
     declarations = {}
     if pkg.parent is not None and config.type_links:
         from .native_html import SECTION
-        from .profiles import reconcile
+        verified = native.pages[pkg.name.lower()].nested_declarations
         for section in SECTION.finditer(original):
-            name, code = html.unescape(section[3]), html.unescape(section[4])
-            matches = [d for d in pkg.declarations if d.name == name and
-                       reconcile(d.signature, code, (), pkg.reserved, pkg.name) is not None]
-            require(len(matches) == 1, f'unverified nested snippet: {pkg.name}.{name}')
-            declarations[section.start(4)] = matches[0]
+            anchor = section[1] or section[2]
+            require(anchor in verified, f'unverified nested snippet: {pkg.name}.{html.unescape(section[3])}')
+            declarations[section.start(4)] = verified[anchor]
     def render(m):
         raw=m[2];before=plain(raw)
         if config.type_links:

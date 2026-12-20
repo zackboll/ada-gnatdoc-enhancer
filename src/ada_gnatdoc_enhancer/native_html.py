@@ -3,12 +3,12 @@ from __future__ import annotations
 
 import html
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from .config import Config
 from .errors import EnhancementError, UnsupportedStructure
-from .inventory import Package, direct_callables
+from .inventory import Declaration, Package, direct_callables
 from .profiles import reconcile
 from .util import PAGE_NAME, digest, require, regular
 
@@ -30,6 +30,7 @@ class NativePage:
     package: str
     sections: list[Section]
     original: str
+    nested_declarations: dict[str, Declaration] = field(default_factory=dict)
 
 
 @dataclass
@@ -111,6 +112,7 @@ def snapshot(config: Config, site: Path) -> NativeSite:
             if categories is not None:
                 check_category(package, decl, categories[section.anchor])
                 check_anchor(package, decl, section.anchor, source)
+                page.nested_declarations[section.anchor] = decl
             require(section.anchor not in used,
                     f"ambiguous source declarations share native anchor: {package.name}.{decl.name}")
             used.add(section.anchor)
