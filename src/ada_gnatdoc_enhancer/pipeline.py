@@ -94,7 +94,7 @@ def expected_output(config:Config,site:Path, *, source_artifacts=None):
             'unrendered_renderer_exceptions':exceptions}
     totals.update(instance_counts)
     if config.source_view:
-        totals.update(source_pages=len(source_links),
+        totals.update(source_pages=len(identity['files']),
                       source_links=sum(len(entries) for entries in source_links.values()))
         if identity['schema_version'] == 2:
             totals.update(body_pages=len(identity['bodies']),

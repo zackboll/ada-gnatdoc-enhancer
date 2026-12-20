@@ -236,7 +236,7 @@ def _current_type_context(text: str, start: int, end: int) -> bool:
 
 def linked(raw: str, pkg: Package, source: dict[str, Package],
            native: NativeSite, targets: dict[str,tuple[Path,str]], config: Config,
-           instance_targets=None):
+           instance_targets=None, declaration=None):
     require('<' not in raw,"type linking requires raw GNATdoc snippets")
     text,starts,ends=escaped_offsets(raw)
     inserts=[]
@@ -247,12 +247,19 @@ def linked(raw: str, pkg: Package, source: dict[str, Package],
         relative=(name.count('.')==1 and
                   name.split('.')[0].lower()==pkg.name.rsplit('.',1)[-1].lower() and
                   name.rsplit('.',1)[0].lower()!=pkg.name.lower())
-        if relative and not _current_type_context(text,a,b):continue
-        if base is not None and (a,b)==base.span(1):
+        if pkg.parent is not None:
+            from .nested_packages import type_identity
+            if declaration is None or relative and not _current_type_context(text,a,b):continue
+            identity = type_identity(name, pkg, source, declaration.token_offset)
+            if identity not in targets:continue
+            target = identity, 'local'
+        elif relative and not _current_type_context(text,a,b):continue
+        elif base is not None and (a,b)==base.span(1) and not external_visible(pkg.name.lower(),pkg):
             # Reuse the existing flat public-scope guard also for local bases.
             # A snippet alone must not newly authorize a nested/aliased scope.
-            if not external_visible(pkg.name.lower(),pkg):continue
-        target=resolve(name,pkg,source,targets,config.externals)
+            continue
+        else:
+            target=resolve(name,pkg,source,targets,config.externals)
         if target is None:
             from .instance_references import resolve as instance_resolve
             explanation=instance_resolve(name,text,a,b,pkg,source,instance_targets)
@@ -284,10 +291,21 @@ def linked(raw: str, pkg: Package, source: dict[str, Package],
 def transform_page(original: str, pkg: Package, source: dict[str,Package],
                    native: NativeSite, targets, config:Config, instance_targets=None):
     counts={'links':0,'snippets':0}
+    declarations = {}
+    if pkg.parent is not None and config.type_links:
+        from .native_html import SECTION
+        from .profiles import reconcile
+        for section in SECTION.finditer(original):
+            name, code = html.unescape(section[3]), html.unescape(section[4])
+            matches = [d for d in pkg.declarations if d.name == name and
+                       reconcile(d.signature, code, (), pkg.reserved, pkg.name) is not None]
+            require(len(matches) == 1, f'unverified nested snippet: {pkg.name}.{name}')
+            declarations[section.start(4)] = matches[0]
     def render(m):
         raw=m[2];before=plain(raw)
         if config.type_links:
-            raw,linked_count=linked(raw,pkg,source,native,targets,config,instance_targets)
+            raw,linked_count=linked(raw,pkg,source,native,targets,config,instance_targets,
+                                    declarations.get(m.start(2)))
             counts['links']+=linked_count
         if config.highlight:raw=highlighted(raw,pkg.reserved)
         require(plain(raw)==before,"snippet not text preserving")

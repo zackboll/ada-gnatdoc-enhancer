@@ -78,6 +78,8 @@ def inventory(config, sources):
                             'incorrect supplemental private library ownership: ' + name)
                     units.private_libraries[unit.name] = unit
     for key, pkg in sorted(sources.items()):
+        if pkg.parent is not None:
+            continue  # A documented nested scope is not a library specification.
         name = pkg.path.relative_to(config.root).as_posix()
         require(name.casefold() in seen and pkg.path.suffix == '.ads', 'unsupported specification ownership')
         owners[key] = next(d for d in directories if pkg.path.is_relative_to(d))
@@ -100,7 +102,7 @@ def inventory(config, sources):
             text = raw.decode('utf-8')
             reserved = reserved_words(text, config.language_mode, name)
             key = package_header(text, body=True, reserved=reserved)
-            if key not in sources:
+            if key not in owners:
                 continue
             # The legacy specification inventory also accepts certain generic
             # units and renamings. They do not establish ordinary body ownership.

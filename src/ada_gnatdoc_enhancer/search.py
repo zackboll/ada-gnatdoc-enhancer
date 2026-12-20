@@ -47,7 +47,8 @@ class Text(HTMLParser):
 
 def flat_public(package):
     """Compatibility view of proven direct declarations, not a scope veto."""
-    return '\n'.join(mask_ada(d.signature) for d in public_declarations(package.source))
+    declarations = package.declarations if package.parent is not None else public_declarations(package.source)
+    return '\n'.join(mask_ada(d.signature) for d in declarations if not d.formal)
 
 
 def records(config, native, guides):
@@ -69,7 +70,7 @@ def records(config, native, guides):
         page = native.pages[key]
         result.append(dict(kind='package', name=package.name, label=package.name,
                            href=page.path.name, text=''))
-        public = set(public_declarations(package.source))
+        public = set(package.declarations)
         for d in destinations[key]:
             decl = d.declaration
             if decl.kind not in ('type', 'subtype', 'function', 'procedure'):

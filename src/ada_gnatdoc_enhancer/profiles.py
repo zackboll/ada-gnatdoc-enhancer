@@ -266,6 +266,46 @@ def marker_profile(items):
     return MARKER_RULES[kind], spec[:at], lead+spec[at:-1]
 
 
+def imported_c_profile(items):
+    """GNATdoc renders F_Subp_Spec, not the C import aspects that follow it."""
+    if len(items) < 12:
+        return None
+    suffix = items[-11:]
+    if (suffix[:9] != ('with', 'import', ',', 'convention', '=>', 'c', ',', 'external_name', '=>') or
+            not re.fullmatch(r'"[A-Za-z][A-Za-z0-9_]*"', suffix[9]) or suffix[10] != ';'):
+        return None
+    spec = items[:-11]
+    if len(spec) < 2 or spec[0] not in ('function', 'procedure') or not identifier(spec[1]):
+        return None
+    # Only ordinary named formals, subtype marks and anonymous object access
+    # are needed here. Never project arbitrary WITH aspects or a partial spec.
+    at = 2
+    if spec[at:at+1] == ('(',):
+        end = closing(spec, at)
+        if not formal_part(spec[at+1:end]):
+            return None
+        first = at + 1
+        for last in [i for i in range(first, end) if spec[i] == ';'] + [end]:
+            group = spec[first:last]
+            if ':' not in group:
+                return None
+            mark = group[group.index(':')+1:]
+            first = last + 1
+            for qualifier in (('access', 'constant'), ('access',), ('in', 'out'), ('in',), ('out',)):
+                if mark[:len(qualifier)] == qualifier:
+                    mark = mark[len(qualifier):]
+                    break
+            if not type_mark(mark):
+                return None
+        at = end + 1
+    if spec[0] == 'function':
+        if spec[at:at+1] != ('return',) or not type_mark(spec[at+1:]):
+            return None
+    elif len(spec) != at:
+        return None
+    return spec, suffix
+
+
 def renaming_profile(items, declarations, reserved=RESERVED, owner=None):
     """`(specification, target or None, renamed name)` of a supported renaming.
 
@@ -377,6 +417,9 @@ def reconcile(source: str, native: str, declarations: tuple[str, ...] = (),
         owned=tokens(source,reserved);rendered=tokens(native,reserved)
     except EnhancementError:
         return None
+    imported = imported_c_profile(owned)
+    if imported is not None and rendered == imported[0]:
+        return Projection('c-import-aspect-profile', omitted_source_tokens=imported[1])
     try:
         renaming=renaming_profile(owned,declarations,reserved,owner)
     except EnhancementError:

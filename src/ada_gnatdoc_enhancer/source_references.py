@@ -22,6 +22,8 @@ def direct_lines(package):
     Nested package/task/protected scopes are masked, including generic formals.
     Renamings/instances terminate at their semicolon and do not open a scope.
     """
+    if package.parent is not None:
+        return {d.line for d in package.declarations if not d.formal}
     header = HEADER.search(mask_ada(package.source))
     public = visible_prefix(package.source, header.end())
     tokens = [t for t in tokenize(public, package.reserved) if t.kind not in {'space', 'comment'}]
@@ -61,6 +63,7 @@ class References:
         self.mode = config.language_mode
         self.root_name = config.default_package.split('.')[0].lower()
         self.packages = {key: '../api/' + p.path.name for key, p in native.pages.items()}
+        self.library_packages = {key for key, p in source.items() if p.parent is None}
         self.package_sources = {key: p.path.relative_to(config.root).as_posix() for key, p in source.items()}
         self.declarations = defaultdict(list)
         for owner, destinations in source_destinations(config, native, source).items():
@@ -86,7 +89,7 @@ class References:
             for start, stop, spelling in chains(tokens, cursor + 1, end):
                 if start == cursor + 1 and stop == end:
                     imports.add(spelling)
-                    if spelling in self.packages:
+                    if spelling in self.library_packages:
                         packages.append((start, stop, spelling))
             cursor = end + 1
         # Conservatively require one ordinary unit, no generic/separate scope.
@@ -108,7 +111,7 @@ class References:
             if len(found) == 1 and found[0][:2] == (i + 3, end):
                 owner = found[0][2]
                 alias = words[i + 1]
-                if owner in imports and owner in self.packages:
+                if owner in imports and owner in self.library_packages:
                     aliases.setdefault(alias, []).append((i + 1, end, owner))
             i = end + 1
 

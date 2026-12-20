@@ -16,13 +16,16 @@ WARNING = re.compile(r'^(.*?\.ads):(\d+):(\d+): warning: (.+)$')
 
 
 def identities(log: str, packages:dict[str,Package]):
-    by_name={p.path.name:p for p in packages.values()}
+    by_name={p.path.name:p for p in packages.values() if p.parent is None}
+    shared={p.path.name for p in packages.values() if p.parent is not None}
     values=[]
     for line in log.splitlines():
         if 'warning:' not in line:continue
         m=WARNING.fullmatch(line.strip())
         require(m is not None,f"unsupported GNATdoc warning format: {line}")
         filename,n,col,message=m.groups()
+        require(filename.rpartition('/')[2] not in shared,
+                f'warning attribution for shared nested specifications is unsupported: {filename}')
         p=by_name.get(filename.rpartition('/')[2])
         require(p is not None, f"warning source outside known public specs: {filename}")
         line=int(n)

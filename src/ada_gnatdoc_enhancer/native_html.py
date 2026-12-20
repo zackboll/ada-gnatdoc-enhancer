@@ -10,7 +10,7 @@ from .config import Config
 from .errors import EnhancementError, UnsupportedStructure
 from .inventory import Package, direct_callables
 from .profiles import reconcile
-from .util import PAGE_NAME, require, regular
+from .util import PAGE_NAME, digest, require, regular
 
 HEADING = re.compile(r'<h1>([^<]+)</h1>')
 SECTION = re.compile(r'<h4 id=(?:"([a-f0-9]{64})"|([a-f0-9]{64}))>([^<]+)</h4>\s*<pre class=ada-code-snippet><code>(.*?)</code></pre>', re.S)
@@ -47,6 +47,7 @@ def snapshot(config: Config, site: Path) -> NativeSite:
     api = site / 'api'
     regular(api / 'index.html'); regular(api / 'gnatdoc.css')
     source = packages(config)
+    excluded = {key: reason for pkg in source.values() for key, reason in pkg.excluded_nested.items()}
     exact = config.source_view.get('schema_version') == 2
 
     def read(path):
@@ -62,7 +63,12 @@ def snapshot(config: Config, site: Path) -> NativeSite:
         require(len(heading) == 1, f"invalid native package h1: {path.name}")
         name = html.unescape(heading[0])
         key = name.lower()
+        require(key not in excluded, f'unsupported native nested package {name}: {excluded.get(key)}')
         require(key in source and key not in records, f"unrecognized or duplicated native package: {name}")
+        package = source[key]
+        if package.scope is not None:
+            require(name == package.name and path.name == digest(key.encode()) + '.html',
+                    f'native package destination differs from source owner: {name}')
         sections = [Section(m[1] or m[2], html.unescape(m[3]), html.unescape(m[4]))
                     for m in SECTION.finditer(original)]
         require(len({x.anchor for x in sections}) == len(sections), f"duplicate native declaration anchors: {name}")
@@ -84,6 +90,12 @@ def snapshot(config: Config, site: Path) -> NativeSite:
     profile_matches=[]
     for key, package in source.items():
         page=records[key]
+        categories = None
+        if package.parent is not None:
+            from .nested_packages import check_anchor, check_category, entity_categories
+            categories = entity_categories(page)
+            require((package.name, page.path.name) in nav_items,
+                    f'native nested index spelling or destination mismatch: {package.name}')
         callables=direct_callables(package)
         used=set()
         for decl in package.declarations:
@@ -96,6 +108,9 @@ def snapshot(config: Config, site: Path) -> NativeSite:
                     f"native declaration profile unmatched or swapped: {package.name}.{decl.name} at {decl.line}; "
                     "requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)")
             section,projection=found[0]
+            if categories is not None:
+                check_category(package, decl, categories[section.anchor])
+                check_anchor(package, decl, section.anchor, source)
             require(section.anchor not in used,
                     f"ambiguous source declarations share native anchor: {package.name}.{decl.name}")
             used.add(section.anchor)
@@ -109,6 +124,9 @@ def snapshot(config: Config, site: Path) -> NativeSite:
                 if projection.lone_commas:
                     # Rendered by GNATdoc, absent from the source, left as they are.
                     profile_matches[-1]['renderer_lone_comma_lines']=projection.lone_commas
+        if categories is not None:
+            unexpected = [s.name for s in page.sections if s.anchor not in used]
+            require(not unexpected, f'unsupported native nested declaration: {package.name}: {unexpected}')
     return NativeSite(api, index, (api / 'gnatdoc.css').read_bytes(), records, nav_items, profile_matches)
 
 
