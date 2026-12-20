@@ -14,7 +14,7 @@ from html.parser import HTMLParser
 
 from .destinations import source_destinations
 from .inventory import mask_ada, packages
-from .language import RESERVED
+from .language import RESERVED, reserved_words
 from .syntax import LEXEME, external_visible, highlighted
 from .util import IDENT, QNAME, require
 
@@ -34,6 +34,8 @@ class Resolver:
                 self.symbols.setdefault(key, []).append(destination)
         self.supported = {owner for owner, pkg in source.items() if external_visible(owner, pkg)}
         self.public = {owner: flat_public(pkg) for owner, pkg in source.items()}
+        self.reserved = {owner: pkg.reserved for owner, pkg in source.items()}
+        self.mode = config.language_mode
         self.verified = None
         if config.verified_examples:
             from .verified_examples import VerifiedExamples
@@ -49,7 +51,7 @@ class Resolver:
         return positions
 
     def lexical_positions(self, text):
-        masked = mask_ada(text)
+        masked = mask_ada(text, reserved=reserved_words(text, self.mode, 'Ada fence'))
         for token in LEXEME.finditer(text):
             if token.lastgroup == 'attribute':
                 masked = masked[:token.start()] + ' ' * len(token[0]) + masked[token.end():]
@@ -99,7 +101,8 @@ class Resolver:
             destination = candidates[0]
             if destination.package.lower() not in self.supported or destination.total != 1:
                 continue
-            signature = mask_ada(destination.declaration.signature).strip()
+            signature = mask_ada(destination.declaration.signature,
+                                 reserved=self.reserved[destination.package.lower()]).strip()
             if not signature or signature not in self.public[destination.package.lower()]:
                 continue
             if destination.declaration.kind in ('type', 'subtype'):

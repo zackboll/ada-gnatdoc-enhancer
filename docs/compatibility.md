@@ -220,6 +220,25 @@ attributes and aspects stay rejected. Output for sites that were accepted before
 is byte-identical. Releases up to 0.1.9 reject such a declaration. See
 `docs/cross-package-renamings-publication-004.md`.
 
+## GNATDOC-PUBLICATION-005 qualified character literals
+
+Every reader of Ada text now takes an apostrophe for a tick after a name, a
+literal, a closing bracket, or `all`, `delta` or `digits`, as GNAT does. So
+`Character'('A')` in a specification no longer removes the declarations of its
+package from the source view and the search index. Publication is rejected in
+three cases:
+
+* GNATdoc 26's entity list documents a callable, type or subtype that is not in
+  the source inventory;
+* a package's declaration boundaries cannot be established;
+* a specification contains a quotation mark or apostrophe that no lexical rule
+  explains.
+
+Output for sites accepted before is byte-identical. Releases up to and including
+0.1.10 publish an affected package without its declarations and without a
+message. See
+`docs/qualified-character-literals-publication-005.md`.
+
 ## GNATDOC-006 generic-instance presentation (historical)
 
 All four pinned native API structural qualifications remain passing. Core's

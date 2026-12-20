@@ -47,8 +47,9 @@ class Text(HTMLParser):
 
 def flat_public(package):
     """Compatibility view of proven direct declarations, not a scope veto."""
-    declarations = package.declarations if package.parent is not None else public_declarations(package.source)
-    return '\n'.join(mask_ada(d.signature) for d in declarations if not d.formal)
+    declarations = (package.declarations if package.parent is not None else
+                    public_declarations(package.source, package.reserved))
+    return '\n'.join(mask_ada(d.signature, reserved=package.reserved) for d in declarations if not d.formal)
 
 
 def records(config, native, guides):
@@ -70,15 +71,18 @@ def records(config, native, guides):
         page = native.pages[key]
         result.append(dict(kind='package', name=package.name, label=package.name,
                            href=page.path.name, text=''))
-        public = set(package.declarations)
+        # A library specification is recomputed independently (PUBLICATION-005);
+        # a nested owner's authority is its own source-owned scope (PUBLICATION-006).
+        public = set(package.declarations if package.parent is not None else
+                     public_declarations(package.source, package.reserved))
         for d in destinations[key]:
             decl = d.declaration
             if decl.kind not in ('type', 'subtype', 'function', 'procedure'):
                 continue
             # Exact source identity includes location, kind and full signature.
-            # Identical text in a nested/private scope grants no authority.
-            if decl not in public:
-                continue
+            # Identical text in a nested/private scope grants no authority, and
+            # a proven public declaration never loses its entry silently.
+            require(decl in public, f'search entry lacks its public source declaration: {package.name}.{decl.name}')
             name = package.name + '.' + decl.name
             label = name + (f' (overload {d.ordinal}/{d.total})' if d.total > 1 else '')
             code = ' '.join(re.sub(r'(?m)^\s*--[^\n]*', '', decl.signature).split())

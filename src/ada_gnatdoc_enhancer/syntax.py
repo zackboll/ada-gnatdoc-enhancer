@@ -15,6 +15,7 @@ from .errors import EnhancementError
 from .inventory import Package
 from .language import RESERVED
 from .native_html import NativeSite
+from .source_lexer import tick_after_lexeme
 from .util import IDENT, QNAME, require
 
 LEXEME = re.compile(
@@ -58,21 +59,40 @@ def plain(raw: str):
 
 def highlighted(raw: str, reserved: frozenset[str] = RESERVED):
     original = plain(raw)
+    # The last significant lexeme, across type links: an apostrophe after a
+    # name, literal or closing bracket is a tick, by the source lexer's rule.
+    previous = [None]
+
+    def tick():
+        return previous[0] is not None and tick_after_lexeme(previous[0][1], reserved)
+
     def interval(piece):
         text,starts,ends = escaped_offsets(piece)
-        adds=[]
-        for match in LEXEME.finditer(text):
+        adds=[];at=0
+        while match := LEXEME.search(text, at):
+            gap = text[at:match.start()].strip()
+            if gap: previous[0] = ('other', gap[-1])
             kind=match.lastgroup
+            if kind=='character' and tick():
+                # Character'('A'): the tick stays plain, as every other tick.
+                previous[0] = ('other', "'"); at = match.start() + 1
+                continue
+            at = match.end()
+            if kind != 'comment': previous[0] = (kind, match.group())
             if kind=='identifier':
                 if match.group().lower() not in reserved: continue
                 kind='keyword'
             a,b=starts[match.start()],ends[match.end()-1]
             adds.append((a,b,f'<span class="ada-{kind}">{piece[a:b]}</span>'))
+        gap = text[at:].strip()
+        if gap: previous[0] = ('other', gap[-1])
         for a,b,s in reversed(adds): piece=piece[:a]+s+piece[b:]
         return piece
     results, pos = [], 0
     for match in TYPE_LINK.finditer(raw):
-        results.extend((interval(raw[pos:match.start()]), match[0]));pos=match.end()
+        results.append(interval(raw[pos:match.start()]))
+        results.append(match[0]); previous[0] = ('identifier', html.unescape(match[3]).rpartition('.')[2])
+        pos=match.end()
     results.append(interval(raw[pos:]))
     final=''.join(results)
     require(plain(final)==original, "highlighting changed visible declaration text")
@@ -91,18 +111,18 @@ def external_visible(owner: str, pkg: Package) -> bool:
     Package aliases, instances, nested scopes and prefix declarations require
     semantics outside this adapter and therefore cannot grant external links.
     """
-    return _external_profile(owner,pkg.source)
+    return _external_profile(owner,pkg.source,pkg.reserved)
 
 
 @lru_cache(maxsize=64)
-def _external_profile(owner: str, source: str) -> bool:
+def _external_profile(owner: str, source: str, reserved: frozenset[str] = RESERVED) -> bool:
     # Cache only immutable source text, never filesystem validation or evidence.
     from .inventory import HEADER, mask_ada, visible_prefix
-    masked=mask_ada(source);header=HEADER.search(masked)
+    masked=mask_ada(source,reserved=reserved);header=HEADER.search(masked)
     if header is None or header[3].lower()!='is':return False
     context=masked[:header.start()]
     if re.search(r'\bgeneric\b',context,re.I):return False
-    public=mask_ada(visible_prefix(source,header.end()))
+    public=mask_ada(visible_prefix(source,header.end(),reserved),reserved=reserved)
     if re.search(r'\b(package|generic|task|protected|begin|declare)\b',public,re.I):return False
     prefix=owner.split('.')[0]
     if re.search(r'(?im)^\s*'+re.escape(prefix)+r'\s*(?:,|:)',public):return False
@@ -113,7 +133,8 @@ def _external_profile(owner: str, source: str) -> bool:
 
 
 @lru_cache(maxsize=64)
-def _current_package_prefix(key: str, selector: str, source: str) -> bool:
+def _current_package_prefix(key: str, selector: str, source: str,
+                            reserved: frozenset[str] = RESERVED) -> bool:
     """Prove a short current-package prefix in a deliberately flat subset.
 
     Inventory.declarations is not a scope table (notably it omits objects).
@@ -124,7 +145,7 @@ def _current_package_prefix(key: str, selector: str, source: str) -> bool:
     nondefining uses; this is not a general Ada semantic front end.
     """
     from .inventory import HEADER, mask_ada
-    masked=mask_ada(source);header=HEADER.search(masked)
+    masked=mask_ada(source,reserved=reserved);header=HEADER.search(masked)
     if (header is None or header[1] or header[2].lower()!=key or
             header[3].lower()!='is'):
         return False
@@ -167,7 +188,7 @@ def resolve(name: str, pkg: Package, source: dict[str, Package],
             # external fallback. Existing full-owner resolution stays below.
             identity=key+'.'+token.split('.')[1]
             if (source.get(key) is pkg and token.split('.')[1] in pkg.public_types
-                    and identity in targets and _current_package_prefix(key,token.split('.')[1],pkg.source)):
+                    and identity in targets and _current_package_prefix(key,token.split('.')[1],pkg.source,pkg.reserved)):
                 return identity,'local'
             return None
         if owner!=key and not key.startswith(owner+'.') and owner not in pkg.imports:
@@ -200,7 +221,7 @@ def type_positions(code: str, reserved: frozenset[str] = RESERVED):
     """Typed contexts only; do not link constraints, defaults or attributes."""
     positions=[]
     from .inventory import mask_ada
-    masked=mask_ada(code)
+    masked=mask_ada(code,reserved=reserved)
     matches=list(TYPE_MARK.finditer(masked))
     base=SUBTYPE_BASE.match(masked)
     if base is not None:matches.append(base)
@@ -211,10 +232,10 @@ def type_positions(code: str, reserved: frozenset[str] = RESERVED):
     return positions
 
 
-def _current_type_context(text: str, start: int, end: int) -> bool:
+def _current_type_context(text: str, start: int, end: int, reserved: frozenset[str] = RESERVED) -> bool:
     """Additional fail-closed context guard for newly eligible relative names."""
     from .inventory import mask_ada
-    masked=mask_ada(text)
+    masked=mask_ada(text,reserved=reserved)
     if re.match(r"\s*'",masked[end:]):return False
     # A supported type mark precedes its own default/constraint. A later mark
     # inside an expression, aspect or default cannot acquire this new authority.
@@ -241,7 +262,7 @@ def linked(raw: str, pkg: Package, source: dict[str, Package],
     text,starts,ends=escaped_offsets(raw)
     inserts=[]
     from .inventory import mask_ada
-    base=SUBTYPE_BASE.match(mask_ada(text))
+    base=SUBTYPE_BASE.match(mask_ada(text,reserved=pkg.reserved))
     for a,b,name in type_positions(text,pkg.reserved):
         target_attribute=''
         relative=(name.count('.')==1 and
@@ -249,11 +270,11 @@ def linked(raw: str, pkg: Package, source: dict[str, Package],
                   name.rsplit('.',1)[0].lower()!=pkg.name.lower())
         if pkg.parent is not None:
             from .nested_packages import type_identity
-            if declaration is None or relative and not _current_type_context(text,a,b):continue
+            if declaration is None or relative and not _current_type_context(text,a,b,pkg.reserved):continue
             identity = type_identity(name, pkg, source, declaration.token_offset)
             if identity not in targets:continue
             target = identity, 'local'
-        elif relative and not _current_type_context(text,a,b):continue
+        elif relative and not _current_type_context(text,a,b,pkg.reserved):continue
         elif base is not None and (a,b)==base.span(1) and not external_visible(pkg.name.lower(),pkg):
             # Reuse the existing flat public-scope guard also for local bases.
             # A snippet alone must not newly authorize a nested/aliased scope.

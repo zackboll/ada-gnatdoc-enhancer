@@ -1,0 +1,44 @@
+{
+ "cases": {
+  "body-omits-pragma": "pass",
+  "named-number-default": "pass",
+  "nonconforming-body": "pass",
+  "parallel-block": "pass",
+  "parallel-loop": "pass",
+  "pragma-2005": "pass",
+  "pragma-2012-over-2005": "pass",
+  "pragma-95": "pass",
+  "pragma-last-wins": "pass",
+  "pragma-last-wins-reserved": "pass",
+  "pragma-short": "pass",
+  "quotes-body-omits-pragma": "pass",
+  "quotes-body-pragma-frees": "pass",
+  "quotes-body-pragma-reserves": "pass",
+  "quotes-unbalanced": "pass",
+  "reserved-component": "pass",
+  "reserved-formal": "pass",
+  "reserved-function": "pass",
+  "reserved-in-list": "pass",
+  "reserved-literal": "pass",
+  "reserved-package": "pass",
+  "reserved-type": "pass",
+  "wrong-end": "pass"
+ },
+ "main_report": "The same qualifier with the engine of main, in the same run. The PUBLICATION-003-R1 outputs differ since PR #53 changed source pages.",
+ "optimized_rc": 0,
+ "optimized_report_identical": true,
+ "rc": 0,
+ "report_equal_to_main": true,
+ "report_sha256": "c6e6fbf387548f110f9dc913b03a6810269796b417a614ebccf1fe4fd3f97a2a",
+ "result": "pass",
+ "site_outputs_equal_to_publication003_r1": {
+  "parallel-gnat2012": false,
+  "parallel-gnat2022": false,
+  "some-gnat2005": false
+ },
+ "sites": {
+  "parallel-gnat2012": "pass",
+  "parallel-gnat2022": "pass",
+  "some-gnat2005": "pass"
+ }
+}

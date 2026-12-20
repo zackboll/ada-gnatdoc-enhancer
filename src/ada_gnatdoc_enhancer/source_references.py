@@ -24,8 +24,8 @@ def direct_lines(package):
     """
     if package.parent is not None:
         return {d.line for d in package.declarations if not d.formal}
-    header = HEADER.search(mask_ada(package.source))
-    public = visible_prefix(package.source, header.end())
+    header = HEADER.search(mask_ada(package.source, reserved=package.reserved))
+    public = visible_prefix(package.source, header.end(), package.reserved)
     tokens = [t for t in tokenize(public, package.reserved) if t.kind not in {'space', 'comment'}]
     words = [t.text.lower() for t in tokens]
     blocked, scopes, pending = [], [], None
@@ -49,7 +49,7 @@ def direct_lines(package):
         blocked.extend((start, len(public)) for _, start in scopes)
     if pending is not None:
         blocked.append((pending, len(public)))
-    masked = mask_ada(public)
+    masked = mask_ada(public, reserved=package.reserved)
     boundary = re.search(r'\bprivate\b(?!\s*;)', masked, re.I)
     limit = boundary.start() if boundary else len(public)
     return {package.source.count('\n', 0, header.end() + m.start()) + 1

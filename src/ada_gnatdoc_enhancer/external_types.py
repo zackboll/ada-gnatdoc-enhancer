@@ -85,11 +85,11 @@ def inventory(spec, source, pristine):
         targets=verified_types(native,pkgs);independent=identities(pristine)
         types={};unsupported=[]
         for key,pkg in sorted(pkgs.items()):
-            masked=mask_ada(pkg.source);header=HEADER.search(masked)
+            masked=mask_ada(pkg.source,reserved=pkg.reserved);header=HEADER.search(masked)
             flat=(header is not None and header[3].lower()=='is' and
                   not re.search(r'\bgeneric\b',masked[:header.start()],re.I) and
                   not re.search(r'\b(package|generic|task|protected|begin|declare)\b',
-                                mask_ada(visible_prefix(pkg.source,header.end())),re.I))
+                                mask_ada(visible_prefix(pkg.source,header.end(),pkg.reserved),reserved=pkg.reserved),re.I))
             for name,decl in sorted(pkg.public_types.items()):
                 identity=key+'.'+name
                 if not flat:

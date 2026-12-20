@@ -25,3 +25,9 @@ tests/enumeration-fixtures/native/** -text -whitespace
 tests/language-fixtures/*/pristine/** -text -whitespace
 # Its trailing space is the case under test.
 tests/enumeration-fixtures/variants/trailing-space.ads -whitespace
+# GNATDOC-PUBLICATION-005 GNATdoc 26.0.0 output (byte evidence).
+tests/character-literal-fixtures/*/pristine/** -text -whitespace
+# (Includes empty/pristine, GNATDOC-PUBLICATION-005-R2.)
+tests/character-literal-fixtures/cases/** -text -whitespace
+# GNATDOC-PUBLICATION-006-R1 combined fixture: GNATdoc 26.0.0 output (byte evidence).
+tests/nested-package-fixtures/combined/pristine/** -text -whitespace

@@ -1,12 +1,11 @@
 # GNATDOC-REL-022 — v0.1.10 release preparation and qualification record
 
-**Status: release candidate under review, not published.** No tag, GitHub
-release, registry upload or downstream change is authorized by this record.
-The candidate provenance keeps `publication_authorized: false`. A separately
-authorized task must rebuild and requalify the final assets from approved
-merged main before publication. Measured results, artifact hashes and
-hosted-run identities belong to the pull request and the external evidence
-store, not to this file (no self-referential evidence).
+**Status: historical qualification record.** v0.1.10 was published from
+`9dbc8bc91a0f916d033c62a5f2e106bf44036e2a`. The original candidate provenance
+kept `publication_authorized: false`; publication was separate. This record
+authorizes no new tag, release, registry upload or downstream change.
+Measured results, artifact hashes and hosted-run identities belong to the
+pull request and the external evidence store, not to this file.
 
 ## Authorities
 
@@ -20,6 +19,7 @@ store, not to this file (no self-referential evidence).
 | Frozen feature-complete main (including #51, #53 and #54) | commit `ece4ffc4b4739a7dd8d4d484b56878c8c06690c6`, tree `e032592fdc1fe2c921d3919d418988d80fe52484` |
 | Previous REL-022-R1 frozen main (#51 and #53; historical) | commit `36528746b2d27d9e1b901522dbfd0863b5212f27`, tree `3470bc2329619246b38edc1ec8b2b5e14c115a01` |
 | Historical REL-022 frozen main | commit `7a4765c7b1e7ce72c07d7055c7d24bc0ff2aa3a7`, tree `511345ba616a4a814b52d32969b025787ee0c288` |
+| v0.1.10 release candidate, merged on main (#52; same tree as its R2 head `3a5dcdec8996e7fcb86946c22c6213caf8312e64`) | commit `9dbc8bc91a0f916d033c62a5f2e106bf44036e2a`, tree `75b4918e6a66670fd7ce1181ed208ca6f93043b9` |
 
 Acquire the four official assets with `gh release download v0.1.9` and check
 the GitHub asset digests, `SHA256SUMS` and the annotated tag. The candidate's
@@ -31,6 +31,40 @@ earlier frozen main and official v0.1.9 remain independent authorities; the
 previous R1 authority is replayed for the retained disabled profiles
 (`qualify_release_019_0110.py --previous-main`). Qualification of an earlier
 candidate revision is evidence for that revision only.
+
+### Release candidate and later revisions of main
+
+The release qualification applies to the pinned candidate only
+(`release_0110_authorities.RELEASE`). Its CI step checks out `9dbc8bc` in its
+own worktree and imports that worktree's engine. The qualifier refuses any other
+commit or tree, a dirty checkout, and an engine imported from elsewhere. The
+runtime check against frozen main is unchanged. Later changes on main do not
+replace the candidate; each is qualified as its successor
+(`qualify_release_019_0110.py --release-candidate`):
+
+* the pinned candidate is checked as above, including its version-only runtime
+  against frozen main;
+* the successor's runtime tree must equal the candidate's with exactly the
+  reviewed changes in `release_0110_authorities.SUCCESSORS` applied. Each entry
+  records a runtime file's sha256 before and after one change. An unlisted
+  file, other content, or an added or removed file is an unclassified delta;
+* every retained disabled profile of the successor must still be version-only
+  against official v0.1.9, frozen main and the R1 authority.
+
+A change to the runtime tree after the candidate therefore adds its entry to
+`SUCCESSORS` (GNATDOC-PUBLICATION-005 is the first). This release
+qualification covers the pinned candidate only; it does not cover assets built
+from a later main.
+
+PUBLICATION-005-R2 adds `check_inputs` to both subject checks. It compares the
+files actually on disk under `src` and the project metadata against the
+subject's committed blobs, including ignored inputs. Unexpected packaging
+configuration and editable-install metadata are rejected. Bytecode for the
+running interpreter must match compilation of the committed source. CI runs
+the historical and successor engines from separate worktrees with only the
+pinned guide dependencies in their environment. This does not change the
+release pin, version-only runtime constraint or publication comparisons. See
+[the successor qualification record](evidence/publication005/README.md#r2).
 
 ## Change inventory since v0.1.9
 

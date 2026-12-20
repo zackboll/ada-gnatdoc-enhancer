@@ -1,0 +1,40 @@
+{
+ "browser": "Chromium is run only with this change; with the engine of main the qualifier runs without --browser",
+ "cases": {
+  "ambiguous-use-visible": "pass",
+  "attribute-target": "pass",
+  "cross-aspect": "pass",
+  "cross-missing-target": "pass",
+  "cross-own-package-through-renaming": "pass",
+  "cross-private-target": "pass",
+  "cross-standard-prefix": "pass",
+  "cross-unavailable-package": "pass",
+  "cross-wrong-mode": "pass",
+  "cross-wrong-parameter-type": "pass",
+  "cross-wrong-return": "pass",
+  "generic-formal": "pass",
+  "native-incomplete": "pass",
+  "native-other-return": "pass",
+  "native-other-target": "pass",
+  "native-partial-clause": "pass",
+  "operator-target": "pass",
+  "same-package-chain": "pass",
+  "same-package-missing": "pass",
+  "same-package-other-formal-name": "pass",
+  "same-package-standard-prefix": "pass",
+  "same-package-standard-prefix-missing": "pass",
+  "swapped-sections": "pass"
+ },
+ "cases_equal_to_main": true,
+ "optimized_rc": 0,
+ "optimized_report_identical": true,
+ "rc": 0,
+ "report_equal_to_main_apart_from_browser": true,
+ "result": "pass",
+ "site": "pass",
+ "site_output_equal_to_main": true,
+ "with_engine_of_main": {
+  "rc": 0,
+  "result": "pass"
+ }
+}
