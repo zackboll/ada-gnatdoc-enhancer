@@ -371,6 +371,32 @@ Results, recorded in `evidence/publication005/release-0110.json`:
   unchanged `check_runtime`, which no test covered before, and sixteen in the
   new bindings. The unmutated control passes.
 
+## Review corrections (R2)
+
+* **P2 — failed inventories:** A page with no declaration sections is not
+  evidence of an empty Ada package. The publisher rejects a failed source
+  inventory whether or not GNATdoc emitted an Entities list. The existing
+  native-list reconciliation and its diagnostic are preserved. GNAT-backed
+  empty-package fixtures publish successfully with or without an Entities list
+  when the inventory succeeds.
+* **P3 — unclassified runtime inputs:** Both release subjects are checked
+  against committed bytes on disk, including ignored files under `src`. An
+  unclassified module, asset, editable-install metadata, or an unexpected
+  packaging configuration fails qualification. Interpreter-applicable bytecode
+  must match its committed source when compiled at the cache's optimization
+  level. Both CI replays import from their own isolated worktrees in a
+  guide-dependencies-only environment, not the editable installation used by
+  other steps in the job.
+
+R2 does not change the published v0.1.10 or the allowed publication deltas. The
+historical and successor comparisons each passed for all 17 retained profiles
+against all three authorities. All candidate output files matched the R1
+replay exactly. Both findings reproduced on the reviewed revision on Python
+3.11–3.13, normally and with `-O`. The dedicated R2 controls detected all four
+mutations in both modes. The [R2 evidence](evidence/publication005/r2-qualification.json)
+records the tested tree, 18 full-suite cells, compiler and browser results,
+retained publication fingerprints, and the archive checks.
+
 ## Limits
 
 * The entity-list check needs GNATdoc 26's page layout. A page without the list

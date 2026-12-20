@@ -1,12 +1,11 @@
 # GNATDOC-REL-022 — v0.1.10 release preparation and qualification record
 
-**Status: release candidate under review, not published.** No tag, GitHub
-release, registry upload or downstream change is authorized by this record.
-The candidate provenance keeps `publication_authorized: false`. A separately
-authorized task must rebuild and requalify the final assets from approved
-merged main before publication. Measured results, artifact hashes and
-hosted-run identities belong to the pull request and the external evidence
-store, not to this file (no self-referential evidence).
+**Status: historical qualification record.** v0.1.10 was published from
+`9dbc8bc91a0f916d033c62a5f2e106bf44036e2a`. The original candidate provenance
+kept `publication_authorized: false`; publication was separate. This record
+authorizes no new tag, release, registry upload or downstream change.
+Measured results, artifact hashes and hosted-run identities belong to the
+pull request and the external evidence store, not to this file.
 
 ## Authorities
 
@@ -56,6 +55,16 @@ A change to the runtime tree after the candidate therefore adds its entry to
 `SUCCESSORS` (GNATDOC-PUBLICATION-005 is the first). This release
 qualification covers the pinned candidate only; it does not cover assets built
 from a later main.
+
+PUBLICATION-005-R2 adds `check_inputs` to both subject checks. It compares the
+files actually on disk under `src` and the project metadata against the
+subject's committed blobs, including ignored inputs. Unexpected packaging
+configuration and editable-install metadata are rejected. Bytecode for the
+running interpreter must match compilation of the committed source. CI runs
+the historical and successor engines from separate worktrees with only the
+pinned guide dependencies in their environment. This does not change the
+release pin, version-only runtime constraint or publication comparisons. See
+[the successor qualification record](evidence/publication005/README.md#r2).
 
 ## Change inventory since v0.1.9
 

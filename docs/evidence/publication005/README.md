@@ -1,5 +1,31 @@
 # GNATDOC-PUBLICATION-005 evidence
 
+## R2
+
+[`r2-qualification.json`](r2-qualification.json) records the local campaign for
+`50de1c1afc6c8c5e85ab72e0d347c4674a4c678f` (tree
+`edcb170ed34a7af1b971a2e318b72312dbfcf388`). It names the reviewed revision,
+records the nonzero infrastructure attempts separately, and reports the actual
+exit codes, test skips, and output fingerprints. The evidence commit changes
+only documentation; R1 evidence below remains historical.
+
+Every source, wheel and sdist-rebuilt-wheel cell ran 1,132 tests (18 cells).
+Both Python 3.13 source cells enabled Chromium and Pillow and had no skips.
+Each other cell skipped the same 12 opt-in Chromium tests and one optional
+Pillow test; the record gives their names. All three archive sets passed strict
+Twine, RECORD and payload checks, and shipped no bytecode.
+
+Local replay confirmed seven retained PUBLICATION-001 comparisons including
+profile audits, 14 language-mode output trees, and 45 framework publications
+against R1 fingerprints. BODY-005/006, SOURCE-RETURN-001, search and Chromium
+controls passed. The historical and successor release replays each qualified
+17 profiles against three independent authorities, producing the same 3,021
+candidate files, byte for byte. The [R2 qualification notes](../../qualified-character-literals-publication-005.md#review-corrections-r2)
+explain the new rejection rules. Hosted results and download digests belong
+in PR #55, separately from this local record.
+
+## R1 and earlier
+
 Produced on 2026-12-19 from `git archive` of the tested commit
 `30dfb07db8bea8e99d0cf30b9ebbbd1d1655e718` (tree
 `5e24fd8d867c1c3bac913b8ec7b0597fcf585c79`), not from a working tree. Its base
