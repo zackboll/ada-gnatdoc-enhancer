@@ -108,6 +108,47 @@ SUCCESSORS = (
             '3e3e2090f541c5872b08594e72af4fedb39301cd66c919cf040d63ba9e6e15fc',
             '2bae9200cb2aa5d76717ee83d0162acc5a81361787ead8ba6126572065c05e8a'),
     }),
+    # Public nested generic packages (#57), integrated onto merged #55
+    # (b510c98c112b6dc3e8eecf1a65a6277f1134e85f): every "before" is that
+    # merged PUBLICATION-005 runtime, never the v0.1.10 candidate's.
+    ('GNATDOC-PUBLICATION-006', {
+        'src/ada_gnatdoc_enhancer/body_sources.py': (
+            'f6142403c73ed2a3fdd95291832d2506968b368972f2dc6bd8827184cfcd29fe',
+            'c9fd19a2f0d0de8247c00393bc19ba3f8cf87775ce67ecebe9e69bd430d1bb89'),
+        'src/ada_gnatdoc_enhancer/inventory.py': (
+            '9ebd98850f60383b099ab2f82a28edc04916875d008b398d95235caae7c1cd59',
+            'de9ef88d8c9a63614ec89249bce120c344e2f06d0ce32034ce66160596ac78eb'),
+        'src/ada_gnatdoc_enhancer/native_html.py': (
+            '7cb8d3b22e6d1e8e6b88414f8674fdb290d604063d98419de767d701f07959b5',
+            '5eaf60760690f16282e4748924bb4790599662f7be5ca85c659201ac08cc5b3e'),
+        'src/ada_gnatdoc_enhancer/nested_packages.py': (
+            None,
+            'a9ad9fa689c3139577541221fac52068e73970ffa29c141e84ed3bf81d6f69f8'),
+        'src/ada_gnatdoc_enhancer/pipeline.py': (
+            '8deea9fb0e18e5e5518925d0d0785c0c91b4408919822b83f35165ec67f0ad3c',
+            '219e599aacb803f8f2fd146766f7eef8054d83e415e7b7e322e8216a143495f1'),
+        'src/ada_gnatdoc_enhancer/profiles.py': (
+            'd566f74cf04cfff9b998685b48b17f18042fa7219cdb083b0d4cd31fce57d7c2',
+            '5e8d93e0b13c167dd0d25b53d29121943b7507101935baa16ad5874459ca62d7'),
+        'src/ada_gnatdoc_enhancer/search.py': (
+            '52b2f9d74037a69e0c08ced6be0230abe234d69e4af4c036914616751f94519b',
+            'e474727d573cdca2067fde5fe5c945113cb3468631d897a77af76e8abdcbf100'),
+        'src/ada_gnatdoc_enhancer/source_references.py': (
+            'c4583a64c8b0264768f5d9ea9e81a05bf8aafd5b43c01198abd0599d8646f3d3',
+            '01ce55767ed80c88904ad2ebfd24146c913c7b3799939d486630009e43849cc8'),
+        'src/ada_gnatdoc_enhancer/source_view.py': (
+            '400e877c5e0de446ce355585c06126fb4221b1a471bec24b1f19409c058d2b39',
+            '1b6a521dbe38fc1eb203f0a6b26abaf6d032cde44d5b77eac19159aed5ad6c8d'),
+        'src/ada_gnatdoc_enhancer/symbols.py': (
+            '1f7e63c2ca3907af26df95b9f8e1ef202b4c5fac8db7c318cfd6f58f298ce71a',
+            'ae5473213a3155d7f8b1b30a547fc84ef997afd9eb53b30bf7a40201ab1720dd'),
+        'src/ada_gnatdoc_enhancer/syntax.py': (
+            '66879d1ca3a3e3bf55338efe2e41cd7c06c87c0dbac23f68edded006ae27b4f9',
+            '61db17d338e54b9664a2db12e249faf7add15044765e4a950c5875b534c18481'),
+        'src/ada_gnatdoc_enhancer/warnings.py': (
+            '2bae9200cb2aa5d76717ee83d0162acc5a81361787ead8ba6126572065c05e8a',
+            'b3fb5bbf35803a60619e2db58c7df4aca547a61a4606e9b1da8cd0a95616d857'),
+    }),
 )
 OFFICIAL_COMMIT = '39198ef71aa15b1b237c26742cd2bcf98d1ba008'
 OFFICIAL_TREE = '706f983f337fbb53949f264e2bad897f836d0610'

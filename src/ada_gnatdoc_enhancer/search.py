@@ -47,8 +47,9 @@ class Text(HTMLParser):
 
 def flat_public(package):
     """Compatibility view of proven direct declarations, not a scope veto."""
-    return '\n'.join(mask_ada(d.signature, reserved=package.reserved)
-                     for d in public_declarations(package.source, package.reserved))
+    declarations = (package.declarations if package.parent is not None else
+                    public_declarations(package.source, package.reserved))
+    return '\n'.join(mask_ada(d.signature, reserved=package.reserved) for d in declarations if not d.formal)
 
 
 def records(config, native, guides):
@@ -70,7 +71,10 @@ def records(config, native, guides):
         page = native.pages[key]
         result.append(dict(kind='package', name=package.name, label=package.name,
                            href=page.path.name, text=''))
-        public = set(public_declarations(package.source, package.reserved))
+        # A library specification is recomputed independently (PUBLICATION-005);
+        # a nested owner's authority is its own source-owned scope (PUBLICATION-006).
+        public = set(package.declarations if package.parent is not None else
+                     public_declarations(package.source, package.reserved))
         for d in destinations[key]:
             decl = d.declaration
             if decl.kind not in ('type', 'subtype', 'function', 'procedure'):

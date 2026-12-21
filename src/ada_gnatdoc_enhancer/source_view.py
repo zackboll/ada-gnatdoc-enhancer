@@ -232,7 +232,26 @@ def build(config, native, source):
                 'source-view sources differ from independently pinned input')
     destinations = source_destinations(config, native, source)
     values = {CSS: asset('gnatdoc-source.css')}; records = []; links = {}; titles = {}; body_records = []
+    from .nested_packages import scope_chain
+    nested = {}
+    for key, pkg in source.items():
+        if pkg.parent is None:
+            continue
+        chain = list(scope_chain(pkg, source))
+        owner = chain[-1]
+        require(owner.parent is None and all(p.path == owner.path for p in chain), 'unsupported nested source ownership')
+        nested.setdefault(owner.name.lower(), []).append((key, pkg))
+
+    def package_entries(key, pkg, line):
+        entries = [dict(kind='package', name=pkg.name, anchor=None, line=line)]
+        entries.extend(dict(kind=d.declaration.kind, name=pkg.name + '.' + d.declaration.name,
+                            anchor=d.section.anchor, line=d.declaration.source_line)
+                       for d in destinations[key])
+        return entries
+
     for key, pkg in sorted(source.items()):
+        if pkg.parent is not None:
+            continue
         # The pinned native snapshot reconciles each H1 and compilation-unit
         # link with the Ada library package. There is no native H1 fragment;
         # loading the actual package page also works without the JS router.
@@ -254,10 +273,7 @@ def build(config, native, source):
         require(header is not None and not header[1], 'private source-view ownership')
         start = re.search(r'\bpackage\b', masked[header.start():header.end()], re.I)
         line = pkg.source.count('\n', 0, header.start() + start.start()) + 1
-        entries = [dict(kind='package', name=pkg.name, anchor=None, line=line)]
-        entries.extend(dict(kind=d.declaration.kind, name=pkg.name + '.' + d.declaration.name,
-                            anchor=d.section.anchor, line=d.declaration.source_line)
-                       for d in destinations[key])
+        entries = package_entries(key, pkg, line)
         navigation = ''
         if schema == 2:
             require(digest(raw) == specs[name]['sha256'], 'source changed after body-mode inventory')
@@ -289,12 +305,30 @@ def build(config, native, source):
                 values[body_page] = content; titles[body_page] = guide_title(body.name, config.project)
                 body_records.append(dict(package=pkg.name, source=body.name, page=body_page,
                                          sha256=digest(body.raw), lines=body_count, specification=page))
+        nested_records = []
+        if key in nested:
+            items = ['<nav aria-label="Nested generic packages"><ul>']
+            for nested_key, child in sorted(nested[key], key=lambda pair: pair[1].package_line):
+                child_entries = package_entries(nested_key, child, child.package_line)
+                if schema == 2:
+                    for e in child_entries:
+                        if e['kind'] in ('function', 'procedure'):
+                            e['body_omission'] = 'nested-generic-implementation-not-supported'
+                links[nested_key] = child_entries
+                nested_records.append(dict(package=child.name, declarations=child_entries))
+                back = posixpath.relpath('api/' + native.pages[nested_key].path.name, posixpath.dirname(page))
+                items.extend(('<li>', anchor('#L' + str(child.package_line), child.name),
+                              ' — ', anchor(back, 'API documentation for ' + child.name), '</li>'))
+            navigation += ''.join(items) + '</ul></nav>'
         content, count = render(config, name, raw, api_page=api_page, navigation=navigation)
         values[page] = content; titles[page] = guide_title(name, config.project)
-        require(all(1 <= e['line'] <= count for e in entries), 'invalid source declaration line')
+        require(all(1 <= e['line'] <= count for group in [entries, *(r['declarations'] for r in nested_records)]
+                    for e in group), 'invalid source declaration line')
         links[key] = entries
         records.append(dict(package=pkg.name, source=name, page=page, sha256=digest(raw),
                             lines=count, declarations=entries))
+        if nested_records:
+            records[-1]['nested_packages'] = nested_records
     identity = {'schema_version': schema, 'mode': config.source_view['mode'],
                 'native_evidence': {k: v for k, v in config.source_view.items() if k != 'supplemental_evidence'},
                 'files': records}

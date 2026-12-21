@@ -1,0 +1,693 @@
+{
+  "chromium": "156.0.8078.4",
+  "destinations": {
+    "OpenCL.Results.Scalars": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html",
+    "OpenCL.Results.Scalars.Failed": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html#b18884a0ece3062a86b6dc34b91bb70732ab709bb763bcae39e3af2f0aacae20",
+    "OpenCL.Results.Scalars.Result": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html#c57d1656df170750a4c36ca33bc5bfb07477ee76be0b1ad7d38b4ae25a7fa173",
+    "OpenCL.Results.Sequences": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html",
+    "OpenCL.Results.Sequences.Failed": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html#14661f1deb5ede8abc3ee98c123e4efe523766e20cfe0ecf696f904f3d21324d",
+    "OpenCL.Results.Sequences.Result": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html#b8d6d582de04d20ab7911e1d4773fc566b88d7e700d42f474472e539ff917bcd"
+  },
+  "errors": [],
+  "external_requests": [],
+  "views": [
+    {
+      "checks": [
+        {
+          "anchor": "",
+          "declaration": null,
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "anchor": "",
+          "declaration": null,
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "anchor": "",
+          "declaration": null,
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "anchor": "",
+          "declaration": null,
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "anchor": "c57d1656df170750a4c36ca33bc5bfb07477ee76be0b1ad7d38b4ae25a7fa173",
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "anchor": "b8d6d582de04d20ab7911e1d4773fc566b88d7e700d42f474472e539ff917bcd",
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "anchor": "c57d1656df170750a4c36ca33bc5bfb07477ee76be0b1ad7d38b4ae25a7fa173",
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "anchor": "c57d1656df170750a4c36ca33bc5bfb07477ee76be0b1ad7d38b4ae25a7fa173",
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Scalars",
+          "source_line": 52
+        },
+        {
+          "anchor": "c57d1656df170750a4c36ca33bc5bfb07477ee76be0b1ad7d38b4ae25a7fa173",
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "anchor": "b8d6d582de04d20ab7911e1d4773fc566b88d7e700d42f474472e539ff917bcd",
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "anchor": "b8d6d582de04d20ab7911e1d4773fc566b88d7e700d42f474472e539ff917bcd",
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Sequences",
+          "source_line": 95
+        },
+        {
+          "anchor": "b8d6d582de04d20ab7911e1d4773fc566b88d7e700d42f474472e539ff917bcd",
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "anchor": "b18884a0ece3062a86b6dc34b91bb70732ab709bb763bcae39e3af2f0aacae20",
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "anchor": "14661f1deb5ede8abc3ee98c123e4efe523766e20cfe0ecf696f904f3d21324d",
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "anchor": "b18884a0ece3062a86b6dc34b91bb70732ab709bb763bcae39e3af2f0aacae20",
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "anchor": "b18884a0ece3062a86b6dc34b91bb70732ab709bb763bcae39e3af2f0aacae20",
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Scalars",
+          "source_line": 64
+        },
+        {
+          "anchor": "b18884a0ece3062a86b6dc34b91bb70732ab709bb763bcae39e3af2f0aacae20",
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "anchor": "14661f1deb5ede8abc3ee98c123e4efe523766e20cfe0ecf696f904f3d21324d",
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "anchor": "14661f1deb5ede8abc3ee98c123e4efe523766e20cfe0ecf696f904f3d21324d",
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Sequences",
+          "source_line": 108
+        },
+        {
+          "anchor": "14661f1deb5ede8abc3ee98c123e4efe523766e20cfe0ecf696f904f3d21324d",
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "anchor": "",
+          "declaration": null,
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "declaration": "package",
+          "owner": "OpenCL.Results.Sequences",
+          "source_line": 90
+        }
+      ],
+      "offline_assets": [
+        "/opencl_ada/api/source/src/opencl-results.ads.html",
+        "/opencl_ada/api/gnatdoc-source.css"
+      ],
+      "screenshots": [
+        "1280-light-scalars.png",
+        "1280-light-sequences.png",
+        "1280-light-unqualified-search.png",
+        "1280-light-exact-source.png"
+      ],
+      "theme": "light",
+      "width": 1280
+    },
+    {
+      "checks": [
+        {
+          "anchor": "",
+          "declaration": null,
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "anchor": "",
+          "declaration": null,
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "anchor": "",
+          "declaration": null,
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "anchor": "",
+          "declaration": null,
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "anchor": "c57d1656df170750a4c36ca33bc5bfb07477ee76be0b1ad7d38b4ae25a7fa173",
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "anchor": "b8d6d582de04d20ab7911e1d4773fc566b88d7e700d42f474472e539ff917bcd",
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "anchor": "c57d1656df170750a4c36ca33bc5bfb07477ee76be0b1ad7d38b4ae25a7fa173",
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "anchor": "c57d1656df170750a4c36ca33bc5bfb07477ee76be0b1ad7d38b4ae25a7fa173",
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Scalars",
+          "source_line": 52
+        },
+        {
+          "anchor": "c57d1656df170750a4c36ca33bc5bfb07477ee76be0b1ad7d38b4ae25a7fa173",
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "anchor": "b8d6d582de04d20ab7911e1d4773fc566b88d7e700d42f474472e539ff917bcd",
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "anchor": "b8d6d582de04d20ab7911e1d4773fc566b88d7e700d42f474472e539ff917bcd",
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Sequences",
+          "source_line": 95
+        },
+        {
+          "anchor": "b8d6d582de04d20ab7911e1d4773fc566b88d7e700d42f474472e539ff917bcd",
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "anchor": "b18884a0ece3062a86b6dc34b91bb70732ab709bb763bcae39e3af2f0aacae20",
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "anchor": "14661f1deb5ede8abc3ee98c123e4efe523766e20cfe0ecf696f904f3d21324d",
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "anchor": "b18884a0ece3062a86b6dc34b91bb70732ab709bb763bcae39e3af2f0aacae20",
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "anchor": "b18884a0ece3062a86b6dc34b91bb70732ab709bb763bcae39e3af2f0aacae20",
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Scalars",
+          "source_line": 64
+        },
+        {
+          "anchor": "b18884a0ece3062a86b6dc34b91bb70732ab709bb763bcae39e3af2f0aacae20",
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "anchor": "14661f1deb5ede8abc3ee98c123e4efe523766e20cfe0ecf696f904f3d21324d",
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "anchor": "14661f1deb5ede8abc3ee98c123e4efe523766e20cfe0ecf696f904f3d21324d",
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Sequences",
+          "source_line": 108
+        },
+        {
+          "anchor": "14661f1deb5ede8abc3ee98c123e4efe523766e20cfe0ecf696f904f3d21324d",
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "anchor": "",
+          "declaration": null,
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "declaration": "package",
+          "owner": "OpenCL.Results.Sequences",
+          "source_line": 90
+        }
+      ],
+      "offline_assets": [
+        "/opencl_ada/api/source/src/opencl-results.ads.html",
+        "/opencl_ada/api/gnatdoc-source.css"
+      ],
+      "screenshots": [
+        "1280-dark-scalars.png",
+        "1280-dark-sequences.png",
+        "1280-dark-unqualified-search.png",
+        "1280-dark-exact-source.png"
+      ],
+      "theme": "dark",
+      "width": 1280
+    },
+    {
+      "checks": [
+        {
+          "anchor": "",
+          "declaration": null,
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "anchor": "",
+          "declaration": null,
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "anchor": "",
+          "declaration": null,
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "anchor": "",
+          "declaration": null,
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "anchor": "c57d1656df170750a4c36ca33bc5bfb07477ee76be0b1ad7d38b4ae25a7fa173",
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "anchor": "b8d6d582de04d20ab7911e1d4773fc566b88d7e700d42f474472e539ff917bcd",
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "anchor": "c57d1656df170750a4c36ca33bc5bfb07477ee76be0b1ad7d38b4ae25a7fa173",
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "anchor": "c57d1656df170750a4c36ca33bc5bfb07477ee76be0b1ad7d38b4ae25a7fa173",
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Scalars",
+          "source_line": 52
+        },
+        {
+          "anchor": "c57d1656df170750a4c36ca33bc5bfb07477ee76be0b1ad7d38b4ae25a7fa173",
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "anchor": "b8d6d582de04d20ab7911e1d4773fc566b88d7e700d42f474472e539ff917bcd",
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "anchor": "b8d6d582de04d20ab7911e1d4773fc566b88d7e700d42f474472e539ff917bcd",
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Sequences",
+          "source_line": 95
+        },
+        {
+          "anchor": "b8d6d582de04d20ab7911e1d4773fc566b88d7e700d42f474472e539ff917bcd",
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "anchor": "b18884a0ece3062a86b6dc34b91bb70732ab709bb763bcae39e3af2f0aacae20",
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "anchor": "14661f1deb5ede8abc3ee98c123e4efe523766e20cfe0ecf696f904f3d21324d",
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "anchor": "b18884a0ece3062a86b6dc34b91bb70732ab709bb763bcae39e3af2f0aacae20",
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "anchor": "b18884a0ece3062a86b6dc34b91bb70732ab709bb763bcae39e3af2f0aacae20",
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Scalars",
+          "source_line": 64
+        },
+        {
+          "anchor": "b18884a0ece3062a86b6dc34b91bb70732ab709bb763bcae39e3af2f0aacae20",
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "anchor": "14661f1deb5ede8abc3ee98c123e4efe523766e20cfe0ecf696f904f3d21324d",
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "anchor": "14661f1deb5ede8abc3ee98c123e4efe523766e20cfe0ecf696f904f3d21324d",
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Sequences",
+          "source_line": 108
+        },
+        {
+          "anchor": "14661f1deb5ede8abc3ee98c123e4efe523766e20cfe0ecf696f904f3d21324d",
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "anchor": "",
+          "declaration": null,
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "declaration": "package",
+          "owner": "OpenCL.Results.Sequences",
+          "source_line": 90
+        }
+      ],
+      "offline_assets": [
+        "/opencl_ada/api/source/src/opencl-results.ads.html",
+        "/opencl_ada/api/gnatdoc-source.css"
+      ],
+      "screenshots": [
+        "390-light-scalars.png",
+        "390-light-sequences.png",
+        "390-light-unqualified-search.png",
+        "390-light-exact-source.png"
+      ],
+      "theme": "light",
+      "width": 390
+    },
+    {
+      "checks": [
+        {
+          "anchor": "",
+          "declaration": null,
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "anchor": "",
+          "declaration": null,
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "anchor": "",
+          "declaration": null,
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "anchor": "",
+          "declaration": null,
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "anchor": "c57d1656df170750a4c36ca33bc5bfb07477ee76be0b1ad7d38b4ae25a7fa173",
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "anchor": "b8d6d582de04d20ab7911e1d4773fc566b88d7e700d42f474472e539ff917bcd",
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "anchor": "c57d1656df170750a4c36ca33bc5bfb07477ee76be0b1ad7d38b4ae25a7fa173",
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "anchor": "c57d1656df170750a4c36ca33bc5bfb07477ee76be0b1ad7d38b4ae25a7fa173",
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Scalars",
+          "source_line": 52
+        },
+        {
+          "anchor": "c57d1656df170750a4c36ca33bc5bfb07477ee76be0b1ad7d38b4ae25a7fa173",
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "anchor": "b8d6d582de04d20ab7911e1d4773fc566b88d7e700d42f474472e539ff917bcd",
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "anchor": "b8d6d582de04d20ab7911e1d4773fc566b88d7e700d42f474472e539ff917bcd",
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Sequences",
+          "source_line": 95
+        },
+        {
+          "anchor": "b8d6d582de04d20ab7911e1d4773fc566b88d7e700d42f474472e539ff917bcd",
+          "declaration": "Result",
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "anchor": "b18884a0ece3062a86b6dc34b91bb70732ab709bb763bcae39e3af2f0aacae20",
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "anchor": "14661f1deb5ede8abc3ee98c123e4efe523766e20cfe0ecf696f904f3d21324d",
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "anchor": "b18884a0ece3062a86b6dc34b91bb70732ab709bb763bcae39e3af2f0aacae20",
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "anchor": "b18884a0ece3062a86b6dc34b91bb70732ab709bb763bcae39e3af2f0aacae20",
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Scalars",
+          "source_line": 64
+        },
+        {
+          "anchor": "b18884a0ece3062a86b6dc34b91bb70732ab709bb763bcae39e3af2f0aacae20",
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Scalars",
+          "page": "daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html"
+        },
+        {
+          "anchor": "14661f1deb5ede8abc3ee98c123e4efe523766e20cfe0ecf696f904f3d21324d",
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "anchor": "14661f1deb5ede8abc3ee98c123e4efe523766e20cfe0ecf696f904f3d21324d",
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Sequences",
+          "source_line": 108
+        },
+        {
+          "anchor": "14661f1deb5ede8abc3ee98c123e4efe523766e20cfe0ecf696f904f3d21324d",
+          "declaration": "Failed",
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "anchor": "",
+          "declaration": null,
+          "owner": "OpenCL.Results.Sequences",
+          "page": "c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html"
+        },
+        {
+          "declaration": "package",
+          "owner": "OpenCL.Results.Sequences",
+          "source_line": 90
+        }
+      ],
+      "offline_assets": [
+        "/opencl_ada/api/source/src/opencl-results.ads.html",
+        "/opencl_ada/api/gnatdoc-source.css"
+      ],
+      "screenshots": [
+        "390-dark-scalars.png",
+        "390-dark-sequences.png",
+        "390-dark-unqualified-search.png",
+        "390-dark-exact-source.png"
+      ],
+      "theme": "dark",
+      "width": 390
+    }
+  ],
+  "without_javascript": [
+    {
+      "owner": "OpenCL.Results.Scalars",
+      "source_line": 48
+    },
+    {
+      "owner": "OpenCL.Results.Sequences",
+      "source_line": 90
+    }
+  ]
+}

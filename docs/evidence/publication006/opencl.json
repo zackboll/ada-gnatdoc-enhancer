@@ -1,0 +1,2179 @@
+{
+  "native_declaration_sections": 501,
+  "native_package_pages": 19,
+  "opencl_commit": "610728ca84865e96f92fa5420e7414cd34aecffd",
+  "profiles": {
+    "0": {
+      "byte_idempotent": true,
+      "counts": {
+        "declaration_snippets": 501,
+        "files": 28,
+        "html_pages": 20,
+        "linked_external_types": 0,
+        "linked_local_types": 626,
+        "linked_types": 626,
+        "links": 1515,
+        "mode": "verified",
+        "public_packages": 19,
+        "unrendered_renderer_exceptions": 0
+      },
+      "deterministic": true,
+      "files_sha256": {
+        "api/14a3df9122484ce97ddf6279a6ac12cb0b5f6a5b07e84bfe59ec54fca03bfc55.html": "b5d7190294fad1915740ec87d00fbe6e3d068146262d0c8948693be07bb6ea04",
+        "api/1beecb9b0ba17cf6b2c26d12452aa3336d260c46fd4c708cd8aaeb9f507b21e7.html": "fb398bea7a42a61b8f7a1603eafab01e30100de156b284c42e6c6abc47949e40",
+        "api/1f8c9b4179d04f08ae47017f0930f87ddeef510195b58b2a55024c7829ef76f1.html": "47d249a4622bf650eb5355b6e8ebebe721ac28a916b03cddd4a3a5e970a8b8cb",
+        "api/2a8ea8b34b15449d11a59cbfea7773a9f072f50ec47752e266fa08b323e33f02.html": "2f7d45ef9dc5059498d0f128d40953b336da80b0abca3ca02812be9a7aada04c",
+        "api/467d1d8ae6542b722d6c7dd08a7201ceec1a0807bb8b6d018eb49c09d5936661.html": "a67c75567d795998d5e1fce22b162f47bba7daf3f37c1dc0464f6483edf23c06",
+        "api/4a061c1f457542dc2ce4a0a310676b2f5a27941bda9cb0f48c1f88180db06685.html": "7d6ad8955cbc0f60a7212eb025e4508e138417c67391b4d6d3e5c9072ae68109",
+        "api/6d0fc82375cf7b9981be5aa9f25d4b6c438e39241d3f1b72ca61a924bf509fb8.html": "94a72824035bcec653dfe6a9d99b301fb67ebe8d550eac0b3e2056f9e3b89d7b",
+        "api/6e59b034cad5e48af4b988097154bc56835c5e468af8ce3e0eea17ef6762e9bf.html": "763178110997536fcd6a48f7fcfc7d7b4f836fc1932088ee36ed881ea6d54974",
+        "api/71337f121eab2aa2cc046b264cfbb63024eb2ecac6c685c0eaf224d8dd033f15.html": "98793bb850414357f08bc13780d9145adb941ef112c8cab57920745753b7a3cf",
+        "api/72bf5348baab1673383d740a5c77a01625ab9dc993aa16206a9af71f8a5b53c7.html": "f6a74f45e65bde101b384c3e2350d3b56cfce17193b739922a36fad00d57facb",
+        "api/9c23f17bc76492758c779b6cc1c493725457c330aa51d8f198ff225a05565df6.html": "5f184dd0f7e79a59eeb03756ef12bcfd1463163473dc207fad5e367b48d9cb80",
+        "api/aa35418da8bd57443b6a647e411ea322f8ef92cfc711400133a60ec0ebc862c3.html": "573e7b1a20542bda324b3600f918946d0fef09bd08aaa06fbe919f6933c15325",
+        "api/ac3d6bbd788abb03cf40d055225cdec2c4d2a86147c03124ae13d4b816105721.html": "085c28dd6a23328bbf19b40d8fea116475bdb6460f2b3a3b4c572512ae6c093b",
+        "api/ac5132f306ba1c25cfb0477d0146fc7b39696995b61addc339d6e054b581ad20.html": "c6faea889531a2304a95273290c95339af2b0c5dc38117a9e2fe3fe1728c3f5b",
+        "api/c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html": "0d8d8ba3a5a6c010dafb3c1e86acf1933f0d6db19c0e0516273ccc726bfcd4bf",
+        "api/c4dcf5697f7383d8f6d43b74c49996328e8ce1e6641d4f8f86f22b420f75bc96.html": "b112b7971d3e8c32c6f611941cd8cc50861a50b373bfcac79f49d4facc44935b",
+        "api/caee1a1a1ea67bd51f7ce11868958aa29a67d385efee6cfb88228e87a7039db3.html": "1525ca049fcd8825fe4b467023b9540f5a4452959e46f5bedda375b992447b39",
+        "api/daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html": "9931aa71520a4d5d4df6db87645767cc970f97d43339f4f2b1a32f80a8181b63",
+        "api/f176f4d560b6fd339b886aa5c669a782765b1b1c6e1feffd735bb31e2b38eb91.html": "85c66fb5c4bd49ed0d3e58e4d0905d18c0e6ee546136b345b7850caf9454528d",
+        "api/gnatdoc-navigation.js": "67430721c0d1c00ec6ca4413cd3de82a0c016404d4daaedb8df04a02eb1e18c6",
+        "api/gnatdoc-resize.css": "c36b8069d1b4f50a53042cfc68107d275501a5e36e6ff98f0d7b7344676beb5b",
+        "api/gnatdoc-resize.js": "0c6b03de45812d60d9cbaf9a8c11553cb57bd66b6563dfceea1ffa24b58eb415",
+        "api/gnatdoc-search-index.json": "fa4079f5e0d5d6ceaa3f0ba7f1f3e02a7c7c0741d2ebc8628233c17fe3e446e8",
+        "api/gnatdoc-search.css": "e99c0a5f7576381c99c1fbc2d43100c95bed733e53e62091b749d4bf77d8ffb8",
+        "api/gnatdoc-theme.css": "cf06637732a8b047a7191bfb991a5c3da7cd31a52076876880d5f8a3f63929bc",
+        "api/gnatdoc.css": "e86c483e8a66f80bd653129c7ceeec99e63848ecfc308e98ea9de1693fd32e0e",
+        "api/index.html": "4fe09bc16791741cba2dd18b1d37693a7f28d779ba47bc150d426eae877628cd",
+        "api/presentation.json": "07109611b3790d969414c674e3a3fb030bd456b02274c0036798ba1b35eef94a"
+      },
+      "search": {
+        "operation": 177,
+        "package": 19,
+        "symbol": 127
+      }
+    },
+    "1": {
+      "bodies": 0,
+      "body_operation_links": [],
+      "body_operation_omissions": [],
+      "byte_idempotent": true,
+      "counts": {
+        "declaration_snippets": 501,
+        "files": 46,
+        "html_pages": 37,
+        "linked_external_types": 0,
+        "linked_local_types": 626,
+        "linked_types": 626,
+        "links": 4909,
+        "mode": "verified",
+        "public_packages": 19,
+        "source_links": 470,
+        "source_pages": 17,
+        "unrendered_renderer_exceptions": 0
+      },
+      "declaration_omissions": [
+        {
+          "anchor": "70bf17f8233057e700ebb8707679811ab566f1894506805d3d174148d86ff682",
+          "declaration": "Argument_States",
+          "package": "OpenCL.Kernels",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "14312e34fa58348a2815617c16d26c1e29318295f60c58121a107064410a8e42",
+          "declaration": "Default_Argument_Limits",
+          "package": "OpenCL.Kernels",
+          "reason": "constant outside the flat callable-owned constant projection"
+        },
+        {
+          "anchor": "4d21b72f5d8c5cf6dd1d28514d8d9684ce5c91c01b2c980cf06db9bc2fa5b221",
+          "declaration": "Default_Max_Name_Bytes",
+          "package": "OpenCL.Kernels",
+          "reason": "constant outside the flat callable-owned constant projection"
+        },
+        {
+          "anchor": "6360877ce3c9eb94f3d15cd97f238220addc15a431a1e11b55c5ea29a074431d",
+          "declaration": "Dimension_Results",
+          "package": "OpenCL.Kernels",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "95f25f63b7c18d9371dced785e5d340b546cf8243a103d6c66645736ade3c3ab",
+          "declaration": "Memory_Sizes",
+          "package": "OpenCL.Kernels",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "d70482cc05ec086630c2adf396a72fbd16e049441246be30f34aae242035cb5a",
+          "declaration": "Program_Identities",
+          "package": "OpenCL.Kernels",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "4f190cb2fce6a8ce9217f880f9b23d91915df3f7168f99ceb508313e392b8279",
+          "declaration": "Readiness",
+          "package": "OpenCL.Kernels",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "bec7638c8b33e2d0cc244722989e8743b249a24d0c252762213acc4d93f62e04",
+          "declaration": "Sizes",
+          "package": "OpenCL.Kernels",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "fe3b5444680134f263c3b3f939fab5a0dece7219be14d2495dabde6ed30d122b",
+          "declaration": "Build_Statuses",
+          "package": "OpenCL.Programs",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "67b0e129cb72e6941437ea6b55f87106d36079051ea72383b7bb5bbca6a905b7",
+          "declaration": "Context_Identities",
+          "package": "OpenCL.Programs",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "e73d97f989c6f8cf313594e7dd28883bc99330ddc297751de932b55f8e08bd55",
+          "declaration": "Counts",
+          "package": "OpenCL.Programs",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "aac47f0bc26f8792e1ba1292b61d7f329e43ce3826080f14d6fad4ad18fe2d21",
+          "declaration": "Default_Build_Limits",
+          "package": "OpenCL.Programs",
+          "reason": "constant outside the flat callable-owned constant projection"
+        },
+        {
+          "anchor": "fff74951812b230ea22b2d629eb5796c8f5d908fcaf8abdb9c5950fc69afc13f",
+          "declaration": "Default_Max_Source_Bytes",
+          "package": "OpenCL.Programs",
+          "reason": "constant outside the flat callable-owned constant projection"
+        },
+        {
+          "anchor": "fdce8ed6f30f2465c7edae4c8eaa5b1cbc7796d763c0b08164a9b5df44f9af16",
+          "declaration": "Default_Limits",
+          "package": "OpenCL.Discovery",
+          "reason": "constant outside the flat callable-owned constant projection"
+        },
+        {
+          "anchor": "17939eb6cc9e351e279ca8da4b60490337f2ac4b0d324a8546bf982a4bdbdc79",
+          "declaration": "Strings",
+          "package": "OpenCL.Results",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "83606e50516da5c85b21758a3c617502eb82af6f1e9024094a326350c9acfc45",
+          "declaration": "Lists",
+          "package": "OpenCL.Discovery.Platforms",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "3b0b9b9373442edb57f3ede7d6dc04390325a7f5a1f90cab99d31f6a7cd20960",
+          "declaration": "Context_Identities",
+          "package": "OpenCL.Command_Queues",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "77357168d6e2a2ed45be68013044baf15b39a93d644a6a0dc1baeb33bb990db0",
+          "declaration": "Counts",
+          "package": "OpenCL.Command_Queues",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "8488dda9bf2b41a4a79dbabad7f8d6e34647bcc57a8a65c34f543928d4c727e7",
+          "declaration": "Device_Identities",
+          "package": "OpenCL.Command_Queues",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "b0cb29cc4ad3dd43f24bcb2e2e47cb833f6a099ded2cb9eda48857948cd1a9cc",
+          "declaration": "Masks",
+          "package": "OpenCL.Command_Queues",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "1df89c01614e8c6677c06f203678ddb86817dc75b4bbc8edcc784e4236b05655",
+          "declaration": "Context_Identities",
+          "package": "OpenCL.Buffers",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "7cba0d4f1e29727502f4d3083dc763a212285f11b6b9e6f648a562fe69377349",
+          "declaration": "Counts",
+          "package": "OpenCL.Buffers",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "08ae1a63709b530348714645329ee6261fa64e703f540f87688d30c52c4053eb",
+          "declaration": "Default_Max_Transfer_Bytes",
+          "package": "OpenCL.Buffers",
+          "reason": "constant outside the flat callable-owned constant projection"
+        },
+        {
+          "anchor": "e39e445adffe3e497b66ed62fd66d97392ceacd75a753436e4cbba7465990595",
+          "declaration": "Kinds",
+          "package": "OpenCL.Buffers",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "5ccb823479a494bda2cdeb4f55f40f3f0588b19eb0b9b46e8f8099623bb9563e",
+          "declaration": "Masks",
+          "package": "OpenCL.Buffers",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "90ac496adc9b65c8df9f91d9aaeafad1ab0605c180aacb2a4b09d74b23e4ac60",
+          "declaration": "Sizes",
+          "package": "OpenCL.Buffers",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "d513896b9021399387606f20c6217f0d674151cabeb0419156366574772390fa",
+          "declaration": "Command_Types",
+          "package": "OpenCL.Events",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "599b4bd60b6fafdb384844aee3db92d8d0236406f7d74798ae1f0bd4832c5d08",
+          "declaration": "Context_Identities",
+          "package": "OpenCL.Events",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "5f582e53b3a6ac2fd556b052c6a225c257c397dc587e35d343d15eefe48a584f",
+          "declaration": "Counts",
+          "package": "OpenCL.Events",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "c13223ddeba3af647f957300f50cdbbfc1d95b533ad2e949be4dfe076fe20cde",
+          "declaration": "Default_Limits",
+          "package": "OpenCL.Events",
+          "reason": "constant outside the flat callable-owned constant projection"
+        },
+        {
+          "anchor": "a65439e308de48dca4b1f5624aefb94583c17935bd35808e33621b757aae9fd2",
+          "declaration": "Default_Max_Events",
+          "package": "OpenCL.Events",
+          "reason": "constant outside the flat callable-owned constant projection"
+        },
+        {
+          "anchor": "6a4a5163fa77dac8c8fd23e5b5548e4154ddc8971c16227e5bea71340885d957",
+          "declaration": "Execution_Statuses",
+          "package": "OpenCL.Events",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "0349cdf70abf2f07f8532b8d9021dd32e339ab5031af9d5f1ae8855b848debfe",
+          "declaration": "No_Dependencies",
+          "package": "OpenCL.Events",
+          "reason": "constant outside the flat callable-owned constant projection"
+        },
+        {
+          "anchor": "4125df956d748dbafda03f6c5e466cb39f73bce7ad47869e73a01f4fbabb8478",
+          "declaration": "Queue_Identities",
+          "package": "OpenCL.Events",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "44bbd49aa5e1315588a10f99604347970a35fd06722d9bdad684f677b00781d2",
+          "declaration": "Timestamps",
+          "package": "OpenCL.Events",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "06e43dbb6ea1d083321abb6dbc108df1c57bcbc4508dc812e1180fc83c43eceb",
+          "declaration": "Counts",
+          "package": "OpenCL.Contexts",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "5ca446e8f5addb8776c545d5708619c3ef092537d299baf072177be2f101a7e7",
+          "declaration": "Platforms",
+          "package": "OpenCL.Contexts",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "c7d75c47196f42a7f89c1f9880ee9e8fcbc6f8b54f21fbf5f9e6047ed58e58eb",
+          "declaration": "Accelerator",
+          "package": "OpenCL.Discovery.Devices",
+          "reason": "constant outside the flat callable-owned constant projection"
+        },
+        {
+          "anchor": "d68eadba37ef99ef7569d78e8f7dc163976354cd0f3710f7ef0d62237a2fa791",
+          "declaration": "All_Types",
+          "package": "OpenCL.Discovery.Devices",
+          "reason": "constant outside the flat callable-owned constant projection"
+        },
+        {
+          "anchor": "5e08ac8c71af8ee8e5a635e0b161ac93e0ca325b09fb88ab48208bd070831692",
+          "declaration": "Availability",
+          "package": "OpenCL.Discovery.Devices",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "29a2baeb2392d679373091bb5373c22d5183bfa77317180663297a8c3ddf7546",
+          "declaration": "Bytes",
+          "package": "OpenCL.Discovery.Devices",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "eb7c4a5dc8c87a4f9e7d3e9d352967204d2988e75282517078422a55253123f1",
+          "declaration": "Counts",
+          "package": "OpenCL.Discovery.Devices",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "0272c1cecb30b0a2ca545f6ff7fc8803bc66c326a9f5ff0a6ffab8ff8d96539b",
+          "declaration": "CPU",
+          "package": "OpenCL.Discovery.Devices",
+          "reason": "constant outside the flat callable-owned constant projection"
+        },
+        {
+          "anchor": "9c2d0a0a82f1758ed5896dae21597765f8ef449ee354e982b9e595706c8ec1dc",
+          "declaration": "Custom",
+          "package": "OpenCL.Discovery.Devices",
+          "reason": "constant outside the flat callable-owned constant projection"
+        },
+        {
+          "anchor": "4f0ae5273224f3e25ee1853fc01e95e96f945e3c53929626ff0dcc6fee5c7342",
+          "declaration": "Default_Device",
+          "package": "OpenCL.Discovery.Devices",
+          "reason": "constant outside the flat callable-owned constant projection"
+        },
+        {
+          "anchor": "9b1cd840aa6f6fb70d5e91356adbf9570876e5f68db0d9de9fca856e71e9e0a0",
+          "declaration": "GPU",
+          "package": "OpenCL.Discovery.Devices",
+          "reason": "constant outside the flat callable-owned constant projection"
+        },
+        {
+          "anchor": "62788da97b4f905fa2fedd3a437fa010b99335e2778c91777dd9aeb1c424f985",
+          "declaration": "Lists",
+          "package": "OpenCL.Discovery.Devices",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "e2b0057e38e27663f81107e729d579d9627823aff38fbc14ea56fbc23353324f",
+          "declaration": "Sizes",
+          "package": "OpenCL.Discovery.Devices",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "06f585952ad664b70784b8730dc575ed4ad53e3129e05c8679aef77902a61092",
+          "declaration": "Types",
+          "package": "OpenCL.Discovery.Devices",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "8c5b4440c1d41496dc0af8f356e7b0c1608754089c562fd248833844f58c801f",
+          "declaration": "Work_Items",
+          "package": "OpenCL.Discovery.Devices",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        }
+      ],
+      "deterministic": true,
+      "files_sha256": {
+        "api/14a3df9122484ce97ddf6279a6ac12cb0b5f6a5b07e84bfe59ec54fca03bfc55.html": "82416a25ac40a1ee76291776dea51be21095cf8338f0640ae3aa1640efdcace1",
+        "api/1beecb9b0ba17cf6b2c26d12452aa3336d260c46fd4c708cd8aaeb9f507b21e7.html": "6b3eddb82da6e2c3210cabf1cc6102aab70bc22f9c02ee75da4809b01288ea7b",
+        "api/1f8c9b4179d04f08ae47017f0930f87ddeef510195b58b2a55024c7829ef76f1.html": "b1cad207d068fd94b13108751e2dc684582b926b1170c897902377374f3eb1b7",
+        "api/2a8ea8b34b15449d11a59cbfea7773a9f072f50ec47752e266fa08b323e33f02.html": "415981bb347c0642f5e52cf2a8acce3ce89f3208a613c30fa345d798a635df66",
+        "api/467d1d8ae6542b722d6c7dd08a7201ceec1a0807bb8b6d018eb49c09d5936661.html": "5d0e81f0a45580e00168d6c501c2e682c743d7712ec72bfe74bc94b03639cea5",
+        "api/4a061c1f457542dc2ce4a0a310676b2f5a27941bda9cb0f48c1f88180db06685.html": "f075dff627cd30b86ce401a3075eea684116dfbee821c8105a73033f7fe4b4d9",
+        "api/6d0fc82375cf7b9981be5aa9f25d4b6c438e39241d3f1b72ca61a924bf509fb8.html": "fd4af01971db2b9eb29ce048fcdc232f3aca8bbc09175f632e039e8b4f376057",
+        "api/6e59b034cad5e48af4b988097154bc56835c5e468af8ce3e0eea17ef6762e9bf.html": "272acc89528a4556ea12afe7cfdc6b1e7e2882f83bb2bbcb868ad8898379847e",
+        "api/71337f121eab2aa2cc046b264cfbb63024eb2ecac6c685c0eaf224d8dd033f15.html": "7dbe4ff2799f675e163f8918141798547362723c1f0bc4457f600148acd17875",
+        "api/72bf5348baab1673383d740a5c77a01625ab9dc993aa16206a9af71f8a5b53c7.html": "bcd272f8d30e34da9a04c371d8f2445dfdb2691ec6a647b1153ae0200bc3c204",
+        "api/9c23f17bc76492758c779b6cc1c493725457c330aa51d8f198ff225a05565df6.html": "a4053630e55fa92685fa22349952347180b003b83f2ef9626a75b9a2f47e25d0",
+        "api/aa35418da8bd57443b6a647e411ea322f8ef92cfc711400133a60ec0ebc862c3.html": "122fb05d60b88178b34b0a850af0134ab88b290090ed91fadecfdc7906e17d8a",
+        "api/ac3d6bbd788abb03cf40d055225cdec2c4d2a86147c03124ae13d4b816105721.html": "3b229a155aff87869a4268ddaa2793f5f2b420a1238bb5f708d4936f5fcbf9eb",
+        "api/ac5132f306ba1c25cfb0477d0146fc7b39696995b61addc339d6e054b581ad20.html": "5767a9a6e488517c175f522b85446fe6c999f933736eb8bedfda536474ef34a8",
+        "api/c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html": "90af6f8f3d584aba54ed65935d132273301b4f2827894db3de1da8bef7728372",
+        "api/c4dcf5697f7383d8f6d43b74c49996328e8ce1e6641d4f8f86f22b420f75bc96.html": "2b62f091c22d513d22a729e6739d28013034882271f82b335ff054092576d7f6",
+        "api/caee1a1a1ea67bd51f7ce11868958aa29a67d385efee6cfb88228e87a7039db3.html": "ac89d1679670df88d7c86077913fb87d5fe78e67ffb0d948698445012e0d2c4c",
+        "api/daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html": "7cf62d350b9985542e02421ec4d464c4572dceda1c90acffeb804177c8ea18d4",
+        "api/f176f4d560b6fd339b886aa5c669a782765b1b1c6e1feffd735bb31e2b38eb91.html": "f6c9055f43fc1f04674704fc98f1ad291ce2a7d8a7f8d27df53be38d43f36e74",
+        "api/gnatdoc-navigation.js": "67430721c0d1c00ec6ca4413cd3de82a0c016404d4daaedb8df04a02eb1e18c6",
+        "api/gnatdoc-resize.css": "c36b8069d1b4f50a53042cfc68107d275501a5e36e6ff98f0d7b7344676beb5b",
+        "api/gnatdoc-resize.js": "0c6b03de45812d60d9cbaf9a8c11553cb57bd66b6563dfceea1ffa24b58eb415",
+        "api/gnatdoc-search-index.json": "fa4079f5e0d5d6ceaa3f0ba7f1f3e02a7c7c0741d2ebc8628233c17fe3e446e8",
+        "api/gnatdoc-search.css": "e99c0a5f7576381c99c1fbc2d43100c95bed733e53e62091b749d4bf77d8ffb8",
+        "api/gnatdoc-source.css": "2e4eb69bd23e1ea97e3877383dc7e75d701429006c25581a0e16a75041823fdc",
+        "api/gnatdoc-theme.css": "cf06637732a8b047a7191bfb991a5c3da7cd31a52076876880d5f8a3f63929bc",
+        "api/gnatdoc.css": "e86c483e8a66f80bd653129c7ceeec99e63848ecfc308e98ea9de1693fd32e0e",
+        "api/index.html": "4fe09bc16791741cba2dd18b1d37693a7f28d779ba47bc150d426eae877628cd",
+        "api/presentation.json": "a3d9c0e72446a25540e70c36c01975bd11720c42de13df2b2edd4974b2fcf8e4",
+        "api/source/src/opencl-buffers.ads.html": "4be9febee27a3c6c59792f3fb3f10e37c103cd3c03d5f5044ab82ef78285f791",
+        "api/source/src/opencl-command_queues.ads.html": "5d85a63c1812aa6aad9117efbbc1b02926420cf671d54ae5d39185f8755e782a",
+        "api/source/src/opencl-contexts.ads.html": "90c9aea41601615abc3dde58bc4b7655b1e15998a46354a4f0579d8790f7f28a",
+        "api/source/src/opencl-discovery-borrowing.ads.html": "29655902d0d131f5240f3f177463936c3f4f7d7621ab7ff326e2466ea21dc025",
+        "api/source/src/opencl-discovery-devices.ads.html": "c6ea319a8545c3375a60dbba3f9fab3dddbe4140188790836ad2720f1da5c5ff",
+        "api/source/src/opencl-discovery-platforms.ads.html": "86d4850c405fa68e9a1c308569585ecc959b25630b53d5194d00b98124df9239",
+        "api/source/src/opencl-discovery.ads.html": "27ba6021db8d365ee5ecaa12d8fb23988d49b8d1e6296800b33ab053b03062cf",
+        "api/source/src/opencl-events-borrowing.ads.html": "849d0bfcffac57a1cb0f4889169fd0f538be78571feb4d2a05296348e099a71f",
+        "api/source/src/opencl-events-execution.ads.html": "f5ca77319be9f68d6adcff52966f8e06dadcc82d80e616af7318b6b028b3737e",
+        "api/source/src/opencl-events-transfers.ads.html": "bea6fbce4cdc299353152574a1c2f010c5ac034715981155ac8cd0d27ba26719",
+        "api/source/src/opencl-events.ads.html": "26e11173cb1240b3e431c7cbe47c75fd188716aefd332b7474d72b81843ecd2c",
+        "api/source/src/opencl-execution.ads.html": "1287ed88c9092bb57c9d56814882b5ffd208539b17af90d539bd6ca76a4e31c2",
+        "api/source/src/opencl-kernels.ads.html": "ea4b2c4eaadb9c449a882a1e923d44605a7c3b4b8403bf2d9fab94f00dc1fe24",
+        "api/source/src/opencl-programs.ads.html": "c3be5d913fd8d67915f758ade49d6644f801b84621d21b32ec9faddb91d39e58",
+        "api/source/src/opencl-raw.ads.html": "b9fdbb123724a57c9093c4f65705c9d950bfc5a23f5069dc120acd2a2794cb48",
+        "api/source/src/opencl-results.ads.html": "2b62af726472937b3ce0252274564024f5c9ce7bca982008c168bd06273a3a42",
+        "api/source/src/opencl.ads.html": "a4a81ae1dd8a8daf5db2723a38f9e8cc68ca58e79054541094c95eb97b04af3e"
+      },
+      "nested": {
+        "OpenCL.Results.Scalars": {
+          "Failed": 64,
+          "Result": 52,
+          "Scalars": 48,
+          "Value_Type": 47
+        },
+        "OpenCL.Results.Sequences": {
+          "Element": 88,
+          "Failed": 108,
+          "Result": 95,
+          "Sequence": 89,
+          "Sequences": 90
+        }
+      },
+      "package_links": [
+        "OpenCL",
+        "OpenCL.Buffers",
+        "OpenCL.Command_Queues",
+        "OpenCL.Contexts",
+        "OpenCL.Discovery",
+        "OpenCL.Discovery.Borrowing",
+        "OpenCL.Discovery.Devices",
+        "OpenCL.Discovery.Platforms",
+        "OpenCL.Events",
+        "OpenCL.Events.Borrowing",
+        "OpenCL.Events.Execution",
+        "OpenCL.Events.Transfers",
+        "OpenCL.Execution",
+        "OpenCL.Kernels",
+        "OpenCL.Programs",
+        "OpenCL.Raw",
+        "OpenCL.Results",
+        "OpenCL.Results.Scalars",
+        "OpenCL.Results.Sequences"
+      ],
+      "search": {
+        "operation": 177,
+        "package": 19,
+        "symbol": 127
+      },
+      "specification_declaration_links": 451,
+      "specifications": 17
+    },
+    "2": {
+      "bodies": 11,
+      "body_operation_links": [
+        {
+          "anchor": "d4098d1d9ac2eb0530ea2057301871ead29c9d9a031e91d6723ab6ae16ad9111",
+          "body_line": 28,
+          "body_source": "src/opencl-buffers.adb",
+          "kind": "procedure",
+          "line": 26,
+          "name": "OpenCL.Buffers.Create"
+        },
+        {
+          "anchor": "626367c6f5ff1928ff52dc66cf645311afab6bc841f30154b762a67f089a45d5",
+          "body_line": 62,
+          "body_source": "src/opencl-buffers.adb",
+          "kind": "procedure",
+          "line": 38,
+          "name": "OpenCL.Buffers.Close"
+        },
+        {
+          "anchor": "8ee22d421726b0b0737e2c970db741d73bee939be4380faed03d29fe8653f876",
+          "body_line": 21,
+          "body_source": "src/opencl-buffers.adb",
+          "kind": "function",
+          "line": 43,
+          "name": "OpenCL.Buffers.Is_Open"
+        },
+        {
+          "anchor": "a92102d135d8244ac9d38c2e331ad0f2aa3234de19ecbf5a92339ab8b8b5ee21",
+          "body_line": 22,
+          "body_source": "src/opencl-buffers.adb",
+          "kind": "function",
+          "line": 48,
+          "name": "OpenCL.Buffers.Borrow"
+        },
+        {
+          "anchor": "937c18131983f18f04da83d01ee94ab2ad750e1e478422cded76acbb6df20730",
+          "body_line": 76,
+          "body_source": "src/opencl-command_queues.adb",
+          "kind": "procedure",
+          "line": 46,
+          "name": "OpenCL.Command_Queues.Close"
+        },
+        {
+          "anchor": "8d02451d3916bfcc206ec53e9d5fdb6b74b7109e732707974edce8701be4f2ca",
+          "body_line": 23,
+          "body_source": "src/opencl-command_queues.adb",
+          "kind": "function",
+          "line": 53,
+          "name": "OpenCL.Command_Queues.Is_Open"
+        },
+        {
+          "anchor": "2a2b907d12c8b7209f0351389f7b1c8ba21bf83ef083368668943da9b7a77b0d",
+          "body_line": 24,
+          "body_source": "src/opencl-command_queues.adb",
+          "kind": "function",
+          "line": 58,
+          "name": "OpenCL.Command_Queues.Borrow"
+        },
+        {
+          "anchor": "a0b775c67c121c6955071137bb48e4fc029f85f56c2873bea70ec92cd7609df7",
+          "body_line": 25,
+          "body_source": "src/opencl-command_queues.adb",
+          "kind": "function",
+          "line": 67,
+          "name": "OpenCL.Command_Queues.Borrow"
+        },
+        {
+          "anchor": "8fd183d982aebd79ade645d841c98626fa0b279c9450a9f92cc5b94bf7304b33",
+          "body_line": 169,
+          "body_source": "src/opencl-command_queues.adb",
+          "kind": "procedure",
+          "line": 116,
+          "name": "OpenCL.Command_Queues.Flush"
+        },
+        {
+          "anchor": "e1f382f11895239edfc00dbbb5912567580282f09ffb5ba5d05b3b57926e4ce7",
+          "body_line": 175,
+          "body_source": "src/opencl-command_queues.adb",
+          "kind": "procedure",
+          "line": 122,
+          "name": "OpenCL.Command_Queues.Finish"
+        },
+        {
+          "anchor": "ab504db155389c7a293c160d9df536f719643970915c728046648c3007a8bb0d",
+          "body_line": 130,
+          "body_source": "src/opencl-contexts.adb",
+          "kind": "procedure",
+          "line": 40,
+          "name": "OpenCL.Contexts.Close"
+        },
+        {
+          "anchor": "f2f37f3be6d0fe06641083d4869e16b5f974ede3fb400b844f7858168ca28f55",
+          "body_line": 31,
+          "body_source": "src/opencl-contexts.adb",
+          "kind": "function",
+          "line": 46,
+          "name": "OpenCL.Contexts.Is_Open"
+        },
+        {
+          "anchor": "1aa8d9a0c692d8a821ceeecf5d1f0b030ae920b7b9e959f1547ea4bf0ed256f5",
+          "body_line": 32,
+          "body_source": "src/opencl-contexts.adb",
+          "kind": "function",
+          "line": 50,
+          "name": "OpenCL.Contexts.Borrow"
+        },
+        {
+          "anchor": "210d71c0baf9bb13baa4a74bb59d2b4a18e8e95d1bf5fd41eafbac78bade4230",
+          "body_line": 15,
+          "body_source": "src/opencl-events.adb",
+          "kind": "function",
+          "line": 22,
+          "name": "OpenCL.Events.Is_Open"
+        },
+        {
+          "anchor": "955446db37ce3f5def99c8cc15b06b2e0d715f6d8cf9d072fdbc53aec5a46766",
+          "body_line": 16,
+          "body_source": "src/opencl-events.adb",
+          "kind": "function",
+          "line": 27,
+          "name": "OpenCL.Events.Borrow"
+        },
+        {
+          "anchor": "81c6024e19ca30a3e129f6a74f63bbc479a58e4334788afd8d9c641eb718d412",
+          "body_line": 21,
+          "body_source": "src/opencl-events.adb",
+          "kind": "procedure",
+          "line": 32,
+          "name": "OpenCL.Events.Close"
+        },
+        {
+          "anchor": "efb63c3ae820918c810c6517ede933e47b3fc4c45c6ad88bbe6176e5e653171f",
+          "body_line": 224,
+          "body_source": "src/opencl-events.adb",
+          "kind": "procedure",
+          "line": 149,
+          "name": "OpenCL.Events.Wait"
+        },
+        {
+          "anchor": "89a51deb60a8c47bdca4d5ddc3a2508f229b37b33d9ba4afd704c2039f11cd35",
+          "body_line": 241,
+          "body_source": "src/opencl-events.adb",
+          "kind": "procedure",
+          "line": 156,
+          "name": "OpenCL.Events.Wait"
+        },
+        {
+          "anchor": "dee75ac65309744bc4f4aef3dd8dba07ef62f86049a666dd7345a56afc453a76",
+          "body_line": 246,
+          "body_source": "src/opencl-events.adb",
+          "kind": "procedure",
+          "line": 162,
+          "name": "OpenCL.Events.Wait"
+        },
+        {
+          "anchor": "cd96d86deb847519a752788e4e08a7402a0c36026b9325a934af1448a81bea94",
+          "body_line": 289,
+          "body_source": "src/opencl-events.adb",
+          "kind": "procedure",
+          "line": 168,
+          "name": "OpenCL.Events.Enqueue_Marker"
+        },
+        {
+          "anchor": "0f1cee27f4e6322ea8414e3c6fb0a8b6d00556a8a77aac190b37db55d15620e9",
+          "body_line": 295,
+          "body_source": "src/opencl-events.adb",
+          "kind": "procedure",
+          "line": 182,
+          "name": "OpenCL.Events.Enqueue_Barrier"
+        },
+        {
+          "anchor": "5224ce5bd4ce30338a4047f08226893d18178fda4ced74a6a1a32b3b3ec2dab7",
+          "body_line": 21,
+          "body_source": "src/opencl-events-transfers.adb",
+          "kind": "function",
+          "line": 254,
+          "name": "OpenCL.Events.Transfers.Is_Open"
+        },
+        {
+          "anchor": "3e6b107aa91faa685111c2b62d32a09ddf69de5cdb32c91bdf35969b4fae71b2",
+          "body_line": 22,
+          "body_source": "src/opencl-events-transfers.adb",
+          "kind": "function",
+          "line": 259,
+          "name": "OpenCL.Events.Transfers.State"
+        },
+        {
+          "anchor": "3e6a111491c50272c8451122477301aa85974ef57ada1fa604b90ec42e14093f",
+          "body_line": 25,
+          "body_source": "src/opencl-events-transfers.adb",
+          "kind": "function",
+          "line": 264,
+          "name": "OpenCL.Events.Transfers.Status"
+        },
+        {
+          "anchor": "3e8684ab820b883353c25255bae211d11163d31d84e2c37ba09d26d9563b27f0",
+          "body_line": 23,
+          "body_source": "src/opencl-events-transfers.adb",
+          "kind": "function",
+          "line": 269,
+          "name": "OpenCL.Events.Transfers.Borrow"
+        },
+        {
+          "anchor": "385b2fa5063b9ddb758f41cd71892310e7d8f1d931cf114a151c0bca97741a51",
+          "body_line": 339,
+          "body_source": "src/opencl-events-transfers.adb",
+          "kind": "procedure",
+          "line": 316,
+          "name": "OpenCL.Events.Transfers.Copy_Result"
+        },
+        {
+          "anchor": "3c2e843abdd5434673d772733d43ef82f05a96b0faf2d9f2d137f387529aa5ea",
+          "body_line": 352,
+          "body_source": "src/opencl-events-transfers.adb",
+          "kind": "procedure",
+          "line": 326,
+          "name": "OpenCL.Events.Transfers.Close"
+        },
+        {
+          "anchor": "39b2509b82fa04ca5cc0f39daa65f51725ba1139bf07a8ae750937081ece668d",
+          "body_line": 13,
+          "body_source": "src/opencl-execution.adb",
+          "kind": "function",
+          "line": 87,
+          "name": "OpenCL.Execution.Run"
+        },
+        {
+          "anchor": "4b6715992f13ca64682fb94de3eef2eea9bfd8c523677d1b1dffca970cbecc5d",
+          "body_line": 122,
+          "body_source": "src/opencl-kernels.adb",
+          "kind": "procedure",
+          "line": 43,
+          "name": "OpenCL.Kernels.Close"
+        },
+        {
+          "anchor": "57685ecc7e82bf7b5678942c5369d10a304a1a098a1dab357a5e393af705d8c9",
+          "body_line": 21,
+          "body_source": "src/opencl-kernels.adb",
+          "kind": "function",
+          "line": 51,
+          "name": "OpenCL.Kernels.Is_Open"
+        },
+        {
+          "anchor": "779f9f1984973b078f98f13a5d000d17bfe2ef7e2bb5b5fa5ad3c913ff8fa79c",
+          "body_line": 22,
+          "body_source": "src/opencl-kernels.adb",
+          "kind": "function",
+          "line": 56,
+          "name": "OpenCL.Kernels.Borrow"
+        },
+        {
+          "anchor": "2547de3068f3c6053f5df260d0f4361e5b41834ab018f5d3140467f917b1dde1",
+          "body_line": 472,
+          "body_source": "src/opencl-kernels.adb",
+          "kind": "procedure",
+          "line": 157,
+          "name": "OpenCL.Kernels.Set_Argument"
+        },
+        {
+          "anchor": "217d2ed40e49846d8c1adae7980c3253066c1f8a5e754d24c0670f1cdf1fdab5",
+          "body_line": 491,
+          "body_source": "src/opencl-kernels.adb",
+          "kind": "procedure",
+          "line": 162,
+          "name": "OpenCL.Kernels.Set_Local_Argument"
+        },
+        {
+          "anchor": "6fcd37f3f8c3c740ca18389d0e0409024a97314e80510dde9cb45f174f796de7",
+          "body_line": 23,
+          "body_source": "src/opencl-kernels.adb",
+          "kind": "function",
+          "line": 180,
+          "name": "OpenCL.Kernels.Has_Pending_Cleanup"
+        },
+        {
+          "anchor": "5ff1437a976b5910772296d09b91b387b1f4fbe1387f06791924761dabbd3f38",
+          "body_line": 79,
+          "body_source": "src/opencl-kernels.adb",
+          "kind": "procedure",
+          "line": 182,
+          "name": "OpenCL.Kernels.Retry_Cleanup"
+        },
+        {
+          "anchor": "2a4e1c89e7bd9641ec830b69b7697553412b7b402178057e2d80a30189743468",
+          "body_line": 97,
+          "body_source": "src/opencl-programs.adb",
+          "kind": "procedure",
+          "line": 34,
+          "name": "OpenCL.Programs.Close"
+        },
+        {
+          "anchor": "82d04eeb9534674e422c69bfea460bc1c03330425a9b8235d868b2267860ab0e",
+          "body_line": 47,
+          "body_source": "src/opencl-programs.adb",
+          "kind": "function",
+          "line": 40,
+          "name": "OpenCL.Programs.Is_Open"
+        },
+        {
+          "anchor": "503a4e05eae468401e939faa2316e86d3ba045308c0c2656fbda412f1c2d5cbb",
+          "body_line": 48,
+          "body_source": "src/opencl-programs.adb",
+          "kind": "function",
+          "line": 45,
+          "name": "OpenCL.Programs.Borrow"
+        }
+      ],
+      "body_operation_omissions": [
+        {
+          "anchor": "a9e588041b54e8587fdea33dc8377d196525f3a5c7d1e3ffd656ae37a6aeab14",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 72,
+          "name": "OpenCL.Buffers.Size"
+        },
+        {
+          "anchor": "56289025c63d7991627e705be13cef4dd76be41b1cc189e964f3a0cd599aaf58",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 78,
+          "name": "OpenCL.Buffers.Flags"
+        },
+        {
+          "anchor": "aa650880d34d86efd44722fc2310e3cc0eef1f415ff27587c6fd648328614267",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 84,
+          "name": "OpenCL.Buffers.Object_Type"
+        },
+        {
+          "anchor": "5f20f55ace31f6b8749883dae6a15bf4b60d290f857b84cf39bdc4c21b93a017",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 90,
+          "name": "OpenCL.Buffers.Reference_Count"
+        },
+        {
+          "anchor": "f8a1ceeec45da0d269de629452023663d6fb87fd736851852e83f30c04707dae",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 97,
+          "name": "OpenCL.Buffers.Associated_Context"
+        },
+        {
+          "anchor": "31c5fd26b8801da4204bac4df23216d5c2d97ab76e67b3012d180e6e4810dae6",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "procedure",
+          "line": 117,
+          "name": "OpenCL.Buffers.Write"
+        },
+        {
+          "anchor": "a6966c711ca7d0474df5ed79c68fdd410cfbb07533a168e6bc83ec213ef24a1a",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "procedure",
+          "line": 132,
+          "name": "OpenCL.Buffers.Read"
+        },
+        {
+          "anchor": "dd61850ec666793943b82cdeaaf60516d6347cc0aeca57af5b483d644adf78e5",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "procedure",
+          "line": 31,
+          "name": "OpenCL.Command_Queues.Create"
+        },
+        {
+          "anchor": "087f32c80d05fcc1d88b1a0af92c92d73899107047bede867145b02b508b38b4",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 84,
+          "name": "OpenCL.Command_Queues.Associated_Context"
+        },
+        {
+          "anchor": "da762db3c1b8c922be872522826753f5f585ec10cf9951ae5f771d3df39198f2",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 92,
+          "name": "OpenCL.Command_Queues.Associated_Device"
+        },
+        {
+          "anchor": "b0aeabddde27548ec2f61074c73f1e8fa503187a8d414fa91d0fa98511a59253",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 100,
+          "name": "OpenCL.Command_Queues.Reference_Count"
+        },
+        {
+          "anchor": "5fd8a846161ac73b6dbea39c77996dc91230bd2f71ce14bf85e799ecc843ae64",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 108,
+          "name": "OpenCL.Command_Queues.Properties"
+        },
+        {
+          "anchor": "0d4386b94dd9380872d454179f39e368ac2d807fce783f092b17f4e76a458549",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "procedure",
+          "line": 17,
+          "name": "OpenCL.Contexts.Create"
+        },
+        {
+          "anchor": "01dde622cfae9f3c8d1acc40f0a64109826b9e01f99094851d02c2a80fa233cf",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "procedure",
+          "line": 29,
+          "name": "OpenCL.Contexts.Create"
+        },
+        {
+          "anchor": "7e97786395883fd540d5b56969b0e215cfc7a5f57dad3953e8a9423c9c91b81c",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 62,
+          "name": "OpenCL.Contexts.Reference_Count"
+        },
+        {
+          "anchor": "0a9ee232da6a08f29538964e6670886d2ed6f5a7d0fc269f16c34e78a8373a07",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 69,
+          "name": "OpenCL.Contexts.Number_Of_Devices"
+        },
+        {
+          "anchor": "1d701fc2617ef655dfa8c3c33964a4edd75c65efc7f903c65d2c7701bc10ce36",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 75,
+          "name": "OpenCL.Contexts.Associated_Devices"
+        },
+        {
+          "anchor": "0f2a96240da05f5e3dcec19f56ca0ab2f11e978d5ea8682a9d56366fcfde02a7",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 81,
+          "name": "OpenCL.Contexts.Platform_Property"
+        },
+        {
+          "anchor": "79fcdfe0bd3874278b6fe86423d5c69340e294a7a7c23e977cf6a78d2ddd1787",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 7,
+          "name": "OpenCL.Discovery.Borrowing.Borrow"
+        },
+        {
+          "anchor": "70ee02ab8c6e56378400af550b7aff59179084d5dbcde4f2635b362b71330633",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 11,
+          "name": "OpenCL.Discovery.Borrowing.Borrow"
+        },
+        {
+          "anchor": "5f1e05c8ce1a180f554a889b47053eacb6f602db3074c23f3261418005854520",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 15,
+          "name": "OpenCL.Discovery.Borrowing.View"
+        },
+        {
+          "anchor": "cfcb655992f0703ba376aceb17522402481129b8b20af93ea4bc9700cbd83f03",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 44,
+          "name": "OpenCL.Discovery.Devices.Enumerate"
+        },
+        {
+          "anchor": "a2931e1d3b01fdeea04a7a6de632b6d473c56d532dbc55b5970bbe19aaeefbdb",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 54,
+          "name": "OpenCL.Discovery.Devices.Name"
+        },
+        {
+          "anchor": "cabfb7d7f29b01618f30eeb23dde36e194833948ee4ae88995ed5cda5795bf0e",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 60,
+          "name": "OpenCL.Discovery.Devices.Vendor"
+        },
+        {
+          "anchor": "8d0f0b92b67e2b4679db30698b82e51d42b9dd37f5749af4dade69b70b2dca69",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 66,
+          "name": "OpenCL.Discovery.Devices.Driver_Version"
+        },
+        {
+          "anchor": "10abb02540a43f18547dcf510444eaf7aee07b19057258366db73e168bdbb9dc",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 72,
+          "name": "OpenCL.Discovery.Devices.Version"
+        },
+        {
+          "anchor": "994616cac613b5ce5272b3ffe363a04ab7ae69c5eed7e673ab38bb87d3d396e6",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 78,
+          "name": "OpenCL.Discovery.Devices.Profile"
+        },
+        {
+          "anchor": "6256afd4a29142d4147b372798abceeb289b3a10e105f682d348595cb382161c",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 84,
+          "name": "OpenCL.Discovery.Devices.Extensions"
+        },
+        {
+          "anchor": "20449e361b41f6023317e5b36ea9564afceedb38904308757c31e94917ee4861",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 91,
+          "name": "OpenCL.Discovery.Devices.Kind"
+        },
+        {
+          "anchor": "ec3ecf91dd656843963553001b8c35dedfa26291d2887856fb0f5d608b353e32",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 97,
+          "name": "OpenCL.Discovery.Devices.Vendor_ID"
+        },
+        {
+          "anchor": "e5ebbe676e33aa02148848ce225b07754e66370493d3a74af77f6e98fbcc241c",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 103,
+          "name": "OpenCL.Discovery.Devices.Compute_Units"
+        },
+        {
+          "anchor": "a5d1a3c9dca7007946facda7b18aa461c1a71d673931defc44912c595b2951bb",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 109,
+          "name": "OpenCL.Discovery.Devices.Max_Work_Item_Dimensions"
+        },
+        {
+          "anchor": "ff32a24f4bf3cd90cdb589702ee193f1b8ddb3c6e43e727416e755efb4af3811",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 116,
+          "name": "OpenCL.Discovery.Devices.Max_Work_Group_Size"
+        },
+        {
+          "anchor": "7514e40ba3b156cd35eadfade3c86d166cd41dc1ee8a13902d38510c24f55b05",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 123,
+          "name": "OpenCL.Discovery.Devices.Max_Work_Item_Sizes"
+        },
+        {
+          "anchor": "12dd86e604be41d216b1dc6e5725015a2870e0c833c4e915f4e308ad6f40aca8",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 130,
+          "name": "OpenCL.Discovery.Devices.Global_Memory_Size"
+        },
+        {
+          "anchor": "de6d3dcc85561fa3f7c255cf070c8a929c7659b6c68fd8d9887eb9f62dbfbc7e",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 137,
+          "name": "OpenCL.Discovery.Devices.Local_Memory_Size"
+        },
+        {
+          "anchor": "a284ea98d2c17c38e994b64b4f004d0fdb60df068acf718d6dd48008acc617a4",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 141,
+          "name": "OpenCL.Discovery.Devices.Address_Bits"
+        },
+        {
+          "anchor": "9213f78c911ef99a2c35519d1960eb8ae3fbb1a3169f2f4b6d3510947f229102",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 145,
+          "name": "OpenCL.Discovery.Devices.Double_Precision"
+        },
+        {
+          "anchor": "7a6302107a16d29250e814cf09ae1fed0e199f2d9c3c604cfb4ef3f9e41eae48",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 150,
+          "name": "OpenCL.Discovery.Devices.Supports_Out_Of_Order"
+        },
+        {
+          "anchor": "ce3fb1bfc016a453a978fffc722241b952d4d1d202ec69003ebc6f39b521e2c9",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 154,
+          "name": "OpenCL.Discovery.Devices.Available"
+        },
+        {
+          "anchor": "23fc7c89eb40c2c38d75973e49ad83e8efc078d95ddcac59fa98d0a1a00529b9",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 12,
+          "name": "OpenCL.Discovery.Platforms.Enumerate"
+        },
+        {
+          "anchor": "52eb60989441e5b3242e7558e226c8928f04b636cbaf10716b6f28e197ed5b77",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 17,
+          "name": "OpenCL.Discovery.Platforms.Name"
+        },
+        {
+          "anchor": "e5c8f3933dfdb4d557c2f50be3f14ff0cf8d6935adc520a96bef1ba59b5af392",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 24,
+          "name": "OpenCL.Discovery.Platforms.Vendor"
+        },
+        {
+          "anchor": "8b03cb6a3ea60e5f239423bc2ad21c2d926c20d90cc68669391341e6185fca3d",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 31,
+          "name": "OpenCL.Discovery.Platforms.Version"
+        },
+        {
+          "anchor": "c0ade50861bec0d18bd0baeccbe0d69df25996b4a12b3675764b3252f3d13d44",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 38,
+          "name": "OpenCL.Discovery.Platforms.Profile"
+        },
+        {
+          "anchor": "192ec7c18ddeff568d83864352a48f61398a8b0aebfd440b3c9c4e2b1f926494",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 45,
+          "name": "OpenCL.Discovery.Platforms.Extensions"
+        },
+        {
+          "anchor": "be7977942224b3e7ccaa8b0d9b84dbfbc50e06bc8d73cd54fd9b684231198bd8",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 92,
+          "name": "OpenCL.Events.Associated_Context"
+        },
+        {
+          "anchor": "5645db73007bb993def11ffc59b117f3d7bb3023a1f0576ba4e3801d57c2f566",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 99,
+          "name": "OpenCL.Events.Associated_Queue"
+        },
+        {
+          "anchor": "f53f59bd829adb9d177c0a2c0f5f7454b69372a413fa46dad2f0088e8a96ce3c",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 106,
+          "name": "OpenCL.Events.Command_Type"
+        },
+        {
+          "anchor": "b3a08be6629b09c0b82a648453a031c7e0e187e81103b0df83ddf2ba774bcc00",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 113,
+          "name": "OpenCL.Events.Execution_Status"
+        },
+        {
+          "anchor": "462e6cd5f0cb30e8a216a1de940b80f68bb225e6230d70815871a6d58bca0bee",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 120,
+          "name": "OpenCL.Events.Reference_Count"
+        },
+        {
+          "anchor": "5ebf692d8d934be1ac0beaf64da9fe051689bcf162b627534cfad41f44b7fa02",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 141,
+          "name": "OpenCL.Events.Profiling"
+        },
+        {
+          "anchor": "de418623257040b1bea807d64d7dc5b23b43e96a16a4dd7072320b37ab725a09",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 6,
+          "name": "OpenCL.Events.Borrowing.Borrow"
+        },
+        {
+          "anchor": "331070a3354222c1b1dddac43b1f3d580dbbd1d4b6d03c5722f87184360257f2",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 11,
+          "name": "OpenCL.Events.Borrowing.View"
+        },
+        {
+          "anchor": "fd8768100356f732314eee46387d2505ff987383305c0c9a93e232f3e68d43bb",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "procedure",
+          "line": 47,
+          "name": "OpenCL.Events.Execution.Enqueue"
+        },
+        {
+          "anchor": "cffb6b6e162c59a33c3b9dff87819ef0ad907dbc7fc0b20786e57f89134a8b4f",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "procedure",
+          "line": 222,
+          "name": "OpenCL.Events.Transfers.Enqueue_Write"
+        },
+        {
+          "anchor": "b3163d533ded10d991f5992b80e0296c864f08fbc2f13ab017228513291c693b",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "procedure",
+          "line": 238,
+          "name": "OpenCL.Events.Transfers.Enqueue_Read"
+        },
+        {
+          "anchor": "1780294786a0a5d3efc5e9c89f253a9be7038fa58a826a26b59cdec71c616825",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "procedure",
+          "line": 277,
+          "name": "OpenCL.Events.Transfers.Poll"
+        },
+        {
+          "anchor": "b3a39ef3387fbd8ce916b3ce9580aadd76ef8ef3345e8d0024c54acc56bcdf4a",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "procedure",
+          "line": 288,
+          "name": "OpenCL.Events.Transfers.Wait"
+        },
+        {
+          "anchor": "b6d498a94679d0fd5bfaa5b9ede87e0748e9a786953b895b0cc5e0d412a40f61",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "procedure",
+          "line": 302,
+          "name": "OpenCL.Events.Transfers.Synchronize"
+        },
+        {
+          "anchor": "71c6b62b812f6a92dee4f8a2ac395d8d415dacea876c56db86e41bfbd6e0e6ad",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "procedure",
+          "line": 30,
+          "name": "OpenCL.Kernels.Create"
+        },
+        {
+          "anchor": "f28648129726d5d2f2c81f36d5e2ab0a1220add9f5d01aa9986ad6c5fbfe29d6",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "procedure",
+          "line": 115,
+          "name": "OpenCL.Kernels.Set_Argument"
+        },
+        {
+          "anchor": "d7c661c1331528564507001b549a15c3abb984ea2216f657e038667db0a2cee4",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "procedure",
+          "line": 120,
+          "name": "OpenCL.Kernels.Set_Argument"
+        },
+        {
+          "anchor": "f5e632a7e83beb76e85deb91e4bae3550a5d7f213aa644afb7db323d28db2526",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "procedure",
+          "line": 124,
+          "name": "OpenCL.Kernels.Set_Argument"
+        },
+        {
+          "anchor": "8c91efce60da564db05cb8768d228034a3c0dafaa954fa2f83ab307690e2e593",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "procedure",
+          "line": 128,
+          "name": "OpenCL.Kernels.Set_Argument"
+        },
+        {
+          "anchor": "9eb8fb153ca765bf65bfedef4a9eeb51f2e105355023782658a996f94826ebc8",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "procedure",
+          "line": 132,
+          "name": "OpenCL.Kernels.Set_Argument"
+        },
+        {
+          "anchor": "f128fd7991011869099d157cfeb8fcc2397893afeee81f89848a6988f1bc671a",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "procedure",
+          "line": 136,
+          "name": "OpenCL.Kernels.Set_Argument"
+        },
+        {
+          "anchor": "1938897e41c8afaa8564b7eaf3c431dba390b3c59ebe42e8cfec700739eb2a1b",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "procedure",
+          "line": 140,
+          "name": "OpenCL.Kernels.Set_Argument"
+        },
+        {
+          "anchor": "12757e1313ef873ab10dc227055fa7bf24a24aa94857bb75ebd26a38b7464048",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "procedure",
+          "line": 144,
+          "name": "OpenCL.Kernels.Set_Argument"
+        },
+        {
+          "anchor": "06b4b6ead9da6aa7e504606d144f707995a22f064e62c1d33e021640b5d20342",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "procedure",
+          "line": 148,
+          "name": "OpenCL.Kernels.Set_Argument"
+        },
+        {
+          "anchor": "17e48e9d74d3634149d4b6fef285cf2a327d379be33cdffd92c792254d6d94fa",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "procedure",
+          "line": 152,
+          "name": "OpenCL.Kernels.Set_Argument"
+        },
+        {
+          "anchor": "a2d18518db4978eb62b4df5a37816e80dbe555a9fc73a57f24f0aa6b5940b614",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 167,
+          "name": "OpenCL.Kernels.Argument_State"
+        },
+        {
+          "anchor": "90395e77ccd4dd08d3fe6a92c9bad982463d2cb2696e2101b2597e88c65cb5c3",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 171,
+          "name": "OpenCL.Kernels.Number_Of_Assigned_Arguments"
+        },
+        {
+          "anchor": "7c339ebd73176de63e41b82e8ef0b8789326cb3dc0e4328f1c4451605d3e5215",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 173,
+          "name": "OpenCL.Kernels.Arguments_Ready"
+        },
+        {
+          "anchor": "21daba0bfb3df831f78504ae7a2fa1576e47cffab1f582a39efb195d341987e9",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 178,
+          "name": "OpenCL.Kernels.Bound_Local_Memory_Bytes"
+        },
+        {
+          "anchor": "adcf2160c5f22c6b2e2b86f62ed6669848415352ac267341b7e9edec5e10b576",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 192,
+          "name": "OpenCL.Kernels.Function_Name"
+        },
+        {
+          "anchor": "c2cf3a6b993329a1220f07020ad9a22316ede9ef8e59a117c08a52acbb24045e",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 198,
+          "name": "OpenCL.Kernels.Number_Of_Arguments"
+        },
+        {
+          "anchor": "ed2166cd4b2d0949dab4567f6750cec11a16d0b1d15dd2af8d2dd7e5f92fcf1a",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 204,
+          "name": "OpenCL.Kernels.Reference_Count"
+        },
+        {
+          "anchor": "8d79fec68bd335545eb18c0aa0d82b8a6c1aec50c69ca63dc21c3462d9caa8f2",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 211,
+          "name": "OpenCL.Kernels.Associated_Context"
+        },
+        {
+          "anchor": "ad0b72b7209a90b63d779655c745a0c7486d1be9b130c568297cfe54f7fafe6c",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 217,
+          "name": "OpenCL.Kernels.Associated_Program"
+        },
+        {
+          "anchor": "853bb279fb9a7b194aafb56ef066d8e16393239141e94808f18b10cd9f452d09",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 223,
+          "name": "OpenCL.Kernels.Attributes"
+        },
+        {
+          "anchor": "f8f53c240c01d4b585997955e55f95a42c758c4920214bb6d090ba2abeb14b9e",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 230,
+          "name": "OpenCL.Kernels.Work_Group_Size"
+        },
+        {
+          "anchor": "39b4aa4e7433bbc58b5fc5b69752b4325cf0baf86c07e1668406914a7c9560f2",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 240,
+          "name": "OpenCL.Kernels.Compile_Work_Group_Size"
+        },
+        {
+          "anchor": "1b5527782b977eb70f5915d311a7afa2586acec372df9d531329fbefa8d730df",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 248,
+          "name": "OpenCL.Kernels.Local_Memory_Size"
+        },
+        {
+          "anchor": "b9e88ab2685c1252f18e84937acceb055cf64c497bd592b33030f5954e7fe7ae",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 259,
+          "name": "OpenCL.Kernels.Preferred_Work_Group_Size_Multiple"
+        },
+        {
+          "anchor": "f9323dd25fce8b54fa7915f953fc2b3f304a4ba238b91873ac459b4f1df2265c",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 268,
+          "name": "OpenCL.Kernels.Private_Memory_Size"
+        },
+        {
+          "anchor": "247ea489a9163725e439471ee8002eb0dd3e34e0cedb249d5c452d70482c35c1",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "procedure",
+          "line": 21,
+          "name": "OpenCL.Programs.Create_From_Source"
+        },
+        {
+          "anchor": "74542651077cd5d5df2c27e47dc3300fc780423d116289f3dd91273ed0050316",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 59,
+          "name": "OpenCL.Programs.Associated_Context"
+        },
+        {
+          "anchor": "1946c09492cd7115d7eaa6db5003b000aadde214e5eb22fb4f022998a0b4bbff",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 66,
+          "name": "OpenCL.Programs.Reference_Count"
+        },
+        {
+          "anchor": "0993f755717aa981d866f0e5d5df0545a99809fe5e8e353a495a269e9d780ad1",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 73,
+          "name": "OpenCL.Programs.Number_Of_Devices"
+        },
+        {
+          "anchor": "2960556f0b25be08a0ec289d561de254c7615ae6aa5727ee0eaa59cdd049dbb5",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 80,
+          "name": "OpenCL.Programs.Associated_Devices"
+        },
+        {
+          "anchor": "a3951b5d37ae971ed42d000707371f65c7e16515a013673d2722a4cec5d16903",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 103,
+          "name": "OpenCL.Programs.Build"
+        },
+        {
+          "anchor": "ef10dfdd9d1ab45600ecf386d50cab8eea431e0a2b8d711e702c67353524ae0c",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 132,
+          "name": "OpenCL.Programs.Build_Status"
+        },
+        {
+          "anchor": "7d75b36e60fad025ebe745a755fea29d1cb1d5b15b4e2a78a906d1eb9dc9e59c",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 142,
+          "name": "OpenCL.Programs.Build_Options"
+        },
+        {
+          "anchor": "74593e3db490416aeb117856accc2afcb4033b109edddc7f236a5f44d03567ea",
+          "body_omission": "unsupported-or-unresolved-profile",
+          "kind": "function",
+          "line": 152,
+          "name": "OpenCL.Programs.Build_Log"
+        },
+        {
+          "anchor": "83f0f69ab621e1f9b5a6db96d318af810848a1bb00ff06a983a3d4af575a4909",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 291,
+          "name": "OpenCL.Raw.Get_Platform_IDs"
+        },
+        {
+          "anchor": "d14b39132097bffdbf49c51c744d4a25a88016cd6d7caf49201b703f9d42c3ef",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 298,
+          "name": "OpenCL.Raw.Get_Device_IDs"
+        },
+        {
+          "anchor": "98d9be47a127b316bd097247e5371d4206b9e864604b43d508d0ec75efeab2c4",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 311,
+          "name": "OpenCL.Raw.Get_Platform_Info"
+        },
+        {
+          "anchor": "6a9cd958f4861291c66be7da1699318efbeca113ea0627177b0915cd5c538a20",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 324,
+          "name": "OpenCL.Raw.Get_Device_Info"
+        },
+        {
+          "anchor": "a251059b471cc1b439318ad587db6c982ee41c7fccc537933d234d1fa6bcbb36",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 335,
+          "name": "OpenCL.Raw.Create_Context"
+        },
+        {
+          "anchor": "737819b5e01646fef3d2347969b9c680d69de8f9638f4d6e439e085117a07fe3",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 346,
+          "name": "OpenCL.Raw.Create_Context_From_Type"
+        },
+        {
+          "anchor": "ce4ecc32a6abd596716e05bab5f3ae667f05159a44b533e57a798904594e11b6",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 355,
+          "name": "OpenCL.Raw.Retain_Context"
+        },
+        {
+          "anchor": "872484d39be41c7d91a08653bcc9626298de16bebc71bb8490a6ebedf1a49fb6",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 360,
+          "name": "OpenCL.Raw.Release_Context"
+        },
+        {
+          "anchor": "ae18239ac511c6052b5d829d8ab7ca3afdd926b952ed1ff126d2763b7ec58b64",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 369,
+          "name": "OpenCL.Raw.Get_Context_Info"
+        },
+        {
+          "anchor": "cfababf15e9552bda2c385bbda8cf3229f148332828b7554f270a8d8fa1cff7a",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 377,
+          "name": "OpenCL.Raw.Create_Command_Queue"
+        },
+        {
+          "anchor": "a7415d604bd08a371fc9eb767f0475d43712ef8982ae3ac74159a8d929bb2410",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 390,
+          "name": "OpenCL.Raw.Create_Command_Queue_With_Properties"
+        },
+        {
+          "anchor": "d390c24820b05a64feace6bf2a3fa131462051bb4e8ee4b383dad3724a35db69",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 403,
+          "name": "OpenCL.Raw.Retain_Command_Queue"
+        },
+        {
+          "anchor": "b43c7795f259a4700eaf4f41fa9a1aeeb1883a144eff0a1a6879973921191b85",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 410,
+          "name": "OpenCL.Raw.Release_Command_Queue"
+        },
+        {
+          "anchor": "bdb2b75613ddac97082f0b39d5c9bd3ecd5bba150d7f786367498684042a198b",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 417,
+          "name": "OpenCL.Raw.Get_Command_Queue_Info"
+        },
+        {
+          "anchor": "e61a93e0bf1a0aca3d81b5a820e2148ce1a7eb100695f94e6357f0651db309d3",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 436,
+          "name": "OpenCL.Raw.Flush"
+        },
+        {
+          "anchor": "651824479ded95cf20e0c531b0dc8ac5d2d1d14d67610e304828a0895dabdb2b",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 443,
+          "name": "OpenCL.Raw.Finish"
+        },
+        {
+          "anchor": "a352d3f6f69d23a06a926fd3a729e61b63f60c424b281c66d03360908b74dedb",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 450,
+          "name": "OpenCL.Raw.Create_Buffer"
+        },
+        {
+          "anchor": "aedf8f5762cc0d8cc59716477610e7ef93f15e7d219e429df0023113fcc3c209",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 465,
+          "name": "OpenCL.Raw.Retain_Mem_Object"
+        },
+        {
+          "anchor": "4baf4d1108f9025509b3b0fed33b2ed4cde5755ffdb0a441387f44378a630cf1",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 472,
+          "name": "OpenCL.Raw.Release_Mem_Object"
+        },
+        {
+          "anchor": "78db4c5dc7800e634a1083b01655e16e580da3bd3a0c2d6140663c80b2ad93d7",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 479,
+          "name": "OpenCL.Raw.Get_Mem_Object_Info"
+        },
+        {
+          "anchor": "1ace9d8f6f17d2a8e8ad2ef660ddab7630706495846e102e79c0fdc628fc067e",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 498,
+          "name": "OpenCL.Raw.Enqueue_Read_Buffer"
+        },
+        {
+          "anchor": "c66177784ab9ee27e4d5e43e8bb6e0e912a95bed4f4320dda86791d30e7bb31f",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 521,
+          "name": "OpenCL.Raw.Enqueue_Write_Buffer"
+        },
+        {
+          "anchor": "01a791222d6b999e51c762d08332a12ea5f7a3826a5317f55e52a424963fcc6d",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 544,
+          "name": "OpenCL.Raw.Create_Program_With_Source"
+        },
+        {
+          "anchor": "12a4e6c148b6d60abad17b08a167f9b05e4e672d0eb3c3b079bc7b3f84e10fd9",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 557,
+          "name": "OpenCL.Raw.Retain_Program"
+        },
+        {
+          "anchor": "0c79dd1d89cb44fe3ea024fbe895d4ea8e574fc7d5f910c73616654b54769ed1",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 562,
+          "name": "OpenCL.Raw.Release_Program"
+        },
+        {
+          "anchor": "8d797e538f27e56044c113027e5642bbec3f4e7937878382dfda43d05299b072",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 567,
+          "name": "OpenCL.Raw.Build_Program"
+        },
+        {
+          "anchor": "02acd426c0236e4d254a4564564744d872c55ad887442a406f5fa248723e5978",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 578,
+          "name": "OpenCL.Raw.Get_Program_Info"
+        },
+        {
+          "anchor": "77e1ef99659c77e50b0cae5795de05a7b90ce99377b05dae57b263176f3dbbd2",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 591,
+          "name": "OpenCL.Raw.Get_Program_Build_Info"
+        },
+        {
+          "anchor": "d7567f951be1051f318654ef10512f2281554a39a1dc9d4401cf00c1cfe978af",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 605,
+          "name": "OpenCL.Raw.Create_Kernel"
+        },
+        {
+          "anchor": "c7e3a44bbb7df0e1b98f5681283b8d07e93eda4a3695b20d1e4455c7febf4bb0",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 614,
+          "name": "OpenCL.Raw.Retain_Kernel"
+        },
+        {
+          "anchor": "ceb9cf4db032261813c7af8b767ac939bbb01a4f8bbeac8e51dbff4b94a6fc84",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 619,
+          "name": "OpenCL.Raw.Release_Kernel"
+        },
+        {
+          "anchor": "10655f7c86363d764c1d53eb0474d3c3ff2a722dabe7ee6fd08f9ea69a1561ae",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 624,
+          "name": "OpenCL.Raw.Get_Kernel_Info"
+        },
+        {
+          "anchor": "cab65e35031018aa5e4bea81c468a724a5756ae3137ed4b7b727fae3bd7752a9",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 637,
+          "name": "OpenCL.Raw.Get_Kernel_Work_Group_Info"
+        },
+        {
+          "anchor": "0a8722aed0e6a5694506acf1cdf4116cb5d4c9f2cb3731eda07a9ad27e11e5bb",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 651,
+          "name": "OpenCL.Raw.Set_Kernel_Arg"
+        },
+        {
+          "anchor": "8150ffcff68d9e7ef86ffb707b4a37d55ac58f9b5eea1067a55903ba41fb4e1c",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 661,
+          "name": "OpenCL.Raw.Enqueue_ND_Range_Kernel"
+        },
+        {
+          "anchor": "50f2ae6e2034be7a2057b28d455a50567bb380407737aa082650a47c3d2ea664",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 677,
+          "name": "OpenCL.Raw.Retain_Event"
+        },
+        {
+          "anchor": "7bed156acb4b9a53359936291f04f2cf401e7cceda954e6f969d4a0821243a83",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 684,
+          "name": "OpenCL.Raw.Release_Event"
+        },
+        {
+          "anchor": "3409c71347871ada9095d3b564e79383147622942461d313d82e9dadb7c276df",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 691,
+          "name": "OpenCL.Raw.Get_Event_Info"
+        },
+        {
+          "anchor": "a1db4621578176955753e3e817a5c83aa24e0ad0282d267e65d0f82d3bcff01c",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 711,
+          "name": "OpenCL.Raw.Wait_For_Events"
+        },
+        {
+          "anchor": "4984d4f849a10361483c508f8900403f0ad846c5a548d5aa80a154853a3c3172",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 720,
+          "name": "OpenCL.Raw.Get_Event_Profiling_Info"
+        },
+        {
+          "anchor": "592161254da7835ec946ccaf2236efc404e0dd6c0530b49160070e48b1038959",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 740,
+          "name": "OpenCL.Raw.Enqueue_Marker_With_Wait_List"
+        },
+        {
+          "anchor": "f53df29146eed9f1089c2dea2ca5e82106845d0866a84511b3c616a36298d0c2",
+          "body_omission": "no-qualified-package-body",
+          "kind": "function",
+          "line": 755,
+          "name": "OpenCL.Raw.Enqueue_Barrier_With_Wait_List"
+        },
+        {
+          "anchor": "b18884a0ece3062a86b6dc34b91bb70732ab709bb763bcae39e3af2f0aacae20",
+          "body_omission": "nested-generic-implementation-not-supported",
+          "kind": "function",
+          "line": 64,
+          "name": "OpenCL.Results.Scalars.Failed"
+        },
+        {
+          "anchor": "14661f1deb5ede8abc3ee98c123e4efe523766e20cfe0ecf696f904f3d21324d",
+          "body_omission": "nested-generic-implementation-not-supported",
+          "kind": "function",
+          "line": 108,
+          "name": "OpenCL.Results.Sequences.Failed"
+        }
+      ],
+      "byte_idempotent": true,
+      "counts": {
+        "body_operation_links": 38,
+        "body_operation_omissions": 139,
+        "body_pages": 11,
+        "declaration_snippets": 501,
+        "files": 57,
+        "html_pages": 48,
+        "linked_external_types": 0,
+        "linked_local_types": 626,
+        "linked_types": 626,
+        "links": 7730,
+        "mode": "verified",
+        "public_packages": 19,
+        "source_links": 470,
+        "source_pages": 17,
+        "unrendered_renderer_exceptions": 0
+      },
+      "declaration_omissions": [
+        {
+          "anchor": "70bf17f8233057e700ebb8707679811ab566f1894506805d3d174148d86ff682",
+          "declaration": "Argument_States",
+          "package": "OpenCL.Kernels",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "14312e34fa58348a2815617c16d26c1e29318295f60c58121a107064410a8e42",
+          "declaration": "Default_Argument_Limits",
+          "package": "OpenCL.Kernels",
+          "reason": "constant outside the flat callable-owned constant projection"
+        },
+        {
+          "anchor": "4d21b72f5d8c5cf6dd1d28514d8d9684ce5c91c01b2c980cf06db9bc2fa5b221",
+          "declaration": "Default_Max_Name_Bytes",
+          "package": "OpenCL.Kernels",
+          "reason": "constant outside the flat callable-owned constant projection"
+        },
+        {
+          "anchor": "6360877ce3c9eb94f3d15cd97f238220addc15a431a1e11b55c5ea29a074431d",
+          "declaration": "Dimension_Results",
+          "package": "OpenCL.Kernels",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "95f25f63b7c18d9371dced785e5d340b546cf8243a103d6c66645736ade3c3ab",
+          "declaration": "Memory_Sizes",
+          "package": "OpenCL.Kernels",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "d70482cc05ec086630c2adf396a72fbd16e049441246be30f34aae242035cb5a",
+          "declaration": "Program_Identities",
+          "package": "OpenCL.Kernels",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "4f190cb2fce6a8ce9217f880f9b23d91915df3f7168f99ceb508313e392b8279",
+          "declaration": "Readiness",
+          "package": "OpenCL.Kernels",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "bec7638c8b33e2d0cc244722989e8743b249a24d0c252762213acc4d93f62e04",
+          "declaration": "Sizes",
+          "package": "OpenCL.Kernels",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "fe3b5444680134f263c3b3f939fab5a0dece7219be14d2495dabde6ed30d122b",
+          "declaration": "Build_Statuses",
+          "package": "OpenCL.Programs",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "67b0e129cb72e6941437ea6b55f87106d36079051ea72383b7bb5bbca6a905b7",
+          "declaration": "Context_Identities",
+          "package": "OpenCL.Programs",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "e73d97f989c6f8cf313594e7dd28883bc99330ddc297751de932b55f8e08bd55",
+          "declaration": "Counts",
+          "package": "OpenCL.Programs",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "aac47f0bc26f8792e1ba1292b61d7f329e43ce3826080f14d6fad4ad18fe2d21",
+          "declaration": "Default_Build_Limits",
+          "package": "OpenCL.Programs",
+          "reason": "constant outside the flat callable-owned constant projection"
+        },
+        {
+          "anchor": "fff74951812b230ea22b2d629eb5796c8f5d908fcaf8abdb9c5950fc69afc13f",
+          "declaration": "Default_Max_Source_Bytes",
+          "package": "OpenCL.Programs",
+          "reason": "constant outside the flat callable-owned constant projection"
+        },
+        {
+          "anchor": "fdce8ed6f30f2465c7edae4c8eaa5b1cbc7796d763c0b08164a9b5df44f9af16",
+          "declaration": "Default_Limits",
+          "package": "OpenCL.Discovery",
+          "reason": "constant outside the flat callable-owned constant projection"
+        },
+        {
+          "anchor": "17939eb6cc9e351e279ca8da4b60490337f2ac4b0d324a8546bf982a4bdbdc79",
+          "declaration": "Strings",
+          "package": "OpenCL.Results",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "83606e50516da5c85b21758a3c617502eb82af6f1e9024094a326350c9acfc45",
+          "declaration": "Lists",
+          "package": "OpenCL.Discovery.Platforms",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "3b0b9b9373442edb57f3ede7d6dc04390325a7f5a1f90cab99d31f6a7cd20960",
+          "declaration": "Context_Identities",
+          "package": "OpenCL.Command_Queues",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "77357168d6e2a2ed45be68013044baf15b39a93d644a6a0dc1baeb33bb990db0",
+          "declaration": "Counts",
+          "package": "OpenCL.Command_Queues",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "8488dda9bf2b41a4a79dbabad7f8d6e34647bcc57a8a65c34f543928d4c727e7",
+          "declaration": "Device_Identities",
+          "package": "OpenCL.Command_Queues",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "b0cb29cc4ad3dd43f24bcb2e2e47cb833f6a099ded2cb9eda48857948cd1a9cc",
+          "declaration": "Masks",
+          "package": "OpenCL.Command_Queues",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "1df89c01614e8c6677c06f203678ddb86817dc75b4bbc8edcc784e4236b05655",
+          "declaration": "Context_Identities",
+          "package": "OpenCL.Buffers",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "7cba0d4f1e29727502f4d3083dc763a212285f11b6b9e6f648a562fe69377349",
+          "declaration": "Counts",
+          "package": "OpenCL.Buffers",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "08ae1a63709b530348714645329ee6261fa64e703f540f87688d30c52c4053eb",
+          "declaration": "Default_Max_Transfer_Bytes",
+          "package": "OpenCL.Buffers",
+          "reason": "constant outside the flat callable-owned constant projection"
+        },
+        {
+          "anchor": "e39e445adffe3e497b66ed62fd66d97392ceacd75a753436e4cbba7465990595",
+          "declaration": "Kinds",
+          "package": "OpenCL.Buffers",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "5ccb823479a494bda2cdeb4f55f40f3f0588b19eb0b9b46e8f8099623bb9563e",
+          "declaration": "Masks",
+          "package": "OpenCL.Buffers",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "90ac496adc9b65c8df9f91d9aaeafad1ab0605c180aacb2a4b09d74b23e4ac60",
+          "declaration": "Sizes",
+          "package": "OpenCL.Buffers",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "d513896b9021399387606f20c6217f0d674151cabeb0419156366574772390fa",
+          "declaration": "Command_Types",
+          "package": "OpenCL.Events",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "599b4bd60b6fafdb384844aee3db92d8d0236406f7d74798ae1f0bd4832c5d08",
+          "declaration": "Context_Identities",
+          "package": "OpenCL.Events",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "5f582e53b3a6ac2fd556b052c6a225c257c397dc587e35d343d15eefe48a584f",
+          "declaration": "Counts",
+          "package": "OpenCL.Events",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "c13223ddeba3af647f957300f50cdbbfc1d95b533ad2e949be4dfe076fe20cde",
+          "declaration": "Default_Limits",
+          "package": "OpenCL.Events",
+          "reason": "constant outside the flat callable-owned constant projection"
+        },
+        {
+          "anchor": "a65439e308de48dca4b1f5624aefb94583c17935bd35808e33621b757aae9fd2",
+          "declaration": "Default_Max_Events",
+          "package": "OpenCL.Events",
+          "reason": "constant outside the flat callable-owned constant projection"
+        },
+        {
+          "anchor": "6a4a5163fa77dac8c8fd23e5b5548e4154ddc8971c16227e5bea71340885d957",
+          "declaration": "Execution_Statuses",
+          "package": "OpenCL.Events",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "0349cdf70abf2f07f8532b8d9021dd32e339ab5031af9d5f1ae8855b848debfe",
+          "declaration": "No_Dependencies",
+          "package": "OpenCL.Events",
+          "reason": "constant outside the flat callable-owned constant projection"
+        },
+        {
+          "anchor": "4125df956d748dbafda03f6c5e466cb39f73bce7ad47869e73a01f4fbabb8478",
+          "declaration": "Queue_Identities",
+          "package": "OpenCL.Events",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "44bbd49aa5e1315588a10f99604347970a35fd06722d9bdad684f677b00781d2",
+          "declaration": "Timestamps",
+          "package": "OpenCL.Events",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "06e43dbb6ea1d083321abb6dbc108df1c57bcbc4508dc812e1180fc83c43eceb",
+          "declaration": "Counts",
+          "package": "OpenCL.Contexts",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "5ca446e8f5addb8776c545d5708619c3ef092537d299baf072177be2f101a7e7",
+          "declaration": "Platforms",
+          "package": "OpenCL.Contexts",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "c7d75c47196f42a7f89c1f9880ee9e8fcbc6f8b54f21fbf5f9e6047ed58e58eb",
+          "declaration": "Accelerator",
+          "package": "OpenCL.Discovery.Devices",
+          "reason": "constant outside the flat callable-owned constant projection"
+        },
+        {
+          "anchor": "d68eadba37ef99ef7569d78e8f7dc163976354cd0f3710f7ef0d62237a2fa791",
+          "declaration": "All_Types",
+          "package": "OpenCL.Discovery.Devices",
+          "reason": "constant outside the flat callable-owned constant projection"
+        },
+        {
+          "anchor": "5e08ac8c71af8ee8e5a635e0b161ac93e0ca325b09fb88ab48208bd070831692",
+          "declaration": "Availability",
+          "package": "OpenCL.Discovery.Devices",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "29a2baeb2392d679373091bb5373c22d5183bfa77317180663297a8c3ddf7546",
+          "declaration": "Bytes",
+          "package": "OpenCL.Discovery.Devices",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "eb7c4a5dc8c87a4f9e7d3e9d352967204d2988e75282517078422a55253123f1",
+          "declaration": "Counts",
+          "package": "OpenCL.Discovery.Devices",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "0272c1cecb30b0a2ca545f6ff7fc8803bc66c326a9f5ff0a6ffab8ff8d96539b",
+          "declaration": "CPU",
+          "package": "OpenCL.Discovery.Devices",
+          "reason": "constant outside the flat callable-owned constant projection"
+        },
+        {
+          "anchor": "9c2d0a0a82f1758ed5896dae21597765f8ef449ee354e982b9e595706c8ec1dc",
+          "declaration": "Custom",
+          "package": "OpenCL.Discovery.Devices",
+          "reason": "constant outside the flat callable-owned constant projection"
+        },
+        {
+          "anchor": "4f0ae5273224f3e25ee1853fc01e95e96f945e3c53929626ff0dcc6fee5c7342",
+          "declaration": "Default_Device",
+          "package": "OpenCL.Discovery.Devices",
+          "reason": "constant outside the flat callable-owned constant projection"
+        },
+        {
+          "anchor": "9b1cd840aa6f6fb70d5e91356adbf9570876e5f68db0d9de9fca856e71e9e0a0",
+          "declaration": "GPU",
+          "package": "OpenCL.Discovery.Devices",
+          "reason": "constant outside the flat callable-owned constant projection"
+        },
+        {
+          "anchor": "62788da97b4f905fa2fedd3a437fa010b99335e2778c91777dd9aeb1c424f985",
+          "declaration": "Lists",
+          "package": "OpenCL.Discovery.Devices",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "e2b0057e38e27663f81107e729d579d9627823aff38fbc14ea56fbc23353324f",
+          "declaration": "Sizes",
+          "package": "OpenCL.Discovery.Devices",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "06f585952ad664b70784b8730dc575ed4ad53e3129e05c8679aef77902a61092",
+          "declaration": "Types",
+          "package": "OpenCL.Discovery.Devices",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        },
+        {
+          "anchor": "8c5b4440c1d41496dc0af8f356e7b0c1608754089c562fd248833844f58c801f",
+          "declaration": "Work_Items",
+          "package": "OpenCL.Discovery.Devices",
+          "reason": "generic package instantiation outside declaration source-link eligibility"
+        }
+      ],
+      "deterministic": true,
+      "files_sha256": {
+        "api/14a3df9122484ce97ddf6279a6ac12cb0b5f6a5b07e84bfe59ec54fca03bfc55.html": "c6346522ae155b57dbf1ac101276dfa0405962bb4a3d7f95f33baa563a34545c",
+        "api/1beecb9b0ba17cf6b2c26d12452aa3336d260c46fd4c708cd8aaeb9f507b21e7.html": "7b69df1d8a824596d78ec73ffb3c4f51832c2c621e42ae099b4b10e7c0bd3050",
+        "api/1f8c9b4179d04f08ae47017f0930f87ddeef510195b58b2a55024c7829ef76f1.html": "dca103abbf9151a20b2d80c0748a614b98e27fc9359ff92f490ce83bf594a4c4",
+        "api/2a8ea8b34b15449d11a59cbfea7773a9f072f50ec47752e266fa08b323e33f02.html": "3afdc21c606667c4b6391bb2a78c2cfe9db8c8f2cbfdc8b59b2b2fa88009985b",
+        "api/467d1d8ae6542b722d6c7dd08a7201ceec1a0807bb8b6d018eb49c09d5936661.html": "d83b7e340614c7e75c7abc635e353dad856fdf7ebf507ee0b01632199d23ebe1",
+        "api/4a061c1f457542dc2ce4a0a310676b2f5a27941bda9cb0f48c1f88180db06685.html": "590a3967368dce165144fa673368926c20560e0ec1edc2789e4553a27ae5827f",
+        "api/6d0fc82375cf7b9981be5aa9f25d4b6c438e39241d3f1b72ca61a924bf509fb8.html": "50cedaff2b4213b5178b00860c64840b0ae758fa8663db03daf0e6ba603635be",
+        "api/6e59b034cad5e48af4b988097154bc56835c5e468af8ce3e0eea17ef6762e9bf.html": "63e96b327234553a9dd2311c767b79c434798320211af0ed60ceb163bb4a2859",
+        "api/71337f121eab2aa2cc046b264cfbb63024eb2ecac6c685c0eaf224d8dd033f15.html": "876e3e50c425325c92baba0864aaee392e82e9ca9e373ff0cb8c9e95519e235b",
+        "api/72bf5348baab1673383d740a5c77a01625ab9dc993aa16206a9af71f8a5b53c7.html": "9c5b77473a9d625d7e57aa4e73f5a62954684d0bb060a8d9b791107755ab159d",
+        "api/9c23f17bc76492758c779b6cc1c493725457c330aa51d8f198ff225a05565df6.html": "0b6eb811ffd45fe82962288f7c9afe3f977773a4b5a56ba5cf34c1d86a221638",
+        "api/aa35418da8bd57443b6a647e411ea322f8ef92cfc711400133a60ec0ebc862c3.html": "330d2c8e49a9648c0dbb4ef9523c2250815b207559616b0d5b7689f4f56993ac",
+        "api/ac3d6bbd788abb03cf40d055225cdec2c4d2a86147c03124ae13d4b816105721.html": "90ffdceb177dd867f5c656e77a32b0f96d3f20b294302a16c1d463d291d4170f",
+        "api/ac5132f306ba1c25cfb0477d0146fc7b39696995b61addc339d6e054b581ad20.html": "aaa9dda90a4c28aa3cd814b682122e82dca80480119b984d98a0a8b59b480adf",
+        "api/c2c0924d90dc3d2c3dee9f0c7fac00e6c3e95b33801ccfe17f06eac940373903.html": "f040dd4c9c7e8aa73ed031f056c87ada3557a93676ae2b4d0ffe782db5bd36d1",
+        "api/c4dcf5697f7383d8f6d43b74c49996328e8ce1e6641d4f8f86f22b420f75bc96.html": "36645a4cd7af217836e46cef8fbb29eb8e7f9baa3f434b17d0a56093d5f62740",
+        "api/caee1a1a1ea67bd51f7ce11868958aa29a67d385efee6cfb88228e87a7039db3.html": "2490b939cbbd537a078ac87bbc8c46c5b5e9534b80d446e37f2a927dac7f5d1a",
+        "api/daa284975032064b411b8e862281d2c218af27dc444fc5a4d448a01a6b7c3d4c.html": "319e802cfcbeb3f1ecc7c7797609991f26df9a6a16d7b83b3d13ee551f559f56",
+        "api/f176f4d560b6fd339b886aa5c669a782765b1b1c6e1feffd735bb31e2b38eb91.html": "1b66a5d74b53204ea652a9436d7d980b4d24156682ab1bc52beb5965bb7b57b5",
+        "api/gnatdoc-navigation.js": "67430721c0d1c00ec6ca4413cd3de82a0c016404d4daaedb8df04a02eb1e18c6",
+        "api/gnatdoc-resize.css": "c36b8069d1b4f50a53042cfc68107d275501a5e36e6ff98f0d7b7344676beb5b",
+        "api/gnatdoc-resize.js": "0c6b03de45812d60d9cbaf9a8c11553cb57bd66b6563dfceea1ffa24b58eb415",
+        "api/gnatdoc-search-index.json": "fa4079f5e0d5d6ceaa3f0ba7f1f3e02a7c7c0741d2ebc8628233c17fe3e446e8",
+        "api/gnatdoc-search.css": "e99c0a5f7576381c99c1fbc2d43100c95bed733e53e62091b749d4bf77d8ffb8",
+        "api/gnatdoc-source.css": "2e4eb69bd23e1ea97e3877383dc7e75d701429006c25581a0e16a75041823fdc",
+        "api/gnatdoc-theme.css": "cf06637732a8b047a7191bfb991a5c3da7cd31a52076876880d5f8a3f63929bc",
+        "api/gnatdoc.css": "e86c483e8a66f80bd653129c7ceeec99e63848ecfc308e98ea9de1693fd32e0e",
+        "api/index.html": "4fe09bc16791741cba2dd18b1d37693a7f28d779ba47bc150d426eae877628cd",
+        "api/presentation.json": "7e68d47213822c803be16188b944df96203f6f0c65292578560141e358b48bf0",
+        "api/source/src/opencl-buffers.adb.html": "0f963de81a2739ef3b563622a159c005cab2b73df7ba2dfa389e74562e81e5f2",
+        "api/source/src/opencl-buffers.ads.html": "d090779a9d0b1b9d2649683cfbb5f94379d68f05093df98525c25dc4bdac7791",
+        "api/source/src/opencl-command_queues.adb.html": "a533d14f5c41afa0338486969f47ab1dcebed20d52680cb11a97c48a1f369b7e",
+        "api/source/src/opencl-command_queues.ads.html": "697597e66f07c3d95d3fce346d1364ddfa700b442972a99a5805bffd1129f2a8",
+        "api/source/src/opencl-contexts.adb.html": "fec0bfbfcdd4b2f95d64105b579324ab3a177cdb31c95628a15d34b9776af2b0",
+        "api/source/src/opencl-contexts.ads.html": "26208f9e5f64a2d6ea13b5157d0281d3dd3837c00c4bcb6eefaf23164c573de8",
+        "api/source/src/opencl-discovery-borrowing.ads.html": "29655902d0d131f5240f3f177463936c3f4f7d7621ab7ff326e2466ea21dc025",
+        "api/source/src/opencl-discovery-devices.adb.html": "a0dcaa225c09cd3e1f48abc1f5c4ca7578ae51ef2b180d46bf9928813124c440",
+        "api/source/src/opencl-discovery-devices.ads.html": "43f6522bcd94c59e05f1db4ae304ed80174083fdf0e901927ad40fb274c84ca7",
+        "api/source/src/opencl-discovery-platforms.adb.html": "7fc537d4036466e9218727ed4403d32a6d4a1bdb36168d22f413984e8a186131",
+        "api/source/src/opencl-discovery-platforms.ads.html": "b292b5cdaf576942531e7d23cb8fe694c8e764e25fa9a045efb0aeb6dc494cc1",
+        "api/source/src/opencl-discovery.ads.html": "27ba6021db8d365ee5ecaa12d8fb23988d49b8d1e6296800b33ab053b03062cf",
+        "api/source/src/opencl-events-borrowing.ads.html": "849d0bfcffac57a1cb0f4889169fd0f538be78571feb4d2a05296348e099a71f",
+        "api/source/src/opencl-events-execution.adb.html": "584d5c00075fd445e2be4dccb5cc3b430c805c3b52f49cad8dcd5f1679053f4f",
+        "api/source/src/opencl-events-execution.ads.html": "ca8f52be0cd71df98ec4b4e4c72ad37d5dab6aef616b2dcd2f256d00167b0745",
+        "api/source/src/opencl-events-transfers.adb.html": "60cc237c9b59fc589e743f613a81e5c5f4a62b5a0e86033d47d0394885108859",
+        "api/source/src/opencl-events-transfers.ads.html": "9c6351324e2c04633869dfa874fa79502ebc30a1515d7caacff7b829ba417127",
+        "api/source/src/opencl-events.adb.html": "b7746278e46cd66311b32312c1ab271bee1ce80e5a25eac34887af71447e3f8f",
+        "api/source/src/opencl-events.ads.html": "878de8342fb4b1830d9e6dbc97bd2ce948a9f15aa825a36993e5dc04134213f3",
+        "api/source/src/opencl-execution.adb.html": "40bd3b6cad9ed88124b7dfc141ab07f2e95c8586cbeeb1661c06c273ae54bb4b",
+        "api/source/src/opencl-execution.ads.html": "7bf4486f8a1d0f94af5f9f7379bdfecd01d65a69b36d08ae2fcff4fe45ca49a3",
+        "api/source/src/opencl-kernels.adb.html": "b505e85db85de9d431101e32a5989ca1021445de20f510f57746daa43aa6e701",
+        "api/source/src/opencl-kernels.ads.html": "e86d3a73a73dd76fd9ea698e4dff2e05e2010062a2dfbad7a187db04e85600d0",
+        "api/source/src/opencl-programs.adb.html": "6921cb4bacccf32b111e23bca67590b261bc849c82c808c3cfe887d235f1bb5e",
+        "api/source/src/opencl-programs.ads.html": "8e45bba9eed6572ecc752ec236ec576182b8627cf1b78bdab6e3ec6224eba4ee",
+        "api/source/src/opencl-raw.ads.html": "b9fdbb123724a57c9093c4f65705c9d950bfc5a23f5069dc120acd2a2794cb48",
+        "api/source/src/opencl-results.ads.html": "2b62af726472937b3ce0252274564024f5c9ce7bca982008c168bd06273a3a42",
+        "api/source/src/opencl.ads.html": "a4a81ae1dd8a8daf5db2723a38f9e8cc68ca58e79054541094c95eb97b04af3e"
+      },
+      "nested": {
+        "OpenCL.Results.Scalars": {
+          "Failed": 64,
+          "Result": 52,
+          "Scalars": 48,
+          "Value_Type": 47
+        },
+        "OpenCL.Results.Sequences": {
+          "Element": 88,
+          "Failed": 108,
+          "Result": 95,
+          "Sequence": 89,
+          "Sequences": 90
+        }
+      },
+      "package_links": [
+        "OpenCL",
+        "OpenCL.Buffers",
+        "OpenCL.Command_Queues",
+        "OpenCL.Contexts",
+        "OpenCL.Discovery",
+        "OpenCL.Discovery.Borrowing",
+        "OpenCL.Discovery.Devices",
+        "OpenCL.Discovery.Platforms",
+        "OpenCL.Events",
+        "OpenCL.Events.Borrowing",
+        "OpenCL.Events.Execution",
+        "OpenCL.Events.Transfers",
+        "OpenCL.Execution",
+        "OpenCL.Kernels",
+        "OpenCL.Programs",
+        "OpenCL.Raw",
+        "OpenCL.Results",
+        "OpenCL.Results.Scalars",
+        "OpenCL.Results.Sequences"
+      ],
+      "search": {
+        "operation": 177,
+        "package": 19,
+        "symbol": 127
+      },
+      "specification_declaration_links": 451,
+      "specifications": 17
+    }
+  }
+}

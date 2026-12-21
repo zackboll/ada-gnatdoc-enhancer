@@ -47,8 +47,8 @@ def public_symbols(config, native):
             public = public[:boundary.start()]
         # Library generic formals precede the header; declarations in the
         # public part of a generic template are genuine public declarations.
-        if header[3].lower() != 'is' or re.search(
-                r'\b(package|generic|task|protected|begin|declare)\b', public, re.I):
+        if package.scope is None and (header[3].lower() != 'is' or re.search(
+                r'\b(package|generic|task|protected|begin|declare)\b', public, re.I)):
             continue
         for destination in destinations[key]:
             declaration = destination.declaration
@@ -56,8 +56,8 @@ def public_symbols(config, native):
                 continue
             # Bind the defining declaration to the admitted public prefix,
             # rather than inheriting the broader historical lexical scanner.
-            if not re.search(r'\b' + declaration.kind + r'\s+' +
-                             re.escape(declaration.name) + r'\b', public, re.I):
+            if package.scope is None and not re.search(r'\b' + declaration.kind + r'\s+' +
+                                                       re.escape(declaration.name) + r'\b', public, re.I):
                 continue
             identity = package.name + '.' + declaration.name
             require(re.fullmatch(QNAME, identity) is not None and
