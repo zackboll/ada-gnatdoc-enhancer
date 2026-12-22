@@ -3,6 +3,7 @@ import hashlib
 import importlib
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -663,6 +664,41 @@ class RetainedNestedComparison(Publications):
                 self.assertEqual(len(report), 17)
                 self.assertEqual({r['bytes_identical'] for r in report.values()}, {engine == '0.1.10'})
                 self.assertEqual(bound, [self.root] if engine == '0.1.11' else [])
+
+
+class WorkflowAuthorities(unittest.TestCase):
+    """CI gives each advanced gate the authorities that its own script accepts."""
+
+    # Candidate script -> the official wheel environment it verifies (SOURCE-RETURN-001 keeps v0.1.9).
+    GATES = {'qualify_expression_compatibility.py': 'official-0110-env',
+             'qualify_source_view.py': 'official-0110-env',
+             'qualify_source_return.py': 'body-019-env'}
+
+    def test_candidate_gates_receive_frozen_main_and_the_matching_wheel(self):
+        workflow = (Path(__file__).resolve().parents[1]/'.github/workflows/ci.yml').read_text()
+        worktrees = dict(re.findall(r'worktree add --detach "\$RUNNER_TEMP/([\w.-]+)" ([0-9a-f]{40})', workflow))
+        variables, found = {}, set()
+
+        def expand(text):
+            return re.sub(r'"?\$(?:\{(\w+)(?:\[@\])?\}|(\w+))"?',
+                          lambda m: variables.get(m[1] or m[2], m[0]), text)
+
+        for line in workflow.replace('\\\n', ' ').split('\n'):
+            line = line.strip()
+            assigned = re.fullmatch(r'(\w+)=(\(.*\)|"[^"]*")', line)
+            if assigned:
+                variables[assigned[1]] = expand(assigned[2].removeprefix('(').removesuffix(')'))
+                continue
+            gate = re.match(r'python (?:-O )?"?(?:\$GITHUB_WORKSPACE/)?scripts/(qualify_\w+\.py)"? ', line)
+            if gate is None or gate[1] not in self.GATES:
+                continue
+            command = expand(line)
+            frozen = re.findall(r'--frozen-main "?\$RUNNER_TEMP/([\w.-]+)', command)
+            python = re.findall(r'--(?:baseline|official)-python "?\$RUNNER_TEMP/([\w.-]+)/', command)
+            self.assertEqual(([worktrees.get(n) for n in frozen], python),
+                             ([authorities.FROZEN], [self.GATES[gate[1]]]), line)
+            found.add(gate[1])
+        self.assertEqual(found, set(self.GATES))
 
 
 class PinnedAuthorities(unittest.TestCase):

@@ -67,6 +67,13 @@ the v0.1.11 candidate as its subject.
 Details: [qualified character literals](qualified-character-literals-publication-005.md)
 and [nested generic packages](nested-generic-packages.md).
 
+Constants are published only in flat packages and are never indexed, as in
+v0.1.10. "No silent declaration omissions" covers callables, types and
+subtypes, not constants: in the character-literal fixtures, `Entity_Kinds`
+declares a generic subprogram, so its constant `Limit` stays in GNATdoc's native
+page without a specification link. The PUBLICATION-005 qualifier counts it as
+an explicit omission.
+
 ### Qualification tooling (no runtime effect)
 
 * `release_0111_authorities.py`, `compare_release_0110_0111.py`,
