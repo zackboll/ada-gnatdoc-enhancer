@@ -6,13 +6,17 @@ from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
 import unittest
+from unittest import mock
 
+from ada_gnatdoc_enhancer import generic_instances
 from ada_gnatdoc_enhancer.config import load
 from ada_gnatdoc_enhancer.generic_instances import ANCHOR, qualification, summaries
 from ada_gnatdoc_enhancer.instance_references import targets
-from ada_gnatdoc_enhancer.inventory import packages
+from ada_gnatdoc_enhancer.inventory import direct_callables, normalized, packages
+from ada_gnatdoc_enhancer.language import MODES, RESERVED
 from ada_gnatdoc_enhancer.native_html import snapshot, verified_types
 from ada_gnatdoc_enhancer.pipeline import enhance, verify
+from ada_gnatdoc_enhancer.profiles import reconcile
 from ada_gnatdoc_enhancer.qualification import hashes
 from ada_gnatdoc_enhancer.util import digest, sorted_json
 
@@ -21,6 +25,8 @@ FIXTURES = Path(__file__).parent/'real-fixtures'
 FLOAT32 = 'opencv.core.float32_matx3x3'
 FLOAT64 = 'opencv.core.float64_matx3x3'
 COPY = 'OpenCV.Core.Float32_Matx3x3_Conversions'
+SIGNATURES = ('function To_Mat (Value : OpenCV.Core.Float32_Matx3x3.Matrix) return Mat;',
+              'function To_Matx3x3 (Image : Mat) return OpenCV.Core.Float32_Matx3x3.Matrix;')
 DOUBLE_PAGE = '19cbadd0c376e6ae4ee9e2140b8b5d9762c7e526e65434c6a9dca4aae1131291.html'
 
 
@@ -65,6 +71,77 @@ class FixedMatrices(unittest.TestCase):
         self.record_file.write_text(payload)
         return replace(self.config, generic_instances=dict(self.config.generic_instances,
                                                             sha256=digest(payload.encode())))
+
+    def float32_item(self):
+        return dict(package='OpenCV.Core.Float32_Matx3x3', element_type='Float32_Value',
+                    dimensions=[3, 3], mat_conversion=COPY)
+
+    def competing(self, declarations, reserved=RESERVED):
+        """The source inventory with one more package declaring `declarations`."""
+        original = self.source[COPY.lower()]
+        other = replace(original, name='OpenCV.Core.Other_Conversions', reserved=reserved,
+                        declarations=declarations)
+        return dict(self.source, **{other.name.lower(): other})
+
+    def test_copy_comparisons_use_the_reserved_words_of_the_declaring_file(self):
+        # A marker word per file changes no reading, but tells the lists apart.
+        source = {key: replace(pkg, reserved=RESERVED | {f'marker_{number}'})
+                  for number, (key, pkg) in enumerate(sorted(self.source.items()))}
+        copy_package = source[COPY.lower()]
+        other = replace(copy_package, name='OpenCV.Core.Other', reserved=RESERVED | {'marker_other'},
+                        declarations=[replace(copy_package.declarations[0],
+                                              signature='function To_Mat (Value : Integer) return Mat;')])
+        source[other.name.lower()] = other
+        with mock.patch.object(generic_instances, 'normalized', wraps=normalized) as spelled:
+            generic_instances.matrix_conversion(self.float32_item(), source, self.native)
+        calls = [call.args for call in spelled.call_args_list]
+        self.assertTrue(all(len(args) == 2 for args in calls))
+        for pkg in (copy_package, other):
+            for text in (pkg.declarations[0].signature, *SIGNATURES):
+                with self.subTest(package=pkg.name, text=text):
+                    self.assertIn((text, pkg.reserved), calls)
+        self.assertIn((copy_package.source, copy_package.reserved), calls)
+        foreign = [args for args in calls if args[0] == copy_package.source and args[1] != copy_package.reserved]
+        self.assertEqual(foreign, [])
+
+    def test_copy_profiles_state_the_declaring_package(self):
+        pkg = self.source[COPY.lower()]
+        with mock.patch.object(generic_instances, 'reconcile', wraps=reconcile) as compared:
+            generic_instances.matrix_conversion(self.float32_item(), self.source, self.native)
+        self.assertTrue(compared.call_args_list)
+        self.assertEqual(len(direct_callables(pkg)), 2)
+        for call in compared.call_args_list:
+            self.assertEqual(call.args[2:], (direct_callables(pkg), pkg.reserved, COPY))
+
+    def test_renamings_of_another_package_are_not_copy_declarations(self):
+        # The declaring-package context must not admit a cross-package renaming.
+        pkg = self.source[COPY.lower()]
+        renamed = replace(pkg, source=pkg.source.replace(
+            'return Mat;', 'return Mat renames OpenCV.Core.Other.To_Mat;', 1))
+        self.assertNotEqual(renamed.source, pkg.source)
+        with self.assertRaisesRegex(ValueError, 'unverified matrix conversion declarations'):
+            generic_instances.matrix_conversion(
+                self.float32_item(), dict(self.source, **{COPY.lower(): renamed}), self.native)
+
+    def test_a_second_declaring_package_is_ambiguous_in_every_language_mode(self):
+        declarations = self.source[COPY.lower()].declarations
+        for mode, reserved in (('default', RESERVED), *MODES.items()):
+            source = self.competing(declarations, reserved)
+            for name in (COPY, 'OpenCV.Core.Other_Conversions', None):
+                with self.subTest(mode=mode, recorded=name), \
+                        self.assertRaisesRegex(ValueError, 'ambiguous matrix copy relationship'):
+                    generic_instances.matrix_conversion(
+                        dict(self.float32_item(), mat_conversion=name), source, self.native)
+
+    def test_every_language_mode_renders_the_same_summaries(self):
+        config = self.pinned()
+        expected = summaries(config, self.source, self.native)
+        for mode in MODES:
+            with self.subTest(mode=mode):
+                configured = replace(config, language_mode=mode)
+                source = packages(configured)
+                self.assertEqual(source[COPY.lower()].reserved, MODES[mode])
+                self.assertEqual(summaries(configured, source, snapshot(configured, self.pristine)), expected)
 
     def test_distinct_summaries_and_unchanged_copy_behavior(self):
         config = self.pinned()

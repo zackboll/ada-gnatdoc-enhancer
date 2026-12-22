@@ -346,6 +346,11 @@ class Ticks(unittest.TestCase):
                     seen += 1
                     if len(node.args) <= takes[name] and all(k.arg != 'reserved' for k in node.keywords):
                         missing.append(f'{file}:{node.lineno}: {name}')
+                # map(f, texts) calls f without the list just as silently.
+                if name in ('map', 'filter') and node.args:
+                    mapped = getattr(node.args[0], 'id', getattr(node.args[0], 'attr', None))
+                    if mapped in takes and len(node.args) - 1 <= takes[mapped]:
+                        missing.append(f'{file}:{node.lineno}: {name}({mapped})')
         self.assertGreater(seen, 25)
         self.assertEqual(missing, [])
 

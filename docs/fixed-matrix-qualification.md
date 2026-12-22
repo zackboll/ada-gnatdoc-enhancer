@@ -30,6 +30,18 @@ emitted 197 package pages without warnings. Relevant input fingerprints:
 | Schema-2 fixed-matrix record | `c2c673b6e228a81b63183941e0d7a7f696cad71d63bba1211c6a20c40046f357` |
 | Schema-2 source browsing record | `cc5362a2fe42b2feda0793e3a7cbf588b8016899613de344f0df908689e65609` |
 
+## Comparison semantics of the Mat-copy relationship
+
+Every comparison reads both texts with the reserved words of the file that
+declares the compared package (`sources.language_mode`, or that file's own
+version pragma): each candidate declaration and the two expected signatures
+during the search for a declaring package, then the whole specification of the
+recorded conversion package and its native sections. The two native sections
+are subprogram profiles, so their reconciliation also states the declaring
+package and its direct callables, as for any other source-owned package. It
+admits nothing new: the specification must already equal the two plain
+function declarations, so a renaming is rejected before profiles are compared.
+
 ## Scope and replay
 
 1. In the Core checkout, build using `alr -n build`, then run the pinned

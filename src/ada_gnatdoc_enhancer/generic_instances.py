@@ -11,7 +11,7 @@ import html
 import json
 import re
 
-from .inventory import HEADER, mask_ada, normalized
+from .inventory import HEADER, direct_callables, mask_ada, normalized
 from .native_html import verified_types
 from .profiles import reconcile
 from .util import IDENT, QNAME, digest, inside, regular, require
@@ -222,9 +222,10 @@ def matrix_conversion(item, source, native):
         name = item['mat_conversion']
         # Detect an omitted or competing copy relationship even if the record
         # was re-pinned. Quaternion overloads are not Mat-copy operations.
-        expected = set(map(normalized, signatures))
+        # Both sides are read with the reserved words of the declaring file.
         observed = {pkg.name for pkg in source.values() if any(
-            d.name.lower() in ('to_mat', to_matrix.lower()) and normalized(d.signature) in expected
+            d.name.lower() in ('to_mat', to_matrix.lower()) and
+            normalized(d.signature, pkg.reserved) in {normalized(s, pkg.reserved) for s in signatures}
             for d in pkg.declarations)}
         require(observed == ({name} if name is not None else set()),
                 f'unverified or ambiguous matrix copy relationship: {key}')
@@ -246,10 +247,12 @@ def matrix_conversion(item, source, native):
     page = native.pages[conversion]
     require(name == pkg.name == page.package, f'matrix conversion identity mismatch: {name}')
     specification = f'with {item["package"]}; package {name} is ' + ' '.join(signatures) + f' end {name};'
-    require(normalized(pkg.source) == normalized(specification),
+    require(normalized(pkg.source, pkg.reserved) == normalized(specification, pkg.reserved),
             f'unverified matrix conversion declarations: {name}')
+    callables = direct_callables(pkg)
     for operation, signature in zip(('To_Mat', to_matrix), signatures):
-        require(sum(s.name == operation and reconcile(signature, s.code, reserved=pkg.reserved) is not None
+        require(sum(s.name == operation and
+                    reconcile(signature, s.code, callables, pkg.reserved, pkg.name) is not None
                     for s in page.sections) == 1, f'unverified native matrix conversion declaration: {name}')
     return page
 

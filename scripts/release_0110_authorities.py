@@ -152,7 +152,7 @@ SUCCESSORS = (
     ('GNATDOC-GENERIC-MATRIX-001', {
         'src/ada_gnatdoc_enhancer/generic_instances.py': (
             '0ecbf9d785c377b0347d1d54c924e985e284f8c54827ec8a1fb4528d9d45f549',
-            '4b0a6e225c1950ca5b182a5d4ffe07c26b9d52e756f0fea2557f875cde9601c2'),
+            '853c9dbad9c10e61945a6f0876954504ccff12a3bc4f1d816c9b771451f0bf50'),
         'src/ada_gnatdoc_enhancer/instance_references.py': (
             '84d6b832c88ef50a552f467170d1b16bb6917d1de41b065b36763562293d8686',
             'c7a93d5bf663797aa3ea321a5ce444cd33b5956c4d3df9488cfde018fd213e21'),
