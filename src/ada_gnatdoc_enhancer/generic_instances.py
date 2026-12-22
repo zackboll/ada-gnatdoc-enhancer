@@ -13,6 +13,7 @@ import re
 
 from .inventory import HEADER, mask_ada, normalized
 from .native_html import verified_types
+from .profiles import reconcile
 from .util import IDENT, QNAME, digest, inside, regular, require
 from .validation import Page
 
@@ -40,7 +41,6 @@ ELEMENTS = {
     'Float32_Value': ('opencv', 'subtype Float32_Value is Interfaces.IEEE_Float_32;'),
     'Float64_Value': ('opencv', 'subtype Float64_Value is Interfaces.IEEE_Float_64;'),
 }
-CONVERSIONS = 'opencv.core.float32_matx3x3_conversions'
 ANCHOR = 'instance-members-summary'
 CLASS = 'generic-instance-summary'
 PREFIX = ('<!DOCTYPE html>\n<html class=main>\n'
@@ -160,11 +160,20 @@ def qualification(config, source, native):
     setting = config.generic_instances
     payload = regular(inside(config.root, setting['qualification'])).read_bytes()
     require(digest(payload) == setting['sha256'], 'generic qualification hash mismatch')
-    record = json.loads(payload)
+    def unique_object(pairs):
+        result = {}
+        for key, value in pairs:
+            require(key not in result, f'duplicate generic qualification key: {key}')
+            result[key] = value
+        return result
+
+    record = json.loads(payload, object_pairs_hook=unique_object)
     require(isinstance(record, dict) and set(record) ==
             {'schema_version', 'instances', 'source_sha256', 'native_sha256'},
             'unsupported generic qualification record')
-    require(record['schema_version'] == 1 and isinstance(record['instances'], dict) and record['instances'],
+    version = record['schema_version']
+    require(type(version) is int and version in (1, 2) and
+            isinstance(record['instances'], dict) and record['instances'],
             'empty/invalid generic qualification inventory')
     current = {p.path.relative_to(config.root).as_posix(): digest(p.path.read_bytes()) for p in source.values()}
     require(record['source_sha256'] == current, 'generic qualified source hashes/inventory changed')
@@ -172,7 +181,77 @@ def qualification(config, source, native):
     current.update({'api/index.html': digest(native.index.encode()),
                     'api/gnatdoc.css': digest(native.original_css)})
     require(record['native_sha256'] == current, 'generic pristine native hashes/inventory changed')
-    return discover(source, record['instances'])
+    expected = {}
+    conversions = {}
+    for key, item in record['instances'].items():
+        require(re.fullmatch(QNAME, key) and key == key.lower() and isinstance(item, dict),
+                f'invalid qualified instance identity: {key}')
+        fields = {'package', 'template', 'element_type', 'element_owner', 'dimensions'}
+        if version == 2 and item.get('template') == MATRICES:
+            fields.add('mat_conversion')
+        require(set(item) == fields and isinstance(item['dimensions'], list) and
+                all(type(n) is int and n > 0 for n in item['dimensions']),
+                f'invalid qualified instance metadata: {key}')
+        if 'mat_conversion' in fields:
+            conversion = item['mat_conversion']
+            require(conversion is None or (isinstance(conversion, str) and
+                                           re.fullmatch(QNAME, conversion)),
+                    f'invalid matrix conversion destination: {key}')
+            conversions[key] = conversion
+        expected[key] = {k: v for k, v in item.items() if k != 'mat_conversion'}
+    instances, unsupported = discover(source, expected)
+    for key, item in instances.items():
+        if item['template'] == MATRICES:
+            require(item['element_type'] in ('Float32_Value', 'Float64_Value'),
+                    f'unsupported matrix element family: {key}')
+            if key in conversions:
+                item['mat_conversion'] = conversions[key]
+            matrix_conversion(item, source, native)
+    return instances, unsupported
+
+
+def matrix_conversion(item, source, native):
+    """Return only an observed Mat-copy package, never infer one for schema 2."""
+    key = item['package'].lower()
+    rows, columns = item['dimensions']
+    matrix = item['package'] + '.Matrix'
+    to_matrix = f'To_Matx{rows}x{columns}'
+    signatures = (f'function To_Mat (Value : {matrix}) return Mat;',
+                  f'function {to_matrix} (Image : Mat) return {matrix};')
+    if 'mat_conversion' in item:
+        name = item['mat_conversion']
+        # Detect an omitted or competing copy relationship even if the record
+        # was re-pinned. Quaternion overloads are not Mat-copy operations.
+        expected = set(map(normalized, signatures))
+        observed = {pkg.name for pkg in source.values() if any(
+            d.name.lower() in ('to_mat', to_matrix.lower()) and normalized(d.signature) in expected
+            for d in pkg.declarations)}
+        require(observed == ({name} if name is not None else set()),
+                f'unverified or ambiguous matrix copy relationship: {key}')
+        if name is None:
+            return None
+        conversion = name.lower()
+    else:
+        # The immutable schema-1 contract described just the original Float32
+        # 3x3 copy pair. Its destination spelling was implicit in that schema.
+        legacy = MATRICES.rpartition('.')[0] + '.' + item['element_type'].removesuffix('_Value').lower()
+        require(item['element_type'] == 'Float32_Value' and (rows, columns) == (3, 3) and
+                key == legacy + f'_matx{rows}x{columns}', 'unsupported legacy matrix conversion relationship')
+        name = item['package'] + '_Conversions'
+        conversion = name.lower()
+    require(conversion != key and conversion.rpartition('.')[0] == key.rpartition('.')[0] and
+            conversion in native.pages and conversion in source,
+            f'missing or invalid separate matrix conversion package: {name}')
+    pkg = source[conversion]
+    page = native.pages[conversion]
+    require(name == pkg.name == page.package, f'matrix conversion identity mismatch: {name}')
+    specification = f'with {item["package"]}; package {name} is ' + ' '.join(signatures) + f' end {name};'
+    require(normalized(pkg.source) == normalized(specification),
+            f'unverified matrix conversion declarations: {name}')
+    for operation, signature in zip(('To_Mat', to_matrix), signatures):
+        require(sum(s.name == operation and reconcile(signature, s.code, reserved=pkg.reserved) is not None
+                    for s in page.sections) == 1, f'unverified native matrix conversion declaration: {name}')
+    return page
 
 
 def render(item, source, native, targets):
@@ -217,17 +296,10 @@ def render(item, source, native, targets):
                    'complete multi-channel element. Component indices specify channel positions, '
                    'not semantic channel names.</p>')
     else:
-        require(item['package'].lower() == 'opencv.core.float32_matx3x3' and dimensions == [3, 3]
-                and element == 'Float32_Value', 'unsupported matrix conversion relationship')
-        require(CONVERSIONS in native.pages and CONVERSIONS in source, 'missing separate matrix conversion package')
-        signatures = ('function To_Mat (Value : OpenCV.Core.Float32_Matx3x3.Matrix) return Mat;',
-                      'function To_Matx3x3 (Image : Mat) return OpenCV.Core.Float32_Matx3x3.Matrix;')
-        words = source[CONVERSIONS].reserved
-        require(all(sum(normalized(d.signature, words) == normalized(s, words)
-                        for d in source[CONVERSIONS].declarations) == 1
-                    for s in signatures), 'unverified matrix conversion declarations')
-        result += ('<p>The separate ' + link(native.pages[CONVERSIONS].path.name, source[CONVERSIONS].name) +
-                   ' package copies between this array and Mat storage; it does not imply shared native storage.</p>')
+        conversion = matrix_conversion(item, source, native)
+        if conversion is not None:
+            result += ('<p>The separate ' + link(conversion.path.name, conversion.package) +
+                       ' package copies between this array and Mat storage; it does not imply shared native storage.</p>')
     if element == 'Float16_Value':
         result += ('<p>Float16_Value stores exact IEEE-754 binary16 encodings. Stored representation '
                    'and numerical interpretation are distinct; numeric conversion uses To_Float32/To_Float16.</p>')
@@ -251,6 +323,7 @@ def summaries(config, source, native):
                 page.original.count('<h2>Description</h2>') == 1 and CLASS not in page.original,
                 f'unsupported instance page shape/introduction/insertion: {key}')
         section = render(item, source, native, targets)
+        conversion = matrix_conversion(item, source, native) if item['template'] == MATRICES else None
         parsed = Page(section)
         require(not parsed.issues and parsed.ids == [ANCHOR], 'unsafe generic summary presentation')
         def target_url(identity):
@@ -260,8 +333,7 @@ def summaries(config, source, native):
             'generic_template_links': {native.pages[item['template']].path.name},
             'generic_member_links': {target_url(item['template']+'.'+m.lower()) for m in MEMBERS[item['template']]},
             'generic_actual_type_links': {target_url(item['element_owner']+'.'+item['element_type'].lower())},
-            'generic_conversion_package_links': ({native.pages[CONVERSIONS].path.name}
-                                                  if item['template'] == MATRICES else set()),
+            'generic_conversion_package_links': {conversion.path.name} if conversion is not None else set(),
         }
         require(len(parsed.links) == len(set(parsed.links)) and
                 set(parsed.links) == set().union(*destinations.values()), 'summary destination accounting mismatch')
@@ -270,7 +342,8 @@ def summaries(config, source, native):
         # Destinations are also checked independently by validate_files on the
         # complete output, including all fragments. Never count TYPE_LINK here.
         links += len(parsed.links)
-        require(len(parsed.links) == (4 if item['template'] == VECTORS else 6), 'summary hyperlink count mismatch')
+        require(len(parsed.links) == len(MEMBERS[item['template']]) + 2 + (conversion is not None),
+                'summary hyperlink count mismatch')
         vectors += item['template'] == VECTORS; matrices += item['template'] == MATRICES
         sections['api/' + page.path.name] = section
     return sections, {'qualified_generic_instances': len(instances), 'vector_summaries': vectors,

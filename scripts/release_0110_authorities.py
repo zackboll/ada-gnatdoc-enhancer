@@ -149,6 +149,14 @@ SUCCESSORS = (
             '2bae9200cb2aa5d76717ee83d0162acc5a81361787ead8ba6126572065c05e8a',
             'b3fb5bbf35803a60619e2db58c7df4aca547a61a4606e9b1da8cd0a95616d857'),
     }),
+    ('GNATDOC-GENERIC-MATRIX-001', {
+        'src/ada_gnatdoc_enhancer/generic_instances.py': (
+            '0ecbf9d785c377b0347d1d54c924e985e284f8c54827ec8a1fb4528d9d45f549',
+            '4b0a6e225c1950ca5b182a5d4ffe07c26b9d52e756f0fea2557f875cde9601c2'),
+        'src/ada_gnatdoc_enhancer/instance_references.py': (
+            '84d6b832c88ef50a552f467170d1b16bb6917d1de41b065b36763562293d8686',
+            'c7a93d5bf663797aa3ea321a5ce444cd33b5956c4d3df9488cfde018fd213e21'),
+    }),
 )
 OFFICIAL_COMMIT = '39198ef71aa15b1b237c26742cd2bcf98d1ba008'
 OFFICIAL_TREE = '706f983f337fbb53949f264e2bad897f836d0610'
