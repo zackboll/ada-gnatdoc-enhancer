@@ -6,8 +6,9 @@ task. **No production module, browser asset, schema, configuration contract or
 package version changed.** The measured results for this exact head are
 recorded in the pull request and the external evidence store. This document
 defines the capabilities, boundaries and procedures they qualify. The release
-that ships this campaign is prepared in the
-[v0.1.10 release record](release-0.1.10-qualification.md).
+that shipped this campaign is official v0.1.10 (published 2026-12-19); see the
+[v0.1.10 release record](release-0.1.10-qualification.md). Its v0.1.11 successor
+is recorded in the [v0.1.11 release record](release-0.1.11-qualification.md).
 
 ## Supported capabilities
 
@@ -195,7 +196,8 @@ assets are unchanged.
 With source browsing disabled, and with schema 1, the BODY-006 audited
 publications (produced by engines that identify as 0.1.9) are byte-identical
 to official v0.1.9 and the frozen predecessors. A v0.1.10 release build
-additionally changes only the serialized `enhancer_version`. Schema 2 may
+additionally changes only the serialized `enhancer_version`, and a v0.1.11
+build changes it once more and nothing else (`release_transition`). Schema 2 may
 differ only by independently authorized destinations, their native links,
 reciprocal rows, omission transitions, counts and affected hashes. Source-page
 inventories, published source text and line anchors, native anchors and every

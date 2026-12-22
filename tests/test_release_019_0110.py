@@ -356,7 +356,9 @@ class RuntimeSubjects(unittest.TestCase):
             raise AssertionError('rendered before the subject was bound')
 
         for name in ('check_engine', 'subject'):
+            # The gate asserts its own v0.1.10 version first; this tree's engine may be a later release.
             with self.subTest(name), patch.object(release_qualifier, name, refuse), \
+                    patch('ada_gnatdoc_enhancer.__version__', authorities.CANDIDATE), \
                     patch.object(release_qualifier, 'check_engine' if name == 'subject' else 'subject',
                                  lambda *a, **k: {'mode': 'test'}), \
                     patch.object(release_qualifier, 'render', unreachable), \
@@ -365,6 +367,17 @@ class RuntimeSubjects(unittest.TestCase):
                 release_qualifier.qualify(self.release, workspace, self.frozen, Path(sys.executable),
                                           release=self.release if name == 'subject' else None)
             self.assertFalse(workspace.exists())
+
+    def test_historical_gate_refuses_any_other_engine_version_before_rendering(self):
+        def unreachable(*args, **kwargs):
+            raise AssertionError('reached past the version contract')
+
+        for version in ('0.1.9', '0.1.11'):
+            with self.subTest(version), patch('ada_gnatdoc_enhancer.__version__', version), \
+                    patch.object(release_qualifier, 'check_engine', unreachable), \
+                    patch.object(release_qualifier, 'render', unreachable), \
+                    self.assertRaisesRegex(ValueError, 'wrong candidate version'):
+                release_qualifier.qualify(self.release, self.root/'sites', self.frozen, Path(sys.executable))
 
     # GNATDOC-PUBLICATION-005-R2 (P3): runtime inputs that git does not list.
 
