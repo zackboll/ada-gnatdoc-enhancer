@@ -66,6 +66,61 @@ native declaration anchor. The four real quaternion rotation-matrix operation
 anchors remain distinct; their parameter/result type links reach the matching
 matrix summary. Float64 does not acquire the single-precision Mat-copy link.
 
+The sections above record the original two-matrix qualification and are not
+revised. The R2 extension follows.
+
+## R2: the two 4 × 4 matrices (GNATDOC-GENERIC-MATRIX-001-R2)
+
+### Inputs
+
+Both Core inputs were exported with `git archive` from the published pull request
+commits and acquired with GNATdoc 26.0.0 as described below. Each was generated
+twice with identical bytes.
+
+| Input | Core commit | Tree | Instances |
+| --- | --- | --- | --- |
+| Quaternion (Core #108) | `6cf35d155ff07cd9ca37db9c1da5f67ea9e840b1` | `e5750aa214f10eca95d9a6b02f4150df5377d7de` | 26: 24 vectors, two 3 × 3 |
+| Affine (Core #109) | `5d0d2b08e66aec93b4f93b94f71277ab9a75d3a7` | `721655c36a58ff8b0803c689620907ccc8928b08` | 28: 24 vectors, two 3 × 3, two 4 × 4 |
+
+The quaternion specification differs from the `9bfd4e2` snapshot recorded above
+(SHA-256 `b50e7c32394b88f0c35d8748e4d9abde197ec93a074d075e590e3c60d6e82419`);
+the 3 × 3 matrix specifications do not.
+
+| Affine input | SHA-256 |
+| --- | --- |
+| Float32 4 × 4 specification | `8fb17130bed86460b568a424437851c6d8d0e16e6a025a228422be7dee9e64b0` |
+| Float64 4 × 4 specification | `0f3029449a367fa7329d29feb36b87a021db5a0696107b11b3ff3ef2b9d4db76` |
+| Native Float32 4 × 4 page | `771aca7e8b2000c1eb51f58b18f43b2137be3e9b4301abd8420daaec4d75af63` |
+| Native Float64 4 × 4 page | `2208cf36c6e88fc07660d0d66c063d7f58a1cb2cc36a0f6eb793211f3b9968c4` |
+
+### Result and correction
+
+Summary qualification needed no production change: the `40837bb` engine
+publishes all four matrices, with one Mat-copy link on Float32 3 × 3 only.
+
+API type links did need a correction. The incoming-reference import check read
+`with` clauses with a pattern that consumed the preceding semicolon, so it
+missed every second consecutive clause. In `OpenCV.Core.Affine_Transforms` that
+left the Float32 3 × 3 and Float64 4 × 4 parameter and return types unlinked.
+Schema 2 records with a matrix entry now read every clause. All other records
+keep the released reading, so schema 1 output stays byte-identical to v0.1.10.
+That omission remains for schema 1 publications.
+
+Because vectors are admitted through the same check, schema 2 publications also
+gain vector type links that were missed before.
+
+### Replay
+
+Follow the steps below with the affine checkout. `qualify_fixed_matrices.py`
+requires either both 4 × 4 specifications or neither. Add `--affine` to
+`check_fixed_matrices_browser.py`.
+
+`OpenCV.Core.Affine_Transforms.From_Linear` has specification links only: its
+two body links are omitted as `unsupported-or-unresolved-profile`. This is the
+existing body-destination policy, unchanged here.
+
+## Original replay and controls
+
 The reduced automated tests reuse the unchanged historical Core fixture and
 the exact Float64 source/page bytes above, with a reduced native index extended
 only in a temporary copy. They check malformed and re-pinned records,

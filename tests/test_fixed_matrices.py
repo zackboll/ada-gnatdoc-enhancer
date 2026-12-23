@@ -11,13 +11,14 @@ from unittest import mock
 from ada_gnatdoc_enhancer import generic_instances
 from ada_gnatdoc_enhancer.config import load
 from ada_gnatdoc_enhancer.generic_instances import ANCHOR, qualification, summaries
-from ada_gnatdoc_enhancer.instance_references import targets
-from ada_gnatdoc_enhancer.inventory import direct_callables, normalized, packages
+from ada_gnatdoc_enhancer.instance_references import resolve, targets
+from ada_gnatdoc_enhancer.inventory import _one, direct_callables, normalized, packages
 from ada_gnatdoc_enhancer.language import MODES, RESERVED
 from ada_gnatdoc_enhancer.native_html import snapshot, verified_types
 from ada_gnatdoc_enhancer.pipeline import enhance, verify
 from ada_gnatdoc_enhancer.profiles import reconcile
 from ada_gnatdoc_enhancer.qualification import hashes
+from ada_gnatdoc_enhancer.syntax import type_positions
 from ada_gnatdoc_enhancer.util import digest, sorted_json
 
 
@@ -186,6 +187,29 @@ class FixedMatrices(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'duplicate generic qualification key'):
             qualification(self.pinned(raw=raw), self.source, self.native)
 
+    def test_consecutive_imports_are_read_only_under_schema_2(self):
+        signature = 'function Get (Value : OpenCV.Core.Float64_Matx3x3.Matrix) return Mat;'
+        code = ('with Ada.Streams;\nwith OpenCV.Core.Float64_Matx3x3;\n'
+                'package OpenCV.Core.Accessor is\n' + signature + '\nend OpenCV.Core.Accessor;')
+        path = self.root/'accessor.ads'
+        path.write_text(code)
+        pkg = _one(path)
+        source = dict(self.source, **{pkg.name.lower(): pkg})
+        config = self.pinned()
+        approved = targets(config, self.source, self.native)
+        start, end, name = next(mark for mark in type_positions(signature)
+                                if mark[2].endswith('.Matrix'))
+        found = resolve(name, signature, start, end, pkg, source, approved)
+        self.assertEqual(found.identity, FLOAT64 + '.matrix')
+        # Schema-1 records keep the released reading, so their output is unchanged.
+        released = {key: replace(value, every_import=False) for key, value in approved.items()}
+        self.assertIsNone(resolve(name, signature, start, end, pkg, source, released))
+        # Reading every clause must not admit a private or limited import.
+        for qualifier in ('private', 'limited'):
+            with self.subTest(qualifier=qualifier):
+                path.write_text(code.replace('\nwith OpenCV', f'\n{qualifier} with OpenCV'))
+                self.assertIsNone(resolve(name, signature, start, end, _one(path), source, approved))
+
     def test_verify_rejects_swapped_destination_even_with_resealed_output(self):
         config = self.pinned()
         with TemporaryDirectory() as temp:
@@ -199,6 +223,142 @@ class FixedMatrices(unittest.TestCase):
             self.assertIn(correct, original)
             swapped = correct.replace(DOUBLE_PAGE, self.native.pages[FLOAT32].path.name)
             index.write_text(original.replace(correct, swapped, 1))
+            manifest = site/'api/presentation.json'
+            payload = json.loads(manifest.read_bytes())
+            payload['output_sha256']['api/index.html'] = digest(index.read_bytes())
+            manifest.write_text(sorted_json(payload))
+            with self.assertRaises(ValueError):
+                verify(config, site)
+
+FOUR = {f'opencv.core.float{bits}_matx4x4': (f'Float{bits}', page) for bits, page in (
+    (32, '17ac93f1037788775a27a956ee962bc45412f22361bdabb45b4792cdc2862414.html'),
+    (64, '9097ec144047a9d06fb934f218f1d80943aa3b22f6f8a96897341535d5a1a6f2.html'))}
+ALL = (FLOAT32, FLOAT64, *FOUR)
+
+
+class FourFixedMatrices(unittest.TestCase):
+    """The two 3x3 and two 4x4 instances qualified together (CORE-AFFINE-001)."""
+
+    @classmethod
+    def setUpClass(cls):
+        tmp = TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.root = Path(tmp.name)
+        shutil.copytree(FIXTURES/'generic-core', cls.root, dirs_exist_ok=True)
+        cls.pristine = cls.root/'pristine'
+        cls.config = replace(load(cls.root, 'enhancer.toml'), instance_references=True,
+                             symbol_bookmarks=True, default_package='OpenCV.Core')
+        cls.record_file = cls.root/'qualification.json'
+        record = json.loads(cls.record_file.read_bytes())
+        record['schema_version'] = 2
+        record['instances'][FLOAT32]['mat_conversion'] = COPY
+
+        pages = {FLOAT64: ('Float64', DOUBLE_PAGE, 3),
+                 **{key: (element, page, 4) for key, (element, page) in FOUR.items()}}
+        links = ''
+        for key, (element, page, size) in pages.items():
+            name = f'OpenCV.Core.{element}_Matx{size}x{size}'
+            spec = key.replace('.', '-') + '.ads'
+            shutil.copyfile(FIXTURES/'fixed-matrices'/spec, cls.root/'source'/spec)
+            shutil.copyfile(FIXTURES/'fixed-matrices'/page, cls.pristine/'api'/page)
+            record['source_sha256']['source/' + spec] = digest((cls.root/'source'/spec).read_bytes())
+            record['instances'][key] = dict(
+                package=name, template='opencv.core.fixed_matrices', element_type=element + '_Value',
+                element_owner='opencv', dimensions=[size, size], mat_conversion=None)
+            links += f'<li><a href={page} target=document-content>{name}</a>'
+        index = cls.pristine/'api/index.html'
+        anchor = '>OpenCV.Core.Float32_Matx3x3</a>'
+        index.write_text(index.read_text().replace(anchor, anchor + links, 1))
+        record['native_sha256'] = hashes(cls.pristine)
+        cls.record = record
+        cls.source = packages(cls.config)
+        cls.native = snapshot(cls.config, cls.pristine)
+
+    def pinned(self, record=None):
+        payload = sorted_json(self.record if record is None else record)
+        self.record_file.write_text(payload)
+        return replace(self.config, generic_instances=dict(self.config.generic_instances,
+                                                            sha256=digest(payload.encode())))
+
+    def test_four_distinct_identities_dimensions_and_copy_relationships(self):
+        config = self.pinned()
+        instances, _ = qualification(config, self.source, self.native)
+        rendered, counts = summaries(config, self.source, self.native)
+        approved = targets(config, self.source, self.native, rendered)
+        self.assertEqual(counts['matrix_summaries'], 4)
+        self.assertEqual(counts['generic_conversion_package_links'], 1)
+        # Four vector summaries of 4 links, four matrix summaries of 5, one Mat copy.
+        self.assertEqual(counts['generic_summary_links'], 37)
+        self.assertEqual(len({approved[key + '.matrix'].page for key in ALL}), 4)
+        for key in ALL:
+            with self.subTest(key=key):
+                size = 4 if key in FOUR else 3
+                element = 'Float32' if 'float32' in key else 'Float64'
+                self.assertEqual(instances[key]['dimensions'], [size, size])
+                self.assertEqual(instances[key]['element_type'], element + '_Value')
+                summary = approved[key + '.matrix'].summary
+                self.assertIn(f'{size} &#215; {size} array of {element}_Value elements', summary)
+                self.assertIn('Instance: ' + instances[key]['package'] + '</p>', summary)
+                self.assertEqual(COPY in summary, key == FLOAT32)
+                self.assertNotIn(key + '.matrix', verified_types(self.native, self.source))
+
+    def test_wrong_metadata_and_omitted_4x4_instances_are_rejected(self):
+        for key, (element, _) in FOUR.items():
+            other = 'Float64' if element == 'Float32' else 'Float32'
+            cases = (
+                ('dimensions', [3, 3], 'associations changed'),
+                ('dimensions', [4, 3], 'associations changed'),
+                ('element_type', other + '_Value', 'associations changed'),
+                ('package', f'OpenCV.Core.{other}_Matx4x4', 'associations changed'),
+                ('template', 'opencv.core.vectors', 'invalid qualified instance|associations changed'),
+                ('mat_conversion', COPY, 'matrix copy relationship'),
+                ('mat_conversion', f'OpenCV.Core.{element}_Matx4x4_Conversions', 'matrix copy relationship'),
+            )
+            for field, value, reason in cases:
+                with self.subTest(key=key, field=field, value=value):
+                    record = copy.deepcopy(self.record)
+                    record['instances'][key][field] = value
+                    if value == 'opencv.core.vectors':
+                        del record['instances'][key]['mat_conversion']
+                    with self.assertRaisesRegex(ValueError, reason):
+                        qualification(self.pinned(record), self.source, self.native)
+            with self.subTest(key=key, omitted=True):
+                record = copy.deepcopy(self.record)
+                del record['instances'][key]
+                with self.assertRaisesRegex(ValueError, 'additional instances'):
+                    qualification(self.pinned(record), self.source, self.native)
+
+    def test_schema_1_cannot_describe_a_4x4_instance(self):
+        record = copy.deepcopy(self.record)
+        record['schema_version'] = 1
+        for item in record['instances'].values():
+            item.pop('mat_conversion', None)
+        with self.assertRaisesRegex(ValueError, 'unsupported legacy matrix conversion relationship'):
+            qualification(self.pinned(record), self.source, self.native)
+
+    def test_publication_is_deterministic_idempotent_and_fails_closed(self):
+        config = self.pinned()
+        with TemporaryDirectory() as temp:
+            def published(name):
+                site = Path(temp)/name
+                shutil.copytree(self.pristine, site)
+                enhance(config, site)
+                verify(config, site)
+                return site, {p.relative_to(site).as_posix(): p.read_bytes()
+                              for p in site.rglob('*') if p.is_file()}
+
+            site, first = published('first')
+            self.assertEqual(published('second')[1], first)
+            enhance(config, site)
+            self.assertEqual({p.relative_to(site).as_posix(): p.read_bytes()
+                              for p in site.rglob('*') if p.is_file()}, first)
+            # A resealed swap between the two 4x4 precisions is still detected.
+            index = site/'api/index.html'
+            (key32, (_, page32)), (key64, (_, page64)) = FOUR.items()
+            correct = f'href="{page64}#{ANCHOR}" data-instance="{key64}.matrix"'
+            original = index.read_text()
+            self.assertIn(correct, original)
+            index.write_text(original.replace(correct, correct.replace(page64, page32), 1))
             manifest = site/'api/presentation.json'
             payload = json.loads(manifest.read_bytes())
             payload['output_sha256']['api/index.html'] = digest(index.read_bytes())

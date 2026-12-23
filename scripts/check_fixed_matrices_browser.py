@@ -16,19 +16,27 @@ from ada_gnatdoc_enhancer.util import require, sorted_json
 from check_nested_packages_browser import Quiet
 
 
-def run(site, evidence):
+def run(site, evidence, affine=False):
     from playwright.sync_api import expect, sync_playwright
 
     evidence.mkdir(parents=True, exist_ok=False)
     records = json.loads((site/'api/gnatdoc-search-index.json').read_bytes())['records']
     names = ['OpenCV.Core.Float32_Matx3x3', 'OpenCV.Core.Float64_Matx3x3']
+    wanted = {'Quaternions': ('From_Rotation_Matrix', 'To_Rotation_Matrix'),
+              'Float32_Matx3x3_Conversions': ('To_Mat', 'To_Matx3x3')}
+    if affine:
+        names += ['OpenCV.Core.Float32_Matx4x4', 'OpenCV.Core.Float64_Matx4x4']
+        wanted['Affine_Transforms'] = ('From_Matrix', 'From_Linear', 'Linear_Part',
+                                       'Rotate_By_Matrix', 'To_Matrix')
+    wanted = {f'OpenCV.Core.{package}.{operation}'
+              for package, operations in wanted.items() for operation in operations}
     packages = {r['name']: r['href'] for r in records if r['kind'] == 'package'}
-    require(packages[names[0]] != packages[names[1]], 'shared matrix destination')
+    require(len({packages[n] for n in names}) == len(names), 'shared matrix destination')
     require(not any(r['name'] in {n + '.Matrix' for n in names} for r in records),
             'synthetic instance member entered native search')
-    operations = [r for r in records if r['name'] in {
-        'OpenCV.Core.Quaternions.From_Rotation_Matrix', 'OpenCV.Core.Quaternions.To_Rotation_Matrix'}]
-    require(len(operations) == len({r['href'] for r in operations}) == 4, 'bad rotation search inventory')
+    operations = [r for r in records if r['name'] in wanted]
+    require(len(operations) == len({r['href'] for r in operations}) == (16 if affine else 6),
+            'bad matrix operation search inventory')
     report = dict(views=[], errors=[], external_requests=[])
     with TemporaryDirectory() as directory, ThreadingHTTPServer(
             ('127.0.0.1', 0), partial(Quiet, directory=directory)) as server:
@@ -76,7 +84,9 @@ def run(site, evidence):
                             at(packages[name])
                             expect(frame.locator('h1')).to_have_text(name)
                             summary = frame.locator('#'+ANCHOR)
-                            expect(summary).to_contain_text('3 × 3 array of '+name.split('.')[-1].split('_')[0]+'_Value')
+                            element, shape = name.rsplit('.', 1)[1].split('_Matx')
+                            rows, columns = shape.split('x')
+                            expect(summary).to_contain_text(f'{rows} × {columns} array of {element}_Value')
                             copy_link = summary.get_by_role('link', name=names[0]+'_Conversions', exact=True)
                             expect(copy_link).to_have_count(int(name == names[0]))
                             if name == names[0]:
@@ -112,9 +122,18 @@ def run(site, evidence):
                             at(packages[name]+'#'+ANCHOR)
                             page.go_back()
                             at(r['href'])
+                            unit = r['name'].rsplit('.', 1)[0].lower().replace('.', '-')
                             for extension, label in (('ads', 'View specification'), ('adb', 'View body')):
-                                source_view(heading.locator(f'xpath=following-sibling::a[normalize-space()="{label}"][1]'),
-                                            'opencv-core-quaternions.'+extension, operation, filename)
+                                # Only this operation's own links, never the next one's.
+                                source = heading.locator(
+                                    f'xpath=following-sibling::a[normalize-space()="{label}"]'
+                                    f'[preceding-sibling::h4[1][@id="{anchor}"]]')
+                                # From_Linear bodies are a recorded profile omission.
+                                present = not (extension == 'adb' and operation == 'From_Linear')
+                                expect(source).to_have_count(int(present))
+                                if not present:
+                                    continue
+                                source_view(source, unit+'.'+extension, operation, filename)
                                 page.goto(prefix+'index.html')
                                 page.locator('#package-search').fill(r['name'])
                                 page.locator('#documentation-search-results').get_by_role(
@@ -135,5 +154,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--site', required=True, type=Path)
     parser.add_argument('--evidence', required=True, type=Path)
+    parser.add_argument('--affine', action='store_true',
+                        help='CORE-AFFINE-001 site: require the two 4x4 matrices and affine operations')
     args = parser.parse_args()
-    run(args.site, args.evidence)
+    run(args.site, args.evidence, args.affine)
