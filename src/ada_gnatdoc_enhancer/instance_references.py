@@ -118,7 +118,8 @@ def resolve(name, text, start, end, pkg, source, approved):
     # The released reading consumes the preceding semicolon, so it misses every
     # second consecutive clause. It is retained for schema-1 output parity;
     # schema-2 matrix records look behind instead and read all of them.
-    boundary = r'(?:^|(?<=;))' if any(t.every_import for t in approved.values()) else r'(?:^|;)'
+    every_import = any(getattr(t, 'every_import', False) for t in approved.values())
+    boundary = r'(?:^|(?<=;))' if every_import else r'(?:^|;)'
     for clause in re.finditer(boundary + r'\s*with\s+([^;]+);', context, re.I):
         imports.update(n.strip().lower() for n in clause[1].split(','))
     if '.' not in owner:
