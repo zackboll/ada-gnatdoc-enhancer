@@ -11,37 +11,59 @@ documents supported rules, compiler-confirmed coverage on pinned inputs, the
 [reproducible qualification runbook](docs/body-navigation-qualification.md) and
 downstream adoption requirements.
 
-## Official release: v0.1.9
+## Official release: v0.1.10
 
-Official [v0.1.9](https://github.com/zackboll/ada-gnatdoc-enhancer/releases/tag/v0.1.9)
-(published 2026-12-11) adds verified expression-function destinations to the
-v0.1.8 static source highlighting and specification/ordinary-body navigation.
+Official [v0.1.10](https://github.com/zackboll/ada-gnatdoc-enhancer/releases/tag/v0.1.10)
+(published 2026-12-19 from `9dbc8bc`) collects the work merged after v0.1.9.
+Under the existing schema-2 opt-in, implementation navigation resolves more Ada
+profile forms (BODY-004A/B/C) and USE-visible subtype marks (BODY-005), with
+optional, separately reviewed supplemental evidence. Declarations with
+overriding indicators, `is abstract`/`is null` completions (PUBLICATION-001),
+abbreviated commented enumerations (PUBLICATION-002) and renamings of another
+package's subprogram (PUBLICATION-004) publish instead of being rejected, and
+the optional `sources.language_mode` (PUBLICATION-003) names the GNAT mode.
+Source pages link back to their API page (SOURCE-RETURN-001). See the
+[v0.1.10 release record](docs/release-0.1.10-qualification.md).
 Without `[source_view]` browsing stays off; schema 1 publishes selected
 specifications only, and schema 2 additionally publishes authorized complete
 bodies. See [source visibility and configuration](docs/source-view.md),
-[v0.1.9 release qualification](docs/release-0.1.9-qualification.md),
 [source blocks](docs/source-backed-blocks.md) and
 [compiler-verified examples](docs/compiler-verified-examples.md).
 
-## v0.1.10 preparation (not published)
+## v0.1.11 release candidate (GNATDOC-REL-024)
 
-The v0.1.10 candidate collects the work merged since v0.1.9. Under the existing
-schema-2 opt-in, implementation navigation resolves more Ada profile forms
-(BODY-004A/B/C) and USE-visible subtype marks (BODY-005), with optional,
-separately reviewed supplemental evidence. Declarations with overriding
-indicators, `is abstract`/`is null` completions (PUBLICATION-001) and
-abbreviated commented enumerations (PUBLICATION-002) and renamings of another
-package's subprogram (PUBLICATION-004) now publish instead of being rejected.
-Source pages link back to their API page (SOURCE-RETURN-001). No configuration change is needed. See the
-[v0.1.10 release record](docs/release-0.1.10-qualification.md).
+The v0.1.11 candidate is merged main `f203d5d` with only its version advanced.
+It adds two changes made after v0.1.10; neither needs a configuration change.
+See the [v0.1.11 release record](docs/release-0.1.11-qualification.md).
+
+* **Qualified character literals (PUBLICATION-005).** `Character'('A')` in a
+  specification is read as a qualified expression, so the package's
+  declarations keep their source links and search entries. Declaration
+  inventories follow the file's language mode. A package whose declaration
+  boundaries cannot be established, or whose GNATdoc entity list documents a
+  declaration the source inventory lacks, is rejected instead of being
+  published without its declarations. A successfully inventoried empty package
+  is still accepted. See
+  [qualified character literals](docs/qualified-character-literals-publication-005.md).
+* **Public nested generic packages (PUBLICATION-006).** GNATdoc pages of
+  supported public generic packages nested in a library package are
+  published, each with verified package and declaration ownership and its own
+  destinations, including same-named sibling declarations. All share the one
+  source page of their library specification. Exact C-import profiles
+  reconcile, qualified and unqualified search works, and navigation works
+  without JavaScript. Official v0.1.10 rejects such sites. See
+  [nested generic packages](docs/nested-generic-packages.md).
+
+There is still no general Ada semantic resolver. Unsupported nested package
+forms are rejected, nested generic callables get no implementation links, and
+warnings for a shared nested specification are not attributed to a nested
+package.
 
 GNATDOC-027 adds static Ada fence and exact-source landing-example highlighting,
 with optional conservative source/native-verified API links. It is disabled by
-default. Profiles unaffected by the two enhancements differ from official
-v0.1.5 only in the version-bound presentation manifest. See [configuration and limitations](docs/ada-examples.md).
-Preparation archives are not public release assets; publication is not authorized.
+default. See [configuration and limitations](docs/ada-examples.md).
 
-### Declaration markers and abbreviated enumerations (in the v0.1.10 candidate)
+### Declaration markers, enumerations, language modes and renamings (v0.1.10)
 
 GNATDOC-PUBLICATION-001 accepts overriding indicators and `is abstract`/`is
 null` completions, which GNATdoc 26.0.0 never renders, as source-owned
@@ -66,17 +88,7 @@ Ada.Strings.Unbounded.To_Unbounded_String;`, if GNATdoc's rendering is exactly
 its specification. The renaming keeps its own anchor and source link; no target
 is claimed or linked. See
 [cross-package renamings](docs/cross-package-renamings-publication-004.md).
-These changes are part of the unpublished v0.1.10 candidate; none is released.
-
-### Qualified character literals (after v0.1.10)
-
-GNATDOC-PUBLICATION-005 reads `Character'('A')` in a specification as a
-qualified expression, so the package's declarations keep their source links and
-search entries. A callable, type or subtype that GNATdoc documents can no longer
-be left out of them while publication succeeds. See
-[qualified character literals](docs/qualified-character-literals-publication-005.md).
-Official v0.1.10 was published from `9dbc8bc`, before this change, and does not
-contain it. This change is not released.
+These four changes are part of official v0.1.10.
 
 Offline full-documentation search is available through the versioned opt-in
 `[search]` configuration. See [documentation search](docs/documentation-search.md)
@@ -96,22 +108,23 @@ has **no runtime dependencies** and needs neither Ada nor GNATdoc at installatio
 
 ## Install a standalone distribution
 
-For candidate qualification, build from the exact reviewed source commit with
-`python -m build` and verify its archive audit and SHA-256 inventory. The examples
-below name v0.1.10 candidate artifacts, not a published release. Never
-replace official v0.1.9 assets. See the [publication gates](docs/releasing.md).
+Download the wheel or sdist of a published release from its GitHub release
+page and check it against that release's `SHA256SUMS`. The examples below name
+v0.1.11 artifacts; until v0.1.11 is published they are release-candidate
+builds, never public assets. Never replace a published asset. See the
+[publication gates](docs/releasing.md).
 
 ```sh
 python3 -m venv /tmp/enhancer-env
-/tmp/enhancer-env/bin/python -m pip install /path/to/ada_gnatdoc_enhancer-0.1.10-py3-none-any.whl
+/tmp/enhancer-env/bin/python -m pip install /path/to/ada_gnatdoc_enhancer-0.1.11-py3-none-any.whl
 /tmp/enhancer-env/bin/gnatdoc-enhancer --version
 /tmp/enhancer-env/bin/gnatdoc-enhancer --help
 # Alternative: standalone sdist (requires the build backend).
-/tmp/enhancer-env/bin/python -m pip install /path/to/ada_gnatdoc_enhancer-0.1.10.tar.gz
+/tmp/enhancer-env/bin/python -m pip install /path/to/ada_gnatdoc_enhancer-0.1.11.tar.gz
 ```
 
 Optional Markdown guides require the `guides` extra: install the wheel as
-`'/path/to/ada_gnatdoc_enhancer-0.1.10-py3-none-any.whl[guides]'` or preinstall
+`'/path/to/ada_gnatdoc_enhancer-0.1.11-py3-none-any.whl[guides]'` or preinstall
 `markdown-it-py==3.0.0` and `mdurl==0.1.2`. For offline use, provision those
 wheels and the sdist build requirements in advance, then use `--no-index` and
 `--find-links`. The renderer is optional; it is not bundled into the wheel.
@@ -239,7 +252,8 @@ python scripts/test_installed.py --fixtures tests/fixtures
 Synthetic conformance never substitutes for independently pinned real sites.
 Historical campaigns remain under `docs/evidence/`; current release results and
 source/artifact identities are described in
-[v0.1.10 release record](docs/release-0.1.10-qualification.md). Historical
+[v0.1.11 release record](docs/release-0.1.11-qualification.md). Historical
+[v0.1.10 qualification](docs/release-0.1.10-qualification.md),
 [v0.1.9 qualification](docs/release-0.1.9-qualification.md),
 [v0.1.8 qualification](docs/release-0.1.8-qualification.md),
 [v0.1.7 qualification](docs/release-0.1.7-qualification.md),
@@ -252,7 +266,7 @@ source/artifact identities are described in
 [v0.1.0 qualification](docs/release-0.1.0-qualification.md) remains historical.
 
 For upgrades, regenerate from pristine native output: the version-bound
-presentation manifest changes from `0.1.9` to `0.1.10`, so do not carry an
+presentation manifest changes from `0.1.10` to `0.1.11`, so do not carry an
 old manifest into release verification. Recheck source, native, warning,
 coverage, guide and browser baselines in a separate consumer PR. See
 [migration](docs/migration.md), the [consumer matrix](docs/release-compatibility.md),

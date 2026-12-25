@@ -19,7 +19,39 @@ No consumer migrations, source-policy changes, deployment or publication are
 performed by release preparation. Shared-package release is not consumer approval.
 See [release compatibility](release-compatibility.md).
 
-## Upgrade from official 0.1.9 to the 0.1.10 candidate
+## Upgrade from official 0.1.10 to 0.1.11
+
+No configuration migration is required. v0.1.10 configurations, schema-1 and
+schema-2 native pins, and optional supplemental pins remain valid; source
+browsing stays off without `[source_view]`. Regenerate from pristine GNATdoc
+26.0.0 output: `verify` rejects a carried-over 0.1.10 presentation manifest.
+Verify that the distribution, module, CLI and manifest all report `0.1.11`.
+
+For every input v0.1.10 published correctly, in every browsing mode, only the
+version field changes. No destination is lost, moved or reassigned, and
+package-body links are unchanged. Two kinds of input change:
+
+* **Qualified character literals.** A specification such as
+  `procedure Put (Value : Character := Character'('A'));` made v0.1.10 publish
+  its package without the following declarations. v0.1.11 publishes them with
+  source links, search records and, under schema 2, implementation links or
+  explicit omissions. A package whose declarations cannot be inventoried, or
+  whose GNATdoc entity list documents a declaration the source lacks, is now
+  **rejected** instead of published incompletely. Fix the source or report the
+  construct; do not suppress the error.
+* **Public nested generic packages.** v0.1.10 rejected a site with GNATdoc
+  pages for public generic packages nested in a library package
+  (`unrecognized or duplicated native package`). v0.1.11 publishes supported
+  forms. If `sources.expected_packages` is set, add the qualified nested names.
+  For operation navigation, categorize each nested package separately. Nested
+  packages share their library specification's single source page and pin
+  entry; review a regenerated schema-1 or schema-2 pin before publication.
+  Nested generic callables get no implementation link.
+
+Requalify source-enabled consumers. See the
+[v0.1.11 record](release-0.1.11-qualification.md).
+
+## Historical upgrade from official 0.1.9 to 0.1.10
 
 No configuration migration is required: v0.1.9 configurations, schema-1 and
 schema-2 native pins and optional supplemental pins remain valid, and source

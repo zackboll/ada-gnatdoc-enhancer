@@ -1,10 +1,69 @@
 # Changelog
 
-## 0.1.10 — release preparation (GNATDOC-REL-022; not published)
+## 0.1.11 — release candidate (GNATDOC-REL-024)
 
-Candidate built from merged main `ece4ffc4b4739a7dd8d4d484b56878c8c06690c6`
-(including PRs #51, #53 and #54). The only runtime change from that tree is the version
-literal. Publication requires separate authorization. See the
+Candidate built from merged main `f203d5d62efe9a7e1b52b68b605676a3bd9f4953`
+(PRs #55 and #57). The only runtime change from that tree is the version
+literal. See the [release record](docs/release-0.1.11-qualification.md).
+
+### Production functionality
+
+* **Qualified character literals** (PUBLICATION-005, PR #55): every reader of
+  Ada text takes an apostrophe after a name, a literal, a closing bracket, or
+  `all`, `delta` or `digits` for a tick, as GNAT does, so `Character'('A')` no
+  longer ends a declaration early. Declaration inventories use the reserved
+  words of the file's language mode.
+* **No silent declaration omissions** (PUBLICATION-005): a package whose
+  declaration boundaries cannot be established is rejected before publication,
+  whatever its native page lists. So is a GNATdoc entity list that documents a
+  callable, type or subtype the source inventory lacks, and a quotation mark or
+  apostrophe no lexical rule explains. A successfully inventoried empty package
+  is still published. Releases up to 0.1.10 published such packages without
+  their declarations and without a message.
+* **Public nested generic packages** (PUBLICATION-006, PR #57, issue #56):
+  GNATdoc pages of supported public generic packages nested in a library
+  package specification are published. Package and declaration ownership is
+  verified against the source and GNATdoc 26's destination identities, so
+  same-named sibling declarations keep distinct destinations. All nested
+  packages share their library specification's one source page and pin entry;
+  no standalone nested source file is created. An exact projection reconciles
+  `with Import, Convention => C, External_Name => "…"` profiles. Qualified
+  and unqualified search and JavaScript-disabled navigation work.
+
+### Qualification tooling (no runtime effect)
+
+* REL-024 release authorities (`release_0111_authorities.py`), comparator
+  (`compare_release_0110_0111.py`) and qualification driver
+  (`qualify_release_0110_0111.py`) against the official v0.1.10 wheel and
+  frozen merged main, with fail-closed contract tests
+  (`tests/test_release_0110_0111.py`). Active source-view, expression,
+  source-return and BODY projections advance to the v0.1.11 engine; their
+  historical contracts are unchanged.
+
+### Publication differences from official v0.1.10
+
+The presentation manifest's `enhancer_version` is `0.1.11`. For every retained
+input, in every browsing mode, nothing else changes. Inputs with qualified
+character literals, which v0.1.10 published without some declarations, gain
+those declarations' source links, search records and implementation links;
+every v0.1.10 destination is kept. Sites with supported public nested generic
+packages, which v0.1.10 rejected, now publish. No configuration change is
+required. See [migration](docs/migration.md).
+
+### Known limitations
+
+* No general Ada semantic resolver; matching remains lexical and conservative.
+* Unsupported nested package forms (private, ordinary, local, body-scope,
+  unsupported formals) are still rejected.
+* Nested generic callables have no implementation links.
+* Warnings for a shared nested specification are not attributed to the nested
+  package.
+
+## 0.1.10 — published 2026-12-19 (GNATDOC-REL-022 preparation history)
+
+Published from merged main `9dbc8bc91a0f916d033c62a5f2e106bf44036e2a`, the
+candidate built from `ece4ffc4b4739a7dd8d4d484b56878c8c06690c6` (PRs #51, #53
+and #54) with only its version literal changed. See the
 [release record](docs/release-0.1.10-qualification.md).
 
 ### Production functionality

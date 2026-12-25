@@ -1,13 +1,14 @@
 """BODY-004B byte projection; historical comparisons retain their old contract.
 
-Baselines are always v0.1.9 engines. With ``release=True`` the candidate is the
-v0.1.10 release engine and the projection additionally applies exactly the
-release-version line transition of ``compare_release_019_0110``.
+Baselines are always v0.1.9 engines. With ``release=True`` (historical: v0.1.10)
+or a release version ('0.1.10', '0.1.11') the candidate is that release engine
+and the projection additionally applies exactly its release-version line
+transitions (``compare_release_0110_0111.release_transition``).
 """
 from compare_expression_destinations import project_additions
 from compare_release_016_017 import files, require
 from compare_release_017_018 import MANIFEST, manifest, sha
-from compare_release_019_0110 import advance
+from compare_release_0110_0111 import release_transition
 
 
 TRANSITIONS = {'unsupported-or-unresolved-profile', 'unsupported-or-nonconformant-body-profile'}
@@ -43,7 +44,7 @@ def compare(baseline, candidate, *, schema, authorized=None, release=False, back
     wanted = project_additions(old, a, schema=schema, destinations=destinations, omission=omissions,
                                kinds=('procedure', 'function'))
     if release:
-        wanted[MANIFEST] = advance(wanted[MANIFEST])
+        wanted[MANIFEST] = release_transition(wanted[MANIFEST], release)
     if backlinks is not None:
         from qualify_source_return import project_backlinks
         wanted = project_backlinks(wanted, backlinks)

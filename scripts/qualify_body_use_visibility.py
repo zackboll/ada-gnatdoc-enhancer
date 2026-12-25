@@ -18,7 +18,7 @@ from compare_body_package_resolution import compare as compare_prior
 from compare_expression_destinations import project_additions
 from compare_release_016_017 import files, require
 from compare_release_017_018 import MANIFEST, manifest
-from compare_release_019_0110 import advance
+from compare_release_0110_0111 import release_transition
 from qualify_body_aliased_formals import (BASELINE, calls, expect_rejection, fingerprint, fixture_acquisition,
                                          previous_publications, prior_options, read)
 from qualify_body_package_mel import check_frozen, render, runtime_sources
@@ -216,19 +216,19 @@ def use_at(ali, path, line, written, owner):
 
 
 def candidate_release():
-    """Whether the in-process candidate engine is the v0.1.10 release (never read from candidate bytes)."""
+    """The release of the in-process candidate engine, or None for a v0.1.9 engine (never read from candidate bytes)."""
     from ada_gnatdoc_enhancer import __version__
 
-    require(__version__ in ('0.1.9', '0.1.10'), 'unexpected candidate engine version')
-    return __version__ == '0.1.10'
+    require(__version__ in ('0.1.9', '0.1.10', '0.1.11'), 'unexpected candidate engine version')
+    return None if __version__ == '0.1.9' else __version__
 
 
 def compare(baseline, candidate, rows, *, compile_evidence, schema=2, backlinks=None):
     """Project bytes only from independently reconstructed compiler evidence.
 
     Baselines are frozen v0.1.9 engines; the candidate is produced in-process.
-    A v0.1.10 engine additionally carries exactly the release-version line
-    transition, nothing else.
+    A release engine (v0.1.10, v0.1.11) additionally carries exactly its
+    release-version line transitions, nothing else.
     """
     release = candidate_release()
     if schema != 2:
@@ -259,7 +259,7 @@ def compare(baseline, candidate, rows, *, compile_evidence, schema=2, backlinks=
     projected = project_additions(old, data, schema=2, destinations=proven, omission=reasons,
                                   kinds=('function', 'procedure'))
     if release:
-        projected[MANIFEST] = advance(projected[MANIFEST])
+        projected[MANIFEST] = release_transition(projected[MANIFEST], release)
     if backlinks is not None:
         projected = project_backlinks(projected, backlinks)
     changed = sorted(n for n in old if old[n] != new[n])
