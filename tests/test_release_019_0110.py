@@ -17,6 +17,7 @@ from unittest.mock import patch
 with patch.object(sys, 'path', [str(Path(__file__).resolve().parents[1]/'scripts'), *sys.path]):
     audit = importlib.import_module('compare_release_019_0110')
     authorities = importlib.import_module('release_0110_authorities')
+    development = importlib.import_module('check_release_0111_successor')
     package = importlib.import_module('compare_body_package_resolution')
     aliases = importlib.import_module('compare_body_aliased_formals')
     importlib.import_module('qualify_source_return')
@@ -559,17 +560,24 @@ class RuntimeSubjects(unittest.TestCase):
             self.rejects('unexpected runtime directory', release_qualifier.subject, candidate, self.frozen,
                          self.release)
 
-    def test_classification_ends_at_this_tree(self):
-        # Each classified runtime file has, in this tree, the content its last classification records.
+    def test_classification_ends_at_the_next_release_epoch(self):
+        # A post-v0.1.11 edit may supersede a historical digest, but must start with it.
+        # Check unchanged paths against the shipped tree, without requiring Git history in the sdist.
         root = Path(__file__).resolve().parents[1]
         final = {}
+        next_epoch = {}
+        for _, files in development.SUCCESSORS:
+            for name, (before, _) in files.items():
+                next_epoch.setdefault(name, before)
         for _, files in authorities.SUCCESSORS:
             final.update({name: after for name, (_, after) in files.items()})
         self.assertTrue(final)
         for name, after in sorted(final.items()):
             with self.subTest(name):
                 path = root/name
-                self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest() if path.exists() else None, after)
+                actual = next_epoch[name] if name in next_epoch else (
+                    hashlib.sha256(path.read_bytes()).hexdigest() if path.exists() else None)
+                self.assertEqual(actual, after)
         self.assertNotIn(self.INIT, final)
         self.assertNotIn('pyproject.toml', final)
 

@@ -19,6 +19,7 @@ with patch.object(sys, 'path', [str(Path(__file__).resolve().parents[1]/'scripts
     qualifier = importlib.import_module('qualify_release_0110_0111')
     historical_runner = importlib.import_module('qualify_historical_0110')
     nested = importlib.import_module('qualify_nested_legacy')
+    development = importlib.import_module('check_release_0111_successor')
 
 
 def sha(data):
@@ -669,15 +670,15 @@ class RetainedNestedComparison(Publications):
 class WorkflowAuthorities(unittest.TestCase):
     """CI gives each advanced gate the authorities that its own script accepts."""
 
-    # Candidate script -> the official wheel environment it verifies (SOURCE-RETURN-001 keeps v0.1.9).
+    # Published script -> official wheel environment (SOURCE-RETURN-001 keeps v0.1.9).
     GATES = {'qualify_expression_compatibility.py': 'official-0110-env',
              'qualify_source_view.py': 'official-0110-env',
              'qualify_source_return.py': 'body-019-env'}
 
-    def test_candidate_gates_receive_frozen_main_and_the_matching_wheel(self):
+    def test_published_source_gates_receive_frozen_main_and_the_matching_wheel(self):
         workflow = (Path(__file__).resolve().parents[1]/'.github/workflows/ci.yml').read_text()
         worktrees = dict(re.findall(r'worktree add --detach "\$RUNNER_TEMP/([\w.-]+)" ([0-9a-f]{40})', workflow))
-        variables, found = {}, set()
+        variables, found = {}, []
 
         def expand(text):
             return re.sub(r'"?\$(?:\{(\w+)(?:\[@\])?\}|(\w+))"?',
@@ -689,19 +690,53 @@ class WorkflowAuthorities(unittest.TestCase):
             if assigned:
                 variables[assigned[1]] = expand(assigned[2].removeprefix('(').removesuffix(')'))
                 continue
-            gate = re.match(r'python (?:-O )?"?(?:\$GITHUB_WORKSPACE/)?scripts/(qualify_\w+\.py)"? ', line)
+            gate = re.search(r'python (?:-O )?"?\$published/scripts/(qualify_\w+\.py)"? ', line)
             if gate is None or gate[1] not in self.GATES:
                 continue
             command = expand(line)
             frozen = re.findall(r'--frozen-main "?\$RUNNER_TEMP/([\w.-]+)', command)
             python = re.findall(r'--(?:baseline|official)-python "?\$RUNNER_TEMP/([\w.-]+)/', command)
+            self.assertEqual(worktrees['published-0111'], development.PUBLISHED)
+            self.assertTrue(line.startswith('PYTHONPATH="$published/src" '), line)
+            self.assertEqual(variables['published'], '"$RUNNER_TEMP/published-0111"')
             self.assertEqual(([worktrees.get(n) for n in frozen], python),
                              ([authorities.FROZEN], [self.GATES[gate[1]]]), line)
-            found.add(gate[1])
-        self.assertEqual(found, set(self.GATES))
+            found.append(gate[1])
+        self.assertCountEqual(found, [*self.GATES, 'qualify_expression_compatibility.py'])
+
+    def test_release_and_retained_profile_gates_use_published_worktree(self):
+        workflow = (Path(__file__).resolve().parents[1]/'.github/workflows/ci.yml').read_text()
+        worktree = '$RUNNER_TEMP/examples-release-0111'
+        self.assertEqual(re.findall(rf'worktree add --detach "{re.escape(worktree)}" (\S+)', workflow),
+                         [development.PUBLISHED])
+        gate = [line for line in workflow.splitlines() if '/scripts/qualify_release_0110_0111.py' in line]
+        self.assertEqual(len(gate), 1)
+        for part in (f'PYTHONPATH="{worktree}/src"', f'--repository "{worktree}"',
+                     f'"{worktree}/scripts/qualify_release_0110_0111.py"',
+                     '--frozen-main "$RUNNER_TEMP/examples-release-0111-main"',
+                     '--official-python "$RUNNER_TEMP/official-0110-env/bin/python"',
+                     '--official-sdist "$RUNNER_TEMP/official-0110/ada_gnatdoc_enhancer-0.1.10.tar.gz"'):
+            self.assertIn(part, gate[0])
+        self.assertIn(f'published="{worktree}"', workflow)
+        retained = [line for line in workflow.splitlines() if '/scripts/qualify_nested_legacy.py' in line]
+        self.assertEqual(len(retained), 2)
+        for line, mode in zip(retained, ('-B', '-B -O')):
+            self.assertIn('PYTHONPATH="$published/src"', line)
+            self.assertIn(f'{mode} "$published/scripts/qualify_nested_legacy.py" --repository "$published"', line)
+            self.assertIn('--baseline "$RUNNER_TEMP/release-0110-sites/candidate"', line)
 
 
 class PinnedAuthorities(unittest.TestCase):
+    def test_development_classification_matches_the_shipped_runtime(self):
+        root = Path(__file__).resolve().parents[1]
+        self.assertEqual((development.PUBLISHED, development.PUBLISHED_TREE),
+                         ('fab97ae8fa546f82cdf2fe3b0e4b59b89f1b0c8e', '5df2841f4abdf8242dfcd07dc9835862c367c69b'))
+        final = {name: after for _, files in development.SUCCESSORS for name, (_, after) in files.items()}
+        self.assertEqual(set(final), {'src/ada_gnatdoc_enhancer/generic_instances.py',
+                                      'src/ada_gnatdoc_enhancer/instance_references.py'})
+        for name, after in final.items():
+            self.assertEqual(sha((root/name).read_bytes()), after, name)
+
     def test_identities_are_pinned_independently_of_the_candidate(self):
         self.assertEqual((authorities.RELEASED, authorities.CANDIDATE), ('0.1.10', '0.1.11'))
         self.assertEqual((authorities.FROZEN, authorities.TREE),
@@ -801,6 +836,25 @@ class RuntimeSubject(unittest.TestCase):
         self.assertEqual(report['version_lines'], ['pyproject.toml', self.INIT])
         # A non-runtime file is outside the comparison.
         self.run_check(authorities.check_runtime, self.frozen, self.tree('docs', '0.1.11', {'README.md': 'other\n'}))
+
+    def test_development_binds_the_published_baseline_and_classifies_only_exact_changes(self):
+        release = self.tree('published', '0.1.11')
+        candidate = self.tree('development', '0.1.11', {self.INVENTORY: 'INVENTORY = 2\n'})
+        classification = (('feature', {self.INVENTORY: (sha(b'INVENTORY = 1\n'), sha(b'INVENTORY = 2\n'))}),)
+        with patch.object(development, 'SUCCESSORS', classification):
+            with self.assertRaisesRegex(ValueError, 'wrong published v0.1.11 commit/tree'):
+                development.check_development(release, candidate)
+            commit, tree = historical.git(release, 'rev-parse', 'HEAD', 'HEAD^{tree}').decode().splitlines()
+            with patch.object(development, 'PUBLISHED', commit), patch.object(development, 'PUBLISHED_TREE', tree):
+                development.check_development(release, candidate)
+                with self.assertRaisesRegex(ValueError, 'unclassified runtime package delta'):
+                    development.check_development(release, self.tree('wrong', '0.1.11'))
+                with self.assertRaisesRegex(ValueError, 'unclassified runtime package delta'):
+                    development.check_development(release, self.tree('version', '0.1.12', {
+                        self.INVENTORY: 'INVENTORY = 2\n'}))
+                (release/'README.md').write_text('dirty baseline\n')
+                with self.assertRaisesRegex(ValueError, 'dirty v0.1.11 candidate'):
+                    development.check_development(release, candidate)
 
     def test_any_other_runtime_delta_is_unclassified(self):
         for name, version, changes, message in (

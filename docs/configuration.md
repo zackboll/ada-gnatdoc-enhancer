@@ -170,6 +170,39 @@ symbol-enabled package navigation. It defaults to false and does not expand
 native-symbol bookmark eligibility. See the corrective section of the same
 document for the 25-instance boundary and explanatory history URL contract.
 
+### Multiple qualified fixed matrices
+
+The existing `[generic_instances]` configuration continues to reference a
+source-owned, explicitly SHA-256-pinned JSON record. Schema 1 is retained for
+historical records, including the original Float32 3 × 3 matrix. To qualify
+additional fixed matrices, use `schema_version: 2`. The top-level keys and
+vector entries are unchanged. Each matrix entry must additionally contain
+`"mat_conversion"`: either the exact qualified name of the observed `Mat`
+copy-conversion package, or `null` when the supported copy pair is absent.
+
+For example, the new entry in the CORE-QUAT-001 record is:
+
+```json
+"opencv.core.float64_matx3x3": {
+  "package": "OpenCV.Core.Float64_Matx3x3",
+  "template": "opencv.core.fixed_matrices",
+  "element_type": "Float64_Value",
+  "element_owner": "opencv",
+  "dimensions": [3, 3],
+  "mat_conversion": null
+}
+```
+
+The engine checks each identity and named literal association against the
+complete Ada declaration, its element subtype and the original GNATdoc page.
+The supported template and Float32/Float64 element families are bounded; an
+unlisted instance of the template, duplicate identity, or mismatched metadata
+stops publication. The optional copy-package link requires the exact public
+`To_Mat` and `To_Matx<rows>x<columns>` profiles for that instance in both Ada
+and GNATdoc. Other API relationships (such as quaternion rotation conversions)
+use the separately opted-in, source-verified incoming references. A summary
+anchor does not become a native declaration or a symbol search result.
+
 # Authored-content opt-in
 
 `guides.mode = "authored-markdown"` and `"authored-html"` require `manifest`
