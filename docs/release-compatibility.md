@@ -1,6 +1,33 @@
 # Consumer compatibility and adoption boundary
 
-## Official v0.1.9 → v0.1.10 candidate
+## Official v0.1.10 → v0.1.11
+
+Two authorities: the independently downloaded official v0.1.10 wheel
+(`a330ad5f…c553`) and frozen feature-complete main
+`f203d5d62efe9a7e1b52b68b605676a3bd9f4953` (PRs #55 and #57). The candidate's
+runtime tree differs from frozen main only in its two version lines
+(`release_0111_authorities.check_runtime`).
+
+* **Frozen main:** every input, in every browsing mode, is version-only
+  (`compare_release_0110_0111.compare`). This includes the newly supported
+  character-literal and nested-package inputs and pinned OpenCL Ada.
+* **Official v0.1.10, retained inputs:** version-only in every mode. Official
+  v0.1.10 already publishes the source returns, so nothing is projected.
+* **Official v0.1.10, qualified character literals:** v0.1.10 accepted these
+  inputs but published them incompletely. `compare_new_inputs` requires the
+  same file inventory, native page text and anchors, source text, assets and
+  manifest fields. Every v0.1.10 destination, source link and search record
+  must be kept. Each added destination and search record must be in GNAT's
+  committed inventory (`tests/character-literal-fixtures/gnat-inventory.json`),
+  point to v0.1.10's own native section of that declaration and match its
+  source. Every other changed byte must follow from those additions.
+* **Official v0.1.10, nested generic packages:** v0.1.10 rejects them. The
+  qualification reproduces that rejection with the official wheel and its own
+  pin script; the native bytes stay unchanged and no pin is written.
+
+See the [v0.1.11 record](release-0.1.11-qualification.md).
+
+## Historical official v0.1.9 → v0.1.10
 
 Two authorities: the independently downloaded official v0.1.9 wheel and frozen
 feature-complete main `ece4ffc4b4739a7dd8d4d484b56878c8c06690c6` (including

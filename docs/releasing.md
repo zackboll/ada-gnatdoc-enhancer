@@ -1,6 +1,43 @@
 # Auditable release preparation and later publication
 
-## GNATDOC-REL-022: v0.1.10 preparation only (current)
+## GNATDOC-REL-024: v0.1.11 qualification and publication (current)
+
+Refresh `main` and confirm PRs #55 and #57 in merged main
+`f203d5d62efe9a7e1b52b68b605676a3bd9f4953` (tree
+`441f02e0c688b5d18aa682dccdec21d909342914`; #57's reviewed head `9e013a8` has
+the same tree). Require the exact merged-main workflow to succeed, then request
+an integration freeze; if `main` advances, stop with `INTEGRATION_STALE` instead
+of requalifying automatically. Independently download all four official
+v0.1.10 assets and verify their GitHub digests, `SHA256SUMS` and the annotated
+tag (`e4f686ba`, peeling to `9dbc8bc`). Check that no v0.1.11 tag or release
+exists. Follow the [v0.1.11 release record](release-0.1.11-qualification.md)
+for the authorities, permitted differences and gates.
+
+The only runtime change from frozen main is the two version lines
+(`release_0111_authorities.check_runtime`). Qualify against the installed
+official v0.1.10 wheel and frozen main with
+`qualify_release_0110_0111.py`, including pinned OpenCL Ada; replay the
+historical PUBLICATION, BODY, SOURCE-RETURN and release gates; run the
+18-cell distribution matrix and the official-upgrade campaign. Reuse only
+hash-verified immutable inputs, never unverified earlier outcomes. Build
+candidate wheel and sdist from a clean `git archive`, and record provenance
+with `scripts/record_candidate_provenance.py --qualification`
+(`publication_authorized: false`).
+
+Open one non-draft PR against refreshed main with auto-merge disabled. Require
+both exact-head workflows, verify the synthetic merge tree and audit the
+downloaded artifacts. Then request independent manual technical review and
+stop: there is no approval on your own behalf, automated review, merge or
+publication before review. Zack's authorization covers publication of this
+exact qualified release after review and his merge. Publication then rebuilds
+fresh official artifacts from an immutable export of the approved merged
+commit, requalifies them, sets `publication_authorized: true` only in the new
+official provenance, creates annotated tag `v0.1.11` and a stable GitHub
+release with exactly four assets, and verifies the public bytes. GitHub is the
+only destination: no PyPI or other registry, no consumer change, and no
+historical release, tag or asset is modified.
+
+## Historical GNATDOC-REL-022: v0.1.10 preparation (subsequently published)
 
 Refresh `main` and confirm PRs #51, #53 and #54 in merged main
 `ece4ffc4b4739a7dd8d4d484b56878c8c06690c6` (tree
@@ -27,6 +64,9 @@ Request independent technical review. Keep `publication_authorized: false`;
 no approval on your own behalf, auto-merge, merge, tag, release, registry
 upload or consumer change. Publication and downstream adoption are separately
 authorized tasks that rebuild and requalify from approved merged main.
+
+v0.1.10 was published on 2026-12-19 from merged `9dbc8bc` (annotated tag
+`e4f686ba80b6514e62de655d40756258643b2dcd`).
 
 ## Historical GNATDOC-REL-021: v0.1.9 preparation (subsequently published)
 

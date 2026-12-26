@@ -86,15 +86,16 @@ class ReleaseArchiveIdentity(unittest.TestCase):
                      'ada_gnatdoc_enhancer-0.1.8/../escape',
                      'ada_gnatdoc_enhancer-0.1.9/module.py',
                      'ada_gnatdoc_enhancer-0.1.1/module.py',
-                     'ada_gnatdoc_enhancer-0.1.10/../escape',
-                     'ada_gnatdoc_enhancer-0.1.10/src//module.py'):
+                     'ada_gnatdoc_enhancer-0.1.10/module.py',
+                     'ada_gnatdoc_enhancer-0.1.11/../escape',
+                     'ada_gnatdoc_enhancer-0.1.11/src//module.py'):
             with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'unsafe sdist path'):
                 audit.sdist_files(self.sdist([name]))
-        name = 'ada_gnatdoc_enhancer-0.1.10/module.py'
+        name = 'ada_gnatdoc_enhancer-0.1.11/module.py'
         self.assertEqual(audit.sdist_files(self.sdist([name])), {'module.py': b'content'})
 
     def test_sdist_rejects_nonregular_and_duplicate_members(self):
-        name = 'ada_gnatdoc_enhancer-0.1.10/module.py'
+        name = 'ada_gnatdoc_enhancer-0.1.11/module.py'
         for kind in (tarfile.SYMTYPE, tarfile.LNKTYPE, tarfile.FIFOTYPE,
                      tarfile.CHRTYPE, tarfile.BLKTYPE):
             with self.subTest(kind=kind), self.assertRaisesRegex(ValueError, 'nonregular sdist member'):
@@ -112,7 +113,7 @@ class ReleaseArchiveIdentity(unittest.TestCase):
     def test_previous_release_source_version_is_rejected(self):
         with tempfile.TemporaryDirectory() as temporary:
             source = Path(temporary)
-            for version in ('0.1.3', '0.1.4', '0.1.5', '0.1.6', '0.1.7', '0.1.8', '0.1.9', '0.1.1'):
+            for version in ('0.1.3', '0.1.4', '0.1.5', '0.1.6', '0.1.7', '0.1.8', '0.1.9', '0.1.10', '0.1.1'):
                 with self.subTest(version=version):
                     (source/'pyproject.toml').write_text('[project]\nversion = "'+version+'"\n')
                     with self.assertRaisesRegex(ValueError, 'wrong source version'):
@@ -121,12 +122,12 @@ class ReleaseArchiveIdentity(unittest.TestCase):
     def test_previous_release_wheel_metadata_is_rejected_even_when_renamed(self):
         with tempfile.TemporaryDirectory() as temporary:
             source = Path(temporary)
-            (source/'pyproject.toml').write_text('[project]\nversion = "0.1.10"\n')
-            wheel = source/'ada_gnatdoc_enhancer-0.1.10-py3-none-any.whl'
-            sdist = source/'ada_gnatdoc_enhancer-0.1.10.tar.gz'
-            for version in ('0.1.3', '0.1.4', '0.1.5', '0.1.6', '0.1.7', '0.1.8', '0.1.9', '0.1.1'):
+            (source/'pyproject.toml').write_text('[project]\nversion = "0.1.11"\n')
+            wheel = source/'ada_gnatdoc_enhancer-0.1.11-py3-none-any.whl'
+            sdist = source/'ada_gnatdoc_enhancer-0.1.11.tar.gz'
+            for version in ('0.1.3', '0.1.4', '0.1.5', '0.1.6', '0.1.7', '0.1.8', '0.1.9', '0.1.10', '0.1.1'):
                 with self.subTest(version=version):
-                    content = {'ada_gnatdoc_enhancer-0.1.10.dist-info/METADATA':
+                    content = {'ada_gnatdoc_enhancer-0.1.11.dist-info/METADATA':
                                ('Name: ada-gnatdoc-enhancer\nVersion: '+version+'\n').encode()}
                     with patch.object(audit, 'wheel_files', return_value=content), \
                          patch.object(audit, 'sdist_files', return_value={}):

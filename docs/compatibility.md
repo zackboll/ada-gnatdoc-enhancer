@@ -1,14 +1,21 @@
 # Compatibility and evidence levels
 
-## Current preparation boundary
+## Current release boundary (v0.1.11 candidate)
 
-See the [v0.1.10 release record](release-0.1.10-qualification.md) and the
-[release compatibility matrix](release-compatibility.md). Official v0.1.9 is
-the latest published release. Source browsing stays off by default. Schema 1
-supports specifications; schema 2 is an explicit opt-in to complete,
-source-authorized implementation bodies, with verified links to supported
-ordinary and expression completions. Source/native verification is unchanged,
-and consumer adoption is separate from this preparation.
+See the [v0.1.11 release record](release-0.1.11-qualification.md) and the
+[release compatibility matrix](release-compatibility.md). Official v0.1.10,
+published 2026-12-19, is the latest published release. Source browsing stays off
+by default. Schema 1 supports specifications; schema 2 is an explicit opt-in to
+complete, source-authorized implementation bodies, with verified links to
+supported ordinary and expression completions. Source/native verification is
+unchanged. Consumer adoption (OpenCL Ada, OpenCV Ada, MEL Bridge) is a separate
+task from this release.
+
+## Historical v0.1.10 preparation boundary
+
+See the [v0.1.10 release record](release-0.1.10-qualification.md). The
+candidate was qualified while v0.1.9 was the latest release; v0.1.10 was
+published on 2026-12-19 from `9dbc8bc`.
 
 ## Historical v0.1.6 preparation boundary
 
@@ -236,8 +243,24 @@ three cases:
 
 Output for sites accepted before is byte-identical. Releases up to and including
 0.1.10 publish an affected package without its declarations and without a
-message. See
+message; v0.1.11 is the first release with this change. See
 `docs/qualified-character-literals-publication-005.md`.
+
+## GNATDOC-PUBLICATION-006 public nested generic packages
+
+GNATdoc 26 pages for supported public generic packages nested in a library
+package specification are published (issue #56). Official v0.1.10 and earlier
+reject such a site during inventory, dry run, enhancement and schema-2
+pinning. Ownership is checked against the source, GNATdoc's entity lists and
+the GNATdoc 26 destination identities. Sibling declarations with the same
+name and profile keep distinct destinations. Nested packages share their
+library specification's source page and pin entry; no standalone nested source
+file is created. Private, ordinary, local, body-scope and unsupported-formal
+nested packages are still rejected. Nested generic callables have no
+implementation link, and warnings for a shared specification are not
+attributed to the nested package. Sites without nested packages are
+byte-identical. v0.1.11 is the first release with this change. See
+[nested generic packages](nested-generic-packages.md).
 
 ## GNATDOC-006 generic-instance presentation (historical)
 

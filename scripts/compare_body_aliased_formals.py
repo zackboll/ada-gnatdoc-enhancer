@@ -1,7 +1,8 @@
 """Exact BODY-004C projection from independent destinations and input pin.
 
-``release=True`` marks a v0.1.10 release-engine candidate (see
-``compare_body_package_resolution``); baselines are always v0.1.9 engines.
+``release`` marks a release-engine candidate: True (historical: v0.1.10) or a
+release version (see ``compare_body_package_resolution``); baselines are always
+v0.1.9 engines.
 """
 import json
 
@@ -9,7 +10,7 @@ from compare_body_package_resolution import compare as compare_package
 from compare_expression_destinations import project_additions
 from compare_release_016_017 import files, require
 from compare_release_017_018 import MANIFEST, manifest, sha
-from compare_release_019_0110 import advance
+from compare_release_0110_0111 import release_transition
 
 
 AMBIGUOUS = 'ambiguous-body-candidates'
@@ -60,7 +61,7 @@ def compare(baseline, candidate, *, schema, authorized=(), supplemental=None, re
         view['supplemental_evidence'] = supplemental
         wanted[MANIFEST] = (json.dumps(data, sort_keys=True, ensure_ascii=False, indent=2)+'\n').encode()
     if release:
-        wanted[MANIFEST] = advance(wanted[MANIFEST])
+        wanted[MANIFEST] = release_transition(wanted[MANIFEST], release)
     if backlinks is not None:
         from qualify_source_return import project_backlinks
         wanted = project_backlinks(wanted, backlinks)

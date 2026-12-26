@@ -2,8 +2,11 @@
 """Complete retained GNATdoc 26 MEL/Core source publications and Chromium gates.
 
 No consumer changes or fresh compiler/GNATdoc acquisition. --baseline-python
-must use the independently hash-checked official v0.1.9 wheel. The historical
-v0.1.8 highlighting gate is reproduced by the frozen main copy of this script.
+must use the independently hash-checked official v0.1.10 wheel; with --frozen-main,
+frozen feature-complete main f203d5d is the second authority. Official v0.1.10
+already publishes the source returns, so both comparisons are version-only. The
+historical v0.1.8 and v0.1.9 gates are reproduced by the frozen main copies of
+this script.
 """
 from __future__ import annotations
 
@@ -74,9 +77,9 @@ def compare_source_outputs(old, candidate, highlighted):
 
 
 def prepare(repository, workspace, baseline_python, frozen_main=None):
-    from compare_release_019_0110 import compare
+    from compare_release_0110_0111 import compare
     from qualify_source_return import configured_authority, coverage
-    from release_0110_authorities import CANDIDATE, check_frozen, render
+    from release_0111_authorities import CANDIDATE, check_frozen, render
 
     inventory = {}
     require(__version__ == CANDIDATE, 'wrong candidate source-view version')
@@ -135,8 +138,7 @@ def prepare(repository, workspace, baseline_python, frozen_main=None):
                         f'source_view={options!r}, search=True, resizable_sidebar=True, highlight={highlight!r}); '
                         f'p=Path({str(old)!r}); enhance(c,p); verify(c,p)')
                     render(code, workspace, **engine)
-                    compatibility[label][authority] = compare(old, candidate, authority=authority, schema=1,
-                                                              backlinks=backlinks if authority == 'official' else None)
+                    compatibility[label][authority] = compare(old, candidate, authority=authority, schema=1)
         site = workspace/name; shutil.copytree(fixture/'pristine', site)
         stats = enhance(config, site); verify(config, site)
         returns = coverage(site, root, backlinks)
@@ -468,7 +470,7 @@ if __name__ == '__main__':
     parser.add_argument('--repository', type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument('--workspace', type=Path, required=True)
     parser.add_argument('--baseline-python', type=Path,
-                        help='interpreter with the independently verified official v0.1.9 wheel')
+                        help='interpreter with the independently verified official v0.1.10 wheel')
     parser.add_argument('--frozen-main', type=Path, help='worktree of frozen feature-complete main')
     parser.add_argument('--browser', action='store_true')
     parser.add_argument('--browser-only', action='store_true')

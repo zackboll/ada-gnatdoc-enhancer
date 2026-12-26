@@ -131,11 +131,11 @@ def qualify(work, interpreters=None, *, compiler=True, source_returns=False):
                 render(python, work, root, config_file.name, opted, load(root, config_file.name), prior_site)
                 comparisons[schema][label] = compare(prior_site, current, schema=schema,
                     authorized=ledger['destinations'] if schema == 2 else (), supplemental=pin if schema == 2 else None,
-                    release=__version__ == '0.1.10', backlinks=backlinks)
+                    release=None if __version__ == '0.1.9' else __version__, backlinks=backlinks)
         forged_pin = dict(pin, sha256='0'*64)
         expect_rejection(lambda: compare(work/'b-2', published['reviewed'], schema=2,
                                          authorized=ledger['destinations'], supplemental=forged_pin,
-                                         release=__version__ == '0.1.10', backlinks=backlinks),
+                                         release=None if __version__ == '0.1.9' else __version__, backlinks=backlinks),
                          'unclassified BODY-004C publication delta', 'forged supplemental identity')
 
     protected = fingerprint(native) | {f'input/{n}': sha(root/n) for n in
