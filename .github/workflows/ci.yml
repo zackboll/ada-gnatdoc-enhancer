@@ -1,6 +1,8 @@
 name: Python toolkit qualification
 on:
   push:
+    branches: [main, 'release/**']
+    tags: ['**']
   pull_request:
   workflow_dispatch:
 permissions:
