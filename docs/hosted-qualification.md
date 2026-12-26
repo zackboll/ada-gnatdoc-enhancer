@@ -46,14 +46,16 @@ unchanged PR triggering and check names preserve their availability. There is
 no server-side merge block to rely on. Use the following maintainer procedure
 from a trusted checkout, not a copy of the checker supplied by an unreviewed PR:
 
-1. Record the independently reviewed full head SHA and the expected job
-   inventory from the reviewed workflow (`source-view`: 18 jobs after #60;
-   `examples`: 27 jobs with #62). Select the PR's qualification run ID, not a
-   push or dispatch run, and require one complete successful attempt with
-   every expected job successful. A green aggregate or a green check on another
-   SHA is not sufficient. Do not combine partial reruns or evidence across
-   runs. If partial reruns are insufficient, rerun **all** jobs.
-2. Run `python scripts/check_ci_candidate.py PR RUN REVIEWED_HEAD INVENTORY`
+1. Record the independently reviewed full head SHA. Select the PR's
+   qualification run ID, not a push or dispatch run, and require one complete
+   successful attempt with all 27 jobs successful, including the
+   `source-view-browser` and `examples-browser` aggregates (inventory below).
+   A green aggregate or a green check on another SHA is not sufficient. Do not
+   combine partial reruns or evidence across runs. After a failure, rerun
+   **all** jobs: "Re-run failed jobs" lists carried-over successes under the
+   new attempt number, so the checker rejects any job that started before the
+   attempt did.
+2. Run `python scripts/check_ci_candidate.py PR RUN REVIEWED_HEAD`
    immediately before merging. It checks the repository, workflow, PR
    association, event, run/attempt, expected jobs, exact head and tree, and
    verifies the prospective merge parents against the current base and head.
@@ -75,6 +77,34 @@ from a trusted checkout, not a copy of the checker supplied by an unreviewed PR:
    the full, successful `push` run on `main` for the actual merged SHA and tree
    before treating the integrated result as qualified. Manual dispatch or PR
    evidence cannot take its place.
+
+## Job and artifact inventory
+
+| Job | Count | Uploaded artifacts |
+| --- | --- | --- |
+| `test (3.11)`, `(3.12)`, `(3.13)` | 3 | none |
+| `wheel (3.11)`, `(3.12)`, `(3.13)` | 3 | 3: `release-candidate-python-VERSION` |
+| `nested-packages` | 1 | 1: `opencl-nested-publication` |
+| `search-browser` | 1 | 1: `documentation-search-browser` |
+| `source-view-lane (LANE)` | 8 | 8: `source-view-lane-LANE` |
+| `source-view-browser` (aggregate) | 1 | 1: `source-view-qualification` |
+| `examples-release-replay` | 1 | 2: `examples-replay-input`, `examples-evidence-replay` |
+| `examples-replay-qualification (SUBJECT, MODE)` | 4 | 4: `examples-evidence-SUBJECT-MODE` |
+| `examples-current-release (MODE)` | 2 | 2: `examples-evidence-current-MODE` |
+| `examples-legacy-chromium`, `examples-independent-chromium` | 2 | 2: `examples-evidence-legacy-chromium`, `-independent-chromium` |
+| `examples-browser` (aggregate) | 1 | 1: `ada-example-qualification` |
+| **Total** | **27** | **25** |
+
+Lanes are `release-return`, `candidate-return`, `body-navigation`,
+`release-view`, `historical-view`, `candidate-view`, `body` and `compiler`.
+Subjects are `successor` and `retained`; modes are `normal` and `optimized`.
+The checker verifies jobs, not artifacts. Confirm the 25 artifact names
+separately:
+
+```sh
+gh api 'repos/zackboll/ada-gnatdoc-enhancer/actions/runs/RUN/artifacts?per_page=100' \
+  --jq '.total_count, .artifacts[].name'
+```
 
 ## Cancellation and releases
 
@@ -108,6 +138,12 @@ attempts of one run:
 | #62 | [51890877929](https://github.com/zackboll/ada-gnatdoc-enhancer/actions/runs/51890877929) | [51890873325](https://github.com/zackboll/ada-gnatdoc-enhancer/actions/runs/51890873325) | `4047a5c` / `7c4ba58` |
 | #58 | [51893755639](https://github.com/zackboll/ada-gnatdoc-enhancer/actions/runs/51893755639) | [51893749952](https://github.com/zackboll/ada-gnatdoc-enhancer/actions/runs/51893749952) | `5e411c5` / `fb65ac4` |
 | v0.1.11 release #59 (retained pair) | [51494886082](https://github.com/zackboll/ada-gnatdoc-enhancer/actions/runs/51494886082) | [51494873020](https://github.com/zackboll/ada-gnatdoc-enhancer/actions/runs/51494873020) | `0e25aa6` / `5df2841` |
+
+The completed #62 pair at `4047a5c` ran the current 27-job workflow, each with
+27 successful jobs and 25 artifacts. By the same measure the PR run used 50,411
+runner-seconds and the push run 48,500, so the duplicate was **49.0%** of the
+pair's 98,911. Neither figure is a measured wall-clock saving: the two runs of
+a pair execute concurrently, and elapsed time depends on runner queueing.
 
 The completed #60 runs each had 18 successful jobs and 15 artifacts. Summing
 job start-to-completion times (not queue or workflow wall time) gives 46,097

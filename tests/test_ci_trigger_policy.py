@@ -16,6 +16,7 @@ SPEC.loader.exec_module(ci)
 
 HEAD, TREE, BASE, MERGE = ('a'*40, 'b'*40, 'c'*40, 'd'*40)
 PR, RUN, ATTEMPT = 64, 100, 1
+STARTED = '2026-12-26T04:00:00Z'
 
 
 class TriggerPolicy(unittest.TestCase):
@@ -62,11 +63,12 @@ class CandidateAcceptance(unittest.TestCase):
                         head_repository=dict(full_name=ci.REPO), head_sha=HEAD,
                         head_commit=dict(tree_id=TREE), pull_requests=[dict(
                             number=PR, base=dict(ref='main', sha=BASE), head=dict(sha=HEAD))],
-                        status='completed', conclusion='success', run_attempt=ATTEMPT)
+                        status='completed', conclusion='success', run_attempt=ATTEMPT,
+                        run_started_at=STARTED)
         self.merge = dict(tree=dict(sha=TREE), parents=[dict(sha=BASE), dict(sha=HEAD)])
         self.jobs = [dict(name=name, run_id=RUN, run_attempt=ATTEMPT, head_sha=HEAD,
-                          status='completed', conclusion='success')
-                     for name in sorted(ci.INVENTORIES['source-view'])]
+                          status='completed', conclusion='success', started_at=STARTED)
+                     for name in sorted(ci.EXPECTED_JOBS)]
         self.responses = {
             f'pulls/{PR}': self.pr,
             f'git/commits/{HEAD}': dict(tree=dict(sha=TREE)),
@@ -77,19 +79,12 @@ class CandidateAcceptance(unittest.TestCase):
                 dict(total_count=len(self.jobs), jobs=self.jobs),
         }
 
-    def check(self, inventory='source-view', api=None):
+    def check(self, api=None):
         with patch.object(ci, 'api', side_effect=api or self.responses.__getitem__):
-            return ci.check_candidate(PR, RUN, HEAD, inventory)
+            return ci.check_candidate(PR, RUN, HEAD)
 
     def test_complete_current_candidate_qualifies(self):
         self.assertEqual(self.check(), (BASE, TREE, ATTEMPT))
-
-    def test_complete_examples_inventory_qualifies(self):
-        path = f'actions/runs/{RUN}/attempts/{ATTEMPT}/jobs?per_page=100'
-        rows = [dict(self.jobs[0], name=name) for name in sorted(ci.INVENTORIES['examples'])]
-        self.assertEqual(len(rows), 27)
-        with patch.dict(self.responses, {path: dict(total_count=len(rows), jobs=rows)}):
-            self.assertEqual(self.check('examples'), (BASE, TREE, ATTEMPT))
 
     def test_push_manual_wrong_workflow_and_unrelated_pr_are_rejected(self):
         for field, value in (('event', 'push'), ('event', 'workflow_dispatch'),
@@ -121,8 +116,6 @@ class CandidateAcceptance(unittest.TestCase):
                 self.check()
 
     def test_job_inventory_rejects_missing_duplicate_extra_or_truncated_rows(self):
-        with self.assertRaisesRegex(ValueError, 'wrong job inventory'):
-            self.check('examples')
         path = f'actions/runs/{RUN}/attempts/{ATTEMPT}/jobs?per_page=100'
         for rows, count in ((self.jobs[:-1], len(self.jobs)-1),
                             (self.jobs[:-1] + [self.jobs[0]], len(self.jobs)),
@@ -132,6 +125,37 @@ class CandidateAcceptance(unittest.TestCase):
                     patch.dict(self.responses, {path: dict(total_count=count, jobs=rows)}), \
                     self.assertRaisesRegex(ValueError, 'wrong job inventory'):
                 self.check()
+
+    def test_inventory_is_the_27_jobs_of_the_current_workflow(self):
+        jobs = (ROOT/'.github/workflows/ci.yml').read_text().split('\njobs:\n')[1]
+        self.assertEqual(set(re.findall(r'(?m)^  ([\w-]+):$', jobs)),
+                         {name.split(' (')[0] for name in ci.EXPECTED_JOBS})
+        self.assertEqual(len(ci.EXPECTED_JOBS), 27)
+        self.assertLessEqual({'source-view-browser', 'examples-browser'}, ci.EXPECTED_JOBS)
+
+    def test_missing_or_failed_aggregate_is_rejected(self):
+        path = f'actions/runs/{RUN}/attempts/{ATTEMPT}/jobs?per_page=100'
+        for name in ('source-view-browser', 'examples-browser'):
+            others = [job for job in self.jobs if job['name'] != name]
+            failed = dict(next(j for j in self.jobs if j['name'] == name), conclusion='failure')
+            for rows, error in ((others, 'wrong job inventory'),
+                                (others + [failed], 'not successful in this exact attempt')):
+                with self.subTest(name=name, error=error), \
+                        patch.dict(self.responses, {path: dict(total_count=len(rows), jobs=rows)}), \
+                        self.assertRaisesRegex(ValueError, error):
+                    self.check()
+
+    def test_partial_rerun_cannot_carry_jobs_into_a_later_attempt(self):
+        # GitHub relabels carried-over jobs with the new attempt number.
+        self.run.update(run_attempt=2, run_started_at='2026-12-26T06:00:00Z')
+        for job in self.jobs:
+            job.update(run_attempt=2, started_at='2026-12-26T06:00:05Z')
+        self.responses[f'actions/runs/{RUN}/attempts/2/jobs?per_page=100'] = dict(
+            total_count=len(self.jobs), jobs=self.jobs)
+        self.assertEqual(self.check(), (BASE, TREE, 2))
+        with patch.dict(self.jobs[0], started_at=STARTED), \
+                self.assertRaisesRegex(ValueError, 'carried over from an earlier attempt'):
+            self.check()
 
     def test_job_rejects_wrong_attempt_sha_or_non_success(self):
         for field, value in (('conclusion', 'skipped'), ('conclusion', 'cancelled'),

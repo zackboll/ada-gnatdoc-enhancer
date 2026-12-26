@@ -9,24 +9,18 @@ import sys
 
 REPO = 'zackboll/ada-gnatdoc-enhancer'
 WORKFLOW_ID = 387356475
-SOURCE_VIEW = {
+EXPECTED_JOBS = frozenset({
     'nested-packages', 'search-browser', 'source-view-browser', 'examples-browser',
     *(f'{job} ({version})' for job in ('test', 'wheel')
       for version in ('3.11', '3.12', '3.13')),
     *(f'source-view-lane ({lane})' for lane in (
         'release-return', 'candidate-return', 'body-navigation', 'release-view',
         'historical-view', 'candidate-view', 'body', 'compiler')),
-}
-INVENTORIES = {
-    'source-view': SOURCE_VIEW,
-    'examples': SOURCE_VIEW | {
-        'examples-release-replay', 'examples-legacy-chromium',
-        'examples-independent-chromium',
-        *(f'examples-replay-qualification ({subject}, {mode})'
-          for subject in ('successor', 'retained') for mode in ('normal', 'optimized')),
-        *(f'examples-current-release ({mode})' for mode in ('normal', 'optimized')),
-    },
-}
+    'examples-release-replay', 'examples-legacy-chromium', 'examples-independent-chromium',
+    *(f'examples-replay-qualification ({subject}, {mode})'
+      for subject in ('successor', 'retained') for mode in ('normal', 'optimized')),
+    *(f'examples-current-release ({mode})' for mode in ('normal', 'optimized')),
+})
 
 
 def api(path):
@@ -64,19 +58,23 @@ def verify_run(run, run_id, pr_number, head_repo, head, tree, base):
             'qualification run did not complete successfully')
 
 
-def verify_jobs(result, expected, run_id, attempt, head):
+def verify_jobs(result, run_id, attempt, head, attempt_started):
     jobs = result['jobs']
     names = {job['name'] for job in jobs}
-    require(result['total_count'] == len(jobs) == len(names) and names == expected,
-            f'wrong job inventory (missing: {sorted(expected - names)}, '
-            f'unexpected: {sorted(names - expected)}; duplicates or truncation not allowed)')
+    require(result['total_count'] == len(jobs) == len(names) and names == EXPECTED_JOBS,
+            f'wrong job inventory (missing: {sorted(EXPECTED_JOBS - names)}, '
+            f'unexpected: {sorted(names - EXPECTED_JOBS)}; duplicates or truncation not allowed)')
     for job in jobs:
         require((job['run_id'], job['run_attempt'], job['head_sha'],
                  job['status'], job['conclusion']) == (run_id, attempt, head, 'completed', 'success'),
                 f'{job["name"]}: not successful in this exact attempt and head')
+        # "Re-run failed jobs" also lists carried-over successes under the new
+        # attempt number, but they keep their original execution times.
+        require(job['started_at'] >= attempt_started,
+                f'{job["name"]}: carried over from an earlier attempt; rerun all jobs')
 
 
-def check_candidate(pr_number, run_id, head, inventory):
+def check_candidate(pr_number, run_id, head):
     pr_path = f'pulls/{pr_number}'
     run_path = f'actions/runs/{run_id}'
     snapshot = pr_snapshot(api(pr_path), head)
@@ -86,7 +84,7 @@ def check_candidate(pr_number, run_id, head, inventory):
     verify_run(run, run_id, pr_number, head_repo, head, tree, base)
     attempt = run['run_attempt']
     verify_jobs(api(f'{run_path}/attempts/{attempt}/jobs?per_page=100'),
-                INVENTORIES[inventory], run_id, attempt, head)
+                run_id, attempt, head, run['run_started_at'])
 
     merge = api(f'git/commits/{merge_sha}')
     require([parent['sha'] for parent in merge['parents']] == [base, head],
@@ -105,12 +103,11 @@ def main():
     parser.add_argument('pr', type=int)
     parser.add_argument('run', type=int)
     parser.add_argument('reviewed_head', help='full SHA independently reviewed for this PR')
-    parser.add_argument('inventory', choices=INVENTORIES, help='inventory of the reviewed workflow')
     args = parser.parse_args()
     if not re.fullmatch(r'[0-9a-f]{40}', args.reviewed_head):
         parser.error('reviewed_head must be a full commit SHA')
     try:
-        base, tree, attempt = check_candidate(args.pr, args.run, args.reviewed_head, args.inventory)
+        base, tree, attempt = check_candidate(args.pr, args.run, args.reviewed_head)
     except (OSError, subprocess.CalledProcessError, KeyError, TypeError, ValueError) as error:
         print(f'NOT QUALIFIED: {error}', file=sys.stderr)
         return 1
