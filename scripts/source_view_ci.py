@@ -26,7 +26,7 @@ PREFIX = 'source-view-lane-'
 # reordering a qualification command requires a reviewed change here as well.
 SETUP = (
     '3ae2542665b007aa305677b78d586b13de907dc799dcc41260df9b25beedf303',  # enhancer and Chromium
-    '3e716d46aa1398109242147c79c3d36ce46ccccce2cfd2de4ad0c13e78999199',  # pinned authorities
+    'eaf77c87e65a640901032f66845752dcded0974985bcecfc6c18f4618c7cccd5',  # pinned authorities
     '3bd4e46555ecf2f8399562367671806a0c95736dd046bc3e28b8fc2661540d43',  # GNAT
 )
 
@@ -42,7 +42,7 @@ LANES = {
         '1cc5ae59888f5e8eb5b75f1e57a7161194f29169d491d2f3a4a71a4380fe001c',  # language modes
         'a5245e2534e95e7fefcfc27678edc386ff695e4d3cce91e814c3f57a57e369b4',  # renamings
         'c434ae4d0fb4fd43cff072cfd029fe2a5934650bc515d41604ae87bebe712c76',  # historical expressions
-        'a340619f031aaed13214ad15cf9a6aac682378f29b733bb2a882fa4e2a355b94',  # release/candidate expressions
+        '31b454093c575187b99f406359807ad80c2fa50279f279e99bd1fcb4f77c6ec4',  # published release expressions
         'cf51f65f0b900b8a83711b0d0c0d188aab4a46178c18853111f8a8ad5c36fc8d',  # security and mutations
     ), ('expression-compatibility*/expression-compatibility.json',
         'expression-candidate*/expression-compatibility.json')),
@@ -89,14 +89,14 @@ LANES = {
     ), ('release-019-source-view/publication.json', 'release-0110-source-view/publication.json',
         'release-0110-source-view/browser.json')),
     'candidate-view': lane(10, '552f812a1432ab56aca7aba3cb0500c208f0a87ea0f45491722b472409739640', (
-        '25bdccd7911d1d83804f772683f434f440fc8853bc533a7cb20c2b5c517a694a',
+        '6792c74e571db91e93d13f6bed476bf41f173d322df0fe2758e2e8b6128e055a',
     ), ('source-view-candidate/publication.json', 'source-view-candidate/browser.json',
         'source-view-candidate/*.png')),
     'release-return': lane(7, '5f2da4a0476c165c280495f8be76ed0b3047495b29a178ffcda276a9b58ac4f4', (
         '2e7d932969e019be6bdd4c50e99fe585dc93f38f469ca0ae18641ca1abed7ee5',
     ), ('release-0110-source-return/publication.json', 'release-0110-source-return/*/browser-*.json')),
     'candidate-return': lane(55, '87ab59639d28ebd7c6aff9d405a2441242300c30b0b79032503839b29626e1e6', (
-        '73a240e4280669cbc8883935800845bce6c3e708a3b68239b764bb2472768f77',
+        '7fe50e36a25a8ea196cb87b4d3d528ee056e71afbdfdb450982eeeb388ecc39e',
     ), ('source-return/publication.json', 'source-return/*/browser-*.json', 'source-return/*/browser-*.png')),
     'body-navigation': lane(2, 'fbe26dc9431625a04f33b0d272884bf40540a3ac9918e6668b92fb1fb09d78da', (
         '4f1baa68fd828bf30e4cb3bb731995056456d3fa1edeadb97fc82dc4a28a7630',
