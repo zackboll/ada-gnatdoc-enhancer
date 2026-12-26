@@ -263,6 +263,7 @@ class Rule(unittest.TestCase):
                 if isinstance(node, ast.Call) and getattr(node.func, 'id', None) == 'reconcile':
                     calls.append((path.name, len(node.args) >= 5 or any(k.arg == 'owner' for k in node.keywords)))
         self.assertEqual(sorted(calls), [('destinations.py', True), ('external_types.py', False),
+                                         ('generic_instances.py', True),
                                          ('instance_references.py', False), ('native_html.py', True)])
 
 class Oracle(unittest.TestCase):

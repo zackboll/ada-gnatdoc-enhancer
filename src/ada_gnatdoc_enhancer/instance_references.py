@@ -1,7 +1,7 @@
 """Separately qualified explanatory type marks, NEVER native public symbols.
 
-The admitted domain is the reviewed eight-depth 2/3/4 vectors and Float32 3x3
-matrix. Qualification, pristine pages and exact summary rendering are rechecked
+The admitted domain is the reviewed eight-depth 2/3/4 vectors and explicitly
+qualified fixed matrices. Pristine pages and exact summary rendering are rechecked
 before targets exist. This module does not mutate verified_types/public_symbols.
 """
 from __future__ import annotations
@@ -40,11 +40,10 @@ def targets(config, source, native, sections=None):
     require(sections is None or sections == reconstructed, 'changed explanatory summary sections')
     approved = {'opencv.core.' + element.removesuffix('_Value').lower() + '_vec' + str(length):
                 (VECTORS, element, [length]) for element in ELEMENTS for length in (2, 3, 4)}
-    approved['opencv.core.float32_matx3x3'] = (MATRICES, 'Float32_Value', [3, 3])
     result = {}
     for key, item in instances.items():
-        require(key in approved and
-                (item['template'], item['element_type'], item['dimensions']) == approved[key],
+        require(item['template'] == MATRICES or approved.get(key) ==
+                (item['template'], item['element_type'], item['dimensions']),
                 'unapproved incoming instance-reference family')
         member = 'vector' if item['template'] == VECTORS else 'matrix'
         identity = key + '.' + member
