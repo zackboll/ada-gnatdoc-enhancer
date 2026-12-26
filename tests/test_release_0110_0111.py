@@ -707,23 +707,49 @@ class WorkflowAuthorities(unittest.TestCase):
     def test_release_and_retained_profile_gates_use_published_worktree(self):
         workflow = (Path(__file__).resolve().parents[1]/'.github/workflows/ci.yml').read_text()
         worktree = '$RUNNER_TEMP/examples-release-0111'
-        self.assertEqual(re.findall(rf'worktree add --detach "{re.escape(worktree)}" (\S+)', workflow),
-                         [development.PUBLISHED])
+        jobs = dict(re.findall(r'^  ([\w-]+):\n(.*?)(?=^  [\w-]+:\n|\Z)', workflow, re.M | re.S))
+        retained_job = jobs['examples-replay-qualification']
+        current_job = jobs['examples-current-release']
+        checkout = f'git worktree add --detach "{worktree}" {development.PUBLISHED}'
+        self.assertEqual(re.findall(rf'^\s*(git worktree add --detach "{re.escape(worktree)}" .+)$',
+                                    workflow, re.M), [checkout])
+        self.assertIn("        if: matrix.gate == 'retained'\n"
+                      '        run: *examples_release_environment\n'
+                      '      - name: Check out the immutable published v0.1.11 authority\n'
+                      "        if: matrix.gate == 'retained'\n"
+                      f'        run: &examples_published_0111 |\n          {checkout}\n', retained_job)
+        self.assertIn('      - name: Check out the immutable published v0.1.11 authority\n'
+                      '        run: *examples_published_0111\n', current_job)
+        self.assertLess(current_job.index('run: *examples_release_environment'),
+                        current_job.index('run: *examples_published_0111'))
+        for job in (retained_job, current_job):
+            self.assertIn('        mode: [normal, optimized]\n', job)
         gate = [line for line in workflow.splitlines() if '/scripts/qualify_release_0110_0111.py' in line]
         self.assertEqual(len(gate), 1)
+        self.assertLess(current_job.index('run: *examples_published_0111'), current_job.index(gate[0]))
+        self.assertIn('          mode: ${{ matrix.mode }}\n', current_job)
+        self.assertIn('          flags=(); [[ $mode == normal ]] || flags=(-O)\n' + gate[0], current_job)
         for part in (f'PYTHONPATH="{worktree}/src"', f'--repository "{worktree}"',
+                     f'"$RUNNER_TEMP/release-parity-env/bin/python" -B "${{flags[@]}}" '
                      f'"{worktree}/scripts/qualify_release_0110_0111.py"',
+                     '--workspace "$RUNNER_TEMP/release-0111-$mode"',
                      '--frozen-main "$RUNNER_TEMP/examples-release-0111-main"',
                      '--official-python "$RUNNER_TEMP/official-0110-env/bin/python"',
                      '--official-sdist "$RUNNER_TEMP/official-0110/ada_gnatdoc_enhancer-0.1.10.tar.gz"'):
             self.assertIn(part, gate[0])
-        self.assertIn(f'published="{worktree}"', workflow)
+        self.assertIn(f'git worktree add --detach "$RUNNER_TEMP/examples-release-0111-main" '
+                      f'{authorities.FROZEN}\n', current_job)
         retained = [line for line in workflow.splitlines() if '/scripts/qualify_nested_legacy.py' in line]
         self.assertEqual(len(retained), 2)
-        for line, mode in zip(retained, ('-B', '-B -O')):
-            self.assertIn('PYTHONPATH="$published/src"', line)
-            self.assertIn(f'{mode} "$published/scripts/qualify_nested_legacy.py" --repository "$published"', line)
-            self.assertIn('--baseline "$RUNNER_TEMP/release-0110-sites/candidate"', line)
+        for mode, flags, suffix in (('normal', '-B', ''), ('optimized', '-B -O', '-optimized')):
+            with self.subTest(mode=mode):
+                command = (f'          PYTHONPATH="$published/src" "$RUNNER_TEMP/release-parity-env/bin/python" '
+                           f'{flags} "$published/scripts/qualify_nested_legacy.py" --repository "$published" '
+                           '--baseline "$RUNNER_TEMP/release-0110-sites/candidate" '
+                           f'--workspace "$RUNNER_TEMP/nested-retained{suffix}"')
+                self.assertIn(f"        if: matrix.gate == 'retained' && matrix.mode == '{mode}'\n"
+                              f'        run: |\n          published="{worktree}"\n{command}\n', retained_job)
+                self.assertLess(retained_job.index(checkout), retained_job.index(command))
 
 
 class PinnedAuthorities(unittest.TestCase):
