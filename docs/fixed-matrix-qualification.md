@@ -73,3 +73,19 @@ incorrect dimensions/types, omitted or wrong conversion destinations,
 duplicate and absent qualifications, and an output destination swap even
 when its output hash is recomputed. The original schema-1 Float32 summary
 is compared directly with its schema-2 equivalent.
+
+## Integration after v0.1.11 (PUBLICATION-007-R2)
+
+The historical REL-024, expression compatibility, source-view/source-return,
+and retained-profile workflow steps use the scripts and engine from published
+v0.1.11 (`fab97ae8fa546f82cdf2fe3b0e4b59b89f1b0c8e`, tree
+`5df2841f4abdf8242dfcd07dc9835862c367c69b`). Their frozen and official
+authorities and their comparisons are unchanged. The version-only release
+comparator does not accept development changes.
+
+The separate `scripts/check_release_0111_successor.py` gate checks development
+against that clean published commit and tree. Only the exact before/after
+bytes of `generic_instances.py` and `instance_references.py` are classified.
+The v0.1.10 successor ledger still ends at frozen v0.1.11 feature main; the
+new classification starts at the published v0.1.11 runtime. This is an
+integration check, not v0.1.12 release qualification.
