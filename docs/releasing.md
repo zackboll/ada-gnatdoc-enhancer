@@ -1,5 +1,12 @@
 # Auditable release preparation and later publication
 
+## Hosted audit from v0.1.12 (GNATDOC-REL-025)
+
+Audit hosted qualification with `scripts/audit_release_hosted.py`, following
+the [release hosted audit](release-hosted-audit.md): the distinct exact-head
+`push` and `pull_request` runs before merging, then the merged-main run. It
+requires 27 jobs and 25 artifacts. The sections below record earlier releases.
+
 ## GNATDOC-REL-024: v0.1.11 qualification and publication (current)
 
 Refresh `main` and confirm PRs #55 and #57 in merged main
