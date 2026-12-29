@@ -4,11 +4,14 @@
 ``fetch`` saves one completed run attempt from GitHub. ``run``, ``candidate`` and
 ``merged`` audit saved records against the Git objects of the exact subject;
 ``controls`` checks that damaged copies of a passing record are rejected.
-Read-only on GitHub. A pass never authorizes publication, merging or tagging.
+``merged`` qualifies a historical merge commit; only ``preflight`` checks that
+``main`` still is that commit. Read-only on GitHub. A pass never authorizes
+publication, merging or tagging.
 
 Lane and archive rules are read from the ``--contract`` revision, which must be
 independently reviewed because its scripts are executed. The audited commit must
-carry identical contract files. See docs/release-hosted-audit.md.
+carry identical contract files, and in the release stages an identical auditor.
+See docs/release-hosted-audit.md.
 """
 from __future__ import annotations
 
@@ -34,6 +37,17 @@ WORKFLOW_PATH = '.github/workflows/ci.yml'
 WORKFLOW_NAME = 'Python toolkit qualification'
 CONTRACT = (WORKFLOW_PATH, 'scripts/check_distributions.py', 'scripts/examples_ci.py',
             'scripts/source_view_ci.py')
+AUDITOR = 'scripts/audit_release_hosted.py'
+RELEASE_STAGES = ('candidate', 'merged', 'preflight')
+# The exact fields of the reports that are handed from one stage to the next.
+RUN_FIELDS = frozenset({'passed', 'run', 'attempt', 'event', 'branch', 'head', 'tree', 'version', 'jobs',
+                        'job_names', 'artifacts', 'publication_content', 'publication_authorized'})
+CANDIDATE_FIELDS = frozenset({'passed', 'stage', 'pr', 'branch', 'base', 'head', 'tree', 'version',
+                              'publication_content', 'runs', 'publication_authorized', 'contract',
+                              'auditor_sha256'})
+MERGED_FIELDS = frozenset({'passed', 'stage', 'qualifies', 'pr', 'approved_head', 'head', 'tree', 'version',
+                           'candidate_report_sha256', 'publication_content', 'runs',
+                           'publication_authorized', 'contract', 'auditor_sha256'})
 PYTHONS = ('3.11', '3.12', '3.13')
 MODES = ('normal', 'optimized')
 
@@ -155,6 +169,21 @@ def contract_for(repository, revision, files):
         require(path in files and files[path][2] == data,
                 f'audited commit differs from the reviewed contract: {path}')
     return load_contract(sources)
+
+
+def check_auditor(repository, revision, files):
+    """Require the running auditor to be the reviewed and the audited one."""
+    running = Path(__file__).read_bytes()
+    require(AUDITOR in files and files[AUDITOR][2] == running,
+            'the audited commit does not carry the running auditor')
+    require(git(repository, 'show', f'{revision}:{AUDITOR}') == running,
+            'the running auditor differs from the reviewed contract revision')
+
+
+def reviewed_identity(files):
+    """Hashes of the contract files and of the running auditor."""
+    return dict(contract={path: sha(files[path][2]) for path in CONTRACT},
+                auditor_sha256=sha(Path(__file__).read_bytes()))
 
 
 def check_version(files, contract, version):
@@ -459,8 +488,96 @@ def audit_run(record, expect, files, contract):
                        source_view=check_source_view(contract.source_view, contents, expect),
                        examples=check_examples(contract.examples, contents, expect),
                        replay=check_replay(contents), opencl=check_browsers(contents))
-    return dict(passed=True, **expect, jobs=len(jobs), artifacts=identities,
+    return dict(passed=True, **expect, jobs=len(jobs), job_names=sorted(jobs), artifacts=identities,
                 publication_content=publication, publication_authorized=False)
+
+
+# ------------------------------------------------------------- Report handoff
+
+def positive(value):
+    return type(value) is int and value > 0
+
+
+def hexadecimal(value, length):
+    return isinstance(value, str) and re.fullmatch(f'[0-9a-f]{{{length}}}', value) is not None
+
+
+def check_fields(value, fields, label):
+    require(isinstance(value, dict), label+' is not an object')
+    require(set(value) == set(fields),
+            f'{label} has missing or unexpected fields (missing: {sorted(set(fields) - set(value))}, '
+            f'unexpected: {sorted(set(value) - set(fields))})')
+
+
+def read_report(data, digest, label):
+    """Parse a retained report only if it has the independently recorded digest."""
+    require(hexadecimal(digest, 64), f'the independently recorded SHA-256 of the {label} is required')
+    require(sha(data) == digest, f'the {label} differs from the recorded SHA-256')
+
+    def unique(pairs):
+        value = dict(pairs)
+        require(len(value) == len(pairs), f'the {label} has duplicate keys')
+        return value
+
+    return json.loads(data, object_pairs_hook=unique)
+
+
+def check_publication_content(value):
+    label = 'report publication content'
+    check_fields(value, ('distributions', 'source_view', 'examples', 'replay', 'opencl'), label)
+    check_fields(value['distributions'], ('wheel', 'sdist'), label+' distributions')
+    digests = [value['replay'], value['opencl'], *value['distributions'].values()]
+    for key in ('source_view', 'examples'):
+        require(isinstance(value[key], dict) and value[key], f'{label} has no {key} reports')
+        digests.extend(value[key].values())
+    require(all(hexadecimal(digest, 64) for digest in digests), label+' has an invalid fingerprint')
+
+
+def check_run_report(run, approved, label):
+    check_fields(run, RUN_FIELDS, label)
+    require(run['passed'] is True, label+' did not pass')
+    require(run['publication_authorized'] is False, label+' must not authorize publication')
+    require(positive(run['run']) and positive(run['attempt']), label+' has an invalid run or attempt identity')
+    require(run['event'] in ('push', 'pull_request'), label+' has an invalid event')
+    for key in ('branch', 'head', 'tree', 'version'):
+        require(run[key] == approved[key], f'{label} has another {key} than the report')
+    require(type(run['jobs']) is int and run['jobs'] == len(JOBS), label+' has a wrong job count')
+    require(run['job_names'] == sorted(JOBS), label+' has a wrong job inventory')
+    check_fields(run['artifacts'], ARTIFACT_JOBS, label+' artifact inventory')
+    for name, artifact in run['artifacts'].items():
+        check_fields(artifact, ('id', 'bytes', 'sha256', 'files'), f'{label} artifact {name}')
+        require(all(positive(artifact[key]) for key in ('id', 'bytes', 'files')),
+                f'{label} artifact {name} has an invalid identity or size')
+        require(hexadecimal(artifact['sha256'], 64), f'{label} artifact {name} has an invalid SHA-256')
+    require(run['publication_content'] == approved['publication_content'],
+            label+' publication content differs from the report')
+
+
+def check_candidate_report(approved, identity):
+    """Require a complete, consistent report from this auditor and contract."""
+    check_fields(approved, CANDIDATE_FIELDS, 'candidate report')
+    require(approved['passed'] is True and approved['stage'] == 'release-candidate',
+            'a passing release-candidate report is required')
+    require(approved['publication_authorized'] is False, 'candidate report must not authorize publication')
+    require(approved['auditor_sha256'] == identity['auditor_sha256'],
+            'candidate report was produced by a different auditor')
+    require(approved['contract'] == identity['contract'], 'candidate report used a different contract')
+    require(positive(approved['pr']), 'candidate report has an invalid PR number')
+    require(isinstance(approved['branch'], str) and approved['branch'].startswith('release/'),
+            'candidate report branch is not release/**')
+    require(all(hexadecimal(approved[key], 40) for key in ('base', 'head', 'tree')),
+            'candidate report has an invalid object ID')
+    require(isinstance(approved['version'], str) and approved['version'], 'candidate report has no version')
+    check_publication_content(approved['publication_content'])
+    runs = approved['runs']
+    require(isinstance(runs, list) and len(runs) == 2, 'candidate report must contain exactly two runs')
+    for number, run in enumerate(runs, 1):
+        check_run_report(run, approved, f'candidate run {number}')
+    require({run['event'] for run in runs} == {'push', 'pull_request'},
+            'candidate report needs exactly one push and one pull_request run')
+    require(runs[0]['run'] != runs[1]['run'], 'candidate report repeats a workflow run')
+    artifacts = [artifact['id'] for run in runs for artifact in run['artifacts'].values()]
+    require(len(artifacts) == len(set(artifacts)), 'candidate report repeats an artifact identity')
 
 
 # ------------------------------------------------------------- Release stages
@@ -531,14 +648,19 @@ def candidate(push_record, pr_record, push_expect, pr_expect, files, contract, n
     require(runs[0]['publication_content'] == runs[1]['publication_content'],
             'push and pull_request publication content differs')
     require(snapshot() == base, 'PR changed during audit')
-    return dict(passed=True, stage='release-candidate', pr=number, branch=push_expect['branch'],
-                base=base, **{k: push_expect[k] for k in ('head', 'tree', 'version')},
-                publication_content=runs[0]['publication_content'], runs=runs, publication_authorized=False)
+    report = dict(passed=True, stage='release-candidate', pr=number, branch=push_expect['branch'],
+                  base=base, **{k: push_expect[k] for k in ('head', 'tree', 'version')},
+                  publication_content=runs[0]['publication_content'], runs=runs, publication_authorized=False,
+                  **reviewed_identity(files))
+    # This stage cannot be repeated after merging: hold it to the reader's rules now.
+    check_candidate_report(report, reviewed_identity(files))
+    return report
 
 
-def merged(record, expect, files, contract, approved, parents):
-    require(approved.get('passed') is True and approved.get('stage') == 'release-candidate',
-            'a passing release-candidate report is required')
+def merged(record, expect, files, contract, report, digest, parents):
+    """Qualify a historical merge commit. Where ``main`` is now is not checked."""
+    approved = read_report(report, digest, 'candidate report')
+    check_candidate_report(approved, reviewed_identity(files))
     require((expect['event'], expect['branch']) == ('push', 'main'), 'expected the merged-main push run')
     require((expect['tree'], expect['version']) == (approved['tree'], approved['version']),
             'merged tree or version differs from the approved candidate')
@@ -551,15 +673,50 @@ def merged(record, expect, files, contract, approved, parents):
         pull = api(f'pulls/{approved["pr"]}')
         require(pull['merged'] is True and pull['merge_commit_sha'] == expect['head'],
                 'commit is not the actual merge of the release PR')
+        require((pull['base']['ref'], pull['head']['ref'], pull['head']['sha'])
+                == ('main', approved['branch'], approved['head']),
+                'merged PR head differs from the candidate report')
 
     snapshot()
     run = audit_run(record, expect, files, contract)
     require(run['publication_content'] == approved['publication_content'],
             'merged-main publication content differs from the approved candidate')
     snapshot()
-    return dict(passed=True, stage='merged-main', pr=approved['pr'], approved_head=approved['head'],
-                head=expect['head'], tree=expect['tree'], version=expect['version'],
-                publication_content=run['publication_content'], runs=[run], publication_authorized=False)
+    return dict(passed=True, stage='merged-main', qualifies='historical-merge', pr=approved['pr'],
+                approved_head=approved['head'], head=expect['head'], tree=expect['tree'],
+                version=expect['version'], candidate_report_sha256=digest,
+                publication_content=run['publication_content'], runs=[run], publication_authorized=False,
+                **reviewed_identity(files))
+
+
+def preflight(report, digest, expect, files):
+    """Require ``main`` still to be the qualified release merge, just before publication."""
+    qualified = read_report(report, digest, 'merged-main report')
+    check_fields(qualified, MERGED_FIELDS, 'merged-main report')
+    require(qualified['passed'] is True and qualified['stage'] == 'merged-main'
+            and qualified['qualifies'] == 'historical-merge', 'a passing merged-main report is required')
+    require(positive(qualified['pr']) and hexadecimal(qualified['approved_head'], 40),
+            'merged-main report does not identify the release PR')
+    require(qualified['publication_authorized'] is False, 'merged-main report must not authorize publication')
+    require({key: qualified[key] for key in ('contract', 'auditor_sha256')} == reviewed_identity(files),
+            'merged-main report used a different auditor or contract')
+    require(all(qualified[key] == expect[key] for key in ('head', 'tree', 'version')),
+            'merged-main report qualifies another commit, tree or version')
+    require(hexadecimal(qualified['candidate_report_sha256'], 64),
+            'merged-main report does not bind a candidate report')
+    check_publication_content(qualified['publication_content'])
+    require(isinstance(qualified['runs'], list) and len(qualified['runs']) == 1,
+            'merged-main report must contain exactly one run')
+    run = qualified['runs'][0]
+    check_run_report(run, dict(qualified, branch='main'), 'merged-main run')
+    require(run['event'] == 'push', 'merged-main run is not a push run')
+    check_latest(api(f'actions/runs/{run["run"]}'), run)
+    # Read last, so that nothing slow separates this from the publication step.
+    require(api('git/ref/heads/main')['object']['sha'] == expect['head'],
+            'main moved since this release merge was qualified; do not publish')
+    return dict(passed=True, stage='release-preflight', head=expect['head'], tree=expect['tree'],
+                version=expect['version'], run=run['run'], attempt=run['attempt'],
+                merged_report_sha256=digest, publication_authorized=False)
 
 
 # ------------------------------------------------------------------- Controls
@@ -734,7 +891,8 @@ def parse(argv):
         command = commands.add_parser(name)
         command.add_argument('--repository', type=Path, default=ROOT, help='Git repository with the subject')
         command.add_argument('--contract', required=True, help='reviewed revision defining the lane rules')
-        command.add_argument('--output', type=Path, help='new JSON report file')
+        command.add_argument('--output', type=Path, required=name in ('candidate', 'merged'),
+                             help='new JSON report file')
         for key in ('head', 'tree', 'version'):
             command.add_argument('--'+key, required=True)
         return command
@@ -757,6 +915,12 @@ def parse(argv):
     command = add('merged')
     add_run(command)
     command.add_argument('--candidate-report', type=Path, required=True)
+    command.add_argument('--candidate-report-sha256', required=True,
+                         help='digest recorded before merging, kept apart from the report')
+    command = add('preflight')
+    command.add_argument('--merged-report', type=Path, required=True)
+    command.add_argument('--merged-report-sha256', required=True,
+                         help='digest recorded after the merged-main audit')
     args = parser.parse_args(argv)
     if args.command != 'fetch':
         for key in ('head', 'tree'):
@@ -768,6 +932,8 @@ def parse(argv):
 def execute(args):
     files = subject_files(args.repository, args.head, args.tree)
     contract = contract_for(args.repository, args.contract, files)
+    if args.command in RELEASE_STAGES:
+        check_auditor(args.repository, args.contract, files)
 
     def expected(event, branch, run, attempt):
         return dict(run=run, attempt=attempt, event=event, branch=branch,
@@ -781,15 +947,18 @@ def execute(args):
     elif args.command == 'merged':
         parents = git(args.repository, 'rev-list', '--parents', '-n', '1', args.head).decode().split()[1:]
         report = merged(load_record(args.record), expected('push', 'main', args.run, args.attempt),
-                        files, contract, json.loads(args.candidate_report.read_bytes()), parents)
+                        files, contract, args.candidate_report.read_bytes(), args.candidate_report_sha256,
+                        parents)
+    elif args.command == 'preflight':
+        report = preflight(args.merged_report.read_bytes(), args.merged_report_sha256,
+                           dict(head=args.head, tree=args.tree, version=args.version), files)
     else:
         expect = expected(args.event, args.branch, args.run, args.attempt)
         if args.command == 'controls':
             report = controls(load_record(args.record), expect, files, contract)
         else:
             report = dict(audit_run(load_record(args.record), expect, files, contract), stage='single-run')
-    report['contract'] = {path: sha(files[path][2]) for path in CONTRACT}
-    report['auditor_sha256'] = sha(Path(__file__).read_bytes())
+    report.update(reviewed_identity(files))
     return report
 
 
@@ -801,9 +970,10 @@ def main(argv=None):
             print(f'saved run {args.run} attempt {args.attempt} to {args.directory}')
             return 0
         report = execute(args)
+        encoded = (json.dumps(report, indent=1, sort_keys=True)+'\n').encode()
         if args.output:
-            with args.output.open('x') as stream:
-                stream.write(json.dumps(report, indent=1, sort_keys=True)+'\n')
+            with args.output.open('xb') as stream:
+                stream.write(encoded)
     except (OSError, subprocess.CalledProcessError, KeyError, TypeError, ValueError,
             StopIteration, zipfile.BadZipFile) as error:
         print(f'NOT QUALIFIED: {type(error).__name__}: {error}', file=sys.stderr)
@@ -813,9 +983,15 @@ def main(argv=None):
     elif args.command == 'run':
         print(f'SINGLE RUN VERIFIED (not release acceptance): run {args.run}, {report["head"]} '
               f'tree {report["tree"]}')
+    elif args.command == 'preflight':
+        print(f'PREFLIGHT PASSED: main is {report["head"]} tree {report["tree"]} now; '
+              'publication is not authorized')
     else:
         print(f'AUDIT PASSED ({report["stage"]}): {report["head"]} tree {report["tree"]}; '
               'publication is not authorized')
+        if args.command == 'merged':
+            print('Historical merge only: current main was not checked; run preflight before publication.')
+        print(f'report SHA-256 (record it apart from the report): {sha(encoded)}')
     return 0
 
 

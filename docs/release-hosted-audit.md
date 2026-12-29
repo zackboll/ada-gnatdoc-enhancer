@@ -9,7 +9,7 @@ it is not a release audit.
 
 A pass is evidence for review. It never authorizes publication, merging or
 tagging, and it requires `publication_authorized: false` in every hosted
-provenance.
+provenance and every report.
 
 ## Procedure
 
@@ -32,7 +32,8 @@ python "$audit" fetch PR_RUN 1 "$evidence/pr"
 
 The release PR must still be open: this stage needs its prospective merge and
 the run-to-PR association, which GitHub did not return for any closed PR run
-inspected. It cannot be repeated after merging, so keep its report.
+inspected. It cannot be repeated after merging, so **keep its report and its
+digest**.
 
 ```sh
 python "$audit" candidate --contract REVIEWED_HEAD --head REVIEWED_HEAD --tree TREE --version 0.1.12 \
@@ -40,6 +41,7 @@ python "$audit" candidate --contract REVIEWED_HEAD --head REVIEWED_HEAD --tree T
   --push-record "$evidence/push" --push-run PUSH_RUN --push-attempt 1 \
   --pr-record "$evidence/pr" --pr-run PR_RUN --pr-attempt 1 \
   --output "$evidence/candidate.json"
+sha256sum "$evidence/candidate.json"
 ```
 
 This requires two distinct successful runs, one `push` and one `pull_request`,
@@ -48,19 +50,90 @@ prospective merge of the current `main` and that head, with the same tree; and
 equal publication content in both runs. `main`, the PR and both runs are read
 again after the artifact checks.
 
+#### Retain the report and its digest before merging
+
+`--output` is required for `candidate` and `merged`, and never overwrites a file.
+The command prints the SHA-256 of the report it wrote; `sha256sum` must agree.
+Before merging the release PR:
+
+1. Keep `candidate.json`, unchanged, with the two saved records on storage that
+   survives the campaign. Do not reformat, re-encode or re-save it: the digest
+   covers its exact bytes.
+2. Record the digest **apart from that storage**, for example in a comment on
+   the release PR with the head, tree and both run IDs.
+
+Later, take `CANDIDATE_SHA256` from that separate record. Do not recompute it
+from the file you are about to verify, which would accept any change to it. A
+report holds no digest of itself. The digest detects changes made after it was
+recorded; it cannot show that the recorded report was honestly produced, so the
+storage, the record and the auditing checkout must all be trusted.
+
 ### 2. Merged main, after the maintainer merges
 
 ```sh
 python "$audit" fetch MAIN_RUN 1 "$evidence/main"
 python "$audit" merged --contract REVIEWED_HEAD --head MERGED_SHA --tree TREE --version 0.1.12 \
   --record "$evidence/main" --run MAIN_RUN --attempt 1 \
-  --candidate-report "$evidence/candidate.json" --output "$evidence/merged.json"
+  --candidate-report "$evidence/candidate.json" --candidate-report-sha256 CANDIDATE_SHA256 \
+  --output "$evidence/merged.json"
+sha256sum "$evidence/merged.json"
 ```
 
 Here `--contract` stays the reviewed candidate head and `--head` is the merge
-commit. This requires a `push` run on `main` for the actual merge of the audited PR, with the
-audited base and reviewed head as parents, the approved tree and version, and
-the same publication content as the candidate. Candidate runs cannot be reused.
+commit. The PR is expected to be merged by now; it does not have to be open.
+
+The candidate report is parsed only if it has the recorded digest, and is then
+rejected unless all of this holds (`passed: true` alone is not enough):
+
+* exactly the expected fields, with no duplicate JSON keys;
+* `stage: release-candidate`, a PR number, a `release/**` branch and full base,
+  head and tree IDs;
+* exactly two passing runs with distinct run IDs, one `push` and one
+  `pull_request`, each with a valid attempt and the report's branch, head, tree
+  and version;
+* per run, 27 jobs with the required names and the 25 required artifacts, each
+  with an ID not used elsewhere in the report, a positive size and member count
+  and a SHA-256;
+* equal publication content in both runs and the report;
+* `publication_authorized: false` in the report and in both runs;
+* the auditor and contract hashes of this audit.
+
+The stage then requires a `push` run on `main`, other than the candidate runs,
+for the actual merge of that PR, branch and head, with the audited base and
+reviewed head as parents, the approved tree and version, and the same
+publication content. `candidate` applies the same report rules to its own output.
+
+The result says `qualifies: historical-merge` and binds
+`candidate_report_sha256`. It qualifies that commit **whether or not `main` has
+since moved**, and by itself never permits publication.
+
+### 3. Release preflight, immediately before publication
+
+Record the digest of `merged.json` apart from the file, as above. Then, as the
+last step before publishing the tag or release:
+
+```sh
+python "$audit" preflight --contract REVIEWED_HEAD --head MERGED_SHA --tree TREE --version 0.1.12 \
+  --merged-report "$evidence/merged.json" --merged-report-sha256 MERGED_SHA256
+```
+
+This verifies the merged-main report against its recorded digest, this auditor
+and contract and the given commit, tree and version; requires its run attempt to
+still be the latest successful one; and then reads `main` from GitHub. It fails
+unless `main` is exactly the qualified merge. There is no override. Publishing
+anything else needs a separate release policy, explicitly authorized; after a
+failure, stop.
+
+Publish only after `PREFLIGHT PASSED`, and check the remote once more in the
+same shell command as the first publishing step, for example:
+
+```sh
+test "$(git ls-remote origin refs/heads/main | cut -f1)" = MERGED_SHA && git push origin refs/tags/v0.1.12
+```
+
+Run the preflight again after any delay or interruption. It cannot lock `main`,
+so the maintainer must not merge into `main` while publishing. A preflight pass
+still needs the maintainer's publication authorization.
 
 ### Single runs and negative controls
 
@@ -76,6 +149,14 @@ The auditor **executes** `check_distributions.py`, `examples_ci.py` and
 to carry those files and `ci.yml` unchanged. Name only an independently reviewed
 revision; for a release this is normally the reviewed candidate head. The report
 records the hashes of those four files and of the auditor.
+
+`candidate`, `merged` and `preflight` also require the running auditor to be
+byte-identical to `scripts/audit_release_hosted.py` at `--contract` and in the
+audited commit, and a retained report must carry the same auditor and contract
+hashes. **There is no migration between auditors or contracts.** Use the same
+reviewed revision for all three stages; keep its checkout with the evidence. If
+it has to change after `candidate`, stop: the retained report will be rejected,
+and a new release candidate has to be qualified.
 
 The job and artifact names, the eight source-view and nine examples lanes, their
 file counts, the 869-file examples aggregate, the browser evidence file names
@@ -108,6 +189,20 @@ A full rerun has not been observed. The three `wheel`, `nested-packages` and
 fail to upload or list duplicate artifact names, which the auditor rejects. If
 that happens, qualify a new run instead of relaxing the audit.
 
+## Limitations of retained evidence
+
+* Hosted artifacts expire 30 days after upload. `candidate` and `merged` compare
+  the saved records with GitHub, so both fail once an audited run's artifacts
+  have expired, even with every ZIP saved. Merge and audit merged main in time;
+  a saved copy does not replace the live comparison.
+* `merged` does not download or compare the candidate runs again. It relies on
+  the retained report and its recorded digest.
+* `preflight` does not repeat the artifact audit and does not need unexpired
+  artifacts. It relies on the retained merged-main report.
+* A newer attempt of an audited run, including a full rerun of all jobs, makes
+  the earlier attempt unusable. Whether a full rerun of this workflow can
+  complete and be audited is unmeasured, as described above.
+
 ## Publication content and run metadata
 
 Between runs, only publication content must match:
@@ -134,7 +229,7 @@ calibration, not v0.1.12 evidence.
 | Run | Source | Event | Head / tree | `run`, normal and `-O` | `controls` |
 | --- | --- | --- | --- | --- | --- |
 | [51890877929](https://github.com/zackboll/ada-gnatdoc-enhancer/actions/runs/51890877929) | #62 | PR | `4047a5c` / `7c4ba58` | pass | 32 rejected, normal and `-O` |
-| [51890873325](https://github.com/zackboll/ada-gnatdoc-enhancer/actions/runs/51890873325) | #62 | push | `4047a5c` / `7c4ba58` | pass | not run |
+| [51890873325](https://github.com/zackboll/ada-gnatdoc-enhancer/actions/runs/51890873325) | #62 | push | `4047a5c` / `7c4ba58` | pass | 32 rejected, normal and `-O` |
 | [51984101673](https://github.com/zackboll/ada-gnatdoc-enhancer/actions/runs/51984101673) | #63 | PR | `1dfef7c` / `3e1b8ff` | pass | 32 rejected, normal and `-O` |
 
 * The #62 PR and push runs have equal publication content. Their release
@@ -145,10 +240,31 @@ calibration, not v0.1.12 evidence.
   contract is not supported: #62 is on `main`.
 * The GitHub agreement check accepted the three records above and rejected a
   copy of each with one artifact marked expired.
-* `candidate` and `merged` are exercised only by the synthetic controls in
-  `tests/test_release_hosted_audit.py`. No 27-job `release/**` pair exists yet.
+* `candidate`, `merged` and `preflight` are exercised only by the synthetic
+  controls in `tests/test_release_hosted_audit.py`. No 27-job `release/**` pair
+  exists yet.
 * No retained run has a second attempt, so attempt handling is also exercised
   only synthetically.
+
+### Handoff correction (GNATDOC-REL-025-R1)
+
+The independent review of `0106cd9` found that `merged` accepted a candidate
+report with no runs, two copies of the push run, a failed run, an authorizing
+flag or other auditor and contract hashes. The rules under
+[merged main](#2-merged-main-after-the-maintainer-merges) now reject each.
+
+Measured on 2026-12-29 with the corrected auditor, on retained records, normal
+and `-O`:
+
+* all three runs above, merged-main run
+  [52177986965](https://github.com/zackboll/ada-gnatdoc-enhancer/actions/runs/52177986965)
+  (`9b60f83` / `3e1b8ff`) and PR #65 run
+  [52182608410](https://github.com/zackboll/ada-gnatdoc-enhancer/actions/runs/52182608410)
+  (`0106cd9` / `8067408`) pass `run`, and each has all 32 damaged copies rejected;
+* the handoff rules accept the five authentic run reports. They also accept the
+  #62 push and PR reports assembled into a candidate report with a substituted
+  `release/` branch name and placeholder base, and reject it with the push run
+  twice. This is a shape check, **not a candidate qualification**.
 
 The v0.1.11 campaign's `hosted_audit.py` and workstation evidence were not
 found on this workstation and are not recreated. GitHub's records of those runs

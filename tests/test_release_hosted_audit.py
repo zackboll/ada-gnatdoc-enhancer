@@ -75,7 +75,8 @@ def contract():
 
 def source_files():
     names = {'pyproject.toml': f'[project]\nversion = "{VERSION}"\n'.encode(),
-             'src/ada_gnatdoc_enhancer/__init__.py': f"__version__ = '{VERSION}'\n".encode()}
+             'src/ada_gnatdoc_enhancer/__init__.py': f"__version__ = '{VERSION}'\n".encode(),
+             **{path: (ROOT/path).read_bytes() for path in audit.CONTRACT}}
     return {name: ('100644', hashlib.sha1(data).hexdigest(), data) for name, data in names.items()}
 
 
@@ -218,7 +219,7 @@ def write_record(directory, members, expect):
             for member, data in content.items():
                 archive.writestr(member, data)
         data = path.read_bytes()
-        artifacts.append(dict(id=number+1, name=name, expired=False, created_at=UPLOADED,
+        artifacts.append(dict(id=expect['run']*100+number, name=name, expired=False, created_at=UPLOADED,
                               size_in_bytes=len(data), digest='sha256:'+sha(data),
                               workflow_run=dict(id=expect['run'], head_sha=expect['head'],
                                                 head_branch=expect['branch'], repository_id=1,
@@ -322,10 +323,12 @@ class ReleaseStages(Synthetic):
         return audit.candidate(self.records['push'], self.records['pr'], push or self.expect['push'],
                                pr or self.expect['pr'], self.files, self.rules, PR)
 
-    def merged(self, approved, parents=(BASE, HEAD), expect=None):
+    def merged(self, approved, parents=(BASE, HEAD), expect=None, **recorded):
+        """Read a retained report; by default its digest was recorded as it is."""
+        data = approved if isinstance(approved, bytes) else encode(approved)
         self.pr.update(state='closed', merged=True, merge_commit_sha=MERGED)
         return audit.merged(self.records['main'], expect or self.expect['main'], self.files, self.rules,
-                            approved, list(parents))
+                            data, recorded.get('digest', sha(data)), list(parents))
 
     def test_candidate_then_merged_main(self):
         approved = self.candidate()
@@ -333,7 +336,10 @@ class ReleaseStages(Synthetic):
                          ('release-candidate', BASE, 2))
         report = self.merged(approved)
         self.assertEqual((report['stage'], report['head'], report['approved_head']), ('merged-main', MERGED, HEAD))
+        self.assertEqual((report['qualifies'], report['candidate_report_sha256']),
+                         ('historical-merge', sha(encode(approved))))
         self.assertIs(report['publication_authorized'], False)
+        self.assertEqual(set(report), audit.MERGED_FIELDS)
 
     def test_candidate_needs_two_distinct_runs_on_one_release_head(self):
         for message, change in (('distinct runs', dict(run=PUSH_RUN)),
@@ -381,13 +387,306 @@ class ReleaseStages(Synthetic):
     def test_merged_main_requires_the_approved_merge(self):
         approved = self.candidate()
         for message, arguments in (
-                ('release-candidate report', dict(approved=dict(approved, passed=False))),
-                ('differs from the approved', dict(approved=dict(approved, tree='f'*40))),
-                ('audited base', dict(approved=approved, parents=('f'*40, HEAD))),
-                ('cannot qualify main', dict(approved=approved, expect=dict(self.expect['main'], run=PR_RUN))),
-                ('publication content differs', dict(approved=dict(approved, publication_content={})))):
+                ('audited base', dict(parents=('f'*40, HEAD))),
+                ('audited base', dict(parents=(BASE, 'f'*40))),
+                ('expected the merged-main push run', dict(expect=dict(self.expect['main'], branch=BRANCH))),
+                ('differs from the approved', dict(expect=dict(self.expect['main'], tree='f'*40))),
+                ('differs from the approved', dict(expect=dict(self.expect['main'], version='9.9.8'))),
+                ('cannot qualify main', dict(expect=dict(self.expect['main'], run=PUSH_RUN))),
+                ('cannot qualify main', dict(expect=dict(self.expect['main'], run=PR_RUN)))):
+            with self.subTest(arguments), self.assertRaisesRegex(ValueError, message):
+                self.merged(approved, **arguments)
+
+    def rejected(self, approved, cases):
+        """Each altered report is rejected even with a digest recorded for it."""
+        for label, (message, change) in cases.items():
+            altered = copy.deepcopy(approved)
+            change(altered)
+            with self.subTest(label), self.assertRaisesRegex(ValueError, message):
+                self.merged(altered)
+
+    def test_candidate_report_needs_two_successful_distinct_runs(self):
+        def runs(*indices):
+            return lambda r: r.update(runs=[copy.deepcopy(r['runs'][i]) for i in indices])
+
+        def run(index, **changes):
+            return lambda r: r['runs'][index].update(changes)
+
+        self.rejected(self.candidate(), {
+            'empty runs': ('exactly two runs', lambda r: r.update(runs=[])),
+            'runs not a list': ('exactly two runs', lambda r: r.update(runs={})),
+            'missing push run': ('exactly two runs', runs(1)),
+            'missing PR run': ('exactly two runs', runs(0)),
+            'extra run': ('exactly two runs', runs(0, 1, 1)),
+            'two push runs': ('one push and one pull_request', runs(0, 0)),
+            'two PR runs': ('one push and one pull_request', runs(1, 1)),
+            'duplicate event': ('one push and one pull_request', run(1, event='push')),
+            'unknown event': ('invalid event', run(1, event='workflow_dispatch')),
+            'duplicate run ID': ('repeats a workflow run', run(1, run=PUSH_RUN)),
+            'failed run': ('did not pass', run(0, passed=False)),
+            'truthy pass flag': ('did not pass', run(1, passed=1)),
+            'failed report': ('passing release-candidate', lambda r: r.update(passed=False)),
+            'wrong stage': ('passing release-candidate', lambda r: r.update(stage='single-run')),
+            'missing run ID': ('missing or unexpected fields', lambda r: r['runs'][0].pop('run')),
+            'missing attempt': ('missing or unexpected fields', lambda r: r['runs'][0].pop('attempt')),
+            'zero attempt': ('invalid run or attempt', run(0, attempt=0)),
+            'text attempt': ('invalid run or attempt', run(0, attempt='1')),
+            'boolean run ID': ('invalid run or attempt', run(0, run=True)),
+            'unexpected run field': ('missing or unexpected fields', run(0, note='x')),
+            'unexpected report field': ('missing or unexpected fields', lambda r: r.update(note='x')),
+            'no PR number': ('invalid PR number', lambda r: r.update(pr=None)),
+        })
+
+    def test_candidate_report_identities_must_agree(self):
+        def run(**changes):
+            return lambda r: r['runs'][1].update(changes)
+
+        def everywhere(**changes):
+            def change(report):
+                for value in (report, *report['runs']):
+                    value.update(changes)
+            return change
+
+        self.rejected(self.candidate(), {
+            'run commit': ('another head', run(head='f'*40)),
+            'run tree': ('another tree', run(tree='f'*40)),
+            'run branch': ('another branch', run(branch='release/other')),
+            'run version': ('another version', run(version='9.9.8')),
+            'report commit': ('another head', lambda r: r.update(head='f'*40)),
+            'consistent wrong commit': ('does not merge the approved head', everywhere(head='f'*40)),
+            'consistent wrong tree': ('tree or version differs', everywhere(tree='f'*40)),
+            'consistent wrong version': ('tree or version differs', everywhere(version='9.9.8')),
+            'consistent wrong branch': ('merged PR head differs', everywhere(branch='release/other')),
+            'not a release branch': ('not release', everywhere(branch='feature/x')),
+            'abbreviated commit': ('invalid object ID', everywhere(head='f'*7)),
+            'wrong base': ('does not merge the approved head', lambda r: r.update(base='f'*40)),
+        })
+
+    def test_candidate_report_needs_complete_inventories(self):
+        name = 'ada-example-qualification'
+
+        def run(**changes):
+            return lambda r: r['runs'][0].update(changes)
+
+        def artifact(**changes):
+            return lambda r: r['runs'][0]['artifacts'][name].update(changes)
+
+        def rows(report):
+            return report['runs'][0]['artifacts']
+
+        self.rejected(self.candidate(), {
+            'missing job': ('wrong job count', run(jobs=26)),
+            'extra job': ('wrong job count', run(jobs=28)),
+            'wrong job name': ('wrong job inventory', run(job_names=sorted(audit.JOBS)[1:]+['z'])),
+            'repeated job name': ('wrong job inventory', run(job_names=sorted(audit.JOBS)[1:]*2)),
+            'missing artifact': ('artifact inventory', lambda r: rows(r).pop(name)),
+            'extra artifact': ('artifact inventory', lambda r: rows(r).update(extra=rows(r)[name])),
+            'no artifacts': ('artifact inventory', run(artifacts={})),
+            'repeated artifact ID': ('repeats an artifact identity', lambda r: rows(r)[name].update(
+                id=rows(r)['source-view-qualification']['id'])),
+            'artifact shared by runs': ('repeats an artifact identity', lambda r: r['runs'][1].update(
+                artifacts=copy.deepcopy(rows(r)))),
+            'invalid artifact ID': ('invalid identity or size', artifact(id=0)),
+            'empty artifact': ('invalid identity or size', artifact(bytes=0)),
+            'text size': ('invalid identity or size', artifact(bytes='12')),
+            'no members': ('invalid identity or size', artifact(files=0)),
+            'short digest': ('invalid SHA-256', artifact(sha256='0'*63)),
+            'prefixed digest': ('invalid SHA-256', artifact(sha256='sha256:'+'0'*64)),
+            'missing digest': ('missing or unexpected fields', lambda r: rows(r)[name].pop('sha256')),
+        })
+
+    def test_candidate_report_content_flags_and_hashes(self):
+        def differs(report):
+            report['runs'][1]['publication_content']['replay'] = '0'*64
+
+        def everywhere(change):
+            def apply(report):
+                for value in (report, *report['runs']):
+                    change(value['publication_content'])
+            return apply
+
+        def top(**changes):
+            return lambda r: r.update(changes)
+
+        approved = self.candidate()
+        self.rejected(approved, {
+            'one run differs': ('publication content differs from the report', differs),
+            'report differs': ('publication content differs from the report',
+                               lambda r: r['publication_content'].update(opencl='0'*64)),
+            'empty content': ('missing or unexpected fields', everywhere(lambda c: c.clear())),
+            'no source-view reports': ('no source_view reports', everywhere(lambda c: c.update(source_view={}))),
+            'invalid fingerprint': ('invalid fingerprint', everywhere(lambda c: c.update(replay='x'))),
+            'consistent wrong content': ('differs from the approved candidate',
+                                         everywhere(lambda c: c.update(replay='0'*64))),
+            'report authorizes': ('must not authorize', top(publication_authorized=True)),
+            'falsy authorization': ('must not authorize', top(publication_authorized=0)),
+            'run authorizes': ('must not authorize', lambda r: r['runs'][1].update(publication_authorized=True)),
+            'missing auditor hash': ('missing or unexpected fields', lambda r: r.pop('auditor_sha256')),
+            'wrong auditor hash': ('different auditor', top(auditor_sha256='0'*64)),
+            'missing contract': ('missing or unexpected fields', lambda r: r.pop('contract')),
+            'empty contract': ('different contract', top(contract={})),
+            'wrong contract hash': ('different contract',
+                                    lambda r: r['contract'].update({audit.WORKFLOW_PATH: '0'*64})),
+            'missing contract hash': ('different contract',
+                                      lambda r: r['contract'].pop(audit.WORKFLOW_PATH)),
+        })
+
+    def test_candidate_report_digest_is_required_and_independent(self):
+        approved = self.candidate()
+        data = encode(approved)
+        recorded = sha(data)
+        for digest in (None, '', recorded[:12], recorded.upper()):
+            with self.subTest(digest=digest), self.assertRaisesRegex(ValueError, 'recorded SHA-256 of the'):
+                self.merged(data, digest=digest)
+        changed = copy.deepcopy(approved)
+        changed['runs'][0]['artifacts']['ada-example-qualification']['bytes'] += 1
+        for label, altered in (('consistent edit', encode(changed)), ('added newline', data+b'\n'),
+                               ('not JSON', b'{')):
+            with self.subTest(label), self.assertRaisesRegex(ValueError, 'differs from the recorded SHA-256'):
+                self.merged(altered, digest=recorded)
+        with self.assertRaisesRegex(ValueError, 'candidate report is not an object'):
+            self.merged(b'[]')
+        entry = encode(approved['runs'][0]['artifacts']['ada-example-qualification'])
+        for label, old, new in (
+                ('duplicate flag', b'"pr": ', b'"passed": false, "pr": '),
+                ('duplicate artifact entry', b'"ada-example-qualification": ',
+                 b'"ada-example-qualification": '+entry+b', "ada-example-qualification": ')):
+            repeated = data.replace(old, new, 1)
+            self.assertNotEqual(repeated, data)
+            with self.subTest(label), self.assertRaisesRegex(ValueError, 'duplicate keys'):
+                self.merged(repeated)
+
+    def qualified(self):
+        return self.merged(self.candidate())
+
+    def preflight(self, report, **changes):
+        data = encode(report)
+        expect = dict(head=MERGED, tree=TREE, version=VERSION)
+        return audit.preflight(data, changes.pop('digest', sha(data)), dict(expect, **changes), self.files)
+
+    def test_historical_merge_is_not_current_main(self):
+        approved = self.candidate()
+        self.main = dict(object=dict(sha=MERGED))
+        report = self.merged(approved)
+        passed = self.preflight(report)
+        self.assertEqual((passed['stage'], passed['head'], passed['publication_authorized']),
+                         ('release-preflight', MERGED, False))
+        self.main = dict(object=dict(sha='f'*40))
+        self.assertEqual(self.merged(approved)['qualifies'], 'historical-merge')
+        with self.assertRaisesRegex(ValueError, 'main moved'):
+            self.preflight(report)
+
+    def test_preflight_reads_main_last(self):
+        report = self.qualified()
+        self.main = dict(object=dict(sha=MERGED))
+        seen = []
+        with patch.object(audit, 'api', side_effect=lambda path: seen.append(path) or self.api(path)):
+            self.preflight(report)
+        self.assertEqual(seen, [f'actions/runs/{MAIN_RUN}', 'git/ref/heads/main'])
+
+    def test_preflight_fails_closed(self):
+        report = self.qualified()
+        self.main = dict(object=dict(sha=MERGED))
+        for message, changes in (('recorded SHA-256 of the', dict(digest=None)),
+                                 ('differs from the recorded', dict(digest='0'*64)),
+                                 ('another commit', dict(head=HEAD)),
+                                 ('another commit', dict(tree='f'*40)),
+                                 ('another commit', dict(version='9.9.8'))):
+            with self.subTest(changes), self.assertRaisesRegex(ValueError, message):
+                self.preflight(report, **changes)
+        for message, altered in (
+                ('missing or unexpected fields', self.candidate_again()),
+                ('passing merged-main', dict(report, passed=False)),
+                ('passing merged-main', dict(report, stage='single-run')),
+                ('passing merged-main', dict(report, qualifies='current-main')),
+                ('release PR', dict(report, pr=0)),
+                ('release PR', dict(report, approved_head='')),
+                ('invalid fingerprint', dict(report, publication_content=dict(
+                    report['publication_content'], replay=''))),
+                ('must not authorize', dict(report, publication_authorized=True)),
+                ('different auditor or contract', dict(report, auditor_sha256='0'*64)),
+                ('different auditor or contract', dict(report, contract={})),
+                ('does not bind', dict(report, candidate_report_sha256='')),
+                ('exactly one run', dict(report, runs=[])),
+                ('did not pass', dict(report, runs=[dict(report['runs'][0], passed=False)])),
+                ('another branch', dict(report, runs=[dict(report['runs'][0], branch=BRANCH)])),
+                ('not a push run', dict(report, runs=[dict(report['runs'][0], event='pull_request')]))):
             with self.subTest(message), self.assertRaisesRegex(ValueError, message):
-                self.merged(**arguments)
+                self.preflight(altered)
+        self.latest[MAIN_RUN] = dict(self.latest[MAIN_RUN], run_attempt=2)
+        with self.assertRaisesRegex(ValueError, 'latest successful attempt'):
+            self.preflight(report)
+
+    def candidate_again(self):
+        self.pr.update(state='open', merged=False, merge_commit_sha=MERGE)
+        self.main = dict(object=dict(sha=BASE))
+        report = self.candidate()
+        self.main = dict(object=dict(sha=MERGED))
+        return report
+
+    def test_command_line_hands_off_recorded_digests(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        candidate, merged = Path(temporary.name, 'candidate.json'), Path(temporary.name, 'merged.json')
+
+        def git(repository, *words):
+            return f'{MERGED} {BASE} {HEAD}\n'.encode()
+
+        reviewed = []
+
+        for name, value in (('subject_files', lambda *a: self.files), ('contract_for', lambda *a: self.rules),
+                            ('check_auditor', lambda *a: reviewed.append(a[1])), ('git', git),
+                            ('load_record', lambda path: self.records[path.name])):
+            replaced = patch.object(audit, name, value)
+            replaced.start()
+            self.addCleanup(replaced.stop)
+
+        def command(name, head, *words):
+            output, errors = io.StringIO(), io.StringIO()
+            with contextlib.redirect_stdout(output), contextlib.redirect_stderr(errors):
+                code = audit.main([name, '--contract', HEAD, '--head', head, '--tree', TREE,
+                                   '--version', VERSION, *map(str, words)])
+            return code, output.getvalue(), errors.getvalue()
+
+        code, output, errors = command(
+            'candidate', HEAD, '--branch', BRANCH, '--pr', PR, '--push-record', 'push', '--push-run', PUSH_RUN,
+            '--push-attempt', 1, '--pr-record', 'pr', '--pr-run', PR_RUN, '--pr-attempt', 1, '--output', candidate)
+        self.assertEqual(code, 0, errors)
+        digest = sha(candidate.read_bytes())
+        self.assertIn('report SHA-256 (record it apart from the report): '+digest, output)
+
+        self.pr.update(state='closed', merged=True, merge_commit_sha=MERGED)
+        self.main = dict(object=dict(sha=MERGED))
+        arguments = ('--record', 'main', '--run', MAIN_RUN, '--attempt', 1, '--candidate-report', candidate)
+        code, output, errors = command('merged', MERGED, *arguments, '--candidate-report-sha256', digest,
+                                       '--output', merged)
+        self.assertEqual(code, 0, errors)
+        self.assertIn('Historical merge only', output)
+        self.assertEqual(json.loads(merged.read_bytes())['candidate_report_sha256'], digest)
+
+        preflight = ('--merged-report', merged, '--merged-report-sha256', sha(merged.read_bytes()))
+        code, output, errors = command('preflight', MERGED, *preflight)
+        self.assertEqual(code, 0, errors)
+        self.assertIn('PREFLIGHT PASSED', output)
+        self.assertEqual(reviewed, [HEAD]*3, 'every release stage must check the running auditor')
+        self.main = dict(object=dict(sha='f'*40))
+        code, output, errors = command('preflight', MERGED, *preflight)
+        self.assertEqual(code, 1)
+        self.assertIn('main moved', errors)
+
+        for missing in (('merged', MERGED, *arguments, '--output', merged),
+                        ('merged', MERGED, *arguments, '--candidate-report-sha256', digest),
+                        ('preflight', MERGED, '--merged-report', merged)):
+            with self.subTest(missing[0]), self.assertRaises(SystemExit) as stopped:
+                command(*missing)
+            self.assertEqual(stopped.exception.code, 2)
+
+        candidate.write_bytes(candidate.read_bytes().replace(b'"pr": 70', b'"pr": 71'))
+        code, output, errors = command('merged', MERGED, *arguments, '--candidate-report-sha256', digest,
+                                       '--output', Path(temporary.name, 'again.json'))
+        self.assertEqual(code, 1)
+        self.assertIn('candidate report differs from the recorded SHA-256', errors)
+        self.assertFalse(Path(temporary.name, 'again.json').exists())
 
 
 class ContractAndCommandLine(unittest.TestCase):
@@ -431,6 +730,31 @@ class ContractAndCommandLine(unittest.TestCase):
                 audit.subject_files(temporary, head, 'f'*40)
             with self.assertRaisesRegex(ValueError, 'differs from the reviewed contract'):
                 audit.contract_for(temporary, reviewed, files)
+
+    def test_release_stages_require_the_reviewed_auditor(self):
+        running = (ROOT/audit.AUDITOR).read_bytes()
+        with tempfile.TemporaryDirectory() as temporary:
+            def git(*words):
+                return subprocess.check_output(
+                    ['git', '-C', temporary, '-c', 'user.name=t', '-c', 'user.email=t@example.invalid',
+                     '-c', 'commit.gpgsign=false', '-c', 'core.autocrlf=false', *words], text=True).strip()
+
+            def commit(data):
+                Path(temporary, audit.AUDITOR).parent.mkdir(exist_ok=True)
+                Path(temporary, audit.AUDITOR).write_bytes(data)
+                git('add', '.')
+                git('commit', '-qm', 'auditor')
+                head, tree = git('rev-parse', 'HEAD', 'HEAD^{tree}').split()
+                return head, audit.subject_files(temporary, head, tree)
+
+            git('init', '-q')
+            reviewed, files = commit(running)
+            audit.check_auditor(temporary, reviewed, files)
+            migrated, changed = commit(running+b'# migrated\n')
+            with self.assertRaisesRegex(ValueError, 'does not carry the running auditor'):
+                audit.check_auditor(temporary, reviewed, changed)
+            with self.assertRaisesRegex(ValueError, 'differs from the reviewed contract revision'):
+                audit.check_auditor(temporary, migrated, files)
 
     def test_fetch_keeps_existing_evidence(self):
         with tempfile.TemporaryDirectory() as temporary:
