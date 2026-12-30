@@ -1,5 +1,23 @@
 # Auditable release preparation and later publication
 
+## Hosted audit from v0.1.12 (GNATDOC-REL-025)
+
+Audit hosted qualification with `scripts/audit_release_hosted.py`, following
+the [release hosted audit](release-hosted-audit.md): the distinct exact-head
+`push` and `pull_request` runs before merging, then the merged-main run. It
+requires 27 jobs and 25 artifacts.
+
+* Before merging the release PR, keep the candidate report and record its
+  SHA-256 apart from it. The merged-main audit requires both, and the candidate
+  stage cannot be repeated after merging.
+* A merged-main pass qualifies a historical merge commit and never authorizes
+  publication.
+* Immediately before publication, `preflight` must pass, and `origin/main` must
+  still be the qualified release merge. Otherwise do not publish, unless a
+  separate release policy has been explicitly authorized.
+
+The sections below record earlier releases.
+
 ## GNATDOC-REL-024: v0.1.11 qualification and publication (current)
 
 Refresh `main` and confirm PRs #55 and #57 in merged main

@@ -121,8 +121,10 @@ delete completed runs or artifacts to reclaim runner capacity.
 Release branch pushes, release PRs, tag qualification, and merged-main
 qualification stay in place. The frozen release evidence, auditors, authorities
 and two-exact-head release acceptance rule are unchanged. The development PR
-checker is not a release auditor. [Issue #61](https://github.com/zackboll/ada-gnatdoc-enhancer/issues/61)
-tracks future-release audit work; this policy does not waive or replace it.
+checker is not a release auditor. Releases from v0.1.12 use the
+[release hosted audit](release-hosted-audit.md)
+([issue #61](https://github.com/zackboll/ada-gnatdoc-enhancer/issues/61)), which
+checks both job and artifact inventories and artifact contents.
 
 ## Audit evidence
 
