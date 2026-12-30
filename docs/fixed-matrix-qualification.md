@@ -141,6 +141,12 @@ comparator does not accept development changes.
 The separate `scripts/check_release_0111_successor.py` gate checks development
 against that clean published commit and tree. Only the exact before/after
 bytes of `generic_instances.py` and `instance_references.py` are classified.
+
+The R2 import correction above was not pushed before PR #58 merged. It was
+ported afterwards from `ddd3d48ff928dfac44cc402845d07ddf088d7506` and
+`2feb35079567b54597c1ee45ffe45795f8856b2b`, and its `instance_references.py`
+bytes are a second classification step in `check_release_0111_successor.py`.
+The R2 entry that `ddd3d48` added to the v0.1.10 ledger is not ported.
 The v0.1.10 successor ledger still ends at frozen v0.1.11 feature main; the
 new classification starts at the published v0.1.11 runtime. This is an
 integration check, not v0.1.12 release qualification.

@@ -3,12 +3,16 @@ from dataclasses import replace
 import copy
 import json
 from pathlib import Path
+import re
 import shutil
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
+from types import ModuleType
 import unittest
 from unittest import mock
 
-from ada_gnatdoc_enhancer import generic_instances
+from ada_gnatdoc_enhancer import generic_instances, instance_references
 from ada_gnatdoc_enhancer.config import load
 from ada_gnatdoc_enhancer.generic_instances import ANCHOR, qualification, summaries
 from ada_gnatdoc_enhancer.instance_references import resolve, targets
@@ -234,6 +238,59 @@ FOUR = {f'opencv.core.float{bits}_matx4x4': (f'Float{bits}', page) for bits, pag
     (32, '17ac93f1037788775a27a956ee962bc45412f22361bdabb45b4792cdc2862414.html'),
     (64, '9097ec144047a9d06fb934f218f1d80943aa3b22f6f8a96897341535d5a1a6f2.html'))}
 ALL = (FLOAT32, FLOAT64, *FOUR)
+ACCESSOR_PAGE = '08ffc5bd34cbd7744535b9b019d84495fed059d63feb4b999a247c8b22b6b707.html'
+# Every instance the four-matrix fixture approves, with its exact native page.
+IMPORTABLE = tuple((f'OpenCV.Core.{name}', member, page) for name, member, page in (
+    ('UInt8_Vec2', 'Vector', 'e4a53bc2fadb6312c53f37e2e9893de203c9851744fc0cd8deb7a925633364ee.html'),
+    ('Float16_Vec3', 'Vector', '7b926e05c9907ee7865b04d8df79efba40eb39bd03c780ab2f84184b31fd7332.html'),
+    ('Float32_Vec4', 'Vector', '31ff495bceb4792ef0089f519ebb479eb3009f2be680e34034a07c3a4c65e578.html'),
+    ('Float64_Vec2', 'Vector', 'd1b2f5cd1eb1397ab175d6abb28c3d6f429390f2f98f513546532da3810d0607.html'),
+    ('Float32_Matx3x3', 'Matrix', 'a611e64021df940a12b402bafba0357f4752c504b859a2cc9eb73cd108b89593.html'),
+    ('Float64_Matx3x3', 'Matrix', DOUBLE_PAGE),
+    ('Float32_Matx4x4', 'Matrix', FOUR['opencv.core.float32_matx4x4'][1]),
+    ('Float64_Matx4x4', 'Matrix', FOUR['opencv.core.float64_matx4x4'][1])))
+U8, F16, F32V, F64V, M32, M64, N32, N64 = (package for package, _, _ in IMPORTABLE)
+# GNAT-valid context clauses and the positions in IMPORTABLE each one imports.
+LAYOUTS = {
+    'same line': (f'with {U8}; with {F16}; with {F32V};', (0, 1, 2)),
+    'several names': (f'with {U8}, {F16};\nwith {F32V}, {F64V}, {M32};\nwith {M64};', (0, 1, 2, 3, 4, 5)),
+    'multiline': (f'with\n  {U8},\n  {F16}\n;\nwith\n{F32V};\nwith {F64V};', (0, 1, 2, 3)),
+    'comments': (f'with {U8}; -- with {N64};\n\n--  with {N64};\n\twith {F16};  -- ;\n\n\nwith {F32V};',
+                 (0, 1, 2)),
+    'use clauses': (f'with {U8}; use {U8};\nwith {F16};\nwith {F32V}; use {F16}, {F32V};\nwith {M64};',
+                    (0, 1, 2, 5)),
+    'pragmas': (f'pragma Ada_2022;\npragma Warnings (Off, "; with {N64};");\nwith {U8};\n'
+                f'pragma Elaborate_All ({U8});\nwith {F16};\nwith {F32V};', (0, 1, 2)),
+    'duplicates': (f'with {U8}; with {U8};\nwith {F16};\nwith {U8}, {F16};\nwith {F32V};', (0, 1, 2)),
+    'case and CRLF': (f'WITH {U8};\r\nWith {F16};\r\nwith {F32V};', (0, 1, 2)),
+    'restricted': (f'with {U8};\nprivate with {N64};\nwith {F16};\nlimited with {N32};\nwith {F32V};\n'
+                   f'limited private with {M64};\nwith {F64V};', (0, 1, 2, 3)),
+}
+# Every instance the four-matrix fixture approves, with its exact native page.
+IMPORTABLE = tuple((f'OpenCV.Core.{name}', member, page) for name, member, page in (
+    ('UInt8_Vec2', 'Vector', 'e4a53bc2fadb6312c53f37e2e9893de203c9851744fc0cd8deb7a925633364ee.html'),
+    ('Float16_Vec3', 'Vector', '7b926e05c9907ee7865b04d8df79efba40eb39bd03c780ab2f84184b31fd7332.html'),
+    ('Float32_Vec4', 'Vector', '31ff495bceb4792ef0089f519ebb479eb3009f2be680e34034a07c3a4c65e578.html'),
+    ('Float64_Vec2', 'Vector', 'd1b2f5cd1eb1397ab175d6abb28c3d6f429390f2f98f513546532da3810d0607.html'),
+    ('Float32_Matx3x3', 'Matrix', 'a611e64021df940a12b402bafba0357f4752c504b859a2cc9eb73cd108b89593.html'),
+    ('Float64_Matx3x3', 'Matrix', DOUBLE_PAGE),
+    ('Float32_Matx4x4', 'Matrix', FOUR['opencv.core.float32_matx4x4'][1]),
+    ('Float64_Matx4x4', 'Matrix', FOUR['opencv.core.float64_matx4x4'][1])))
+U8, F16, F32V, F64V, M32, M64, N32, N64 = (package for package, _, _ in IMPORTABLE)
+# GNAT-valid context clauses and the positions in IMPORTABLE each one imports.
+LAYOUTS = {
+    'same line': (f'with {U8}; with {F16}; with {F32V};', (0, 1, 2)),
+    'several names': (f'with {U8}, {F16};\nwith {F32V}, {F64V}, {M32};\nwith {M64};', (0, 1, 2, 3, 4, 5)),
+    'multiline': (f'with\n  {U8},\n  {F16}\n;\nwith\n{F32V};\nwith {F64V};', (0, 1, 2, 3)),
+    'comments': (f'with {U8}; -- with {N64};\n\n--  with {N64};\n\twith {F16};  -- ;\n\n\nwith {F32V};', (0, 1, 2)),
+    'use clauses': (f'with {U8}; use {U8};\nwith {F16};\nwith {F32V}; use {F16}, {F32V};\nwith {M64};', (0, 1, 2, 5)),
+    'pragmas': (f'pragma Ada_2022;\npragma Warnings (Off, "; with {N64};");\nwith {U8};\n'
+                f'pragma Elaborate_All ({U8});\nwith {F16};\nwith {F32V};', (0, 1, 2)),
+    'duplicates': (f'with {U8}; with {U8};\nwith {F16};\nwith {U8}, {F16};\nwith {F32V};', (0, 1, 2)),
+    'case and CRLF': (f'WITH {U8};\r\nWith {F16};\r\nwith {F32V};', (0, 1, 2)),
+    'restricted': (f'with {U8};\nprivate with {N64};\nwith {F16};\nlimited with {N32};\nwith {F32V};\n'
+                   f'limited private with {M64};\nwith {F64V};', (0, 1, 2, 3)),
+}
 
 
 class FourFixedMatrices(unittest.TestCase):
@@ -365,3 +422,187 @@ class FourFixedMatrices(unittest.TestCase):
             manifest.write_text(sorted_json(payload))
             with self.assertRaises(ValueError):
                 verify(config, site)
+
+
+class ConsecutiveImports(unittest.TestCase):
+    """Every ordinary WITH clause grants its import, and nothing else does.
+
+    The Accessor source and its unmodified GNATdoc 26 page import all eight
+    instances in consecutive clauses.
+    """
+    pinned = FourFixedMatrices.pinned
+
+    @classmethod
+    def setUpClass(cls):
+        FourFixedMatrices.setUpClass.__func__(cls)
+        spec = 'opencv-core-accessor.ads'
+        shutil.copyfile(FIXTURES/'fixed-matrices'/spec, cls.root/'source'/spec)
+        shutil.copyfile(FIXTURES/'fixed-matrices'/ACCESSOR_PAGE, cls.pristine/'api'/ACCESSOR_PAGE)
+        index = cls.pristine/'api/index.html'
+        anchor = '>OpenCV.Core.Float32_Matx3x3</a>'
+        index.write_text(index.read_text().replace(
+            anchor, anchor + f'<li><a href={ACCESSOR_PAGE} target=document-content>OpenCV.Core.Accessor</a>', 1))
+        cls.record['source_sha256']['source/' + spec] = digest((cls.root/'source'/spec).read_bytes())
+        cls.record['native_sha256'] = hashes(cls.pristine)
+        cls.source = packages(cls.config)
+        cls.native = snapshot(cls.config, cls.pristine)
+
+    def approved(self):
+        config = self.pinned()
+        return targets(config, self.source, self.native)
+
+    def links(self, context, approved=None, resolver=resolve):
+        """What a package with this context links, keyed by the package it names."""
+        approved = self.approved() if approved is None else approved
+        signatures = [f'procedure Use_{index} (Value : {package}.{member});'
+                      for index, (package, member, _) in enumerate(IMPORTABLE)]
+        path = self.root/'probe.ads'
+        path.write_text(context + '\npackage OpenCV.Core.Probe is\n' + '\n'.join(signatures) +
+                        '\nend OpenCV.Core.Probe;\n')
+        pkg = _one(path)
+        source = dict(self.source, **{pkg.name.lower(): pkg})
+        found = {}
+        for signature, (package, _, _) in zip(signatures, IMPORTABLE):
+            (start, end, name), = [mark for mark in type_positions(signature) if '.' in mark[2]]
+            target = resolver(name, signature, start, end, pkg, source, approved)
+            if target is not None:
+                found[package] = (target.identity, target.href)
+        return found
+
+    def expected(self, *positions):
+        return {package: (f'{package}.{member}'.lower(), page + '#' + ANCHOR)
+                for package, member, page in (IMPORTABLE[position] for position in positions)}
+
+    def test_every_count_and_position_of_consecutive_clauses(self):
+        approved = self.approved()
+        self.assertEqual(sorted(approved), sorted(f'{p}.{m}'.lower() for p, m, _ in IMPORTABLE))
+        self.assertTrue(all(target.every_import for target in approved.values()))
+        for count in range(1, len(IMPORTABLE) + 1):
+            for order in (range(count), range(count - 1, -1, -1)):
+                with self.subTest(count=count, first=order[0]):
+                    context = ''.join(f'with {IMPORTABLE[i][0]};\n' for i in order)
+                    # Exactly the imported types; every other one stays unresolved.
+                    self.assertEqual(self.links(context, approved), self.expected(*order))
+
+    def test_clause_layouts_link_exactly_the_ordinary_imports(self):
+        approved = self.approved()
+        for label, (context, positions) in LAYOUTS.items():
+            with self.subTest(label):
+                self.assertEqual(self.links(context, approved), self.expected(*positions))
+
+    def test_lookalike_foreign_and_unterminated_clauses_grant_nothing(self):
+        approved = self.approved()
+        for label, context in (
+                ('parent only', 'with OpenCV.Core;'),
+                ('wrong owner', f'with Ada.Streams;\nwith Other.{M64.rsplit(".", 1)[1]};'),
+                ('longer name', f'with Ada.Streams;\nwith {M64}.Extra;'),
+                ('sibling name', f'with Ada.Streams;\nwith {M64}_Conversions;'),
+                ('comment', f'with Ada.Streams; -- with {M64};\n--  ; with {M64};'),
+                ('literal', f'with Ada.Streams;\npragma Warnings (Off, "; with {M64};");'),
+                ('use only', f'with Ada.Streams;\nuse {M64};'),
+                ('restricted only', f'private with {U8}; limited with {F16}; limited private with {M64};'),
+                ('unterminated', f'with {M64}\nwith {M32};')):
+            with self.subTest(label):
+                self.assertEqual(self.links(context, approved), {})
+
+    def test_other_records_keep_the_released_reading(self):
+        released = {key: replace(value, every_import=False) for key, value in self.approved().items()}
+        context = ''.join(f'with {package};\n' for package, _, _ in IMPORTABLE)
+        self.assertEqual(self.links(context, released), self.expected(0, 2, 4, 6))
+
+    def mutant(self, old, new):
+        """The reference module with exactly one reviewed expression damaged."""
+        code = Path(instance_references.__file__).read_text()
+        self.assertEqual(code.count(old), 1, old)
+        module = ModuleType('ada_gnatdoc_enhancer.instance_references_mutant')
+        module.__package__ = 'ada_gnatdoc_enhancer'
+        with mock.patch.dict(sys.modules, {module.__name__: module}):
+            exec(compile(code.replace(old, new), module.__name__, 'exec'), module.__dict__)
+        return module.resolve, module.targets(self.pinned(), self.source, self.native)
+
+    def test_damaged_readers_are_detected_for_their_own_reason(self):
+        context, positions = LAYOUTS['restricted']
+        every = ''.join(f'with {package};\n' for package, _, _ in IMPORTABLE)
+        with self.subTest('alternate clauses skipped again'):
+            resolver, approved = self.mutant("r'(?:^|(?<=;))' if every_import", "r'(?:^|;)' if every_import")
+            self.assertEqual(self.links(every, approved, resolver), self.expected(0, 2, 4, 6))
+        with self.subTest('package ownership ignored'):
+            resolver, approved = self.mutant('return approved.get(token) if owner in imports else None',
+                                             'return approved.get(token)')
+            self.assertEqual(self.links('with Ada.Streams;', approved, resolver), self.expected(*range(8)))
+        with self.subTest('restricted imports admitted'):
+            resolver, approved = self.mutant(r"boundary + r'\s*with",
+                                             r"boundary + r'\s*(?:(?:private|limited)\s+)*with")
+            self.assertEqual(self.links(context, approved, resolver), self.expected(0, 1, 2, 3, 5, 6, 7))
+        with self.subTest('wrong destination'):
+            resolver, approved = self.mutant('InstanceReference(identity, key, page.path.name,',
+                                             "InstanceReference(identity, key, 'index.html',")
+            self.assertEqual(self.links(context, approved, resolver),
+                             {name: (identity, 'index.html#' + ANCHOR)
+                              for name, (identity, _) in self.expected(*positions).items()})
+
+    @unittest.skipUnless(shutil.which('gnatmake'), 'optional GNAT compiler not installed')
+    def test_gnat_accepts_every_linked_layout(self):
+        for label, (context, positions) in LAYOUTS.items():
+            with self.subTest(label), TemporaryDirectory() as temp:
+                units = {'OpenCV': '', 'OpenCV.Core': '',
+                         **{package: f'   type {member} is null record;\n' for package, member, _ in IMPORTABLE}}
+                units = {name: f'package {name} is\n   pragma Pure;\n{body}end {name};\n'
+                         for name, body in units.items()}
+                uses = ''.join(f'   procedure Use_{i} (Value : {IMPORTABLE[i][0]}.{IMPORTABLE[i][1]});\n'
+                               for i in positions)
+                units['OpenCV.Core.Probe'] = f'{context}\npackage OpenCV.Core.Probe is\n{uses}end OpenCV.Core.Probe;\n'
+                for name, text in units.items():
+                    (Path(temp)/(name.lower().replace('.', '-') + '.ads')).write_text(text)
+                run = subprocess.run(['gnatmake', '-q', '-c', '-gnatc', '-gnat2022', 'opencv-core-probe.ads'],
+                                     cwd=temp, capture_output=True, text=True)
+                self.assertEqual(run.returncode, 0, run.stderr)
+
+    def published(self, temp):
+        config = self.pinned()
+        site = Path(temp)/'site'
+        shutil.copytree(self.pristine, site)
+        enhance(config, site)
+        verify(config, site)
+        return config, site
+
+    def test_authentic_page_links_each_consecutive_import_exactly_once(self):
+        native = (self.pristine/'api'/ACCESSOR_PAGE).read_text()
+        anchors = re.findall(r'<h4 id=([0-9a-f]+)>', native)
+        self.assertEqual(len(set(anchors)), len(IMPORTABLE))
+        with TemporaryDirectory() as temp:
+            _, site = self.published(temp)
+            page = (site/'api'/ACCESSOR_PAGE).read_text()
+            self.assertEqual(re.findall(r'<h4 id="?([0-9a-f]+)"?>', page), anchors)
+            declarations = dict(re.findall(r'<h4 id="?[0-9a-f]+"?>Use_(\w+)</h4><pre[^>]*>(.*?)</pre>', page, re.S))
+            self.assertEqual(len(declarations), len(IMPORTABLE))
+            for package, member, destination in IMPORTABLE:
+                with self.subTest(package=package):
+                    found = re.findall(r'<a class="type-reference" href="([^"]+)" data-type="([^"]+)">',
+                                       declarations[package.rsplit('.', 1)[1]])
+                    self.assertEqual(found, [(destination + '#' + ANCHOR, f'{package}.{member}'.lower())])
+
+    def test_resealed_duplicate_fabricated_swapped_or_dropped_links_are_rejected(self):
+        with TemporaryDirectory() as temp:
+            config, site = self.published(temp)
+            page, manifest = site/'api'/ACCESSOR_PAGE, site/'api/presentation.json'
+            original, sealed = page.read_text(), manifest.read_bytes()
+            single = IMPORTABLE[4][2] + '#' + ANCHOR
+            double = DOUBLE_PAGE + '#' + ANCHOR
+            link = re.search('<a class="type-reference" href="' + re.escape(single) + '"[^>]*>.*?</a>', original)[0]
+            for case, damaged in (
+                    ('duplicate', original.replace(link, link + link, 1)),
+                    ('fabricated', original.replace('procedure', link, 1)),
+                    ('swapped precision', original.replace(link, link.replace(single, double), 1)),
+                    ('dropped', original.replace(link, re.sub(r'<[^>]+>', '', link), 1))):
+                with self.subTest(case):
+                    self.assertNotEqual(damaged, original)
+                    page.write_text(damaged)
+                    payload = json.loads(sealed)
+                    payload['output_sha256']['api/' + ACCESSOR_PAGE] = digest(page.read_bytes())
+                    manifest.write_text(sorted_json(payload))
+                    with self.assertRaisesRegex(ValueError, 'enhanced output does not match source/manifest'):
+                        verify(config, site)
+            page.write_text(original)
+            manifest.write_bytes(sealed)
+            verify(config, site)
