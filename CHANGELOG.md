@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+* **Consecutive `with` clauses** (GNATDOC-GENERIC-MATRIX-001-R2): in schema 2
+  publications with a matrix entry, types imported by every second consecutive
+  context clause are now linked. These commits were omitted from PR #58. Other
+  records, including all schema 1 records, keep the released reading and the
+  omission. Formal-package generics remain unsupported.
+
 ## 0.1.11 — release candidate (GNATDOC-REL-024)
 
 Candidate built from merged main `f203d5d62efe9a7e1b52b68b605676a3bd9f4953`

@@ -203,6 +203,11 @@ and GNATdoc. Other API relationships (such as quaternion rotation conversions)
 use the separately opted-in, source-verified incoming references. A summary
 anchor does not become a native declaration or a symbol search result.
 
+Incoming references require an exact `with` of the instance. A schema 2 record
+with a matrix entry reads every context clause. Other records, including all
+schema 1 records, keep the released reading, which misses every second
+consecutive clause.
+
 # Authored-content opt-in
 
 `guides.mode = "authored-markdown"` and `"authored-html"` require `manifest`

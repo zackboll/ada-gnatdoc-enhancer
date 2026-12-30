@@ -56,3 +56,12 @@ abbreviates with lone comma lines (P1): `Market.Backtest.Allocation.Reason`,
 `Market.Optimization.Analysis.Metric_Name` and
 `Market.Validation.Statistics.Bootstrap.Statistic`. It is not the downstream
 publication.
+
+`fixed-matrices/opencv-core-accessor.ads` and its page
+`08ffc5bd....html` are a synthetic consumer that imports eight instances in
+consecutive `with` clauses. The page is the unmodified GNATdoc 26.0.0
+(20260415) output (`--backend html --generate public --style leading`) for that
+source over stub instance packages that each declare only a null record type.
+The stubs are not OpenCV code. Source SHA-256
+`b86a6772a22e0db9c3cdbe9bd85b222068c7115f5be4b85eaae9f1c69339c42e`, page SHA-256
+`18c685a19d72ad763796ce44b707fe15e71834569a401d157683dbd96d740557`.

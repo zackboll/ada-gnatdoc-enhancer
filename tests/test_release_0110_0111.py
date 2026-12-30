@@ -882,6 +882,52 @@ class RuntimeSubject(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'dirty v0.1.11 candidate'):
                     development.check_development(release, candidate)
 
+    def test_development_ledger_ends_at_exactly_this_trees_runtime(self):
+        root = Path(__file__).resolve().parents[1]
+        final = {}
+        for change, files in development.SUCCESSORS:
+            for name, (before, after) in files.items():
+                # Each entry continues the previous one; no entry may skip bytes.
+                self.assertEqual(final.setdefault(name, before), before, change)
+                final[name] = after
+        self.assertEqual(sorted(final), ['src/ada_gnatdoc_enhancer/generic_instances.py',
+                                         'src/ada_gnatdoc_enhancer/instance_references.py'])
+        for name, after in final.items():
+            self.assertEqual(sha((root/name).read_bytes()), after, name)
+
+    def test_development_rejects_substituted_and_additional_runtime_changes(self):
+        release = self.tree('published', '0.1.11')
+        steps = [f'INVENTORY = {n}\n' for n in (1, 2, 3)]
+        chain = tuple((f'step-{n}', {self.INVENTORY: (sha(steps[n].encode()), sha(steps[n+1].encode()))})
+                      for n in (0, 1))
+        commit, tree = historical.git(release, 'rev-parse', 'HEAD', 'HEAD^{tree}').decode().splitlines()
+
+        def check(candidate):
+            with patch.object(development, 'SUCCESSORS', chain), patch.object(development, 'PUBLISHED', commit), \
+                    patch.object(development, 'PUBLISHED_TREE', tree):
+                development.check_development(release, candidate)
+
+        check(self.tree('corrected', '0.1.11', {self.INVENTORY: steps[2]}))
+        for label, changes, message in (
+                ('uncorrected', {self.INVENTORY: steps[1]}, 'delta: '+self.INVENTORY),
+                ('substituted', {self.INVENTORY: 'INVENTORY = 4\n'}, 'delta: '+self.INVENTORY),
+                ('additional', {self.INVENTORY: steps[2], self.INIT: 'X = 1\n'}, 'delta: '+self.INIT),
+                ('added', {self.INVENTORY: steps[2], 'src/ada_gnatdoc_enhancer/extra.py': ''},
+                 'unclassified runtime package inventory change')):
+            with self.subTest(label), self.assertRaisesRegex(ValueError, message):
+                check(self.tree(label, '0.1.11', changes))
+        for label, name, ignore, message in (
+                ('modified', self.INIT, False, 'uncommitted runtime modification'),
+                ('untracked', 'src/ada_gnatdoc_enhancer/stray.py', False, 'unexpected runtime input'),
+                ('ignored', 'src/ada_gnatdoc_enhancer/hidden.py', True, 'unexpected runtime input')):
+            with self.subTest(label):
+                candidate = self.tree('dirty-'+label, '0.1.11', {self.INVENTORY: steps[2]})
+                if ignore:
+                    (candidate/'.git/info/exclude').write_text('hidden.py\n')
+                (candidate/name).write_text('X = 1\n')
+                with self.assertRaisesRegex(ValueError, message):
+                    check(candidate)
+
     def test_any_other_runtime_delta_is_unclassified(self):
         for name, version, changes, message in (
                 ('byte', '0.1.11', {self.INVENTORY: 'INVENTORY = 1 \n'}, 'delta: '+self.INVENTORY),

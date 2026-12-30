@@ -23,6 +23,7 @@ class InstanceReference:
     package: str
     page: str
     summary: str
+    every_import: bool = False
 
     @property
     def href(self):
@@ -40,6 +41,8 @@ def targets(config, source, native, sections=None):
     require(sections is None or sections == reconstructed, 'changed explanatory summary sections')
     approved = {'opencv.core.' + element.removesuffix('_Value').lower() + '_vec' + str(length):
                 (VECTORS, element, [length]) for element in ELEMENTS for length in (2, 3, 4)}
+    # Only schema-2 matrix records carry an explicit conversion relationship.
+    every_import = any('mat_conversion' in item for item in instances.values())
     result = {}
     for key, item in instances.items():
         require(item['template'] == MATRICES or approved.get(key) ==
@@ -51,7 +54,7 @@ def targets(config, source, native, sections=None):
         require(not page.sections, 'instance summary cannot confer native declaration authority')
         section = reconstructed['api/' + page.path.name]
         require(section.count('id="' + ANCHOR + '"') == 1, 'ambiguous explanatory destination')
-        result[identity] = InstanceReference(identity, key, page.path.name, section)
+        result[identity] = InstanceReference(identity, key, page.path.name, section, every_import)
     return result
 
 
@@ -112,7 +115,12 @@ def resolve(name, text, start, end, pkg, source, approved):
     imports = set()
     # Only ordinary WITH clauses grant this new authority, never private or
     # limited context, package suffix matching, or inherited USE visibility.
-    for clause in re.finditer(r'(?:^|;)\s*with\s+([^;]+);', context, re.I):
+    # The released reading consumes the preceding semicolon, so it misses every
+    # second consecutive clause. It is retained for schema-1 output parity;
+    # schema-2 matrix records look behind instead and read all of them.
+    every_import = any(getattr(t, 'every_import', False) for t in approved.values())
+    boundary = r'(?:^|(?<=;))' if every_import else r'(?:^|;)'
+    for clause in re.finditer(boundary + r'\s*with\s+([^;]+);', context, re.I):
         imports.update(n.strip().lower() for n in clause[1].split(','))
     if '.' not in owner:
         for scope in scopes:
