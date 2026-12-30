@@ -913,7 +913,7 @@ class RuntimeSubject(unittest.TestCase):
                 ('substituted', {self.INVENTORY: 'INVENTORY = 4\n'}, 'delta: '+self.INVENTORY),
                 ('additional', {self.INVENTORY: steps[2], self.INIT: 'X = 1\n'}, 'delta: '+self.INIT),
                 ('added', {self.INVENTORY: steps[2], 'src/ada_gnatdoc_enhancer/extra.py': ''},
-                 'inventory changed')):
+                 'unclassified runtime package inventory change')):
             with self.subTest(label), self.assertRaisesRegex(ValueError, message):
                 check(self.tree(label, '0.1.11', changes))
         for label, name, ignore, message in (
