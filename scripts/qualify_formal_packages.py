@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Qualify formal package support against the published v0.1.12 tree and GNAT.
 
-``compatibility``: every input that published v0.1.12 publishes is reproduced
-byte for byte, manifest included (this feature changes no version).
+``compatibility``: the retained inputs that published v0.1.12 publishes are
+reproduced byte for byte, manifest included (this feature changes no version).
+The one classified delta is checked exactly: with a generic record, a library
+generic whose formal package has another template gains its member links.
 
 ``authentic``: pinned OpenCV Core corpora with formal packages. v0.1.12 must
 reject each one unchanged; the candidate must publish it reproducibly, keep
@@ -23,6 +25,7 @@ import sys
 
 from check_formal_packages_with_gnat import check as compiler_check
 from check_release_0112_successor import PUBLISHED, PUBLISHED_TREE
+from compare_release_0111_0112 import unlinked
 from compare_release_016_017 import require
 from qualify_release_0110_0111 import ENGINE, PROFILES, character_inputs, nested_inputs, tree
 from qualify_release_0111_0112 import instance_settings, matrix_corpus
@@ -109,7 +112,66 @@ def compatibility(repository, published, workspace, corpora):
             shutil.copytree(corpus/'input', work)
             return work, corpus/'pristine'
         both(f'authentic/{name}', staged, 'enhancer.toml')
+    result['classified/library-formal-package'] = classified_delta(repository, published, workspace)
     return result
+
+
+def flat_corpus(fixtures, root):
+    """The reduced Core record plus Lib.Flat, whose formal package uses Lib.Vectors."""
+    from ada_gnatdoc_enhancer.qualification import hashes
+    from ada_gnatdoc_enhancer.util import digest, sorted_json
+
+    shutil.copytree(fixtures/'real-fixtures/generic-core', root)
+    flat = fixtures/'formal-package-fixtures/flat'
+    for path in sorted((flat/'src').iterdir()):
+        shutil.copyfile(path, root/'source'/path.name)
+    api = root/'pristine/api'; items = ''; pages = {}
+    for path in sorted((flat/'pristine/api').glob('*.html')):
+        if path.name != 'index.html':
+            shutil.copyfile(path, api/path.name)
+            pages[re.search(r'<h1>([^<]+)</h1>', path.read_text())[1]] = path.name
+    for name, page in sorted(pages.items()):
+        items += f'<li><a href={page} target=document-content>{name}</a>'
+    marker = '>OpenCV.Core.Fixed_Matrices</a>'; index = (api/'index.html').read_text()
+    require(index.count(marker) == 1, 'unexpected reduced index')
+    (api/'index.html').write_text(index.replace(marker, marker + items))
+    record = json.loads((root/'qualification.json').read_text())
+    record['native_sha256'] = hashes(root/'pristine')
+    record['source_sha256'] = {'source/' + p.name: digest(p.read_bytes()) for p in sorted((root/'source').iterdir())}
+    payload = sorted_json(record).encode(); (root/'qualification.json').write_bytes(payload)
+    settings = (root/'enhancer.toml').read_text()
+    (root/'enhancer.toml').write_text(re.sub(r'sha256 = "[0-9a-f]{64}"', f'sha256 = "{digest(payload)}"', settings))
+    (root/'plain.toml').write_text(settings.partition('[generic_instances]')[0])
+    return pages
+
+
+def classified_delta(repository, published, workspace):
+    root = workspace/'classified/root'; root.parent.mkdir(parents=True)
+    pages = flat_corpus(repository/'tests', root)
+    sites = {}
+    for config in ('plain', 'enhancer'):
+        for who, engine in (('published', published), ('candidate', repository)):
+            site = sites[config, who] = root.parent/f'{config}-{who}'
+            shutil.copytree(root/'pristine', site)
+            outcome = publish(engine, root, config + '.toml', root/'pristine', site)
+            require(outcome['outcome'] == 'accept', f'classified/{config}: {who} rejected: {outcome}')
+    identical(sites['plain', 'published'], sites['plain', 'candidate'], 'formal package without a generic record')
+    old, new = sites['enhancer', 'published'], sites['enhancer', 'candidate']
+    before, after = tree(old), tree(new)
+    page, manifest = 'api/' + pages['Lib.Flat'], 'api/presentation.json'
+    require(before.keys() == after.keys() and {n for n in before if before[n] != after[n]} == {page, manifest},
+            'unclassified formal package delta')
+    # Without the added links the page is the published one.
+    require(unlinked((new/page).read_text()) == (old/page).read_text() and
+            (new/page).read_text().count('data-type="lib.vectors.vector"') == 2, 'unclassified declaration delta')
+    was, now = (json.loads((site/manifest).read_bytes()) for site in (old, new))
+    require(was['output_sha256'] | {page: after[page]} == now['output_sha256'], 'unclassified output hash delta')
+    counts = was['counts'] | dict(formal_package_parameters={'Lib.Flat': 1}, unsupported_instances=[],
+                                  linked_types=was['counts']['linked_types'] + 2,
+                                  linked_local_types=was['counts']['linked_local_types'] + 2)
+    require(was['counts']['unsupported_instances'] == ['Lib.Flat'] and
+            was | dict(counts=counts, output_sha256=now['output_sha256']) == now, 'unclassified manifest delta')
+    return dict(changed_files=['Lib.Flat', manifest], added_links=2)
 
 
 def authentic(repository, published, workspace, corpora):

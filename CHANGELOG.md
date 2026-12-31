@@ -5,8 +5,10 @@
 * **Formal package parameters** (GNATDOC-GENERIC-FORMAL-001): generic units with
   `with package P is new T (...)` are published. Associations are checked
   against the template, members link to the template's declarations, and a
-  formal package is never treated as an instance. Publications that v0.1.12
-  accepts keep their bytes. See [formal packages](docs/formal-packages.md).
+  formal package is never treated as an instance. One accepted v0.1.12 input
+  changes: with a `[generic_instances]` record, a library generic whose formal
+  package has another template gains member links and is no longer listed in
+  `unsupported_instances`. See [formal packages](docs/formal-packages.md).
 
 ## 0.1.12 — release candidate (GNATDOC-REL-026)
 

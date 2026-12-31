@@ -15,6 +15,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 from ada_gnatdoc_enhancer.config import load
 from ada_gnatdoc_enhancer.errors import EnhancementError
@@ -242,6 +243,20 @@ class CompiledFixture(Base):
             (path.parent/(digest(b'lib.chains.left') + '.html')).write_text(
                 path.read_text().replace('<h1>' + nested + '</h1>', '<h1>Lib.Chains.Left</h1>'))
             self.refused(config, site, 'unrecognized or duplicated native package: Lib.Chains.Left')
+
+    def test_library_formal_package_outside_the_record(self):
+        # The classified delta: v0.1.12 listed Lib.Flat as unsupported and left its members unlinked.
+        with mock.patch.object(sys, 'path', [str(ROOT/'scripts'), *sys.path]):
+            from qualify_formal_packages import flat_corpus
+        root = self.work/'flat'
+        page = flat_corpus(ROOT/'tests', root)['Lib.Flat']
+        for name, links, count in (('plain.toml', 0, None), ('enhancer.toml', 2, {'Lib.Flat': 1})):
+            with self.subTest(name):
+                site = self.work/name; shutil.copytree(root/'pristine', site)
+                result = enhance(load(root, name), site)
+                self.assertEqual((site/'api'/page).read_text().count('data-type="lib.vectors.vector"'), links)
+                self.assertEqual(result.get('formal_package_parameters'), count)
+                self.assertEqual(result.get('unsupported_instances', []), [])
 
     def test_wrong_nested_ownership(self):
         _, _, config = self.case()

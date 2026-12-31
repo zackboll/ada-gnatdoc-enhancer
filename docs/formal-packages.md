@@ -5,10 +5,12 @@ part declares a parameter. It is not an instance: it gets no instance summary,
 no symbol, no search entry and no implementation link. GNATdoc 26 lists it under
 "Generic formal parameters", and the enhancer keeps that declaration unchanged.
 
-Releases up to v0.1.12 read any `package P is new` in a specification as a
-library instance and rejected the file with `unsupported complete generic
-instantiation/context`. Nested generics with a formal package were rejected
-earlier, with `unsupported generic formal`.
+With a `[generic_instances]` record, releases up to v0.1.12 read any
+`package P is new` as a library instance. They rejected the specification with
+`unsupported complete generic instantiation/context` if it named a qualified
+template, and otherwise listed it in `unsupported_instances`. A documented
+nested generic with a formal package was always rejected, with `unsupported
+generic formal`.
 
 ## Supported
 
@@ -28,6 +30,14 @@ earlier, with `unsupported generic formal`.
 
 The presentation manifest then has a `formal_package_parameters` count by
 declaring package. It is absent when there are none.
+
+## Change to inputs v0.1.12 already published
+
+Only one is known and classified. The input has a `[generic_instances]` record
+and a library generic whose formal package uses a template outside that record.
+Its page gains the member links. In the manifest, the link counts rise,
+`formal_package_parameters` appears, and the package leaves
+`unsupported_instances`. Without the record the bytes are unchanged.
 
 ## Rejected or left unlinked
 
@@ -52,7 +62,7 @@ implementation links of nested generic callables.
 OpenCV Core PR #111 and GNAT itself. The scripts are:
 
 * `scripts/qualify_formal_packages.py compatibility`: byte parity with
-  published v0.1.12 for the inputs that release publishes.
+  published v0.1.12 on the retained inputs, and the one classified delta below.
 * `scripts/qualify_formal_packages.py authentic`: pinned Core corpora.
 * `scripts/check_formal_packages_with_gnat.py`: formal packages and all type
   links against GNAT's cross-reference.

@@ -33,4 +33,5 @@ tests/character-literal-fixtures/cases/** -text -whitespace
 tests/nested-package-fixtures/combined/pristine/** -text -whitespace
 # GNATDOC-GENERIC-FORMAL-001 pinned Ada sources and GNATdoc 26.0.0 output (byte evidence).
 tests/formal-package-fixtures/pristine/** -text -whitespace
+tests/formal-package-fixtures/flat/pristine/** -text -whitespace
 tests/real-fixtures/formal-packages/** -text -whitespace
