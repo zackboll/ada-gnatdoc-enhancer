@@ -313,8 +313,8 @@ def retained(repository, workspace, starting_main, official_python, frozen_main=
     from pin_source_view import pin
     from qualify_body_navigation import BASELINE, commands_overlay
     if frozen_main:
-        from compare_release_0110_0111 import compare as compare_release, release_transition
-        from release_0111_authorities import CANDIDATE, check_frozen, render
+        from compare_release_0111_0112 import compare as compare_release, release_transition
+        from release_0112_authorities import CANDIDATE, check_frozen, render
         check_frozen(frozen_main)
 
     require(subprocess.check_output(['git', '-C', str(starting_main), 'rev-parse', 'HEAD', 'HEAD^{tree}'])
@@ -422,7 +422,7 @@ def main():
         if args.starting_main is None or args.official_python is None:
             parser.error('--retained requires --starting-main and --official-python')
         from ada_gnatdoc_enhancer import __version__
-        require(__version__ not in ('0.1.10', '0.1.11') or args.frozen_main is not None,
+        require(__version__ not in ('0.1.10', '0.1.11', '0.1.12') or args.frozen_main is not None,
                 'release retained qualification requires frozen main')
         args.retained.mkdir(parents=True)
         retained(Path(__file__).resolve().parents[1], args.retained.resolve(),

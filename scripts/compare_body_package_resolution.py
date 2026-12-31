@@ -1,14 +1,14 @@
 """BODY-004B byte projection; historical comparisons retain their old contract.
 
 Baselines are always v0.1.9 engines. With ``release=True`` (historical: v0.1.10)
-or a release version ('0.1.10', '0.1.11') the candidate is that release engine
+or a release version ('0.1.10', '0.1.11', '0.1.12') the candidate is that release engine
 and the projection additionally applies exactly its release-version line
-transitions (``compare_release_0110_0111.release_transition``).
+transitions (``compare_release_0111_0112.release_transition``).
 """
 from compare_expression_destinations import project_additions
 from compare_release_016_017 import files, require
 from compare_release_017_018 import MANIFEST, manifest, sha
-from compare_release_0110_0111 import release_transition
+from compare_release_0111_0112 import release_transition
 
 
 TRANSITIONS = {'unsupported-or-unresolved-profile', 'unsupported-or-nonconformant-body-profile'}

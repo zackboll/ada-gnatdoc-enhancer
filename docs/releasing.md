@@ -18,7 +18,17 @@ requires 27 jobs and 25 artifacts.
 
 The sections below record earlier releases.
 
-## GNATDOC-REL-024: v0.1.11 qualification and publication (current)
+## GNATDOC-REL-026: v0.1.12 qualification (current)
+
+Start from merged main `4877922c7844c0b5d39b313f58838bc0aa1b4bbd`. If `main`
+advances, stop with `INTEGRATION_STALE`. Follow the
+[v0.1.12 release record](release-0.1.12-qualification.md). Stop at
+`READY_FOR_INDEPENDENT_RELEASE_REVIEW`. Merged-main qualification, publication
+preflight, publication and verification of the public assets are a separate task
+(GNATDOC-REL-027) that needs review, the maintainer's merge and explicit
+publication authorization.
+
+## Historical GNATDOC-REL-024: v0.1.11 qualification and publication
 
 Refresh `main` and confirm PRs #55 and #57 in merged main
 `f203d5d62efe9a7e1b52b68b605676a3bd9f4953` (tree

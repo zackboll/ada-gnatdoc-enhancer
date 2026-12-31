@@ -19,7 +19,7 @@ with patch.object(sys, 'path', [str(Path(__file__).resolve().parents[1]/'scripts
     from qualify_source_return import authority, backlink_mutations, coverage, compare
     from compare_release_018_019 import compare as compare_historical
     from compare_release_019_0110 import compare as compare_release
-    from compare_release_0110_0111 import compare as compare_successor
+    from compare_release_0111_0112 import compare as compare_successor
 
 
 class ReturnLinks(unittest.TestCase):
@@ -138,19 +138,23 @@ class ReturnLinks(unittest.TestCase):
                 original['enhancer_version'] = '0.1.9'
                 baseline.write_text(sorted_json(original))
                 enhance(config, new); verify(config, new)
-                # v0.1.11 changes only its version line: official v0.1.10 already publishes these returns.
-                released = self.root/f'v0110-{schema}'
+                # v0.1.12 changes only its version line: official v0.1.11 already publishes these returns.
+                released = self.root/f'v0111-{schema}'
                 shutil.copytree(new, released)
                 path = released/'api/presentation.json'
-                data = json.loads(path.read_bytes()); data['enhancer_version'] = '0.1.10'
+                data = json.loads(path.read_bytes()); data['enhancer_version'] = '0.1.11'
                 path.write_text(sorted_json(data))
                 self.assertEqual(compare_successor(released, new, authority='official', schema=schema)['changed_files'],
                                  ['api/presentation.json'])
                 for label in backlink_mutations(new, self.expected):
-                    with self.subTest(successor_mutation=label), self.assertRaisesRegex(ValueError, 'unclassified v0.1.11'):
+                    with self.subTest(successor_mutation=label), self.assertRaisesRegex(ValueError, 'unclassified v0.1.12'):
                         compare_successor(released, new, authority='official', schema=schema)
                 # The historical gates stay pinned to the historical versions.
-                new = released
+                new = self.root/f'v0110-{schema}'
+                shutil.copytree(released, new)
+                path = new/'api/presentation.json'
+                data = json.loads(path.read_bytes()); data['enhancer_version'] = '0.1.10'
+                path.write_text(sorted_json(data))
                 historical_old, historical_new = (self.root/f'{label}-{schema}'
                                                    for label in ('v018', 'v019'))
                 for site, historical, version in ((old, historical_old, '0.1.8'), (new, historical_new, '0.1.9')):
