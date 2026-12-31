@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html class=main>
+<link rel=stylesheet href=gnatdoc.css><body class=content><h1>Lib.Uses</h1><h2>Entities</h2><h3>Subprograms</h3><ul><li><a href=#1920eef89987cf3e3854d3303853ae37fd45231ab11b7fa632dfa4f09d86bf7d>Last</a></ul><h3>Generic Instantiations</h3><ul><li><a href=#0d05fab1127dd5e3cef09d12df731e3e36119f5692617c76f095f4e44b8653e6>R3</a><li><a href=#28b61277f8ef5bd05b442a4112149146230791101b14c2d6932ecddbc5d2457d>R4</a><li><a href=#5df31211b898f76549390932344ed6031821e9258f1f1b3f895493cac0fedd58>Real_Products</a><li><a href=#03e59919e8337fd1632d4a9021153422107abd07649f9f63757a8d08957a067d>Shifts</a><li><a href=#f460e7becd6938f0b33e71fd2d8c0e8195453b821b072d4ff45077809feff849>W3</a></ul><h2>Description</h2><h4 id=1920eef89987cf3e3854d3303853ae37fd45231ab11b7fa632dfa4f09d86bf7d>Last</h4><pre class=ada-code-snippet><code>function Last (V : Alias.Vector) return W3.Vector
+</code></pre><h5>Parameters</h5><dl><dt>V<dd></dl><h5>Return Value</h5><dl><dd></dl><h4 id=0d05fab1127dd5e3cef09d12df731e3e36119f5692617c76f095f4e44b8653e6>R3</h4><pre class=ada-code-snippet><code>package R3 is new Lib.Vectors (Real, 3);
+</code></pre><h4 id=28b61277f8ef5bd05b442a4112149146230791101b14c2d6932ecddbc5d2457d>R4</h4><pre class=ada-code-snippet><code>package R4 is new Vectors (Length => 4, Element_Type => Real);
+</code></pre><h4 id=5df31211b898f76549390932344ed6031821e9258f1f1b3f895493cac0fedd58>Real_Products</h4><pre class=ada-code-snippet><code>package Real_Products is new Products (Real, Alias, R4, W3);
+</code></pre><h4 id=03e59919e8337fd1632d4a9021153422107abd07649f9f63757a8d08957a067d>Shifts</h4><pre class=ada-code-snippet><code>package Shifts is new Real_Products.Nested (R4, (others => 0.0));
+</code></pre><h4 id=f460e7becd6938f0b33e71fd2d8c0e8195453b821b072d4ff45077809feff849>W3</h4><pre class=ada-code-snippet><code>package W3 is new Lib.Vectors (Wide, 3);
+</code></pre>

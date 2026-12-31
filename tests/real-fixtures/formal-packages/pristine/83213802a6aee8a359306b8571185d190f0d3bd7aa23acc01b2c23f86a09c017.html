@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html class=main>
+<link rel=stylesheet href=gnatdoc.css><body class=content><h1>OpenCV.Core.Generic_Affine_Transforms.Free_Vectors</h1><h2>Entities</h2><h3>Generic formal parameters</h3><ul><li><a href=#736c43446256626069c6d1308792520e72973d8b6386318fd99a4fa6236a297b>Quantities</a><li><a href=#ceea26acf80c07a935daa1f791b97f0ff4b94056a1fbf31b8da991ab44a77f44>Quantity_Products</a></ul><h3>Subprograms</h3><ul><li><a href=#a893a021ea40df43081292a8632cfc15e2b643d8907244c4c4427597e1f7633c>Transform_Vector</a></ul><h2>Description</h2><p>Transformation of free vectors holding one physical quantity, using the caller's vector and product packages. Instantiate once per quantity.<h4 id=736c43446256626069c6d1308792520e72973d8b6386318fd99a4fa6236a297b>Quantities</h4><pre class=ada-code-snippet><code>with package Quantities is new
+  OpenCV.Core.Vectors (Element_Type => Real_Type, Length => 3);
+</code></pre><p>The caller's 3-component vector package, optionally dimensioned.<h4 id=ceea26acf80c07a935daa1f791b97f0ff4b94056a1fbf31b8da991ab44a77f44>Quantity_Products</h4><pre class=ada-code-snippet><code>with package Quantity_Products is new
+  OpenCV.Core.Generic_Matrix_Vector_Products
+    (Real_Type => Real_Type,
+     Matrices  => Matrices,
+     Vectors   => Quantities);
+</code></pre><p>The caller's product of Matrices and Quantities.<h4 id=a893a021ea40df43081292a8632cfc15e2b643d8907244c4c4427597e1f7633c>Transform_Vector</h4><pre class=ada-code-snippet><code>function Transform_Vector
+  (Value : Transform; Vector : Quantities.Vector)
+   return Quantities.Vector
+</code></pre><p>Maps a free vector: L * Vector. Translation is not added.<h5>Parameters</h5><dl><dt>Value<dd><p>The transformation.<dt>Vector<dd><p>The free vector.</dl><h5>Return Value</h5><dl><dd><p>The transformed vector, in the type of Vector.</dl><h5>Raised exceptions</h5><dl><dt>OpenCV_Error<dd><p>Raised when the input is not finite or the result overflows.</dl>

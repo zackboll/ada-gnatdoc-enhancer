@@ -246,20 +246,21 @@ def walk_declarations(raw: str, *, nested=False, reserved=RESERVED, excluded=Non
             if value == 'is' and words[boundary+1:boundary+2] not in (
                     ['new'], ['('], ['null'], ['abstract'], ['separate']):
                 if nested and destination is not None and formals is not None and kind == 'package' and not body:
-                    from .nested_packages import formal_type
+                    from .nested_packages import nested_formals
                     spelling = lex[start+1][0]
                     if at != boundary or not re.fullmatch(IDENT, name) or name in reserved:
                         excluded[owner.lower() + '.' + name] = 'unsupported public nested generic package header'
                         return region(boundary+1, name, None, owner)
-                    if not all(formal_type(words[first:last], reserved) for first, last in formals):
+                    parameters = nested_formals([words[first:last] for first, last in formals], reserved)
+                    if parameters is None:
                         excluded[owner.lower() + '.' + name] = 'unsupported generic formal'
                         return region(boundary+1, name, None, owner)
                     nested_claim = True
                     offset = lex[start].start()
                     scope = NestedScope(owner + '.' + spelling, owner, raw.count('\n', 0, offset) + 1, offset)
                     scopes.append(scope)
-                    for first, last in formals:
-                        admit(first, last, 'type', words[first+1], scope.declarations, formal=True)
+                    for (first, last), (formal_kind, formal_name) in zip(formals, parameters):
+                        admit(first, last, formal_kind, formal_name, scope.declarations, formal=True)
                     end = region(boundary+1, name, scope.declarations, scope.name)
                     scope.end = lex[end-1].end()
                     return end
@@ -285,8 +286,9 @@ def walk_declarations(raw: str, *, nested=False, reserved=RESERVED, excluded=Non
         token_offset = begin
         token_line = raw.count('\n', 0, begin) + 1
         # Take spelling/signature verbatim from source, not the masked tokens.
-        spelling = re.match(r'(?:not\s+overriding\s+|overriding\s+)?' + kind +
-                            r'\s+(' + IDENT + r')', masked[begin:], re.I)
+        introduction = {'formal-package': r'with\s+package\s+', 'formal-object': ''}.get(
+            kind, r'(?:not\s+overriding\s+|overriding\s+)?' + kind + r'\s+')
+        spelling = re.match(introduction + '(' + IDENT + ')', masked[begin:], re.I)
         need(spelling is not None)
         if destination is not result:
             need(name == spelling[1].lower() and name not in reserved)

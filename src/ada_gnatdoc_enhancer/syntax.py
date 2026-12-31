@@ -261,6 +261,7 @@ def linked(raw: str, pkg: Package, source: dict[str, Package],
     require('<' not in raw,"type linking requires raw GNATdoc snippets")
     text,starts,ends=escaped_offsets(raw)
     inserts=[]
+    from .formal_packages import reference as formal_reference
     from .inventory import mask_ada
     base=SUBTYPE_BASE.match(mask_ada(text,reserved=pkg.reserved))
     for a,b,name in type_positions(text,pkg.reserved):
@@ -272,6 +273,8 @@ def linked(raw: str, pkg: Package, source: dict[str, Package],
             from .nested_packages import type_identity
             if declaration is None or relative and not _current_type_context(text,a,b,pkg.reserved):continue
             identity = type_identity(name, pkg, source, declaration.token_offset)
+            if identity not in targets and config.generic_instances:
+                identity = formal_reference(name,text,a,b,pkg,source)
             if identity not in targets:continue
             target = identity, 'local'
         elif relative and not _current_type_context(text,a,b,pkg.reserved):continue
@@ -281,6 +284,10 @@ def linked(raw: str, pkg: Package, source: dict[str, Package],
             continue
         else:
             target=resolve(name,pkg,source,targets,config.externals)
+        if target is None and pkg.parent is None and config.generic_instances:
+            # The generic record binds the sources and native pages of these links.
+            identity=formal_reference(name,text,a,b,pkg,source)
+            if identity in targets:target=identity,'local'
         if target is None:
             from .instance_references import resolve as instance_resolve
             explanation=instance_resolve(name,text,a,b,pkg,source,instance_targets)

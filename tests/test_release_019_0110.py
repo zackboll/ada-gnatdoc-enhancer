@@ -18,6 +18,7 @@ with patch.object(sys, 'path', [str(Path(__file__).resolve().parents[1]/'scripts
     audit = importlib.import_module('compare_release_019_0110')
     authorities = importlib.import_module('release_0110_authorities')
     development = importlib.import_module('check_release_0111_successor')
+    next_development = importlib.import_module('check_release_0112_successor')
     package = importlib.import_module('compare_body_package_resolution')
     aliases = importlib.import_module('compare_body_aliased_formals')
     importlib.import_module('qualify_source_return')
@@ -566,7 +567,7 @@ class RuntimeSubjects(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         final = {}
         next_epoch = {}
-        for _, files in development.SUCCESSORS:
+        for _, files in development.SUCCESSORS + next_development.SUCCESSORS:
             for name, (before, _) in files.items():
                 next_epoch.setdefault(name, before)
         for _, files in authorities.SUCCESSORS:

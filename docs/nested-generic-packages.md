@@ -18,6 +18,8 @@ them. Each entry has that scope's own package and declaration destinations.
 Neither schema publishes a standalone source file for a nested package;
 schema 2 omits implementation links for nested generic callables.
 
+Formal packages are described in [formal packages](formal-packages.md).
+
 The grammar is intentionally narrow: named public generic package specs with
 the supported private and unconstrained one-dimensional array formal types,
 and public declarations whose native profiles and destinations reconcile.

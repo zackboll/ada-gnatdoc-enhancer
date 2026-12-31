@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+* **Formal package parameters** (GNATDOC-GENERIC-FORMAL-001): generic units with
+  `with package P is new T (...)` are published. Associations are checked
+  against the template, members link to the template's declarations, and a
+  formal package is never treated as an instance. Publications that v0.1.12
+  accepts keep their bytes. See [formal packages](docs/formal-packages.md).
+
 ## 0.1.12 — release candidate (GNATDOC-REL-026)
 
 Candidate built from merged main `4877922c7844c0b5d39b313f58838bc0aa1b4bbd`

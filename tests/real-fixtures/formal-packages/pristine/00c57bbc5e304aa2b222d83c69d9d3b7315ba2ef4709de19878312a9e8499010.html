@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html class=main>
+<link rel=stylesheet href=gnatdoc.css><body class=content><h1>OpenCV.Core.Generic_Dual_Quaternions.Free_Vectors</h1><h2>Entities</h2><h3>Generic formal parameters</h3><ul><li><a href=#980c8112b0020f81adbc9678a1998b3154692350e2f6691847614ea33fb708bb>Quantities</a></ul><h3>Subprograms</h3><ul><li><a href=#b31222844a65d55b18e913d508842dec0547a544a92b1d876c11bd83f10f2374>Transform_Vector</a></ul><h2>Description</h2><p>Rotation of free vectors with their exact caller-supplied vector type.<h4 id=980c8112b0020f81adbc9678a1998b3154692350e2f6691847614ea33fb708bb>Quantities</h4><pre class=ada-code-snippet><code>with package Quantities is new OpenCV.Core.Vectors (Real_Type, 3);
+</code></pre><p>Vector instance for a quantity such as velocity or acceleration.<h4 id=b31222844a65d55b18e913d508842dec0547a544a92b1d876c11bd83f10f2374>Transform_Vector</h4><pre class=ada-code-snippet><code>function Transform_Vector
+  (Value : Rigid_Transform; Vector : Quantities.Vector)
+   return Quantities.Vector
+</code></pre><p>Rotate without translation; valid for static frame maps only.<h5>Parameters</h5><dl><dt>Value<dd><p>Rigid map; its translation is ignored.<dt>Vector<dd><p>Quantity in the source frame.</dl><h5>Return Value</h5><dl><dd><p>The quantity in the destination frame, with the same type.</dl>

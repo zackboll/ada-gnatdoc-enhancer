@@ -81,10 +81,12 @@ class Authorities(unittest.TestCase):
         self.assertNotIn('if:', step)
         for expected in (authorities.FROZEN, authorities.OFFICIAL_WHEEL, authorities.OFFICIAL_SDIST,
                          'scripts/qualify_release_0111_0112.py', 'scripts/qualify_expression_compatibility.py',
-                         'scripts/qualify_source_view.py',
+                         'scripts/qualify_source_view.py', 'published="$RUNNER_TEMP/examples-release-0112"',
+                         'git worktree add --detach "$published" 61e9714f9ccd45c387488db8dc9c66e91e2f060f',
                          '[[ $mode == normal ]] || flags=(-O)'):
             self.assertIn(expected, step)
-        self.assertEqual(step.count('-B "${flags[@]}"'), 3)
+        self.assertEqual(step.count('-B "${flags[@]}" "$published/scripts/'), 3)
+        self.assertNotIn('GITHUB_WORKSPACE', step)
 
 
 class Publications(unittest.TestCase):
