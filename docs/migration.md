@@ -19,6 +19,25 @@ No consumer migrations, source-policy changes, deployment or publication are
 performed by release preparation. Shared-package release is not consumer approval.
 See [release compatibility](release-compatibility.md).
 
+## Upgrade from official 0.1.11 to 0.1.12
+
+No configuration migration is required. v0.1.11 configurations, schema-1
+generic qualification records, native pins and supplemental pins remain valid.
+Regenerate from pristine GNATdoc 26.0.0 output: `verify` rejects a carried-over
+0.1.11 presentation manifest. Verify that the distribution, module, CLI and
+manifest all report `0.1.12`.
+
+For every input v0.1.11 published, only the version field changes. No
+destination is lost, moved or reassigned.
+
+**Fixed matrices are opt-in.** To qualify Float32 or Float64 matrices, set the
+generic qualification record's `schema_version` to 2 and give every matrix entry
+a `mat_conversion`: the separate copy package, or `null` if there is none. Update
+the record's pinned SHA-256. See
+[fixed-matrix qualification](fixed-matrix-qualification.md). Schema 2 also
+links types imported by consecutive `with` clauses; schema 1 does not.
+Formal-package generics remain unsupported.
+
 ## Upgrade from official 0.1.10 to 0.1.11
 
 No configuration migration is required. v0.1.10 configurations, schema-1 and

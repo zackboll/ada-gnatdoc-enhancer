@@ -1,10 +1,18 @@
 # Compatibility and evidence levels
 
-## Current release boundary (v0.1.11 candidate)
+## Current release boundary (v0.1.12 candidate)
+
+See the [v0.1.12 release record](release-0.1.12-qualification.md). Official
+v0.1.11, published 2026-12-26, is the latest published release. Every input it
+publishes changes only its version field. Schema-2 fixed-matrix records are a
+new opt-in. Formal-package generics remain unsupported, and consumer adoption is
+a separate task.
+
+## Historical v0.1.11 preparation boundary
 
 See the [v0.1.11 release record](release-0.1.11-qualification.md) and the
 [release compatibility matrix](release-compatibility.md). Official v0.1.10,
-published 2026-12-19, is the latest published release. Source browsing stays off
+published 2026-12-19, was then the latest published release. Source browsing stays off
 by default. Schema 1 supports specifications; schema 2 is an explicit opt-in to
 complete, source-authorized implementation bodies, with verified links to
 supported ordinary and expression completions. Source/native verification is

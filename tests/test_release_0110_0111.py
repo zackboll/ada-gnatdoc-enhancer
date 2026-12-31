@@ -758,7 +758,8 @@ class PinnedAuthorities(unittest.TestCase):
         self.assertEqual((development.PUBLISHED, development.PUBLISHED_TREE),
                          ('fab97ae8fa546f82cdf2fe3b0e4b59b89f1b0c8e', '5df2841f4abdf8242dfcd07dc9835862c367c69b'))
         final = {name: after for _, files in development.SUCCESSORS for name, (_, after) in files.items()}
-        self.assertEqual(set(final), {'src/ada_gnatdoc_enhancer/generic_instances.py',
+        self.assertEqual(set(final), {'pyproject.toml', 'src/ada_gnatdoc_enhancer/__init__.py',
+                                      'src/ada_gnatdoc_enhancer/generic_instances.py',
                                       'src/ada_gnatdoc_enhancer/instance_references.py'})
         for name, after in final.items():
             self.assertEqual(sha((root/name).read_bytes()), after, name)
@@ -890,7 +891,8 @@ class RuntimeSubject(unittest.TestCase):
                 # Each entry continues the previous one; no entry may skip bytes.
                 self.assertEqual(final.setdefault(name, before), before, change)
                 final[name] = after
-        self.assertEqual(sorted(final), ['src/ada_gnatdoc_enhancer/generic_instances.py',
+        self.assertEqual(sorted(final), ['pyproject.toml', 'src/ada_gnatdoc_enhancer/__init__.py',
+                                         'src/ada_gnatdoc_enhancer/generic_instances.py',
                                          'src/ada_gnatdoc_enhancer/instance_references.py'])
         for name, after in final.items():
             self.assertEqual(sha((root/name).read_bytes()), after, name)
@@ -995,18 +997,6 @@ class RuntimeSubject(unittest.TestCase):
                 self.assertRaisesRegex(ValueError, 'refused'):
             qualifier.qualify(self.frozen, workspace, self.frozen, Path(sys.executable), Path('absent.tar.gz'))
         self.assertFalse(workspace.exists())
-
-    def test_this_tree_is_the_candidate_of_frozen_main(self):
-        root = Path(__file__).resolve().parents[1]
-        self.assertEqual(authorities.CANDIDATE, tomllib_version(root))
-        self.assertEqual(sorted(authorities.VERSION_LINES), ['pyproject.toml', self.INIT])
-        for name, marker in authorities.VERSION_LINES.items():
-            self.assertEqual((root/name).read_bytes().count(marker % b'0.1.11'), 1, name)
-
-
-def tomllib_version(root):
-    import tomllib
-    return tomllib.loads((root/'pyproject.toml').read_text())['project']['version']
 
 
 if __name__ == '__main__':

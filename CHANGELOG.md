@@ -1,12 +1,40 @@
 # Changelog
 
-## Unreleased
+## 0.1.12 — release candidate (GNATDOC-REL-026)
 
-* **Consecutive `with` clauses** (GNATDOC-GENERIC-MATRIX-001-R2): in schema 2
-  publications with a matrix entry, types imported by every second consecutive
-  context clause are now linked. These commits were omitted from PR #58. Other
-  records, including all schema 1 records, keep the released reading and the
-  omission. Formal-package generics remain unsupported.
+Candidate built from merged main `4877922c7844c0b5d39b313f58838bc0aa1b4bbd`
+(PRs #58, #60, #62, #63, #65 and #66). The only runtime change from that tree is
+the version literal. See the [release record](docs/release-0.1.12-qualification.md).
+
+### Production functionality
+
+Two fixed-matrix implementation steps since 0.1.11:
+
+* **Qualified fixed matrices** (GNATDOC-GENERIC-MATRIX-001, PR #58): schema-2
+  generic qualification records describe Float32 and Float64 fixed matrices with
+  an explicit, verified Mat-copy relationship. Instances get summaries and
+  incoming type links.
+* **Consecutive `with` clauses** (GNATDOC-GENERIC-MATRIX-001-R2, PR #66): in
+  schema-2 publications with a matrix entry, types imported by every second
+  consecutive context clause are now linked. These commits were omitted from
+  PR #58. Other records, including all schema-1 records, keep the released
+  reading and the omission.
+
+### Delivery and qualification tooling (no runtime effect)
+
+* Parallel source-view and examples qualification (PRs #60 and #62), no
+  redundant feature-push workflows (PR #63) and a hardened hosted release
+  auditor (PR #65).
+* REL-026 release authorities, comparator and qualification driver against the
+  official v0.1.11 wheel and frozen merged main.
+
+### Publication differences from official v0.1.11
+
+For every input v0.1.11 publishes, only the presentation manifest's
+`enhancer_version` changes. Schema-2 matrix records, which v0.1.11 rejects, now
+publish. Moving a schema-1 record to schema 2 adds only compiler-resolved type
+links. No configuration change is required. Formal-package generics remain
+unsupported. See [migration](docs/migration.md).
 
 ## 0.1.11 — release candidate (GNATDOC-REL-024)
 

@@ -10,7 +10,7 @@ from compare_body_package_resolution import compare as compare_package
 from compare_expression_destinations import project_additions
 from compare_release_016_017 import files, require
 from compare_release_017_018 import MANIFEST, manifest, sha
-from compare_release_0110_0111 import release_transition
+from compare_release_0111_0112 import release_transition
 
 
 AMBIGUOUS = 'ambiguous-body-candidates'

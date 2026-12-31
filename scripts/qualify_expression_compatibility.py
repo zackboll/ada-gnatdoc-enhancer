@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Replay complete synthetic BODY-002-R1 publications against both v0.1.10 authorities.
+"""Replay complete synthetic BODY-002-R1 publications against both v0.1.11 authorities.
 
-The official v0.1.10 wheel already publishes the two compiler-qualified overload
+The official v0.1.11 wheel already publishes the two compiler-qualified overload
 destinations and the source returns. Against it and against frozen
 feature-complete main, only the version may differ. The historical
 official-v0.1.8 and official-v0.1.9 gates are replayed by frozen main copies.
@@ -20,11 +20,11 @@ from ada_gnatdoc_enhancer.pipeline import enhance, verify
 from ada_gnatdoc_enhancer.qualification import hashes
 from ada_gnatdoc_enhancer.source_view import source_navigation
 from ada_gnatdoc_enhancer.util import digest, sorted_json
-from compare_release_0110_0111 import compare, NEW
+from compare_release_0111_0112 import compare, NEW
 from compare_release_016_017 import require
 from pin_source_view import pin
 from qualify_body_navigation import MANIFEST
-from release_0111_authorities import check_frozen, render
+from release_0112_authorities import check_frozen, render
 
 
 FIXTURE = Path(__file__).resolve().parents[1]/'tests/fixtures/expression-completions'
@@ -90,7 +90,7 @@ def pristine(workspace):
 
 
 def baseline(root, filename, site, options, *, official=None, frozen=None):
-    """Enhance and verify ``site`` with exactly one independently checked v0.1.10 engine."""
+    """Enhance and verify ``site`` with exactly one independently checked v0.1.11 engine."""
     code = ('\nfrom pathlib import Path; from dataclasses import replace; '
             'from ada_gnatdoc_enhancer.config import load; '
             'from ada_gnatdoc_enhancer.pipeline import enhance, verify; '
@@ -165,14 +165,14 @@ def mutations(old, frozen, candidate, workspace):
         altered['output_sha256'] = {k: v for k, v in hashes(target).items() if k != MANIFEST}
         raw = sorted_json(altered).encode()
         if case == 'wrong_candidate_version':
-            raw = raw.replace(NEW, NEW.replace(b'0.1.11', b'0.1.10'))
+            raw = raw.replace(NEW, NEW.replace(b'0.1.12', b'0.1.11'))
         elif case == 'noncanonical_manifest':
             raw = raw.replace(NEW, NEW.replace(b': ', b':'))
         (target/MANIFEST).write_bytes(raw)
         message = {'add_source_page': 'publication file inventory changed',
                    'remove_source_page': 'publication file inventory changed',
                    'wrong_candidate_version': 'unexpected baseline/candidate version'}.get(
-                       case, 'unclassified v0.1.11 publication delta')
+                       case, 'unclassified v0.1.12 publication delta')
         rejected[case] = {}
         for authority, engine in (('official', old), ('frozen', frozen)):
             try:

@@ -149,4 +149,5 @@ bytes are a second classification step in `check_release_0111_successor.py`.
 The R2 entry that `ddd3d48` added to the v0.1.10 ledger is not ported.
 The v0.1.10 successor ledger still ends at frozen v0.1.11 feature main; the
 new classification starts at the published v0.1.11 runtime. This is an
-integration check, not v0.1.12 release qualification.
+integration check. The v0.1.12 release qualification is recorded in the
+[v0.1.12 record](release-0.1.12-qualification.md).

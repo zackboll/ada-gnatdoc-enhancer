@@ -15,7 +15,7 @@ import tarfile
 import tomllib
 import zipfile
 
-VERSION = '0.1.11'
+VERSION = '0.1.12'
 STEM = 'ada_gnatdoc_enhancer-' + VERSION
 
 

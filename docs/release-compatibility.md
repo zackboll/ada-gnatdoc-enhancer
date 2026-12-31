@@ -1,6 +1,23 @@
 # Consumer compatibility and adoption boundary
 
-## Official v0.1.10 → v0.1.11
+## Official v0.1.11 → v0.1.12
+
+Two authorities: the official v0.1.11 wheel (`ebe60b3e…1f1b`) and frozen merged
+main `4877922c7844c0b5d39b313f58838bc0aa1b4bbd` (PR #66). The candidate's
+runtime tree differs from frozen main only in its two version lines
+(`release_0112_authorities.check_runtime`).
+
+* **Frozen main:** every input is version-only.
+* **Official v0.1.11, every input it publishes:** version-only, including
+  schema-1 generic instances.
+* **Official v0.1.11, schema-2 fixed matrices:** v0.1.11 rejects the record.
+  Against its publication without the record, `compare_matrices` permits only
+  the instance summaries, the type links GNAT resolves, the instance metadata
+  and router, and the counts and hashes these determine.
+
+See the [v0.1.12 record](release-0.1.12-qualification.md).
+
+## Historical official v0.1.10 → v0.1.11
 
 Two authorities: the independently downloaded official v0.1.10 wheel
 (`a330ad5f…c553`) and frozen feature-complete main
