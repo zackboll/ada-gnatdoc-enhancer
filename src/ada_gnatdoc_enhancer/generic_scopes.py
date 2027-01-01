@@ -79,6 +79,10 @@ class Scopes:
                 for binding in unit.direct.get(name, ())
                 if before is None or pkg.scope_offset + unit.offsets[binding.position] < before]
 
+    def has_nested_package_reference(self, key):
+        unit = self.unit(key)
+        return unit is not None and any(b.public and b.package_reference for rows in unit.direct.values() for b in rows)
+
     def package(self, key, active):
         unit = self.unit(key)
         if not unit:

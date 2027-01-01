@@ -78,6 +78,14 @@ SUCCESSORS = (
             '1b6a521dbe38fc1eb203f0a6b26abaf6d032cde44d5b77eac19159aed5ad6c8d',
             '70aba780955fd9739fff6d79679acb600a4a793aaa1c2fdea389126d3429afce'),
     }),
+    ('GNATDOC-GENERIC-MEMBER-001-RETAINED-MAT-COPY-PARITY', {
+        'src/ada_gnatdoc_enhancer/generic_scopes.py': (
+            '2e9e0d2759c0f909d576016758e2491d7a7ddbfd62e3958e2f6224d6880a09f9',
+            '644f54a721e87baf344cbc754b2851747ab9604542af4c04b05aae225d2fff2c'),
+        'src/ada_gnatdoc_enhancer/syntax.py': (
+            '1e2b32b41e76e44303d38dea6f05a017b44ea7ad152e5a643efff8e5ca33a6e2',
+            'f144d7adbf915c26bf777dabf414d0b3424b531bd2d83940d98c20248e336728'),
+    }),
 )
 
 

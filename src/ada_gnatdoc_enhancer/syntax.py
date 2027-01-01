@@ -268,6 +268,12 @@ def generic_target(name, text, start, end, pkg, declaration, scopes, targets, su
     member = scopes.member(name, pkg, declaration.token_offset)
     if member is None:
         return None
+    # This extension does not qualify direct selections from a library
+    # instance (notably Mat-copy profiles with summaries disabled). A local
+    # instance/alias hop, or a relative owner in such a scope, is new evidence.
+    if not any(h.name for h in member.hops) and not (
+            not member.hops and scopes.has_nested_package_reference(pkg.name.lower())):
+        return None
     instances = [h for h in member.hops if h.reference.form == 'instance']
     if len(instances) == 1 and not instances[0].name:
         identity = instances[0].owner + '.' + member.name
