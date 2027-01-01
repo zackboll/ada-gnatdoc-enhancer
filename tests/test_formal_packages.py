@@ -137,18 +137,22 @@ class CompiledFixture(Base):
              '      with package Provider is new Lib.Other_Types (<>);\n', True, False, False),
             ('shadowed formal with integer', 'Value',
              '      type Value is range <>;\n', True, False, False),
+            ('record with limited component', 'Provider.Rec', '', False, False, False),
         )
         compiler = shutil.which('gcc') if shutil.which('gnatls') else None
         for label, actual, extra, nested, legal, supported in cases:
             with self.subTest(label=label):
                 root, _, config = self.case(label)
                 src = root/'src'
-                (src/'lib-floats.ads').write_text('generic\n   type T is digits <>;\n'
+                wanted = 'private' if label == 'record with limited component' else 'digits <>'
+                (src/'lib-floats.ads').write_text(f'generic\n   type T is {wanted};\n'
                                                 'package Lib.Floats is\n   subtype Item is T;\nend Lib.Floats;\n')
                 (src/'lib-types.ads').write_text('generic\n   type T is digits <>;\npackage Lib.Types is\n'
                                                '   type Real is digits 6;\n   type Count is range 1 .. 10;\n'
                                                '   subtype Alias is T;\n   subtype Index is Count;\n'
-                                               '   type Derived is new Float;\nend Lib.Types;\n')
+                                               '   type Derived is new Float;\n'
+                                               '   type L is limited null record;\n'
+                                               '   type Rec is record\n      X : L;\n   end record;\nend Lib.Types;\n')
                 (src/'lib-other_types.ads').write_text('generic\npackage Lib.Other_Types is\n'
                                                      '   type Real is range 1 .. 10;\n'
                                                      '   type Count is digits 6;\nend Lib.Other_Types;\n')
@@ -167,7 +171,8 @@ class CompiledFixture(Base):
                                                str(src/'lib-probe.ads')], cwd=root, capture_output=True, text=True)
                     self.assertEqual(compiled.returncode == 0, legal, compiled.stderr)
                     if not legal:
-                        self.assertRegex(compiled.stderr, 'expect.*float.*type')
+                        complaint = 'cannot be a limited type' if wanted == 'private' else 'expect.*float.*type'
+                        self.assertRegex(compiled.stderr, complaint)
                 source = packages(config)
                 key = 'lib.probe.inner' if nested else 'lib.probe'
                 reason = failure(source[key], source)
