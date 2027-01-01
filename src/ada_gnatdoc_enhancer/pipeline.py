@@ -93,6 +93,11 @@ def expected_output(config:Config,site:Path, *, source_artifacts=None):
             'linked_local_types':0,'linked_external_types':0,
             'unrendered_renderer_exceptions':exceptions}
     totals.update(instance_counts)
+    if config.generic_instances:
+        from .formal_packages import accounting
+        formal=accounting(source)
+        # Absent, not zero: publications without formal packages are unchanged.
+        if formal:totals.update(formal_package_parameters=formal)
     if config.source_view:
         totals.update(source_pages=len(identity['files']),
                       source_links=sum(len(entries) for entries in source_links.values()))

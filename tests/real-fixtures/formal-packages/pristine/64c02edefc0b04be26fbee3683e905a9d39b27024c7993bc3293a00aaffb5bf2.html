@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html class=main>
+<link rel=stylesheet href=gnatdoc.css><body class=content><h1>OpenCV.Core.Generic_Affine_Transforms.Homogeneous</h1><h2>Entities</h2><h3>Generic formal parameters</h3><ul><li><a href=#49edffe32d0c3715e0ca812d85a59df9d04f8c506f8fc2c4b3abe1697ce75350>Homogeneous_Matrices</a><li><a href=#e11ce390aeb46fbbea0010fc293ca309acdab8784cacb9603c24a000ea75ddc8>Translation_Unit</a></ul><h3>Subprograms</h3><ul><li><a href=#3b309d9764ca5b2831624d73f53e83954aa83abcd4da7ced91cd1b60b8e6f1a4>From_Matrix</a><li><a href=#645e613a8d07d38f3c393a42786ec5d24479a52d9061f301742109839e9640b9>To_Matrix</a></ul><h2>Description</h2><p>Explicit conversion to and from the 4 x 4 homogeneous matrix<pre><code>[ L  t / u ]
+[ 0    1   ]
+</code></pre><p>whose elements are all plain numbers. u is the translation unit, given by Translation_Unit: it states what 1.0 in column 3 means. For positions in metres, (m, m, m) gives a matrix in metres and (1.0E-3 * m, 1.0E-3 * m, 1.0E-3 * m) one in millimetres. Point coordinates multiplied by the matrix must use the same unit. The three components must be equal, positive and finite, because unequal units would also rescale L. GNAT rejects a unit whose dimension differs from that of Positions. There is no default unit.<p>t / u and its inverse are rounded, so From_Matrix (To_Matrix (T)) returns T exactly only when both operations are exact, for example when u is a power of two and no result is subnormal.<h4 id=3b309d9764ca5b2831624d73f53e83954aa83abcd4da7ced91cd1b60b8e6f1a4>From_Matrix</h4><pre class=ada-code-snippet><code>function From_Matrix
+  (Matrix : Homogeneous_Matrices.Matrix) return Transform
+</code></pre><p>The transformation of an affine homogeneous matrix.<h5>Parameters</h5><dl><dt>Matrix<dd><p>Finite matrix whose row 3 is exactly (0, 0, 0, 1).</dl><h5>Return Value</h5><dl><dd><p>The transformation.</dl><h5>Raised exceptions</h5><dl><dt>OpenCV_Error<dd><p>Raised when Translation_Unit is invalid, Matrix is not finite and affine, or a translation overflows.</dl><h4 id=49edffe32d0c3715e0ca812d85a59df9d04f8c506f8fc2c4b3abe1697ce75350>Homogeneous_Matrices</h4><pre class=ada-code-snippet><code>with package Homogeneous_Matrices is new
+  OpenCV.Core.Fixed_Matrices
+    (Element_Type => Real_Type,
+     Row_Count    => 4,
+     Column_Count => 4);
+</code></pre><p>The caller's 4 x 4 matrix package over dimensionless values.<h4 id=645e613a8d07d38f3c393a42786ec5d24479a52d9061f301742109839e9640b9>To_Matrix</h4><pre class=ada-code-snippet><code>function To_Matrix
+  (Value : Transform) return Homogeneous_Matrices.Matrix
+</code></pre><p>The homogeneous matrix of Value.<h5>Parameters</h5><dl><dt>Value<dd><p>The transformation.</dl><h5>Return Value</h5><dl><dd><p>The matrix; row 3 is (0, 0, 0, 1).</dl><h5>Raised exceptions</h5><dl><dt>OpenCV_Error<dd><p>Raised when Translation_Unit is invalid or t / u overflows.</dl><h4 id=e11ce390aeb46fbbea0010fc293ca309acdab8784cacb9603c24a000ea75ddc8>Translation_Unit</h4><pre class=ada-code-snippet><code>Translation_Unit : Positions.Vector;
+</code></pre><p>The translation unit, repeated for each axis.

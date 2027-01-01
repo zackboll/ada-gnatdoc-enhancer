@@ -9,12 +9,14 @@ import html
 import re
 
 from .body_destinations import STANDARD, profile
+from .errors import EnhancementError
 from .profiles import callable_profile, overriding_indicator, tokens, type_mark
 from .util import IDENT, digest, require
 
 
 FORMAL = re.compile(r'type (' + IDENT + r') is (?:(?:limited )?private|'
                     r'array \( ([A-Za-z0-9_. ]+) range <> \) of ([A-Za-z0-9_. ]+)) ;')
+SCALAR = re.compile(r'type (' + IDENT + r') is (?:(?:digits|range|mod) <>|\( <> \)) ;')
 ENTITIES = re.compile(r'<h3>([^<]+)</h3><ul>((?:<li><a href=(?:"#[a-f0-9]{64}"|#[a-f0-9]{64})>[^<]+</a>)*)</ul>')
 ENTITY = re.compile(r'<li><a href=(?:"#([a-f0-9]{64})"|#([a-f0-9]{64}))>([^<]+)</a>')
 
@@ -23,6 +25,36 @@ def formal_type(words, reserved):
     match = FORMAL.fullmatch(' '.join(words))
     return (match is not None and match[1] not in reserved and
             (match[2] is None or all(type_mark(tuple(mark.split())) for mark in match.groups()[1:])))
+
+
+def nested_formals(formals, reserved):
+    """(kind, name) of each formal of a nested generic, or None if unsupported.
+
+    Scalar formal types and formal objects are admitted only beside a formal
+    package. Every other formal part keeps the PUBLICATION-006 contract.
+    """
+    if all(formal_type(words, reserved) for words in formals):
+        return [('type', words[1]) for words in formals]
+    if not any(words[:2] == ['with', 'package'] for words in formals):
+        return None
+    from .formal_packages import parse_formal
+    result = []
+    for words in formals:
+        if words[:1] == ['type']:
+            scalar = SCALAR.fullmatch(' '.join(words))
+            if not formal_type(words, reserved) and (scalar is None or scalar[1] in reserved):
+                return None
+            result.append(('type', words[1]))
+            continue
+        try:
+            formal, *more = parse_formal(words)
+        except EnhancementError:
+            return None
+        if more or formal.name in reserved or not (
+                formal.kind == 'package' or formal.kind == 'object' and formal.definition):
+            return None
+        result.append(('formal-' + formal.kind, formal.name))
+    return result
 
 
 def scope_chain(pkg, source):
@@ -43,6 +75,7 @@ def scope_chain(pkg, source):
 
 def type_identity(mark, pkg, source, position):
     """Narrow visibility proof for a formal or direct public subtype mark."""
+    from .formal_packages import member, own_formals
     mark = mark.lower()
     *prefix, name = mark.split('.')
     standard = True
@@ -54,6 +87,16 @@ def type_identity(mark, pkg, source, position):
         short = key.rsplit('.', 1)[-1]
         if prefix and (prefix[0] in owner.scope.direct or prefix[0] in owner.public_types):
             return None
+        hiding = [f for f in own_formals(owner) if f.name == (prefix[0] if prefix else name)]
+        if hiding and prefix:
+            # A formal package member; every other formal hides outer names.
+            found = member(prefix[0], name, owner, source) if len(prefix) == 1 else None
+            return found and found[0]
+        if hiding and hiding[0].kind != 'type':
+            return None
+        if hiding and owner.parent is None:
+            # Library formals are not inventoried, but precede the package.
+            return None if name in owner.scope.direct else key + '.' + name
         if prefix and '.'.join(prefix) not in (key, short):
             continue
         declaration = owner.public_types.get(name)

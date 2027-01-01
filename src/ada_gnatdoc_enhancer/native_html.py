@@ -144,6 +144,9 @@ def snapshot(config: Config, site: Path) -> NativeSite:
         categories = None
         if package.parent is not None:
             from .nested_packages import check_anchor, check_category, entity_categories
+            from .formal_packages import failure, has_formal_packages
+            reason = failure(package, source) if has_formal_packages(package) else None
+            require(reason is None, f'unsupported formal package in {package.name}: {reason}')
             categories = entity_categories(page)
             require((package.name, page.path.name) in nav_items,
                     f'native nested index spelling or destination mismatch: {package.name}')

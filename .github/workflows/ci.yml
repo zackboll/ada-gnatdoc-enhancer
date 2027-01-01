@@ -29,11 +29,14 @@ jobs:
         run: |
           git rev-parse HEAD HEAD^{tree}
           node --version
-      - name: Exact development runtime classification from published v0.1.11
+      - name: Historical v0.1.11 classification of published v0.1.12, and exact development classification from it
         run: |
           git worktree add --detach "$RUNNER_TEMP/published-0111" fab97ae8fa546f82cdf2fe3b0e4b59b89f1b0c8e
-          python -B scripts/check_release_0111_successor.py --published "$RUNNER_TEMP/published-0111" --repository "$GITHUB_WORKSPACE"
-          python -B -O scripts/check_release_0111_successor.py --published "$RUNNER_TEMP/published-0111" --repository "$GITHUB_WORKSPACE"
+          git worktree add --detach "$RUNNER_TEMP/published-0112" 61e9714f9ccd45c387488db8dc9c66e91e2f060f
+          for flags in -B "-B -O"; do
+            python $flags scripts/check_release_0111_successor.py --published "$RUNNER_TEMP/published-0111" --repository "$RUNNER_TEMP/published-0112"
+            python $flags scripts/check_release_0112_successor.py --published "$RUNNER_TEMP/published-0112" --repository "$GITHUB_WORKSPACE"
+          done
       - name: Install offline-core package in editable mode
         run: python -m pip install -e '.[guides]'
       - name: Authentic source-backed authored guide and portal qualification
@@ -189,6 +192,9 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           python -m unittest discover -s tests -p test_nested_packages.py -v
           python -O -m unittest discover -s tests -p test_nested_packages.py -v
+          # GENERIC-FORMAL-001: this job has GNAT, so every source control is classified by the compiler.
+          python -m unittest discover -s tests -p test_formal_packages.py -v
+          python -O -m unittest discover -s tests -p test_formal_packages.py -v
           # PUBLICATION-006-R1: nested owners with qualified character literals, live GNATdoc regeneration included.
           python -m unittest discover -s tests -p test_nested_character_literals.py -v
           python -O -m unittest discover -s tests -p test_nested_character_literals.py -v
@@ -702,8 +708,8 @@ jobs:
           git worktree add --detach "$RUNNER_TEMP/examples-release-0111-main" f203d5d62efe9a7e1b52b68b605676a3bd9f4953
           flags=(); [[ $mode == normal ]] || flags=(-O)
           PYTHONPATH="$RUNNER_TEMP/examples-release-0111/src" "$RUNNER_TEMP/release-parity-env/bin/python" -B "${flags[@]}" "$RUNNER_TEMP/examples-release-0111/scripts/qualify_release_0110_0111.py" --repository "$RUNNER_TEMP/examples-release-0111" --workspace "$RUNNER_TEMP/release-0111-$mode" --frozen-main "$RUNNER_TEMP/examples-release-0111-main" --official-python "$RUNNER_TEMP/official-0110-env/bin/python" --official-sdist "$RUNNER_TEMP/official-0110/ada_gnatdoc_enhancer-0.1.10.tar.gz"
-      # GNATDOC-REL-026: the candidate's own gates. They add no artifact or evidence file.
-      - name: v0.1.12 candidate against official v0.1.11 and frozen main (retained, supported, fixed matrices, expressions, controls; REL-026)
+      # GNATDOC-REL-026: historical gates of the published v0.1.12 tree. They add no artifact or evidence file.
+      - name: Published v0.1.12 against official v0.1.11 and frozen main (retained, supported, fixed matrices, expressions, controls; REL-026)
         env:
           GH_TOKEN: ${{ github.token }}
           mode: ${{ matrix.mode }}
@@ -717,11 +723,13 @@ jobs:
           python -m venv "$RUNNER_TEMP/official-0111-env"
           "$RUNNER_TEMP/official-0111-env/bin/python" -m pip install --no-deps "$RUNNER_TEMP"/official-0111/*.whl
           "$RUNNER_TEMP/official-0111-env/bin/python" -m pip install markdown-it-py==3.0.0 mdurl==0.1.2
+          published="$RUNNER_TEMP/examples-release-0112"
+          git worktree add --detach "$published" 61e9714f9ccd45c387488db8dc9c66e91e2f060f
           git worktree add --detach "$RUNNER_TEMP/frozen-0112-main" 4877922c7844c0b5d39b313f58838bc0aa1b4bbd
           flags=(); [[ $mode == normal ]] || flags=(-O)
-          PYTHONPATH="$GITHUB_WORKSPACE/src" "$RUNNER_TEMP/release-parity-env/bin/python" -B "${flags[@]}" scripts/qualify_release_0111_0112.py --repository "$GITHUB_WORKSPACE" --workspace "$RUNNER_TEMP/release-0112-$mode" --frozen-main "$RUNNER_TEMP/frozen-0112-main" --official-python "$RUNNER_TEMP/official-0111-env/bin/python" --official-sdist "$RUNNER_TEMP/official-0111/ada_gnatdoc_enhancer-0.1.11.tar.gz"
-          PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$GITHUB_WORKSPACE/src" "$RUNNER_TEMP/release-parity-env/bin/python" -B "${flags[@]}" scripts/qualify_expression_compatibility.py --official-python "$RUNNER_TEMP/official-0111-env/bin/python" --frozen-main "$RUNNER_TEMP/frozen-0112-main" --workspace "$RUNNER_TEMP/release-0112-expressions-$mode"
-          PYTHONPATH="$GITHUB_WORKSPACE/src" "$RUNNER_TEMP/release-parity-env/bin/python" -B "${flags[@]}" scripts/qualify_source_view.py --baseline-python "$RUNNER_TEMP/official-0111-env/bin/python" --frozen-main "$RUNNER_TEMP/frozen-0112-main" --workspace "$RUNNER_TEMP/release-0112-source-view-$mode"
+          PYTHONPATH="$published/src" "$RUNNER_TEMP/release-parity-env/bin/python" -B "${flags[@]}" "$published/scripts/qualify_release_0111_0112.py" --repository "$published" --workspace "$RUNNER_TEMP/release-0112-$mode" --frozen-main "$RUNNER_TEMP/frozen-0112-main" --official-python "$RUNNER_TEMP/official-0111-env/bin/python" --official-sdist "$RUNNER_TEMP/official-0111/ada_gnatdoc_enhancer-0.1.11.tar.gz"
+          PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$published/src" "$RUNNER_TEMP/release-parity-env/bin/python" -B "${flags[@]}" "$published/scripts/qualify_expression_compatibility.py" --official-python "$RUNNER_TEMP/official-0111-env/bin/python" --frozen-main "$RUNNER_TEMP/frozen-0112-main" --workspace "$RUNNER_TEMP/release-0112-expressions-$mode"
+          PYTHONPATH="$published/src" "$RUNNER_TEMP/release-parity-env/bin/python" -B "${flags[@]}" "$published/scripts/qualify_source_view.py" --baseline-python "$RUNNER_TEMP/official-0111-env/bin/python" --frozen-main "$RUNNER_TEMP/frozen-0112-main" --workspace "$RUNNER_TEMP/release-0112-source-view-$mode"
       - name: Stage current release evidence
         if: always()
         env:

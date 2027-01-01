@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html class=main>
+<link rel=stylesheet href=gnatdoc.css><body class=content><h1>OpenCV.Core.Generic_Quaternions.Rotations</h1><h2>Entities</h2><h3>Generic formal parameters</h3><ul><li><a href=#641926a49b76f7ca8879833d576088b46a5b5f1be70f233ad9f01c2aa83c7ddf>Quantity_Vectors</a></ul><h3>Subprograms</h3><ul><li><a href=#8f7bc4bf46c8824881017f92d2cad527f730944d7468c504f9f12beef8fbdf00>Rotate</a></ul><h2>Description</h2><p>Rotation of vectors holding one physical quantity, using the caller's vector package. Instantiate once per quantity.<h4 id=641926a49b76f7ca8879833d576088b46a5b5f1be70f233ad9f01c2aa83c7ddf>Quantity_Vectors</h4><pre class=ada-code-snippet><code>with package Quantity_Vectors is new
+  OpenCV.Core.Vectors (Element_Type => Real_Type, Length => 3);
+</code></pre><p>The caller's 3-component vector package, optionally dimensioned.<h4 id=8f7bc4bf46c8824881017f92d2cad527f730944d7468c504f9f12beef8fbdf00>Rotate</h4><pre class=ada-code-snippet><code>function Rotate
+  (Value : Quaternion; Vector : Quantity_Vectors.Vector)
+   return Quantity_Vectors.Vector
+</code></pre><p>Rotates Vector by the normalized Value. Equal to the product of To_Rotation_Matrix (Value) and Vector.<h5>Parameters</h5><dl><dt>Value<dd><p>The rotation; it need not be unit length.<dt>Vector<dd><p>The vector to rotate.</dl><h5>Return Value</h5><dl><dd><p>The rotated vector, in the dimension of Vector.</dl><h5>Raised exceptions</h5><dl><dt>OpenCV_Error<dd><p>As in OpenCV.Core.Quaternions.</dl>

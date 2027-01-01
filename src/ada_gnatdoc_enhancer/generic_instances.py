@@ -11,6 +11,7 @@ import html
 import json
 import re
 
+from .formal_packages import failure, has_formal_packages
 from .inventory import HEADER, direct_callables, mask_ada, normalized
 from .native_html import verified_types
 from .profiles import reconcile
@@ -105,10 +106,18 @@ def discover(source, expected):
     result = {}; unsupported = []
     for key, package in sorted(source.items()):
         code = re.sub(r'(?<=\w) \. (?=[a-z])', '.', normalized(package.source, package.reserved))
-        is_instance = re.search(r'\bpackage\s+' + QNAME + r'\s+is\s+new\b', code)
+        # WITH PACKAGE introduces a formal parameter, never an instance. An
+        # instance declared inside a package is not that library unit either.
+        headers = [m[1] is not None for m in re.finditer(
+            r'(?<!\bwith )\bpackage ' + QNAME + r' (?:is( new)?|renames)\b', code)]
+        concrete = any(headers)
+        is_instance = headers[:1] == [True]
         mentions = any(t in code for t in FORMALS)
         if key not in expected and not (is_instance and mentions):
-            if is_instance: unsupported.append(package.name)
+            reason = failure(package, source) if has_formal_packages(package) else None
+            require(reason is None or not mentions,
+                    f'unsupported formal package in {package.name}: {reason}')
+            if concrete or reason is not None: unsupported.append(package.name)
             continue
         match = re.fullmatch(r'with (' + QNAME + r') ; package (' + QNAME +
                              r') is new (' + QNAME + r') \( (.*?) \) ;', code)

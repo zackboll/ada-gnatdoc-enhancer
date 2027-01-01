@@ -20,6 +20,7 @@ with patch.object(sys, 'path', [str(Path(__file__).resolve().parents[1]/'scripts
     historical_runner = importlib.import_module('qualify_historical_0110')
     nested = importlib.import_module('qualify_nested_legacy')
     development = importlib.import_module('check_release_0111_successor')
+    next_development = importlib.import_module('check_release_0112_successor')
 
 
 def sha(data):
@@ -752,6 +753,14 @@ class WorkflowAuthorities(unittest.TestCase):
                 self.assertLess(retained_job.index(checkout), retained_job.index(command))
 
 
+def published_0112(root, name):
+    """Digest in published v0.1.12: where a later classification starts, else this tree's."""
+    for _, files in next_development.SUCCESSORS:
+        if name in files:
+            return files[name][0]
+    return sha((root/name).read_bytes())
+
+
 class PinnedAuthorities(unittest.TestCase):
     def test_development_classification_matches_the_shipped_runtime(self):
         root = Path(__file__).resolve().parents[1]
@@ -762,7 +771,7 @@ class PinnedAuthorities(unittest.TestCase):
                                       'src/ada_gnatdoc_enhancer/generic_instances.py',
                                       'src/ada_gnatdoc_enhancer/instance_references.py'})
         for name, after in final.items():
-            self.assertEqual(sha((root/name).read_bytes()), after, name)
+            self.assertEqual(published_0112(root, name), after, name)
 
     def test_identities_are_pinned_independently_of_the_candidate(self):
         self.assertEqual((authorities.RELEASED, authorities.CANDIDATE), ('0.1.10', '0.1.11'))
@@ -894,6 +903,20 @@ class RuntimeSubject(unittest.TestCase):
         self.assertEqual(sorted(final), ['pyproject.toml', 'src/ada_gnatdoc_enhancer/__init__.py',
                                          'src/ada_gnatdoc_enhancer/generic_instances.py',
                                          'src/ada_gnatdoc_enhancer/instance_references.py'])
+        for name, after in final.items():
+            self.assertEqual(published_0112(root, name), after, name)
+
+    def test_current_classification_continues_the_published_v0112_runtime(self):
+        root = Path(__file__).resolve().parents[1]
+        self.assertEqual((next_development.PUBLISHED, next_development.PUBLISHED_TREE),
+                         ('61e9714f9ccd45c387488db8dc9c66e91e2f060f', 'c31fd513bd9483e2aa98ed1f2aa6e68885d8419e'))
+        final = {}
+        for change, files in next_development.SUCCESSORS:
+            for name, (before, after) in files.items():
+                self.assertEqual(final.setdefault(name, before), before, change)
+                final[name] = after
+        self.assertNotIn('pyproject.toml', final)
+        self.assertNotIn('src/ada_gnatdoc_enhancer/__init__.py', final)
         for name, after in final.items():
             self.assertEqual(sha((root/name).read_bytes()), after, name)
 

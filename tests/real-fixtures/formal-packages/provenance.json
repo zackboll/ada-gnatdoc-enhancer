@@ -1,0 +1,36 @@
+{
+ "compiler": "GNAT 16.1.0",
+ "files": {
+  "pristine/00c57bbc5e304aa2b222d83c69d9d3b7315ba2ef4709de19878312a9e8499010.html": "78a86e20f01667dfb36c1eabfa8196ab3b64551404bee8c7e8886eaf6c053531",
+  "pristine/0224f42fe39b25f98b05f495c1d9cba57cadfc7a5d6b7cd65fed5613b0b61c8f.html": "e62df8b52fb8e7ef149953613a118a280c8aa9a85a1d7597bd605ca40afe431d",
+  "pristine/54a3529823abad32add7ac95619f8df47aa4cd4a7415cdedc3def6dd0046c863.html": "9641a120deded662ff6951e0eb61e5c4f86a1fa05c3e6eec574cbdcab34d0427",
+  "pristine/64c02edefc0b04be26fbee3683e905a9d39b27024c7993bc3293a00aaffb5bf2.html": "5a8bc27c524833d2d2f81d376e5fee6aa144edcc0acc01a558f53b651285200f",
+  "pristine/7d559fb3db6ca8f8f4f53245e739630f59abcb94c5bba6633182aa60b28ff65b.html": "3949486fcdef397c49f392292001606054e83fd3a8502f4001dafb5e2a0db8d9",
+  "pristine/83213802a6aee8a359306b8571185d190f0d3bd7aa23acc01b2c23f86a09c017.html": "611c3058c2e48f8c29ac37c33fdeb53131a712f264c00626ab384767ef4a4dbf",
+  "pristine/a7b7dc9df081bbca23f0a642137a3ec53f2a66c6915fb336b7985a052ebdae77.html": "1f825b4472fb345735033f64ba2c10853f817b3632801a80e94638261e7b2d85",
+  "pristine/a7e54433fabaf796fd2a0b491618dea836fa864631131f7deafe002e77535f7d.html": "1ebd659621d78d9e32dd35da7a84a9b0e5f00a505e8301a3a7e812c838519c87",
+  "pristine/d274ee903e596704d274e2e9a729917becc2381a09a14753cbaa7549d2fcf9a8.html": "3fd04032f0c69bfebba51aec8613f2d5575696a9d55ad1097e014025c45abdff",
+  "pristine/e127ad537ea04dfb0b43a72a61e3ebe3f20a25b6ca8eb8966bbc245530005c80.html": "2a3834108484fae448d22721a63498f4cdc8e029df41e066d67e8e784dcc6c12",
+  "source/opencv-core-generic_affine_transforms.ads": "478706aecb7d92d9430e6e0a42624a020f72f5c3c9b30db643be6e4e106c79e9",
+  "source/opencv-core-generic_dual_quaternions.ads": "3fbcbcef185c0e2154c2e5c574be61c39cdf4c4010bee7c1c01000bf881d87cd",
+  "source/opencv-core-generic_matrix_vector_products.ads": "ab8fd05be04372d4d71e596cb491ed2482f23323eda941ac0e3a2005cc0237a9",
+  "source/opencv-core-generic_quaternions.ads": "c65dfcc28c09b89dc50ed02f678519207c3fdaefe2ca2e0339f78b06f1bfb049"
+ },
+ "gnatdoc": "GNATdoc 26.0.0 (20260415)",
+ "pages": {
+  "OpenCV.Core.Generic_Affine_Transforms": "a7b7dc9df081bbca23f0a642137a3ec53f2a66c6915fb336b7985a052ebdae77.html",
+  "OpenCV.Core.Generic_Affine_Transforms.Free_Vectors": "83213802a6aee8a359306b8571185d190f0d3bd7aa23acc01b2c23f86a09c017.html",
+  "OpenCV.Core.Generic_Affine_Transforms.Homogeneous": "64c02edefc0b04be26fbee3683e905a9d39b27024c7993bc3293a00aaffb5bf2.html",
+  "OpenCV.Core.Generic_Dual_Quaternions": "7d559fb3db6ca8f8f4f53245e739630f59abcb94c5bba6633182aa60b28ff65b.html",
+  "OpenCV.Core.Generic_Dual_Quaternions.Free_Vectors": "00c57bbc5e304aa2b222d83c69d9d3b7315ba2ef4709de19878312a9e8499010.html",
+  "OpenCV.Core.Generic_Dual_Quaternions.Homogeneous": "0224f42fe39b25f98b05f495c1d9cba57cadfc7a5d6b7cd65fed5613b0b61c8f.html",
+  "OpenCV.Core.Generic_Matrix_Vector_Products": "e127ad537ea04dfb0b43a72a61e3ebe3f20a25b6ca8eb8966bbc245530005c80.html",
+  "OpenCV.Core.Generic_Quaternions": "54a3529823abad32add7ac95619f8df47aa4cd4a7415cdedc3def6dd0046c863.html",
+  "OpenCV.Core.Generic_Quaternions.Angles": "a7e54433fabaf796fd2a0b491618dea836fa864631131f7deafe002e77535f7d.html",
+  "OpenCV.Core.Generic_Quaternions.Rotations": "d274ee903e596704d274e2e9a729917becc2381a09a14753cbaa7549d2fcf9a8.html"
+ },
+ "pull_request": 111,
+ "repository": "https://github.com/zackboll/opencv_core_ada",
+ "revision": "67ec31675e43848840dd622f7da0671fbda1ec5c",
+ "tree": "c2891155a9dc8df77dee7fb13d3f4d660f2f9aa3"
+}

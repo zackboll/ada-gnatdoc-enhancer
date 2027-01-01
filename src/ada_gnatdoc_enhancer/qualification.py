@@ -135,7 +135,8 @@ def preserve_native(before,site, *, config=None, pristine=None):
         native=snapshot(config,pristine); source=packages(config)
         _, entries, identity, _=build(config,native,source)
         owners={'api/'+page.path.name: key for key,page in native.pages.items()}
-        names={record['package'].lower(): record['source'] for record in identity['files']}
+        # Nested packages have pages of their own but no source-view file record.
+        names={key: pkg.path.relative_to(config.root).as_posix() for key,pkg in source.items()}
 
         def restore_source(name,text):
             key=owners.get(name)

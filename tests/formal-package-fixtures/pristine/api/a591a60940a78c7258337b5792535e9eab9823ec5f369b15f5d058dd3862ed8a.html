@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html class=main>
+<link rel=stylesheet href=gnatdoc.css><body class=content><h1>Lib.Chains</h1><h2>Entities</h2><h3>Generic formal parameters</h3><ul><li><a href=#ed4be67b160b51b00791e4874577cdd1f3d9811bd9766a6ed0eaf5dfff7698ed>Any</a><li><a href=#8fb979271188d99cc48d650880f8996722b8686b6fab0f45e20f89e8fe134367>Left</a><li><a href=#f6ded75921ddf281a56ce6e56d4ef057b37ddf352b4375d181888191e6e66ffe>Products</a><li><a href=#a08780004d3dd2c7fa4e224c1d9741f5d5769ecdbb909bb6055b60b17ed1116c>Real_Type</a><li><a href=#63ea4704b3887609a1157e8cb3db5f9c14e052621e5dbe7712ace76a81310cba>Right</a></ul><h3>Record Types</h3><ul><li><a href=#b052e81ef0b70490e545fbb3fc00b1207d7fd9fe1fbf9c0234d8790155c4da19>Pair</a></ul><h3>Subprograms</h3><ul><li><a href=#5f4a041e885739d2711bb12bef74ec6626838c4ad70fa7379c5edd3938b194eb>Hidden</a><li><a href=#28f17046acc20d14c0a7e3e79cf5a54c348fe350543cb158d67ecdabb3177ccc>Pick</a><li><a href=#e555c63a6f10f7641f5c325d6996f35e10b94a8d50e49cfc275371c01b82e21e>Swap</a></ul><h2>Description</h2><h4 id=ed4be67b160b51b00791e4874577cdd1f3d9811bd9766a6ed0eaf5dfff7698ed>Any</h4><pre class=ada-code-snippet><code>with package Any is new Lib.Vectors (&lt;>);
+</code></pre><h4 id=5f4a041e885739d2711bb12bef74ec6626838c4ad70fa7379c5edd3938b194eb>Hidden</h4><pre class=ada-code-snippet><code>function Hidden (Left : Real_Type; Value : Right.Vector) return Real_Type
+</code></pre><h5>Parameters</h5><dl><dt>Left<dd><dt>Value<dd></dl><h5>Return Value</h5><dl><dd></dl><h4 id=8fb979271188d99cc48d650880f8996722b8686b6fab0f45e20f89e8fe134367>Left</h4><pre class=ada-code-snippet><code>with package Left is new Lib.Vectors (Real_Type, 3);
+</code></pre><h4 id=b052e81ef0b70490e545fbb3fc00b1207d7fd9fe1fbf9c0234d8790155c4da19>Pair</h4><pre class=ada-code-snippet><code>type Pair is record
+   First  : Left.Vector;
+   Second : Right.Vector;
+end record;
+</code></pre><h5>Record fields</h5><dl><dt>First<dd><dt>Second<dd></dl><h4 id=28f17046acc20d14c0a7e3e79cf5a54c348fe350543cb158d67ecdabb3177ccc>Pick</h4><pre class=ada-code-snippet><code>function Pick (Value : Any.Vector) return Left.Vector
+</code></pre><h5>Parameters</h5><dl><dt>Value<dd></dl><h5>Return Value</h5><dl><dd></dl><h4 id=f6ded75921ddf281a56ce6e56d4ef057b37ddf352b4375d181888191e6e66ffe>Products</h4><pre class=ada-code-snippet><code>with package Products is new
+  Lib.Products (Real_Type, Left, Right, Any, others => &lt;>);
+</code></pre><h4 id=a08780004d3dd2c7fa4e224c1d9741f5d5769ecdbb909bb6055b60b17ed1116c>Real_Type</h4><pre class=ada-code-snippet><code>type Real_Type is digits &lt;>;
+</code></pre><h4 id=63ea4704b3887609a1157e8cb3db5f9c14e052621e5dbe7712ace76a81310cba>Right</h4><pre class=ada-code-snippet><code>with package Right is new Lib.Vectors (Element_Type => Real_Type, Length => 3);
+</code></pre><h4 id=e555c63a6f10f7641f5c325d6996f35e10b94a8d50e49cfc275371c01b82e21e>Swap</h4><pre class=ada-code-snippet><code>function Swap (Value : Pair) return Pair
+</code></pre><h5>Parameters</h5><dl><dt>Value<dd></dl><h5>Return Value</h5><dl><dd></dl>
