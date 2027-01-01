@@ -15,11 +15,12 @@ from ada_gnatdoc_enhancer.source_view import native_evidence, native_fingerprint
 from ada_gnatdoc_enhancer.util import digest, require, site_root, sorted_json
 
 
-def pin(root, config_path, site, output, schema_version=1):
+def pin(root, config_path, site, output, schema_version=1, *, generic_bodies=False):
     config = load(root, config_path)
     site = site_root(site)
     require(not (site/'api/presentation.json').exists(), 'native evidence requires pristine GNATdoc input')
     require(schema_version in (1, 2), 'unsupported source evidence schema')
+    require(not generic_bodies or schema_version == 2, 'generic bodies require schema 2')
     if schema_version == 2:
         require(not config.source_view, 'pin with a configuration without [source_view]')
         from ada_gnatdoc_enhancer.body_sources import MODE, body_evidence, inventory, path_name
@@ -41,7 +42,7 @@ def pin(root, config_path, site, output, schema_version=1):
             check_native_input(text, name)
         require(set(values) == {p.relative_to(site).as_posix() for p in (site/'api').rglob('*')
                                if p.is_file()}, 'unexpected pristine native API inventory')
-        specs, bodies, _ = inventory(config, source)
+        specs, bodies, _ = inventory(config, source, generic_bodies=generic_bodies)
         data.update(mode=MODE, sources=specs, bodies=body_evidence(source, bodies))
     else:
         data['sources'] = {p.path.relative_to(config.root).as_posix(): digest(owned(
@@ -96,9 +97,10 @@ if __name__ == '__main__':
     p.add_argument('--native-manifest')
     p.add_argument('--native-manifest-sha256')
     p.add_argument('--private-spec', action='append')
+    p.add_argument('--generic-bodies', action='store_true')
     a = p.parse_args()
     if a.private_spec:
-        if a.site or a.schema_version != 2 or not a.native_manifest or not a.native_manifest_sha256:
+        if a.site or a.generic_bodies or a.schema_version != 2 or not a.native_manifest or not a.native_manifest_sha256:
             p.error('supplemental pinning requires schema 2 and an existing native manifest and SHA-256, not --site')
         evidence = pin_supplemental(a.source_root, a.config, a.native_manifest, a.native_manifest_sha256,
                                     a.output, a.private_spec)
@@ -108,4 +110,4 @@ if __name__ == '__main__':
     else:
         if not a.site or a.native_manifest or a.native_manifest_sha256:
             p.error('native pinning requires --site, without an existing native pin')
-        pin(a.source_root, a.config, a.site, a.output, a.schema_version)
+        pin(a.source_root, a.config, a.site, a.output, a.schema_version, generic_bodies=a.generic_bodies)

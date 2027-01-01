@@ -101,6 +101,7 @@ class Unit:
     use_clauses: list[UseClause] = field(default_factory=list)
     derivations: list[tuple[int, bool, tuple[str, ...]]] = field(default_factory=list)
     offsets: list[int] = field(default_factory=list)
+    nested: dict[str, list[Unit]] = field(default_factory=dict)
 
 
 class Walker:
@@ -375,7 +376,11 @@ class Walker:
                         'null': 'null', '(': 'expression'}.get(self.word, 'body' if
                              body or kind in ('function', 'procedure') else 'scope')
                 if form in ('body', 'scope'):
-                    self.region(name, form == 'body', executable=kind in (
+                    child = None
+                    if unit is not None and kind == 'package':
+                        child = Unit(name, self.lines[head], body, generic=generic, offsets=self.offsets)
+                        unit.nested.setdefault(name, []).append(child)
+                    self.region(name, form == 'body', unit=child, executable=kind in (
                         'function', 'procedure', 'task', 'entry'))
                 elif form == 'expression':
                     self.need(kind == 'function')
@@ -434,7 +439,9 @@ class Walker:
             if unit is not None:
                 words = tuple(self.words[tail:self.at-1])
                 partial = kind == 'type' and ('is' not in words or words[-1:] == ('private',))
-                self.bind(unit, name, kind, start, public, partial_type=partial)
+                base = words[1:] if kind == 'subtype' and words[:1] == ('is',) else ()
+                self.bind(unit, name, kind, start, public, partial_type=partial,
+                          mark=base if type_mark(base) else ())
                 if kind == 'type' and 'is' in words:
                     definition = words[words.index('is')+1:]
                     # Derived types can implicitly declare inherited primitives.
