@@ -25,6 +25,19 @@ STANDARD = frozenset('''boolean character wide_character wide_wide_character str
 wide_string wide_wide_string integer natural positive short_integer long_integer
 long_long_integer float short_float long_float long_long_float duration'''.split())
 DISCRETE = (('(', '<>', ')'), ('range', '<>'), ('mod', '<>'))
+FLOAT = ('digits', '<>')
+FIXED = ('delta', '<>')
+DECIMAL = ('delta', '<>', 'digits', '<>')
+PRIVATE = ('private',)
+LIMITED = ('limited', 'private')
+DEFINITE = (*DISCRETE, FLOAT, FIXED, DECIMAL, PRIVATE)
+STANDARD_CATEGORIES = {
+    **dict.fromkeys(('boolean', 'character', 'wide_character', 'wide_wide_character'), DISCRETE[0]),
+    **dict.fromkeys(('integer', 'natural', 'positive', 'short_integer', 'long_integer', 'long_long_integer'),
+                    DISCRETE[1]),
+    **dict.fromkeys(('float', 'short_float', 'long_float', 'long_long_float'), FLOAT),
+    'duration': FIXED,
+}
 INTEGERS = frozenset(('standard.integer', 'standard.natural', 'standard.positive'))
 NUMBER = re.compile(r'[0-9]+(?:_[0-9]+)*\Z')
 
@@ -240,6 +253,14 @@ def type_actual(words, pkg, source, entries):
     require(type_mark(words), f'unsupported actual type: {where}')
     entry = entries.get(words[0])
     if entry is not None:
+        from .nested_packages import scope_chain
+        declaring = entry.identity.rpartition('.')[0]
+        for owner in scope_chain(pkg, source):
+            if owner.name.lower() == declaring:
+                break
+            require(not bound(owner, words[0]), f'shadowed name: {where}')
+        else:
+            raise EnhancementError(f'unknown declaring scope: {where}')
         if entry.formal.kind == 'type' and len(words) == 1:
             return 'formal', entry.identity
         require(entry.package is not None and len(words) == 3 and
@@ -258,6 +279,78 @@ def type_actual(words, pkg, source, entries):
     require((owner in outer or owner in ordinary_imports(library)) and owner in source and
             selected in source[owner].public_types, f'unresolved actual type: {where}')
     return 'type', name
+
+
+def concrete_category(pkg, name, before=None):
+    """Category of a public type or a plain subtype of an earlier local type.
+
+    Resolve subtype bases in the declaration's scope, never in the scope that
+    supplies the actual. Only the template's own formal definitions are used
+    for its member types; a box does not reveal the type of a future actual.
+    """
+    decl = pkg.public_types.get(name)
+    if decl is None or pkg.inventory_error or decl.formal or decl.token_offset is None:
+        return None
+    if before is not None and decl.token_offset >= before:
+        return None
+    words = words_of(decl.signature, pkg.reserved)
+    if words[:3] != (decl.kind, name, 'is') or words[-1:] != (';',):
+        return None  # No discriminants, partial/incomplete declarations or extended headers.
+    definition = words[3:-1]
+    if decl.kind == 'subtype':
+        if len(definition) != 1 or not identifier(definition[0]):
+            return None
+        base = definition[0]
+        if base in pkg.public_types:
+            return concrete_category(pkg, base, decl.token_offset)
+        formal = next((f for f in own_formals(pkg) if f.name == base), None)
+        if formal is not None and formal.kind == 'type' and not bound(pkg, base):
+            return formal.definition
+        return None
+    if len(definition) > 1 and '<>' not in definition:
+        category = {'digits': FLOAT, 'range': DISCRETE[1], 'mod': DISCRETE[2]}.get(definition[0])
+        if category is not None:
+            return category
+        if definition[0] == 'delta' and NUMBER.fullmatch(definition[1].replace('.', '')):
+            # Do not mistake an attribute such as T'Digits in an expression
+            # for the decimal fixed-point definition's keyword.
+            if definition[2:3] == ('digits',):
+                return DECIMAL
+            if definition[2:3] == ('range',):
+                return FIXED
+        if definition[0] == '(' and definition[-1] == ')':
+            return DISCRETE[0]
+    if (definition in (PRIVATE, ('null', 'record')) or
+            definition[:1] == ('record',) and definition[-2:] == ('end', 'record')):
+        return PRIVATE
+    if (definition in (LIMITED, ('limited', 'null', 'record')) or
+            definition[:2] == ('limited', 'record') and definition[-2:] == ('end', 'record')):
+        return LIMITED
+    return None
+
+
+def actual_category(value, words, source, entries):
+    kind, identity, *member = value
+    if kind == 'formal':
+        return entries[words[0]].formal.definition
+    if kind == 'member':
+        return concrete_category(source[entries[words[0]].package.template], member[0])
+    owner, _, name = identity.rpartition('.')
+    if owner == 'standard':
+        return STANDARD_CATEGORIES.get(name)
+    return concrete_category(source[owner], name)
+
+
+def type_compatible(wanted, actual):
+    if wanted == PRIVATE:
+        return actual in DEFINITE
+    if wanted == LIMITED:
+        return actual in (*DEFINITE, LIMITED)
+    if wanted == DISCRETE[0]:
+        return actual in DISCRETE
+    # Matching tokens are not sufficient evidence for derived, access, array,
+    # tagged or discriminated formal types, whose matching rules go further.
+    return wanted in (*DISCRETE[1:], FLOAT, FIXED, DECIMAL) and wanted == actual
 
 
 def integer_object(formal, pkg, source, entries):
@@ -337,13 +430,8 @@ def associate(formal, pkg, source, entries, active):
             value = None
         elif kind == 'type':
             value = type_actual(words, pkg, source, entries)
-            if value[0] == 'formal':
-                definition = entries[words[0]].formal.definition
-                wanted = parameter.formal.definition
-                require(wanted == ('private',) and definition != ('limited', 'private') or
-                        wanted == ('limited', 'private') or definition == wanted or
-                        wanted == DISCRETE[0] and definition in DISCRETE,
-                        f'incompatible formal type association: {where}: {name}')
+            require(type_compatible(parameter.formal.definition, actual_category(value, words, source, entries)),
+                    f'incompatible formal type association: {where}: {name}')
         elif kind == 'object':
             require(integer_object(parameter.formal, source[template], source, parameters),
                     f'unsupported actual object type: {where}: {name}')

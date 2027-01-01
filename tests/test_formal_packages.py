@@ -119,6 +119,64 @@ class Base(unittest.TestCase):
 
 
 class CompiledFixture(Base):
+    def test_actual_type_categories_agree_with_gnat(self):
+        cases = (
+            # label, association, extra formal part, nested, GNAT, enhancer
+            ('predefined integer', 'Integer', '', False, False, False),
+            ('predefined float', 'T => Float', '', False, True, True),
+            ('concrete float', 'Lib.Real', '', False, True, True),
+            ('concrete integer', 'T => Lib.Vector', '', False, False, False),
+            ('unknown category', 'T => Provider.Derived', '', False, True, False),
+            ('member float', 'Provider.Real', '', False, True, True),
+            ('member integer', 'T => Provider.Count', '', False, False, False),
+            ('member formal subtype', 'T => Provider.Alias', '', True, True, True),
+            ('member subtype of integer', 'Provider.Index', '', True, False, False),
+            ('shadowed package with float', 'Provider.Count',
+             '      with package Provider is new Lib.Other_Types (<>);\n', True, True, True),
+            ('shadowed package with integer', 'T => Provider.Real',
+             '      with package Provider is new Lib.Other_Types (<>);\n', True, False, False),
+            ('shadowed formal with integer', 'Value',
+             '      type Value is range <>;\n', True, False, False),
+        )
+        compiler = shutil.which('gcc') if shutil.which('gnatls') else None
+        for label, actual, extra, nested, legal, supported in cases:
+            with self.subTest(label=label):
+                root, _, config = self.case(label)
+                src = root/'src'
+                (src/'lib-floats.ads').write_text('generic\n   type T is digits <>;\n'
+                                                'package Lib.Floats is\n   subtype Item is T;\nend Lib.Floats;\n')
+                (src/'lib-types.ads').write_text('generic\n   type T is digits <>;\npackage Lib.Types is\n'
+                                               '   type Real is digits 6;\n   type Count is range 1 .. 10;\n'
+                                               '   subtype Alias is T;\n   subtype Index is Count;\n'
+                                               '   type Derived is new Float;\nend Lib.Types;\n')
+                (src/'lib-other_types.ads').write_text('generic\npackage Lib.Other_Types is\n'
+                                                     '   type Real is range 1 .. 10;\n'
+                                                     '   type Count is digits 6;\nend Lib.Other_Types;\n')
+                declaration = f'with package P is new Lib.Floats ({actual});\n'
+                operation = 'function F (X : P.Item) return P.Item;\n'
+                probe = ('with Lib.Floats;\nwith Lib.Types;\nwith Lib.Other_Types;\ngeneric\n'
+                         '   type Value is digits <>;\n   with package Provider is new Lib.Types (<>);\n')
+                if nested:
+                    probe += ('package Lib.Probe is\n   generic\n' + extra + '      ' + declaration +
+                              '   package Inner is\n      ' + operation + '   end Inner;\n')
+                else:
+                    probe += '   ' + declaration + 'package Lib.Probe is\n   ' + operation
+                (src/'lib-probe.ads').write_text(probe + 'end Lib.Probe;\n')
+                if compiler:
+                    compiled = subprocess.run([compiler, '-c', '-gnatc', '-gnat2022', '-I'+str(src),
+                                               str(src/'lib-probe.ads')], cwd=root, capture_output=True, text=True)
+                    self.assertEqual(compiled.returncode == 0, legal, compiled.stderr)
+                    if not legal:
+                        self.assertRegex(compiled.stderr, 'expect.*float.*type')
+                source = packages(config)
+                key = 'lib.probe.inner' if nested else 'lib.probe'
+                reason = failure(source[key], source)
+                if supported:
+                    self.assertIsNone(reason)
+                else:
+                    self.assertRegex(reason or '', 'incompatible formal type association')
+                self.assertEqual(self.marks(source, key), {('F', 'P.Item'): 'lib.floats.item' if supported else None})
+
     def test_associations_owners_and_templates(self):
         _, _, config = self.case()
         source = packages(config)

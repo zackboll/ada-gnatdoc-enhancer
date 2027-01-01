@@ -19,7 +19,7 @@ SUCCESSORS = (
     ('GNATDOC-GENERIC-FORMAL-001', {
         'src/ada_gnatdoc_enhancer/formal_packages.py': (
             None,
-            'a2888922839b974f9561d79817118e06ca2dccfa28f12b1196ffbc6f69845847'),
+            'f5778d4df48ad0c8185ed1dc304092b608727b1957f71c09b1d58f9938a64184'),
         'src/ada_gnatdoc_enhancer/generic_instances.py': (
             '853c9dbad9c10e61945a6f0876954504ccff12a3bc4f1d816c9b771451f0bf50',
             '15221fdaceba4f71f3247583aff93ab9482862584750ef0ab468063db36dabd6'),
