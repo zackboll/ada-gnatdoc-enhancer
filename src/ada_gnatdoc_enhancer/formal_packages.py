@@ -320,11 +320,11 @@ def concrete_category(pkg, name, before=None):
                 return FIXED
         if definition[0] == '(' and definition[-1] == ')':
             return DISCRETE[0]
-    if (definition in (PRIVATE, ('null', 'record')) or
-            definition[:1] == ('record',) and definition[-2:] == ('end', 'record')):
+    # An unqualified record with components can still be limited. Do not
+    # infer nonlimitedness from the absence of the LIMITED keyword.
+    if definition in (PRIVATE, ('null', 'record')):
         return PRIVATE
-    if (definition in (LIMITED, ('limited', 'null', 'record')) or
-            definition[:2] == ('limited', 'record') and definition[-2:] == ('end', 'record')):
+    if definition in (LIMITED, ('limited', 'null', 'record')):
         return LIMITED
     return None
 
