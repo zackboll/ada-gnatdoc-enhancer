@@ -62,12 +62,14 @@ def identical(first, second, label):
 def compatibility(repository, published, workspace, corpora):
     engines = {'published': published, 'candidate': repository}
     result = {}
-    for who, engine in engines.items():
+    # The shared runner compares a variant named 'candidate' with a v0.1.4 baseline.
+    variants = {'published': published, 'feature': repository}
+    for variant, engine in variants.items():
         run(engine, 'from qualify_release_0110_0111 import profiles\n'
-            f'profiles(Path({str(published)!r}), Path({str(workspace)!r}), {who!r})\n', workspace)
+            f'profiles(Path({str(published)!r}), Path({str(workspace)!r}), {variant!r})\n', workspace)
     for folder in sorted((workspace/'published').iterdir()):
         for profile in PROFILES:
-            pair = [workspace/who/folder.name/profile for who in engines]
+            pair = [workspace/variant/folder.name/profile for variant in variants]
             require(pair[0].is_dir() == pair[1].is_dir(), 'retained profile inventory differs')
             if pair[0].is_dir():
                 result[f'retained/{folder.name}/{profile}'] = identical(*pair, f'{folder.name}/{profile}')

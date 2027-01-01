@@ -52,9 +52,19 @@ The check is stricter than Ada in one known case: a boxed association is
 unknown inside the generic, so it does not match a fixed one, although GNAT
 accepts that generic and checks the match when it is instantiated.
 
-The following stay unsupported and unlinked: members of concrete instances
-declared inside a package, members reached through a package renaming, and
-implementation links of nested generic callables.
+The following stay unsupported and unlinked, as in v0.1.12. Their declarations,
+anchors, search entries and specification links are still published:
+
+* Members of concrete instances declared inside a package, and members reached
+  through a package renaming. In OpenCV Core PR #111 this is
+  `OpenCV.Core.Dual_Quaternions`, for example `Float32.Rigid_Transform` and
+  `Vec32.Vector`. The package is listed in `unsupported_instances`, and its
+  eight functions have no body link (`unsupported-or-unresolved-profile`).
+* Types named through an abbreviated library package, such as
+  `Quaternions.Float32_Quaternion` in the same package.
+* Implementation links of generic callables. The manifest records
+  `no-qualified-package-body` for library generics, even if a generic body
+  exists, and `nested-generic-implementation-not-supported` for nested ones.
 
 ## Qualification
 
@@ -62,7 +72,7 @@ implementation links of nested generic callables.
 OpenCV Core PR #111 and GNAT itself. The scripts are:
 
 * `scripts/qualify_formal_packages.py compatibility`: byte parity with
-  published v0.1.12 on the retained inputs, and the one classified delta below.
+  published v0.1.12 on the retained inputs, and the one classified delta above.
 * `scripts/qualify_formal_packages.py authentic`: pinned Core corpora.
 * `scripts/check_formal_packages_with_gnat.py`: formal packages and all type
   links against GNAT's cross-reference.

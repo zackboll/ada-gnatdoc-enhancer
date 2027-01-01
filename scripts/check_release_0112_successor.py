@@ -35,6 +35,10 @@ SUCCESSORS = (
         'src/ada_gnatdoc_enhancer/pipeline.py': (
             '219e599aacb803f8f2fd146766f7eef8054d83e415e7b7e322e8216a143495f1',
             'cee1332f0cbfef8776a8de179a4bac4f9aaf4198c265168ed9643651038283c3'),
+        # Qualification only: native preservation of source-linked nested packages.
+        'src/ada_gnatdoc_enhancer/qualification.py': (
+            '1580b85bf0d71d5296b95d897dfe5d8b92e57fbfae40e3ea591587eb0dea9a34',
+            'ca03c55f0959b73df155cb88e532dcdb36f4d031d04a16b37d777faa1d5f9d5a'),
         'src/ada_gnatdoc_enhancer/syntax.py': (
             '61db17d338e54b9664a2db12e249faf7add15044765e4a950c5875b534c18481',
             'c6bebaa195ec1da9c91b4fe928533c3ff51c467dbcb0de11b76c62bf2847d5a4'),

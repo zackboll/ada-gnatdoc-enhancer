@@ -18,7 +18,7 @@ from ada_gnatdoc_enhancer.errors import EnhancementError
 from ada_gnatdoc_enhancer.native_html import snapshot
 from ada_gnatdoc_enhancer.pipeline import enhance, verify
 from ada_gnatdoc_enhancer.profiles import reconcile
-from ada_gnatdoc_enhancer.qualification import hashes
+from ada_gnatdoc_enhancer.qualification import hashes, identities, preserve_native
 from ada_gnatdoc_enhancer.util import digest, sorted_json
 
 
@@ -229,6 +229,17 @@ class NestedPackages(unittest.TestCase):
                         self.assertNotIn('body_line', entry)
                 self.assertEqual({p: s for p, (_, s) in observed(site).items()},
                                  {p: s for p, (_, s) in incoming.items()})
+                # Nested pages carry source links too; removing exactly those restores the native content.
+                native = identities(pristine)
+                self.assertEqual(preserve_native(native, site, config=config, pristine=pristine)['status'],
+                                 'preserved')
+                nested_page = site/'api'/incoming['Probe.Left'][0].name
+                published = nested_page.read_text()
+                self.assertEqual(published.count('<h2>Description</h2>'), 1)
+                nested_page.write_text(published.replace('<h2>Description</h2>', '<h2>Description</h2>Forged'))
+                with self.assertRaisesRegex(ValueError, 'native visible content changed'):
+                    preserve_native(native, site, config=config, pristine=pristine)
+                nested_page.write_text(published)
                 index = json.loads((site/'api/gnatdoc-search-index.json').read_bytes())['records']
                 by_name = {r['name']: r['href'] for r in index}
                 for p in ('Probe.Left', 'Probe.Right'):
