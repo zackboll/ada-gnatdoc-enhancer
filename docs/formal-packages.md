@@ -16,8 +16,12 @@ generic formal`.
 
 * Named, positional and mixed associations, `P => <>`, `others => <>` and `(<>)`.
 * Actual types: a formal type, a type of an earlier formal package, or a type
-  that is visible in the sources. Actual objects: a decimal integer or a formal
-  object, for formals of type Integer, Natural or Positive.
+  visible in the sources, only when its category proves the match. This covers
+  scalar and definite private formals in the supported subset. A member subtype
+  can inherit its category from an earlier local type or the template's own
+  formal type. Unknown categories, such as those of derived types, do not
+  establish a match. Actual objects: a decimal integer or a formal object, for
+  formals of type Integer, Natural or Positive.
 * Actual packages: earlier formal packages, including those of an enclosing
   generic. The template must be the same, and every association of the
   parameter that is not a box must match (RM 12.7).
