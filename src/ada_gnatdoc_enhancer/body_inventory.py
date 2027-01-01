@@ -100,11 +100,12 @@ class Unit:
     generic: bool = False
     use_clauses: list[UseClause] = field(default_factory=list)
     derivations: list[tuple[int, bool, tuple[str, ...]]] = field(default_factory=list)
+    offsets: list[int] = field(default_factory=list)
 
 
 class Walker:
     def __init__(self, text, reserved=RESERVED):
-        self.words = []; self.lines = []; self.pairs = {}
+        self.words = []; self.lines = []; self.offsets = []; self.pairs = {}
         self.with_names = set(); self.public_withs = set()
         self.with_clauses = []
         self.context_uses = []
@@ -124,6 +125,7 @@ class Walker:
                 if token.kind == 'plain':
                     self.balanced = False
                 self.words.append(word); self.lines.append(line)
+                self.offsets.append(token.start)
             line += token.text.count('\n')
         self.balanced &= not stack
         self.words.append('')
@@ -293,7 +295,7 @@ class Walker:
         self.need(self.word not in ('new', 'separate'))
         unit = Unit(name, line, body, contexts, with_names=self.with_names,
                     public_withs=self.public_withs, with_clauses=self.with_clauses,
-                    generic=generic_template, use_clauses=self.context_uses.copy())
+                    generic=generic_template, use_clauses=self.context_uses.copy(), offsets=self.offsets)
         self.region(name, body, unit=unit)
         self.need(not self.word)
         return unit
@@ -609,6 +611,32 @@ def parse_generic_template(text, reserved=RESERVED):
     try:
         return Walker(text, reserved).unit(False, generic_template=True)
     except (Unsupported, RecursionError):
+        return None
+
+
+def parse_library_reference(text, reserved=RESERVED):
+    """Context and selected target of a library instantiation or renaming."""
+    try:
+        walker = Walker(text, reserved)
+        walker.need(walker.balanced)
+        contexts = walker.context()
+        line = walker.lines[walker.at]
+        walker.expect('package')
+        name = walker.name()
+        if walker.take('renames'):
+            form = 'renaming'
+        else:
+            walker.expect('is')
+            walker.expect('new')
+            form = 'instance'
+        start = walker.at
+        walker.statement()
+        ref = walker.package_reference(form, start)
+        walker.need(ref is not None and not walker.word)
+        return Unit(name, line, False, contexts, with_names=walker.with_names,
+                    public_withs=walker.public_withs, with_clauses=walker.with_clauses,
+                    use_clauses=walker.context_uses.copy(), offsets=walker.offsets), ref, walker.offsets[start]
+    except (Unsupported, IndexError, RecursionError):
         return None
 
 

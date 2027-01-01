@@ -43,6 +43,25 @@ SUCCESSORS = (
             '61db17d338e54b9664a2db12e249faf7add15044765e4a950c5875b534c18481',
             'c6bebaa195ec1da9c91b4fe928533c3ff51c467dbcb0de11b76c62bf2847d5a4'),
     }),
+    ('GNATDOC-GENERIC-MEMBER-001', {
+        'src/ada_gnatdoc_enhancer/body_inventory.py': (
+            '00bd61bc38d46ec476ae378e09f654f2ef4658f81faca6708384777a5520ac2e',
+            '32ad2b9e1c2731529fc2b1a6ba0443defe5b0b29a7ef7fc1836262204933397f'),
+        'src/ada_gnatdoc_enhancer/generic_scopes.py': (
+            None, '2e9e0d2759c0f909d576016758e2491d7a7ddbfd62e3958e2f6224d6880a09f9'),
+        'src/ada_gnatdoc_enhancer/inventory.py': (
+            'bb698800088efa1bbf4a393c12773cfc89c5e252bd62cda962ad3f958a5869e5',
+            'da7be3e0a4b6d7c32ddbf7648d44cfdca1c955ee88f782f5818a8efc7f2a3a6a'),
+        'src/ada_gnatdoc_enhancer/native_html.py': (
+            '3cf20b2c2820622f08433bf3b3ee6cdcd4e331b014a7360f00928293fdb1dc83',
+            '58832b39ef349ce7c285e28c5f9f99a9c148c1010c43c828c49736c95124261f'),
+        'src/ada_gnatdoc_enhancer/pipeline.py': (
+            'cee1332f0cbfef8776a8de179a4bac4f9aaf4198c265168ed9643651038283c3',
+            'fd3c20150c0ad90f517ec40f3ade4b222f9b5fffa59177943a8284bbb8290c75'),
+        'src/ada_gnatdoc_enhancer/syntax.py': (
+            'c6bebaa195ec1da9c91b4fe928533c3ff51c467dbcb0de11b76c62bf2847d5a4',
+            '1e2b32b41e76e44303d38dea6f05a017b44ea7ad152e5a643efff8e5ca33a6e2'),
+    }),
 )
 
 
