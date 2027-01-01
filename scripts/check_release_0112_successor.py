@@ -73,7 +73,7 @@ SUCCESSORS = (
             'da27ef482ad7b9fe6ccc9087563654cd611432900d072588be4cc7d59697b5fd',
             '8dc07605933dc10a8a99ca8057cd97cb2b566d23bb51bd42b906600aa96afa99'),
         'src/ada_gnatdoc_enhancer/generic_bodies.py': (
-            None, '2891bb62f3c839e2c4c619e00387a952f2244924213f9c0e8da7f4efcda354dd'),
+            None, '2b007eb5c891d1b3bbd8e5bb0c21e40b5abb427fe2f3c291576441a64b6acced'),
         'src/ada_gnatdoc_enhancer/source_view.py': (
             '1b6a521dbe38fc1eb203f0a6b26abaf6d032cde44d5b77eac19159aed5ad6c8d',
             '70aba780955fd9739fff6d79679acb600a4a793aaa1c2fdea389126d3429afce'),

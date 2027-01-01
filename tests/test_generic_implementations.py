@@ -1,14 +1,17 @@
 """Generic completion ownership and explicit schema-2 authorization controls."""
 from copy import deepcopy
+from dataclasses import replace
 from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 from ada_gnatdoc_enhancer.config import load
 from ada_gnatdoc_enhancer.errors import EnhancementError
+from ada_gnatdoc_enhancer import generic_bodies
 from ada_gnatdoc_enhancer.generic_bodies import verified
 from ada_gnatdoc_enhancer.inventory import packages
 from ada_gnatdoc_enhancer.native_html import snapshot
@@ -130,6 +133,41 @@ class CompilerImplementations(unittest.TestCase):
         duplicate['operations']['0'*64] = a[1]
         with self.assertRaisesRegex(EnhancementError, 'duplicate'):
             self.write_pin(sorted_json(duplicate).encode())
+
+    def test_reconciliation_uses_the_lexical_declaring_package(self):
+        source = packages(self.config)
+        pristine = snapshot(self.config, self.native)
+        _, bodies, units = inventory(self.config, source, generic_bodies=True)
+        with mock.patch.object(generic_bodies, 'reconcile', wraps=generic_bodies.reconcile) as calls:
+            found = verified(source, pristine, units, bodies, self.data['operations'])
+        self.assertEqual(len(found), 4)
+        self.assertEqual({(call.args[0], call.kwargs.get('owner')) for call in calls.call_args_list}, {
+            ('function Get (Value : T) return T;', 'probe'),
+            ('function Get (Value : Integer) return Integer;', 'probe'),
+            ('function "+" (L, R : T) return T;', 'probe'),
+            ('function Get (Value : U) return U;', 'probe.nested'),
+        })
+
+    def test_wrong_scope_or_renaming_cannot_supply_a_body(self):
+        source = packages(self.config)
+        pristine = snapshot(self.config, self.native)
+        _, bodies, units = inventory(self.config, source, generic_bodies=True)
+        rows = self.data['operations']
+        # An inventory keyed by the display owner is not itself proof of ownership.
+        wrong = dict(units, probe=replace(units['probe'], name='not_probe'))
+        with self.assertRaisesRegex(EnhancementError, 'unauthorized|ownership'):
+            verified(source, pristine, wrong, bodies, rows)
+        nested = units['probe'].nested['nested'][0]
+        wrong = dict(units, probe=replace(units['probe'], nested={'nested': [replace(nested, name='not_nested')]}))
+        with self.assertRaisesRegex(EnhancementError, 'unauthorized|ownership'):
+            verified(source, pristine, wrong, bodies, rows)
+        # The body-local renaming has the same argument and result types as Get;
+        # a reviewed-looking coordinate pointing to it is still not a completion.
+        altered = deepcopy(rows)
+        row = next(r for r in altered.values() if r['spec'][0] == 4)
+        row['body'] = [8, 13]  # Alias's GNAT defining coordinate
+        with self.assertRaisesRegex(EnhancementError, 'wrong or ambiguous generic completion'):
+            verified(source, pristine, units, bodies, altered)
 
     def test_wrong_evidence_hash_and_unauthorized_body(self):
         with self.assertRaisesRegex(EnhancementError, 'hash mismatch'):

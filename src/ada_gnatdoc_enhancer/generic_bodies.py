@@ -99,16 +99,24 @@ def scope_pairs(source, units, bodies):
     def pairs(owner, spec, impl, body):
         yield owner, spec, impl, body
         for name, children in sorted(spec.nested.items()):
-            child = source.get(owner+'.'+name)
             completions = impl.nested.get(name, ())
-            if child is None or child.parent != owner or len(children) != 1 or not children[0].generic:
+            if len(children) != 1 or len(completions) != 1:
                 continue
-            if len(completions) == 1 and completions[0].body and child.package_line == children[0].line:
-                yield from pairs(owner+'.'+name, children[0], completions[0], body)
+            declared, complete = children[0], completions[0]
+            if declared.name != name or complete.name != name or not declared.generic or not complete.body:
+                continue
+            child_owner = owner+'.'+declared.name
+            child = source.get(child_owner)
+            if (child is not None and child.name.lower() == child_owner and child.parent == owner and
+                    child.package_line == declared.line):
+                yield from pairs(child_owner, declared, complete, body)
 
     for key, body in sorted(bodies.items()):
-        if units[key] is not None:
-            yield from pairs(key, units[key], body.unit, body)
+        spec = units.get(key)
+        pkg = source.get(key)
+        if (spec is not None and not spec.body and body.unit.body and spec.name == body.unit.name == key and
+                pkg is not None and pkg.parent is None and pkg.name.lower() == spec.name):
+            yield from pairs(spec.name, spec, body.unit, body)
 
 
 def candidates(source, native, units, bodies):
@@ -123,7 +131,7 @@ def candidates(source, native, units, bodies):
             if decl is None:
                 continue
             sections = [s for s in native.pages[owner].sections if s.name.lower() == h.name and
-                        reconcile(decl.signature, s.code, reserved=pkg.reserved) is not None]
+                        reconcile(decl.signature, s.code, reserved=pkg.reserved, owner=owner) is not None]
             if len(sections) != 1:
                 continue
             generic = spec.generic or pkg.parent is not None
