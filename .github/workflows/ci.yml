@@ -511,7 +511,8 @@ jobs:
       - name: Frozen main and official v0.1.8 parity in every source mode, and body navigation in Chromium
         if: matrix.lane == 'body-navigation'
         run: |
-          PYTHONPATH="$RUNNER_TEMP/body-release-019/src" python scripts/qualify_body_navigation.py --repository "$RUNNER_TEMP/body-release-019" --workspace "$RUNNER_TEMP/body-navigation" --starting-main "$RUNNER_TEMP/source-feature-main" --historical-main "$RUNNER_TEMP/source-starting-main" --official-python "$RUNNER_TEMP/body-baseline-env/bin/python" --browser
+          frozen="$RUNNER_TEMP/body-release-019"
+          PYTHONPATH="$frozen/src" python "$frozen/scripts/qualify_body_navigation.py" --repository "$frozen" --workspace "$RUNNER_TEMP/body-navigation" --starting-main "$RUNNER_TEMP/source-feature-main" --historical-main "$RUNNER_TEMP/source-starting-main" --official-python "$RUNNER_TEMP/body-baseline-env/bin/python" --browser
       - name: Seal lane evidence with its source, step and file identities
         if: always()
         shell: bash

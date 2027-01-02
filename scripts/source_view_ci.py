@@ -99,7 +99,7 @@ LANES = {
         '7fe50e36a25a8ea196cb87b4d3d528ee056e71afbdfdb450982eeeb388ecc39e',
     ), ('source-return/publication.json', 'source-return/*/browser-*.json', 'source-return/*/browser-*.png')),
     'body-navigation': lane(2, 'fbe26dc9431625a04f33b0d272884bf40540a3ac9918e6668b92fb1fb09d78da', (
-        '4f1baa68fd828bf30e4cb3bb731995056456d3fa1edeadb97fc82dc4a28a7630',
+        'c0a4b75b095449ca3095704a2c7998f1d31b266990abd08c97b430dfff78d7cd',
     ), ('body-navigation/body-publication.json', 'body-navigation/body-browser.json')),
 }
 
