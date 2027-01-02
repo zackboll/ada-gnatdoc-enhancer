@@ -216,10 +216,13 @@ def build(config, native, source):
     if schema == 2:
         from .body_sources import body_evidence, inventory
         from .body_destinations import reconcile
-        specs, bodies, units = inventory(config, source)
+        from .generic_bodies import evidence as generic_evidence, verified as generic_verified
+        operations = generic_evidence(config.root, config.source_view)
+        specs, bodies, units = inventory(config, source, generic_bodies=bool(operations))
         require(specs == evidence['sources'], 'specifications differ from independently pinned input')
         require(body_evidence(source, bodies) == evidence['bodies'],
                 'package bodies differ from independently pinned input')
+        generic = generic_verified(source, native, units, bodies, operations) if operations else {}
     else:
         for folder in config.sources:
             directory = inside(config.root, folder)
@@ -248,6 +251,19 @@ def build(config, native, source):
                             anchor=d.section.anchor, line=d.declaration.source_line)
                        for d in destinations[key])
         return entries
+
+    def generic_entries(key, pkg, entries):
+        by_anchor = {entry['anchor']: entry for entry in entries}
+        for anchor_, (owner, decl, (body_name, line)) in generic.items():
+            if key != owner:
+                continue
+            entry = by_anchor.get(anchor_)
+            if entry is None:
+                entry = dict(kind=decl.kind, name=pkg.name + '.' + decl.name, anchor=anchor_, line=decl.source_line)
+                entries.append(entry)  # A native operator, not a synthetic anchor or search record.
+            require('body_line' not in entry, 'generic evidence cannot replace an existing implementation destination')
+            entry.pop('body_omission', None)
+            entry.update(body_source=body_name, body_line=line)
 
     for key, pkg in sorted(source.items()):
         if pkg.parent is not None:
@@ -292,12 +308,23 @@ def build(config, native, source):
                     entry.update(body_source=body.name, body_line=line_match)
                 else:
                     entry['body_omission'] = reason
+            generic_entries(key, pkg, entries)
             if body:
                 body_page = 'api/source/' + body.name + '.html'
                 require(body_page not in values, 'duplicate body view destination')
                 paired = [entry for entry in entries if 'body_line' in entry]
+                for nested_key, child in nested.get(key, ()):
+                    child_pairs = package_entries(nested_key, child, child.package_line)
+                    generic_entries(nested_key, child, child_pairs)
+                    paired.extend(e for e in child_pairs if 'body_line' in e)
+                if operations:
+                    require(len({entry['body_line'] for entry in paired}) == len(paired),
+                            'generic completion collides with a published implementation destination')
                 navigation = source_navigation(page, body_page, paired)
                 body_nav = source_navigation(body_page, page, paired, reverse=True)
+                if operations:
+                    api_links = {anchor_: native.pages[owner].path.name for anchor_, (owner, _, _) in generic.items()}
+                    body_nav += implementation_backlinks(body_page, paired, api_links)
                 content, body_count = render(config, body.name, body.raw,
                                              api_page=api_page, navigation=body_nav)
                 require(all(1 <= entry['body_line'] <= body_count for entry in paired),
@@ -314,6 +341,7 @@ def build(config, native, source):
                     for e in child_entries:
                         if e['kind'] in ('function', 'procedure'):
                             e['body_omission'] = 'nested-generic-implementation-not-supported'
+                    generic_entries(nested_key, child, child_entries)
                 links[nested_key] = child_entries
                 nested_records.append(dict(package=child.name, declarations=child_entries))
                 back = posixpath.relpath('api/' + native.pages[nested_key].path.name, posixpath.dirname(page))
@@ -336,12 +364,25 @@ def build(config, native, source):
         identity['bodies'] = body_records
         if 'supplemental_evidence' in config.source_view:
             identity['supplemental_evidence'] = config.source_view['supplemental_evidence']
+        if operations:
+            identity['generic_implementations'] = config.source_view['generic_implementations']
     return values, links, identity, titles
 
 
 def anchor(href, label, *, native=False):
     attrs = ' class="view-source" target="_top"' if native else ''
     return '<a' + attrs + ' href="' + html.escape(href, quote=True) + '">' + html.escape(label) + '</a>'
+
+
+def implementation_backlinks(page, entries, api_links):
+    items = []
+    for entry in entries:
+        target = api_links.get(entry['anchor'])
+        if target:
+            href = posixpath.relpath('api/' + target, posixpath.dirname(page)) + '#' + entry['anchor']
+            items.extend(('<li>', anchor('#L' + str(entry['body_line']), entry['name']), ' — ',
+                          anchor(href, 'API declaration'), '</li>'))
+    return '<nav aria-label="Generic API declarations"><ul>' + ''.join(items) + '</ul></nav>' if items else ''
 
 
 def source_navigation(page, other, entries, *, reverse=False):

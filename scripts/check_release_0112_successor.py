@@ -43,6 +43,49 @@ SUCCESSORS = (
             '61db17d338e54b9664a2db12e249faf7add15044765e4a950c5875b534c18481',
             'c6bebaa195ec1da9c91b4fe928533c3ff51c467dbcb0de11b76c62bf2847d5a4'),
     }),
+    ('GNATDOC-GENERIC-MEMBER-001', {
+        'src/ada_gnatdoc_enhancer/body_inventory.py': (
+            '00bd61bc38d46ec476ae378e09f654f2ef4658f81faca6708384777a5520ac2e',
+            '32ad2b9e1c2731529fc2b1a6ba0443defe5b0b29a7ef7fc1836262204933397f'),
+        'src/ada_gnatdoc_enhancer/generic_scopes.py': (
+            None, '2e9e0d2759c0f909d576016758e2491d7a7ddbfd62e3958e2f6224d6880a09f9'),
+        'src/ada_gnatdoc_enhancer/inventory.py': (
+            'bb698800088efa1bbf4a393c12773cfc89c5e252bd62cda962ad3f958a5869e5',
+            'da7be3e0a4b6d7c32ddbf7648d44cfdca1c955ee88f782f5818a8efc7f2a3a6a'),
+        'src/ada_gnatdoc_enhancer/native_html.py': (
+            '3cf20b2c2820622f08433bf3b3ee6cdcd4e331b014a7360f00928293fdb1dc83',
+            '58832b39ef349ce7c285e28c5f9f99a9c148c1010c43c828c49736c95124261f'),
+        'src/ada_gnatdoc_enhancer/pipeline.py': (
+            'cee1332f0cbfef8776a8de179a4bac4f9aaf4198c265168ed9643651038283c3',
+            'fd3c20150c0ad90f517ec40f3ade4b222f9b5fffa59177943a8284bbb8290c75'),
+        'src/ada_gnatdoc_enhancer/syntax.py': (
+            'c6bebaa195ec1da9c91b4fe928533c3ff51c467dbcb0de11b76c62bf2847d5a4',
+            '1e2b32b41e76e44303d38dea6f05a017b44ea7ad152e5a643efff8e5ca33a6e2'),
+    }),
+    ('GNATDOC-GENERIC-BODY-001', {
+        'src/ada_gnatdoc_enhancer/body_inventory.py': (
+            '32ad2b9e1c2731529fc2b1a6ba0443defe5b0b29a7ef7fc1836262204933397f',
+            'bd12cbc5396bea6d967c8e214b589adbc7e7db8223671657d8dd1dd71b205c54'),
+        'src/ada_gnatdoc_enhancer/body_sources.py': (
+            'c9fd19a2f0d0de8247c00393bc19ba3f8cf87775ce67ecebe9e69bd430d1bb89',
+            '26cf9f2366f681e8ef5280bf8069bc745f96a047e988575c36cce89e78267f4d'),
+        'src/ada_gnatdoc_enhancer/config.py': (
+            'da27ef482ad7b9fe6ccc9087563654cd611432900d072588be4cc7d59697b5fd',
+            '8dc07605933dc10a8a99ca8057cd97cb2b566d23bb51bd42b906600aa96afa99'),
+        'src/ada_gnatdoc_enhancer/generic_bodies.py': (
+            None, '2b007eb5c891d1b3bbd8e5bb0c21e40b5abb427fe2f3c291576441a64b6acced'),
+        'src/ada_gnatdoc_enhancer/source_view.py': (
+            '1b6a521dbe38fc1eb203f0a6b26abaf6d032cde44d5b77eac19159aed5ad6c8d',
+            '70aba780955fd9739fff6d79679acb600a4a793aaa1c2fdea389126d3429afce'),
+    }),
+    ('GNATDOC-GENERIC-MEMBER-001-RETAINED-MAT-COPY-PARITY', {
+        'src/ada_gnatdoc_enhancer/generic_scopes.py': (
+            '2e9e0d2759c0f909d576016758e2491d7a7ddbfd62e3958e2f6224d6880a09f9',
+            '644f54a721e87baf344cbc754b2851747ab9604542af4c04b05aae225d2fff2c'),
+        'src/ada_gnatdoc_enhancer/syntax.py': (
+            '1e2b32b41e76e44303d38dea6f05a017b44ea7ad152e5a643efff8e5ca33a6e2',
+            'f144d7adbf915c26bf777dabf414d0b3424b531bd2d83940d98c20248e336728'),
+    }),
 )
 
 

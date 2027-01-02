@@ -35,7 +35,7 @@ class Body:
     unit: Unit
 
 
-def inventory(config, sources):
+def inventory(config, sources, *, generic_bodies=False):
     """Bind all eligible bodies, not an output- or manifest-selected subset.
 
     A configured source directory is one ownership domain. Overlapping domains
@@ -106,7 +106,8 @@ def inventory(config, sources):
                 continue
             # The legacy specification inventory also accepts certain generic
             # units and renamings. They do not establish ordinary body ownership.
-            if package_header(sources[key].source, body=False, reserved=sources[key].reserved) != key:
+            if (package_header(sources[key].source, body=False, reserved=sources[key].reserved) != key and
+                    not (generic_bodies and units[key] is not None and units[key].generic)):
                 continue
             require(owners[key] == directory, 'package body/specification directory ownership conflict')
             require(key not in bodies, 'duplicate Ada package body identity: ' + key)

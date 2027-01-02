@@ -16,7 +16,7 @@ from .inventory import Package
 from .language import RESERVED
 from .native_html import NativeSite
 from .source_lexer import tick_after_lexeme
-from .util import IDENT, QNAME, require
+from .util import IDENT, QNAME, digest, require
 
 LEXEME = re.compile(
     r'(?P<comment>--[^\n]*)|(?P<string>"(?:[^"\n]|"")*")|'
@@ -255,9 +255,41 @@ def _current_type_context(text: str, start: int, end: int, reserved: frozenset[s
     return re.match(r'^\s*(?:type|subtype|function|procedure|overriding|not)\b',masked,re.I) is not None
 
 
+def generic_target(name, text, start, end, pkg, declaration, scopes, targets, summaries):
+    """Resolve an admitted type mark without inventing instance-member anchors."""
+    if scopes is None or declaration is None or not _current_type_context(text, start, end, pkg.reserved):
+        return None
+    prefix = name.split('.', 1)[0].lower()
+    from .formal_packages import words_of
+    words = words_of(declaration.signature, pkg.reserved)
+    if any(w == prefix and words[i+1:i+2] != ('.',) and words[max(0,i-1):i] != ('.',)
+           for i, w in enumerate(words)):
+        return None  # Parameters, components and discriminants may hide a prefix.
+    member = scopes.member(name, pkg, declaration.token_offset)
+    if member is None:
+        return None
+    # This extension does not qualify direct selections from a library
+    # instance (notably Mat-copy profiles with summaries disabled). A local
+    # instance/alias hop, or a relative owner in such a scope, is new evidence.
+    if not any(h.name for h in member.hops) and not (
+            not member.hops and scopes.has_nested_package_reference(pkg.name.lower())):
+        return None
+    instances = [h for h in member.hops if h.reference.form == 'instance']
+    if len(instances) == 1 and not instances[0].name:
+        identity = instances[0].owner + '.' + member.name
+        summary = (summaries or {}).get(identity)
+        if summary is not None:
+            return identity, summary.href
+    identity = member.identity
+    target = targets.get(identity)
+    if target and target[1] == digest(identity.encode()):
+        return identity, target[0].name + '#' + target[1]
+    return None
+
+
 def linked(raw: str, pkg: Package, source: dict[str, Package],
            native: NativeSite, targets: dict[str,tuple[Path,str]], config: Config,
-           instance_targets=None, declaration=None):
+           instance_targets=None, declaration=None, generic_scopes=None):
     require('<' not in raw,"type linking requires raw GNATdoc snippets")
     text,starts,ends=escaped_offsets(raw)
     inserts=[]
@@ -275,13 +307,12 @@ def linked(raw: str, pkg: Package, source: dict[str, Package],
             identity = type_identity(name, pkg, source, declaration.token_offset)
             if identity not in targets and config.generic_instances:
                 identity = formal_reference(name,text,a,b,pkg,source)
-            if identity not in targets:continue
-            target = identity, 'local'
+            target = (identity, 'local') if identity in targets else None
         elif relative and not _current_type_context(text,a,b,pkg.reserved):continue
         elif base is not None and (a,b)==base.span(1) and not external_visible(pkg.name.lower(),pkg):
             # Reuse the existing flat public-scope guard also for local bases.
             # A snippet alone must not newly authorize a nested/aliased scope.
-            continue
+            target = None
         else:
             target=resolve(name,pkg,source,targets,config.externals)
         if target is None and pkg.parent is None and config.generic_instances:
@@ -291,8 +322,12 @@ def linked(raw: str, pkg: Package, source: dict[str, Package],
         if target is None:
             from .instance_references import resolve as instance_resolve
             explanation=instance_resolve(name,text,a,b,pkg,source,instance_targets)
-            if explanation is None:continue
-            identity,url=explanation.identity,explanation.href
+            if explanation is not None:
+                identity,url=explanation.identity,explanation.href
+            else:
+                generic=generic_target(name,text,a,b,pkg,declaration,generic_scopes,targets,instance_targets)
+                if generic is None:continue
+                identity,url=generic
         else:
             identity,kind=target
             if kind=='external':
@@ -317,21 +352,23 @@ def linked(raw: str, pkg: Package, source: dict[str, Package],
 
 
 def transform_page(original: str, pkg: Package, source: dict[str,Package],
-                   native: NativeSite, targets, config:Config, instance_targets=None):
+                   native: NativeSite, targets, config:Config, instance_targets=None, generic_scopes=None):
     counts={'links':0,'snippets':0}
     declarations = {}
-    if pkg.parent is not None and config.type_links:
+    if config.type_links and (pkg.parent is not None or generic_scopes is not None):
         from .native_html import SECTION
-        verified = native.pages[pkg.name.lower()].nested_declarations
+        verified = native.pages[pkg.name.lower()].declarations
         for section in SECTION.finditer(original):
             anchor = section[1] or section[2]
-            require(anchor in verified, f'unverified nested snippet: {pkg.name}.{html.unescape(section[3])}')
-            declarations[section.start(4)] = verified[anchor]
+            if pkg.parent is not None:
+                require(anchor in verified, f'unverified nested snippet: {pkg.name}.{html.unescape(section[3])}')
+            if anchor in verified:
+                declarations[section.start(4)] = verified[anchor]
     def render(m):
         raw=m[2];before=plain(raw)
         if config.type_links:
             raw,linked_count=linked(raw,pkg,source,native,targets,config,instance_targets,
-                                    declarations.get(m.start(2)))
+                                    declarations.get(m.start(2)),generic_scopes)
             counts['links']+=linked_count
         if config.highlight:raw=highlighted(raw,pkg.reserved)
         require(plain(raw)==before,"snippet not text preserving")

@@ -26,7 +26,7 @@ class Entity:
 
 
 class CrossReferences:
-    def __init__(self, ali, paths):
+    def __init__(self, ali, paths, *, quoted_names=False):
         text = ali.read_text()
         deps = re.findall(r'^D (\S+)\s+\S+\s+\S+(?:\s+(\S+)%[sb])?', text, re.M)
         self.deps = [f for f, _ in deps]
@@ -37,7 +37,8 @@ class CrossReferences:
         sections = re.split(r'^X (\d+) (\S+)\n', text, flags=re.M)
         for index, source, part in zip(sections[1::3], sections[2::3], sections[3::3]):
             require(self.file(index) == source, 'inconsistent compiler source dependency')
-            for m in re.finditer(r'^(\d+)([A-Za-z])(\d+)[ *]([^\s{(<\[=+]+)([^\n]*(?:\n\.[^\n]*)*)',
+            name_pattern = r'"[^"\n]+"|[^\s{(<\[=+]+' if quoted_names else r'[^\s{(<\[=+]+'
+            for m in re.finditer(r'^(\d+)([A-Za-z])(\d+)[ *]('+name_pattern+r')([^\n]*(?:\n\.[^\n]*)*)',
                                  part, re.M):
                 line, kind, col, name, tail = m.groups()
                 current = source

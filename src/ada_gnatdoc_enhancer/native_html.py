@@ -43,6 +43,7 @@ class NativePage:
     sections: list[Section]
     original: str
     nested_declarations: dict[str, Declaration] = field(default_factory=dict)
+    declarations: dict[str, Declaration] = field(default_factory=dict)
 
 
 @dataclass
@@ -162,6 +163,7 @@ def snapshot(config: Config, site: Path) -> NativeSite:
                     f"native declaration profile unmatched or swapped: {package.name}.{decl.name} at {decl.line}; "
                     "requires unique exact or supported source-verified profile (unsupported/ambiguous projection rejected)")
             section,projection=found[0]
+            page.declarations[section.anchor] = decl
             if categories is not None:
                 check_category(package, decl, categories[section.anchor])
                 check_anchor(package, decl, section.anchor, source)

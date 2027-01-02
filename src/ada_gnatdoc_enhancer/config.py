@@ -74,7 +74,7 @@ def load(root: Path, path: str) -> Config:
     source_view = raw.get('source_view', {})
     if 'source_view' in raw:
         fields = {'schema_version', 'mode', 'native_manifest', 'native_manifest_sha256'}
-        members(source_view, fields | {'supplemental_evidence'}, 'source_view')
+        members(source_view, fields | {'supplemental_evidence', 'generic_implementations'}, 'source_view')
         require(fields <= source_view.keys() and type(source_view.get('schema_version')) is int and
                 (source_view['schema_version'], source_view['mode']) in (
                     (1, 'public-specifications'), (2, 'public-specifications-and-bodies')),
@@ -85,6 +85,9 @@ def load(root: Path, path: str) -> Config:
         from .source_view import native_evidence, supplemental_evidence
         native_evidence(root, source_view)
         supplemental_evidence(root, source_view)
+        if 'generic_implementations' in source_view:
+            from .generic_bodies import evidence
+            evidence(root, source_view)
     require(raw.get("schema_version") == 1, "unsupported configuration schema version")
     project = raw.get("project")
     require(isinstance(project, str) and bool(project.strip()), "project must be a nonempty string")

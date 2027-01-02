@@ -373,6 +373,7 @@ class Package:
     package_line: int | None = None
     scope: Unit | None = None
     excluded_nested: dict[str, str] = field(default_factory=dict)
+    scope_offset: int = 0
 
 
 def type_inventory(name, declarations):
@@ -436,7 +437,7 @@ def _one(path: Path, mode: str | None = None, *, scopes=None) -> Package | None:
                     f'unsupported nested specification boundary: {s.name}')
             scopes.append(Package(s.name, path, pkg.imports, frozenset(), type_inventory(s.name, s.declarations),
                                   s.declarations, source, reserved, parent=s.parent.lower(), package_line=s.line,
-                                  scope=unit))
+                                  scope=unit, scope_offset=s.start))
     return pkg
 
 

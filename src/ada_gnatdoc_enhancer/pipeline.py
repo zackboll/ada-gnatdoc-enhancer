@@ -81,6 +81,8 @@ def expected_output(config:Config,site:Path, *, source_artifacts=None):
     instance_sections,instance_counts=summaries(config,source,native)
     from .instance_references import targets as reference_targets, metadata as reference_metadata
     references=reference_targets(config,source,native,instance_sections)
+    from .generic_scopes import Scopes
+    generic_scopes=Scopes(source) if config.generic_instances and config.type_links else None
     values={}
     source_links={}
     if config.source_view:
@@ -111,7 +113,7 @@ def expected_output(config:Config,site:Path, *, source_artifacts=None):
         check_native_input(page.original,'api/'+page.path.name)
         require(source[name].name==page.package,
                 f"native package heading differs from its Ada source name: {page.package}")
-        text,counts=transform_page(page.original,source[name],source,native,types,config,references)
+        text,counts=transform_page(page.original,source[name],source,native,types,config,references,generic_scopes)
         for label,val in counts.items():
             totals['linked_types' if label=='links' else 'declaration_snippets']+=val
         from .syntax import TYPE_LINK

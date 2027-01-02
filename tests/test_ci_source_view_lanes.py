@@ -176,6 +176,23 @@ class Workflow(unittest.TestCase):
         self.assertEqual({name: tuple(steps) for name, steps in lanes.items()},
                          {name: pinned['steps'] for name, pinned in ci.LANES.items()})
 
+    def test_historical_body_navigation_uses_one_frozen_authority(self):
+        job = self.jobs['source-view-lane']
+        self.assertIn('git worktree add --detach "$RUNNER_TEMP/body-release-019" '
+                      '39198ef71aa15b1b237c26742cd2bcf98d1ba008', job)
+        run = re.search(r"(?m)^        if: matrix\.lane == 'body-navigation'\n"
+                        r'        run: \|\n((?: {10}[^\n]+\n)+)', job)
+        self.assertIsNotNone(run)
+        # Running the frozen driver puts its own directory first for sibling imports.
+        self.assertEqual(textwrap.dedent(run[1]).splitlines(), [
+            'frozen="$RUNNER_TEMP/body-release-019"',
+            'PYTHONPATH="$frozen/src" python "$frozen/scripts/qualify_body_navigation.py" '
+            '--repository "$frozen" --workspace "$RUNNER_TEMP/body-navigation" '
+            '--starting-main "$RUNNER_TEMP/source-feature-main" '
+            '--historical-main "$RUNNER_TEMP/source-starting-main" '
+            '--official-python "$RUNNER_TEMP/body-baseline-env/bin/python" --browser',
+        ])
+
     def test_matrix_and_stable_aggregate(self):
         job = self.jobs['source-view-lane']
         self.assertEqual(sorted(re.search(r'(?m)^        lane: \[(.*)\]$', job)[1].split(', ')), sorted(ci.LANES))
